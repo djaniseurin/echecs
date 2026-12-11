@@ -12,7 +12,9 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Échecs">
 <link rel="apple-touch-icon" href="../icons/icon-180.png">
-<link rel="icon" href="../icons/logo.svg" type="image/svg+xml">
+<link rel="icon" href="../icons/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../icons/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="shortcut icon" href="../icons/favicon.ico">
 <script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('../sw.js',{scope:'../'}).catch(()=>{}))</script>
 <style>
 :root{color-scheme:dark;--bg:#312e2b;--pan:#262421;--pan2:#21201d;--row:#3a3734;--ink:#fff;--mute:#bababa;--dim:#8b8987;--line:#3c3a37;--g:#81b64c;--gd:#45753c;--lt:#ebecd0;--dk:#739552;--gold:#f7c631;--acc:#81b64c;
@@ -154,7 +156,7 @@ html{scroll-behavior:smooth}
 </style>
 </head>
 <body>
-<nav class="top"><div class="nav"><a class="brand" href="../"><img src="../icons/logo.svg" alt="" width="34" height="34" style="border-radius:8px;display:block"><b>Analyse</b></a><div class="tabs"><a class="on" href="#plateau">Échiquier</a><a href="#strategie">Stratégie</a><a href="#matnulle">Mat et nulle</a><a href="#variantes">Variantes</a><a href="#importer">Importer</a></div><a class="xlink" href="../ouvertures/">Ouvertures ↗</a></div></nav>
+<nav class="top"><div class="nav"><a class="brand" href="../"><img src="../icons/favicon.svg" alt="" width="34" height="34" style="border-radius:8px;display:block"><b>Analyse</b></a><div class="tabs"><a class="on" href="#plateau">Échiquier</a><a href="#strategie">Stratégie</a><a href="#matnulle">Mat et nulle</a><a href="#variantes">Variantes</a><a href="#importer">Importer</a></div><a class="xlink" href="../ouvertures/">Ouvertures ↗</a></div></nav>
 <div class="band" id="plateau"><div class="in hhead"><div><h1>Analyse de partie</h1></div><p id="status">Chargement du moteur Stockfish…</p></div></div>
 
 <section class="band main"><div class="in">
