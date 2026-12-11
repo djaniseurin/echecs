@@ -1,5 +1,5 @@
 // Met tout le site en cache pour qu'il fonctionne hors ligne.
-const VERSION='echecs-v2';
+const VERSION='echecs-v3';
 const FILES=[
   './','./index.html','./manifest.webmanifest','./fonts/fonts.css',
   "./fonts/1dad90af07.woff2",
@@ -14,7 +14,7 @@ const FILES=[
   "./fonts/e56e84e540.woff2",
   "./fonts/f7a549263e.woff2",
   "./fonts/fb36cb3c6b.woff2",
-  './icons/icon-180.png','./icons/icon-192.png','./icons/icon-512.png','./icons/maskable-512.png',
+  './icons/logo.svg','./icons/icon-180.png','./icons/icon-192.png','./icons/icon-512.png','./icons/maskable-512.png',
   './ouvertures/','./ouvertures/index.html','./ouvertures/lines.js','./ouvertures/chess.js',
   './analyse/','./analyse/index.html','./analyse/chess.js','./analyse/stockfish.js'
 ];
