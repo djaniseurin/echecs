@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Échecs : ouvertures et analyse</title>
+<meta name="description" content="Apprends les ouvertures d'échecs coup par coup avec la répétition espacée, et analyse tes parties avec Stockfish. Fonctionne hors ligne sur téléphone.">
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#262421">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Échecs">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="icon" href="icons/icon-192.png">
+<style>
+:root{color-scheme:dark;--bg:#312e2b;--pan:#262421;--pan2:#3c3936;--ink:#fff;--mute:#bab9b8;--g:#81b64c;--gd:#45753c}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--ink);font-family:'Nunito Sans',system-ui,sans-serif;font-size:16px;line-height:1.55;min-height:100vh;padding-bottom:env(safe-area-inset-bottom)}
+.wrap{max-width:1040px;margin:auto;padding:0 max(18px,4vw)}
+nav{background:var(--pan);padding-top:env(safe-area-inset-top)}
+nav .wrap{display:flex;align-items:center;gap:10px;min-height:58px}
+.logo{font-family:Montserrat,sans-serif;font-weight:800;font-size:20px;display:flex;align-items:center;gap:8px}
+.logo span{font-family:'Noto Sans Symbols 2';color:var(--g);font-size:28px;line-height:1}
+header{padding:56px 0 34px}
+h1{font-family:Montserrat,sans-serif;font-weight:800;font-size:clamp(32px,6vw,52px);line-height:1.1;letter-spacing:-.5px;max-width:16ch}
+header p{color:var(--mute);font-size:18px;max-width:58ch;margin-top:14px}
+.apps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px}
+.app{display:flex;flex-direction:column;background:var(--pan);border-radius:12px;overflow:hidden;text-decoration:none;color:inherit;transition:transform .15s}
+.app:hover{transform:translateY(-3px)}
+.vis{height:150px;display:grid;place-items:center;font-family:'Noto Sans Symbols 2';font-size:96px;line-height:1;background:repeating-conic-gradient(#769656 0 25%,#eeeed2 0 50%) 0 0/50px 50px;color:#fff;text-shadow:0 3px 0 #0006,0 0 20px #0005}
+.app .in{padding:20px 22px 22px;display:flex;flex-direction:column;gap:8px;flex:1}
+.app h2{font-family:Montserrat,sans-serif;font-weight:800;font-size:22px}
+.app p{color:var(--mute)}
+.app ul{color:var(--mute);padding-left:18px;font-size:15px}
+.btn{margin-top:auto;display:block;text-align:center;background:var(--g);color:#fff;font-weight:800;font-size:17px;border-radius:8px;padding:13px;box-shadow:0 4px 0 var(--gd);border:0;font-family:inherit;cursor:pointer}
+.app:hover .btn,.btn:hover{background:#95c95e}
+section.inst{margin:40px 0 20px;background:var(--pan);border-radius:12px;padding:24px}
+.inst h2{font-family:Montserrat,sans-serif;font-weight:800;font-size:22px;margin-bottom:6px}
+.inst>p{color:var(--mute)}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px;margin-top:16px}
+.cols div{background:var(--pan2);border-radius:10px;padding:16px}
+.cols h3{font-size:16px;margin-bottom:6px}
+.cols ol{padding-left:20px;color:var(--mute)}
+.cols b{color:var(--ink)}
+#bInst{max-width:320px;margin-top:16px}
+#ok{margin-top:12px;color:var(--g);font-weight:700}
+footer{color:var(--mute);font-size:14px;padding:20px 0 40px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<nav><div class="wrap"><div class="logo"><span>♞</span>Échecs</div></div></nav>
+<main class="wrap">
+<header>
+  <h1>Apprends les ouvertures, comprends tes parties.</h1>
+  <p>Deux outils pour progresser aux échecs, dans le navigateur ou installés sur ton téléphone. Tout fonctionne hors ligne et ta progression reste sur ton appareil.</p>
+</header>
+<div class="apps">
+  <a class="app" href="ouvertures/">
+    <div class="vis">♞</div>
+    <div class="in">
+      <h2>Ouvertures</h2>
+      <p>44 ouvertures et 140 variantes, de l’italienne à la catalane, avec l’idée de chaque coup.</p>
+      <ul><li>Apprendre coup par coup, puis rejouer avec les Blancs ou les Noirs</li><li>Révisions espacées, quiz des coups ratés</li><li>Recherche et classement par famille</li></ul>
+      <span class="btn">Ouvrir les ouvertures</span>
+    </div>
+  </a>
+  <a class="app" href="analyse/">
+    <div class="vis">♚</div>
+    <div class="in">
+      <h2>Analyse</h2>
+      <p>Joue les deux camps : le moteur Stockfish note chaque coup et t’explique le plan.</p>
+      <ul><li>Coups brillants, meilleurs, imprécisions, gaffes</li><li>Jauge d’évaluation et meilleures variantes</li><li>Conseils de mat et de nulle</li></ul>
+      <span class="btn">Ouvrir l’analyse</span>
+    </div>
+  </a>
+</div>
+
+<section class="inst" id="install">
+  <h2>Installer sur ton téléphone</h2>
+  <p>Une fois installée, l’application s’ouvre depuis l’écran d’accueil comme une vraie appli et marche sans connexion.</p>
+  <button class="btn" id="bInst" hidden>Installer l’application</button>
+  <p id="ok" hidden></p>
+  <div class="cols">
+    <div><h3>iPhone et iPad (Safari)</h3><ol><li>Ouvre ce site dans <b>Safari</b>.</li><li>Touche le bouton <b>Partager</b> (carré avec une flèche).</li><li>Choisis <b>Sur l’écran d’accueil</b>, puis <b>Ajouter</b>.</li></ol></div>
+    <div><h3>Android (Chrome)</h3><ol><li>Ouvre ce site dans <b>Chrome</b>.</li><li>Touche le menu <b>⋮</b> en haut à droite.</li><li>Choisis <b>Installer l’application</b> ou <b>Ajouter à l’écran d’accueil</b>.</li></ol></div>
+    <div><h3>Ordinateur</h3><ol><li>Dans Chrome ou Edge, clique sur l’icône <b>Installer</b> dans la barre d’adresse.</li><li>L’application s’ouvre ensuite dans sa propre fenêtre.</li></ol></div>
+  </div>
+</section>
+<footer>Moteur : Stockfish (GPL). Logique des règles : chess.js (BSD). Ta progression est enregistrée uniquement dans ce navigateur.</footer>
+</main>
+<script>
+if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').then(r=>{
+  const ok=document.getElementById('ok');
+  navigator.serviceWorker.ready.then(()=>{ok.hidden=false;ok.textContent='✓ Prêt pour une utilisation hors ligne.'});
+}).catch(()=>{}));
+let dp=null;const bi=document.getElementById('bInst');
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();dp=e;bi.hidden=false});
+bi.addEventListener('click',async()=>{if(!dp)return;dp.prompt();await dp.userChoice;dp=null;bi.hidden=true});
+addEventListener('appinstalled',()=>{bi.hidden=true});
+</script>
+</body>
+</html>

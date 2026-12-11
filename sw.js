@@ -1,0 +1,28 @@
+// Met tout le site en cache pour qu'il fonctionne hors ligne.
+const VERSION='echecs-v1';
+const FILES=[
+  './','./index.html','./manifest.webmanifest','./fonts/fonts.css',
+  "./fonts/1dad90af07.woff2",
+  "./fonts/1f095367a1.woff2",
+  "./fonts/3ffbccc888.woff2",
+  "./fonts/42fa1bf46d.woff2",
+  "./fonts/691b986613.woff2",
+  "./fonts/75f8ff9f39.woff2",
+  "./fonts/c15953e563.woff2",
+  "./fonts/ccd96bf80f.woff2",
+  "./fonts/dab710cf25.woff2",
+  "./fonts/e56e84e540.woff2",
+  "./fonts/f7a549263e.woff2",
+  "./fonts/fb36cb3c6b.woff2",
+  './icons/icon-180.png','./icons/icon-192.png','./icons/icon-512.png','./icons/maskable-512.png',
+  './ouvertures/','./ouvertures/index.html','./ouvertures/lines.js','./ouvertures/chess.js',
+  './analyse/','./analyse/index.html','./analyse/chess.js','./analyse/stockfish.js'
+];
+self.addEventListener('install',e=>{e.waitUntil(caches.open(VERSION).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting()))});
+self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==VERSION).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});
+// Réseau d'abord pour les pages (mises à jour), cache d'abord pour le reste.
+self.addEventListener('fetch',e=>{
+  const r=e.request;if(r.method!=='GET'||new URL(r.url).origin!==location.origin)return;
+  if(r.mode==='navigate'){e.respondWith(fetch(r).then(res=>{const cp=res.clone();caches.open(VERSION).then(c=>c.put(r,cp));return res}).catch(()=>caches.match(r,{ignoreSearch:true}).then(x=>x||caches.match('./index.html'))));return}
+  e.respondWith(caches.match(r).then(x=>x||fetch(r).then(res=>{if(res.ok){const cp=res.clone();caches.open(VERSION).then(c=>c.put(r,cp))}return res})));
+});

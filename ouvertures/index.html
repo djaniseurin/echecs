@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ouvertures d'échecs</title>
+<link rel="stylesheet" href="../fonts/fonts.css">
+<link rel="manifest" href="../manifest.webmanifest">
+<meta name="theme-color" content="#262421">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Échecs">
+<link rel="apple-touch-icon" href="../icons/icon-180.png">
+<link rel="icon" href="../icons/icon-192.png">
+<script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('../sw.js',{scope:'../'}).catch(()=>{}))</script>
+<style>
+:root{color-scheme:dark;--bg:#312e2b;--pan:#262421;--pan2:#21201d;--row:#3a3734;--ink:#fff;--mute:#bababa;--dim:#8b8987;--line:#3c3a37;--g:#81b64c;--gd:#45753c;--lt:#ebecd0;--dk:#739552;--gold:#f7c631}
+:root[data-theme]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 "Nunito Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Montserrat,"Nunito Sans",sans-serif;font-weight:800;line-height:1.1;margin:0}
+button{font:inherit;cursor:pointer;color:inherit}
+button:focus-visible,a:focus-visible{outline:3px solid #5aa7ff;outline-offset:2px}
+.gbtn{min-height:48px;border:0;border-radius:8px;background:var(--g);color:#fff;font-weight:800;font-size:17px;padding:0 22px;box-shadow:0 4px 0 var(--gd);text-shadow:0 1px 0 #0003}
+.gbtn:active{transform:translateY(2px);box-shadow:0 2px 0 var(--gd)}
+.sbtn{min-height:44px;border:0;border-radius:8px;background:var(--row);font-weight:700;padding:0 16px;box-shadow:0 3px 0 #0000002e}
+.ibtn{min-height:44px;min-width:48px;border:0;border-radius:6px;background:var(--row);font-weight:800;font-size:18px;box-shadow:0 3px 0 #0000002e}
+nav{background:var(--pan2);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}
+.nav{max-width:1240px;margin:auto;display:flex;align-items:center;gap:0 18px;padding:0 max(16px,3vw);flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;color:inherit;text-decoration:none;min-height:56px}
+.brand span{font-family:"Noto Sans Symbols 2",sans-serif;font-size:30px;color:var(--g);line-height:1}
+.brand b{font-family:Montserrat,sans-serif;font-size:20px;font-weight:800}
+.tabs{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;flex:1 1 auto}
+.tabs a{flex:none;display:flex;align-items:center;min-height:52px;padding:0 14px;color:var(--mute);text-decoration:none;font-weight:800;border-bottom:3px solid transparent}
+.tabs a:hover{color:var(--ink)}
+.tabs a.on{color:var(--ink);border-color:var(--g)}
+.wrap{max-width:1240px;margin:auto;padding:clamp(14px,2vw,28px) max(16px,3vw) 60px}
+.hhead{display:flex;flex-wrap:wrap;gap:16px;align-items:end;justify-content:space-between;margin-bottom:8px}
+.hhead h1{font-size:clamp(28px,4vw,40px)}
+.hhead p{color:var(--mute);margin:6px 0 0;max-width:640px}
+.stats{display:flex;gap:10px;flex-wrap:wrap}
+.stat{background:var(--pan);border-radius:8px;padding:10px 16px;min-width:110px}
+.stat b{display:block;font-size:24px;font-family:Montserrat,sans-serif}
+.stat span{color:var(--mute);font-size:13px}
+.sec{margin-top:28px}
+.sec h2{font-size:22px;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.sec h2 small{font:400 15px "Nunito Sans",sans-serif;color:var(--mute)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,200px),1fr));gap:16px;margin-top:14px}
+.card{background:var(--pan);border-radius:10px;overflow:hidden;text-decoration:none;color:inherit;display:flex;flex-direction:column;transition:transform .12s,background .12s}
+.card:hover{transform:translateY(-3px);background:var(--row)}
+.card .info{padding:12px 14px 14px;display:grid;gap:4px}
+.card h3{font-size:16px}
+.card .mv{font-size:13px;color:var(--mute);font-style:italic}
+.card .meta{display:flex;justify-content:space-between;font-size:13px;color:var(--dim);margin-top:4px}
+.pbar{height:8px;border-radius:4px;background:var(--line);overflow:hidden;margin-top:6px}
+.pbar i{display:block;height:100%;background:var(--g)}
+.lvl{color:var(--gold);letter-spacing:1px}
+.mb{aspect-ratio:1;display:grid;grid-template-columns:repeat(8,1fr);grid-template-rows:repeat(8,1fr);container-type:inline-size;user-select:none;-webkit-user-select:none}
+.mb>div{position:relative;display:grid;place-items:center}
+.l{background:var(--lt)}.d{background:var(--dk)}
+.pc{font-family:"Noto Sans Symbols 2","Segoe UI Symbol",sans-serif;font-size:10.8cqi;line-height:1;position:relative;z-index:1;pointer-events:none}
+.pc.w{color:#fff;text-shadow:0 0 1px #312e2b,0 0 1px #312e2b,1px 1px 0 #312e2b,-1px -1px 0 #312e2b,1px -1px 0 #312e2b,-1px 1px 0 #312e2b,0 3px 3px #0004}
+.pc.b{color:#3a3734;text-shadow:0 0 1px #fff5,0 3px 3px #0004}
+.co{position:absolute;font-size:max(9px,2.3cqi);font-weight:800;line-height:1;pointer-events:none}
+.co.r{top:4%;left:5%}.co.f{bottom:4%;right:6%}
+.l .co{color:var(--dk)}.d .co{color:var(--lt)}
+.lm::before{content:"";position:absolute;inset:0;background:#ffff3373}
+.sel::before{content:"";position:absolute;inset:0;background:#ffff33a0}
+.tg::after{content:"";position:absolute;width:30%;height:30%;border-radius:50%;background:#00000024}
+.tc::after{content:"";position:absolute;inset:3%;border-radius:50%;border:6px solid #00000024}
+.okk::before{content:"";position:absolute;inset:0;background:#81b64c99}
+.ko::before{content:"";position:absolute;inset:0;background:#fa412d80}
+.ghost{position:fixed;z-index:60;transform:translate(-50%,-50%);pointer-events:none}
+.dragging .pc{opacity:.3}
+.tr{display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,420px);gap:clamp(16px,2.5vw,28px);align-items:start}
+@media(max-width:880px){.tr{grid-template-columns:minmax(0,1fr)}}
+.bcol{max-width:min(100%,calc(100vh - 300px));width:100%;margin-inline:auto}
+.who{display:flex;align-items:center;gap:10px;min-height:40px;font-weight:800}
+.who i{width:28px;height:28px;border-radius:4px;display:grid;place-items:center;font-style:normal;font-family:"Noto Sans Symbols 2",sans-serif;font-size:22px;background:var(--pan)}
+.who small{color:var(--mute);font-weight:400}
+.bw{position:relative;touch-action:none;border-radius:4px;overflow:hidden;box-shadow:0 8px 24px #0005}
+#arr{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:3}
+#promo{position:absolute;inset:0;z-index:6;background:#000a;display:none;place-items:center}
+#promo>div{display:flex;gap:8px;background:var(--lt);padding:10px;border-radius:10px}
+#promo button{width:64px;height:64px;border:0;border-radius:8px;background:#fff;container-type:inline-size}
+#promo .pc{font-size:70cqi}
+.panel{background:var(--pan);border-radius:10px;overflow:hidden;display:flex;flex-direction:column}
+.ph{padding:14px 18px 12px;border-bottom:1px solid var(--line)}
+.ph a{color:var(--mute);text-decoration:none;font-weight:700;font-size:14px;display:inline-flex;min-height:32px;align-items:center}
+.ph h1{font-size:24px;margin-top:2px}
+.ph .sub{color:var(--mute);font-size:14px;margin-top:4px}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;background:var(--pan2);padding:4px;border-radius:8px;margin-top:12px}
+.seg button{min-height:42px;border:0;border-radius:6px;background:transparent;font-weight:800;font-size:14px;color:var(--mute)}
+.seg button.on{background:var(--row);color:var(--ink);box-shadow:0 2px 0 #0003}
+.blk{padding:14px 18px;border-bottom:1px solid var(--line)}
+.blk h3{font-size:14px;color:var(--mute);font-family:"Nunito Sans",sans-serif;font-weight:800;margin-bottom:8px}
+.vars{display:grid;gap:4px;max-height:230px;overflow-y:auto}
+.vars button{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;text-align:start;border:0;border-radius:6px;background:transparent;padding:8px 10px;min-height:44px}
+.vars button:hover{background:var(--pan2)}
+.vars button.on{background:var(--pan2);box-shadow:inset 3px 0 0 var(--g)}
+.vars b{font-weight:800}
+.vars small{grid-column:1/-1;color:var(--mute);font-size:13px}
+.st{color:var(--gold);font-size:13px;letter-spacing:1px;white-space:nowrap}.st i{color:var(--line);font-style:normal}
+.vs{color:var(--mute);font-size:13px;white-space:nowrap}
+.coach{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;align-items:start}
+.av{width:44px;height:44px;border-radius:8px;background:var(--g);display:grid;place-items:center;font-family:"Noto Sans Symbols 2",sans-serif;font-size:30px;color:#fff;box-shadow:0 3px 0 var(--gd)}
+.bub{background:var(--pan2);border-radius:10px;padding:12px 14px;position:relative;min-height:84px}
+.bub::before{content:"";position:absolute;left:-7px;top:14px;border:7px solid transparent;border-left:0;border-right-color:var(--pan2)}
+.bub .h{font-weight:800;font-size:17px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.bub p{margin:4px 0 0}
+.tag{font-size:12px;font-weight:800;border-radius:4px;padding:1px 7px;color:#fff}
+.mtab{display:grid;grid-template-columns:44px 1fr 1fr;font-size:15px;max-height:200px;overflow-y:auto}
+.mtab>*{min-height:34px;display:flex;align-items:center}
+.mtab .n{color:var(--dim);justify-content:center}
+.mtab .r{background:var(--pan2)}
+.mtab button{border:0;background:transparent;font-weight:700;padding:2px 8px;text-align:start;border-radius:4px;min-height:30px}
+.mtab button.cur{background:var(--row);box-shadow:inset 0 -3px 0 var(--g)}
+.mtab .q{color:var(--dim);padding:0 10px}
+.plans{display:grid;gap:10px}
+.plans div{display:grid;grid-template-columns:22px minmax(0,1fr);gap:8px;font-size:15px}
+.plans i{font-style:normal;font-family:"Noto Sans Symbols 2",sans-serif;font-size:20px;line-height:1.2}
+.foot{display:flex;gap:8px;padding:12px;flex-wrap:wrap;align-items:center;background:var(--pan);border-radius:10px;margin-top:6px}
+.foot .nav2{display:flex;gap:6px;flex-wrap:wrap}
+.foot .gbtn{flex:1 1 160px}
+#sbar{display:flex;gap:10px 14px;align-items:center;flex-wrap:wrap;background:var(--pan);border-radius:10px;padding:10px 14px;margin-bottom:14px}
+#sbar .sp{flex:1 1 220px}#sbar b{font-family:Montserrat,sans-serif}
+#sbar .pbar{margin:6px 0 0}
+.rv{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:16px;margin-top:18px}
+.box{background:var(--pan);border-radius:10px;padding:18px}
+.box h2{font-size:20px;margin-bottom:6px}
+.box p{color:var(--mute);margin:4px 0 0}
+.big{font-family:Montserrat,sans-serif;font-size:56px;font-weight:800;line-height:1}
+.opt{display:grid;gap:10px;margin:16px 0}
+.opt div{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.opt span{min-width:92px;color:var(--mute);font-size:14px;font-weight:700}
+.chip{min-height:38px;border:0;border-radius:20px;background:var(--pan2);padding:0 14px;font-weight:700;color:var(--mute)}
+.chip.on{background:var(--g);color:#fff}
+.fc{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;height:140px;margin-top:10px}
+.fc div{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:4px;font-size:12px;color:var(--mute)}
+.fc i{display:block;width:100%;background:var(--g);border-radius:4px 4px 0 0;min-height:3px}
+.fc b{color:var(--ink);font-size:13px}
+.oall{display:grid;gap:6px;margin-top:12px}
+.og{font-size:13px;font-weight:700;color:var(--mute);text-transform:uppercase;letter-spacing:.5px;margin:14px 0 2px}
+.oall details{background:var(--pan2);border-radius:8px}
+.oall summary{display:grid;grid-template-columns:minmax(0,1fr) 150px auto;align-items:center;gap:12px;padding:8px 12px;cursor:pointer;list-style:none;min-height:48px}
+.oall summary::-webkit-details-marker{display:none}
+.oall summary b{display:block}.oall summary small{color:var(--mute);font-size:13px}
+.mini{display:flex;height:8px;border-radius:4px;overflow:hidden;background:var(--line)}.mini i{display:block;height:100%}
+.oall .sbtn2{border:0;border-radius:6px;background:var(--g);color:#fff;font-weight:700;padding:8px 12px;min-height:36px;white-space:nowrap}
+.oall .lst{padding:0 10px 10px;margin-top:0}.oall .lst button{background:var(--pan)}
+@media(max-width:560px){.oall summary{grid-template-columns:minmax(0,1fr) auto}.oall summary .mini{display:none}}
+.lst{display:grid;gap:4px;margin-top:10px}
+.lst button{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;text-align:start;border:0;border-radius:8px;background:var(--pan2);padding:8px 12px;min-height:44px}
+.lst button:hover{background:var(--row)}
+.lst small{color:var(--mute);grid-column:1/-1;font-size:13px}
+.rok{color:var(--g);font-weight:800}.rko{color:#fa412d;font-weight:800}
+.dot{display:inline-block;min-width:20px;padding:0 6px;border-radius:10px;background:#fa412d;color:#fff;font-size:12px;font-weight:800;margin-left:6px;text-align:center;line-height:20px}
+.srch{margin:4px 0 18px}.srch input{width:100%;max-width:520px;background:var(--panel,#262421);border:1px solid var(--line);color:inherit;border-radius:8px;padding:11px 14px;font:inherit;font-size:15px}.srch input:focus{outline:2px solid var(--green,#81b64c);outline-offset:-1px}.hitv{display:block;font-size:12px;color:var(--gold);margin-top:3px}.empty{color:var(--muted,#999);padding:20px 0}
+.lvls{display:flex;height:14px;border-radius:7px;overflow:hidden;background:var(--line);margin:12px 0 6px}
+.lvls i{display:block;height:100%}
+.leg{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;color:var(--mute)}
+.leg i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px}
+.due{color:#fa412d;font-weight:800;font-style:normal}
+@media(prefers-reduced-motion:reduce){.card{transition:none}}
+.xlink{margin-left:auto;flex:none;color:var(--mute);font-weight:700;font-size:14px;text-decoration:none;padding:8px 10px;border-radius:6px}.xlink:hover{color:var(--ink);background:var(--pan2)}@media(max-width:700px){.xlink{display:none}}
+</style>
+</head>
+<body>
+<nav><div class="nav"><a class="brand" href="#"><span>&#9822;</span><b>Ouvertures</b></a><div class="tabs" id="tabs"></div><a class="xlink" href="../analyse/" title="Analyseur de parties">Analyse ↗</a></div></nav>
+
+<div class="wrap" id="home">
+  <div class="hhead"><div><h1 id="htitle">Toutes les ouvertures</h1><p id="hdesc"></p></div><div class="stats" id="stats"></div></div>
+  <div class="srch"><input id="q" type="search" placeholder="Rechercher une ouverture ou une variante (ex. Najdorf, Marshall, gambit…)" autocomplete="off"></div>
+  <div id="secs"></div>
+</div>
+
+<div class="wrap" id="review" hidden>
+  <div class="hhead"><div><h1>Révisions</h1><p>Répétition espacée : une variante bien jouée revient de plus en plus tard (1, 3, 7, 14, 30, puis 60 jours), une variante ratée revient dès demain.</p></div><div class="stats" id="rstats"></div></div>
+  <div id="rsum"></div>
+  <div class="rv">
+    <div class="box" id="rstart"></div>
+    <div class="box" id="rweak"></div>
+    <div class="box" id="rfc"></div>
+    <div class="box" id="rdue"></div>
+  </div>
+  <div class="box" id="rall" style="margin-top:16px"></div>
+</div>
+
+<div class="wrap" id="trainer" hidden>
+  <div id="sbar" hidden><div class="sp"><b id="stxt"></b><div class="pbar"><i id="sprog"></i></div></div><button class="sbtn" id="bQuit">Quitter la séance</button></div>
+  <div class="tr">
+    <div class="bcol">
+      <div class="who" id="whoTop"></div>
+      <div class="bw" id="bw"><div class="mb" id="board"></div><svg id="arr" viewBox="0 0 800 800"></svg><div id="promo"><div id="promoB"></div></div></div>
+      <div class="who" id="whoBot"></div>
+      <div class="foot">
+        <div class="nav2" id="navL"><button class="ibtn" id="bStart" aria-label="Début">«</button><button class="ibtn" id="bPrev" aria-label="Coup précédent">‹</button><button class="ibtn" id="bNextS" aria-label="Coup suivant">›</button><button class="ibtn" id="bEnd" aria-label="Fin">»</button><button class="ibtn" id="bFlip" aria-label="Retourner l'échiquier">⇅</button></div>
+        <div class="nav2" id="navT" hidden><button class="sbtn" id="bHint">Indice</button><button class="ibtn" id="bFlip2" aria-label="Retourner l'échiquier">⇅</button></div>
+        <button class="gbtn" id="bMain">Suivant</button>
+      </div>
+    </div>
+    <div class="panel">
+      <div class="ph"><a href="#" id="back">‹ Retour</a><h1 id="tname"></h1><div class="sub" id="tsub"></div>
+        <div class="seg" id="modes"><button data-m="learn">Apprendre</button><button data-m="w">Jouer Blancs</button><button data-m="b">Jouer Noirs</button></div></div>
+      <div class="blk"><h3>Variantes</h3><div class="vars" id="vars"></div></div>
+      <div class="blk"><div class="coach"><div class="av">&#9822;</div><div class="bub" id="note"></div></div></div>
+      <div class="blk"><div class="mtab" id="mtab"></div></div>
+      <div class="blk"><h3>Plans</h3><div class="plans"><div><i>&#9817;</i><span id="pW"></span></div><div><i>&#9823;&#xFE0E;</i><span id="pB"></span></div></div></div>
+    </div>
+  </div>
+</div>
+
+<script src="chess.js"></script>
+<script src="lines.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const FL='abcdefgh';
+const GL={k:'♚',q:'♛',r:'♜',b:'♝',n:'♞',p:'♟︎'};
+const fr=s=>s.replace(/[KQRBN]/g,c=>({K:'R',Q:'D',R:'T',B:'F',N:'C'})[c]);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const CATS=[['ouv','Ouvertes','1.e4 e5 : les deux camps occupent le centre avec leurs pions, jeu ouvert et tactique.'],['semi','Semi-ouvertes','1.e4 sans …e5 : les Noirs répondent de façon asymétrique et créent un déséquilibre.'],['ferm','Fermées','1.d4 d5 : structures de pions stables, manœuvres et plans à long terme.'],['ind','Indiennes','1.d4 sans …d5 : les Noirs contrôlent le centre avec leurs pièces avant de le frapper.'],['flanc','Flanc','1.c4, 1.Cf3 : les Blancs contrôlent le centre par les côtés.']];
+const CN=Object.fromEntries(CATS.map(c=>[c[0],c[1]]));
+
+/* progrès */
+const KEY='ouvertures-progres-v2';
+let P={};
+try{P=JSON.parse(localStorage.getItem(KEY)||'null');if(!P){P={};const old=JSON.parse(localStorage.getItem('ouvertures-progres-v1')||'{}')||{};for(const id in old)P[id]={0:old[id]}}}catch(e){P={}}
+const saveP=()=>{try{localStorage.setItem(KEY,JSON.stringify(P))}catch(e){}};
+const prog=(id,vi,c)=>(((P[id]||{})[vi]||{})[c])||{streak:0,runs:0};
+const mastered=(o,vi)=>Math.min(3,prog(o.id,vi,'w').streak)+Math.min(3,prog(o.id,vi,'b').streak);
+const stars=n=>{n=Math.min(3,n);return `<span class="st">${'★'.repeat(n)}<i>${'★'.repeat(3-n)}</i></span>`};
+const today=()=>{const d=new Date();return Math.round(new Date(d.getFullYear(),d.getMonth(),d.getDate()).getTime()/864e5)};
+const IV=[0,1,3,7,14,30,60];
+function rec(id,vi,c){P[id]=P[id]||{};P[id][vi]=P[id][vi]||{};const s=P[id][vi][c]=P[id][vi][c]||{streak:0,runs:0};if(s.runs&&s.box==null){s.box=Math.min(3,s.streak);s.due=today()}return s}
+function cards(f){f=f||{};const out=[];for(const o of OPEN){if(f.cat&&f.cat!=='all'&&o.cat!==f.cat)continue;o.vars.forEach((v,vi)=>{for(const c of ['w','b']){if(f.col&&f.col!=='both'&&f.col!==c)continue;const s=prog(o.id,vi,c);out.push({o,vi,c,s,box:s.runs?(s.box??Math.min(3,s.streak)):-1,due:s.runs?(s.due??today()):null})}})}return out}
+const isDue=x=>x.due!=null&&x.due<=today();
+function srsDone(id,vi,c,ok){const s=rec(id,vi,c),t=today();s.runs++;s.streak=ok?s.streak+1:0;if(ok){s.box=Math.min(6,(s.box||0)+1);s.due=t+IV[s.box]}else{s.box=1;s.due=t+1}s.last=t;markDay();saveP();return s}
+function markDay(){const t=today(),D=P._days=P._days||[];if(D[D.length-1]!==t)D.push(t);if(D.length>400)D.splice(0,D.length-400)}
+function dayStreak(){const D=P._days||[],t=today();let n=0,d=D.includes(t)?t:t-1;while(D.includes(d)){n++;d--}return n}
+function weak(f){const out=[];for(const x of cards(f)){const e=x.s.errs||{};for(const k in e)if(e[k]>0&&x.o.vars[x.vi].m[+k])out.push({...x,ply:+k,n:e[k]})}return out.sort((a,b)=>b.n-a.n)}
+const inDays=n=>n<=0?'aujourd’hui':n===1?'demain':`dans ${n} jours`;
+const sideTxt=c=>c==='w'?'avec les Blancs':'avec les Noirs';
+const LV=[['Nouvelle','#5d5a57'],['Fragile','#fa412d'],['En cours','#e6912c'],['En cours','#f7c631'],['Solide','#a6c94a'],['Maîtrisée','#81b64c'],['Maîtrisée','#5d9b2e']];
+
+/* lignes */
+for(const o of OPEN)for(const v of o.vars){const c=new Chess();v.fens=[c.fen()];v.vm=[];for(const [s] of v.m){const m=c.move(s);v.vm.push(m);v.fens.push(c.fen())}}
+const moveText=(v,n)=>v.vm.slice(0,n).map((m,i)=>(i%2?'':(i/2+1)+'.')+fr(m.san)).join(' ');
+function miniBoard(fen){const c=new Chess(fen);let h='';for(let r=0;r<8;r++)for(let f=0;f<8;f++){const R=8-r,p=c.get(FL[f]+R);h+=`<div class="${(f+R)%2?'l':'d'}">${p?`<span class="pc ${p.color}">${GL[p.type]}</span>`:''}</div>`}return h}
+
+/* accueil */
+let curTab='all';
+const T={o:null,vi:0,mode:'learn',ply:0,flip:false,sel:null,err:0,miss:0,hint:false,msg:null,done:false,busy:0,mark:null,pend:null};
+function tabs(){
+  const items=[['all','Toutes',''],...CATS.map(c=>[c[0],c[1],'cat-'+c[0]]),['rev','Réviser','rev']];
+  const act=!$('review').hidden?'rev':T.o?'cat-'+T.o.cat:(curTab==='all'?'':'cat-'+curTab);
+  const nd=cards().filter(isDue).length;
+  $('tabs').innerHTML=items.map(([k,t,h])=>`<a href="#${h}" class="${h===act?'on':''}">${t}${k==='rev'&&nd?`<span class="dot">${nd}</span>`:''}</a>`).join('');
+}
+function home(){
+  tabs();
+  const cats=curTab==='all'?CATS:CATS.filter(c=>c[0]===curTab);
+  $('htitle').textContent=curTab==='all'?'Toutes les ouvertures':CN[curTab];
+  $('hdesc').textContent=curTab==='all'?'Choisis une ouverture, apprends ses variantes coup par coup, puis rejoue-les de mémoire avec les Blancs ou les Noirs.':CATS.find(c=>c[0]===curTab)[2];
+  let tot=0,done=0,lines=0;for(const o of OPEN)o.vars.forEach((v,vi)=>{lines++;tot+=6;done+=mastered(o,vi)});
+  $('stats').innerHTML=`<div class="stat"><b>${OPEN.length}</b><span>ouvertures</span></div><div class="stat"><b>${lines}</b><span>variantes</span></div><div class="stat"><b>${Math.round(done/tot*100)} %</b><span>maîtrisé</span></div>`;
+  const nz=x=>x.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase(),q=nz(($('q')||{}).value||'').trim();
+  const hitV=o=>q?o.vars.filter(v=>nz(v.name).includes(q)).map(v=>v.name):[];
+  const match=o=>!q||nz(o.name).includes(q)||hitV(o).length>0;
+  const cs=q?CATS:cats;
+  $('secs').innerHTML=cs.filter(([k])=>OPEN.some(o=>o.cat===k&&match(o))).map(([k,t,d])=>{const list=OPEN.filter(o=>o.cat===k&&match(o));
+    return `<section class="sec"><h2>${t} <small>${esc(d.split(' : ')[0])}</small></h2><div class="grid">${list.map(o=>{
+      const v=o.vars[0];let m=0;o.vars.forEach((_,vi)=>m+=mastered(o,vi));const pct=Math.round(m/(o.vars.length*6)*100);
+      const nd=cards().filter(x=>x.o===o&&isDue(x)).length;
+      return `<a class="card" href="#${o.id}"><div class="mb">${miniBoard(v.fens[o.key])}</div><div class="info"><h3>${esc(o.name)}${nd?`<span class="dot" title="À réviser">${nd}</span>`:''}</h3><div class="mv">${esc(moveText(v,o.key))}</div>${hitV(o).length?`<span class="hitv">${esc(hitV(o).slice(0,3).join(' · '))}</span>`:''}<div class="meta"><span>${o.vars.length} variante${o.vars.length>1?'s':''} · ${pct} %</span><span class="lvl" title="Difficulté">${'●'.repeat(o.lvl)}<span style="color:var(--line)">${'●'.repeat(3-o.lvl)}</span></span></div><div class="pbar"><i style="width:${pct}%"></i></div></div></a>`}).join('')}</div></section>`}).join('');
+}
+
+$('q').addEventListener('input',()=>{home();if(!$('secs').innerHTML)$('secs').innerHTML='<p class="empty">Aucune ouverture ne correspond à cette recherche.</p>'});
+/* entraîneur */
+const V=()=>T.o.vars[T.vi];
+function openO(o,vi,mode,quiz){
+  T.o=o;T.vi=vi||0;tabs();
+  $('tname').textContent=o.name;$('tsub').textContent=CN[o.cat]+' · '+o.vars.length+' variantes';
+  setMode(mode||'learn');
+  if(quiz!=null){const v=V();T.quiz=quiz;T.ply=quiz;T.msg={k:'',h:'Quiz : trouve le coup',t:`${v.name}, ${sideTxt(mode)}. Tu as déjà raté le coup dans cette position : retrouve-le.`};draw()}
+}
+function setMode(m){
+  clearTimeout(T.busy);T.busy=0;
+  Object.assign(T,{mode:m,ply:0,err:0,miss:0,hint:false,msg:null,done:false,sel:null,mark:null,quiz:null});
+  T.flip=m==='b';
+  [...$('modes').children].forEach(b=>b.classList.toggle('on',b.dataset.m===m));
+  $('navL').hidden=m!=='learn';$('navT').hidden=m==='learn';
+  draw();autoPlay();
+}
+const myTurn=()=>T.mode!=='learn'&&!T.done&&T.ply<V().m.length&&(T.ply%2===0?'w':'b')===T.mode;
+function sqXY(sq){let c=FL.indexOf(sq[0]),r=8-(+sq[1]);if(T.flip){c=7-c;r=7-r}return [c*100+50,r*100+50]}
+function arrow(m,col){
+  const [x1,y1]=sqXY(m.from),[x2,y2]=sqXY(m.to),dx=x2-x1,dy=y2-y1,L=Math.hypot(dx,dy),ux=dx/L,uy=dy/L,px=-uy,py=ux,w=20,hl=44,hw=32;
+  const sx=x1+ux*16,sy=y1+uy*16,ex=x2-ux*6,ey=y2-uy*6,bx=ex-ux*hl,by=ey-uy*hl;
+  const pts=[[sx+px*w/2,sy+py*w/2],[bx+px*w/2,by+py*w/2],[bx+px*hw,by+py*hw],[ex,ey],[bx-px*hw,by-py*hw],[bx-px*w/2,by-py*w/2],[sx-px*w/2,sy-py*w/2]];
+  return `<polygon points="${pts.map(p=>p.map(v=>v.toFixed(1)).join(',')).join(' ')}" fill="${col}" opacity=".85"/>`;
+}
+function draw(){
+  const o=T.o,v=V(),c=new Chess(v.fens[T.ply]),last=v.vm[T.ply-1];
+  const tg=T.sel?c.moves({square:T.sel,verbose:true}):[];
+  let h='';
+  for(let r=0;r<8;r++)for(let f=0;f<8;f++){
+    const F=T.flip?7-f:f,R=T.flip?r+1:8-r,sq=FL[F]+R,p=c.get(sq),cl=[(F+R)%2?'l':'d'];
+    if(T.mark&&T.mark.sq===sq)cl.push(T.mark.k);else if(last&&(last.from===sq||last.to===sq))cl.push('lm');
+    if(T.sel===sq)cl.push('sel');if(tg.some(m=>m.to===sq))cl.push(p?'tc':'tg');
+    h+=`<div class="${cl.join(' ')}" data-sq="${sq}">${f===0?`<span class="co r">${R}</span>`:''}${r===7?`<span class="co f">${FL[F]}</span>`:''}${p?`<span class="pc ${p.color}">${GL[p.type]}</span>`:''}</div>`;
+  }
+  $('board').innerHTML=h;
+  const nx=v.vm[T.ply];
+  $('arr').innerHTML=nx&&(T.mode==='learn'||(T.hint&&myTurn()))?arrow(nx,T.mode==='learn'?'#ffaa00':'#81b64c'):'';
+  const top=T.flip?'w':'b',bot=T.flip?'b':'w',lab=c=>c==='w'?'Blancs':'Noirs',ic=c=>c==='w'?'&#9812;':'&#9818;';
+  const role=c=>T.mode==='learn'?'':(c===T.mode?' <small>· toi</small>':' <small>· adversaire</small>');
+  $('whoTop').innerHTML=`<i>${ic(top)}</i>${lab(top)}${role(top)}`;$('whoBot').innerHTML=`<i>${ic(bot)}</i>${lab(bot)}${role(bot)}`;
+  $('vars').innerHTML=o.vars.map((x,i)=>`<button data-v="${i}" class="${i===T.vi?'on':''}"><b>${esc(x.name)}</b><span class="vs">Bl. ${stars(prog(o.id,i,'w').streak)} N. ${stars(prog(o.id,i,'b').streak)}</span><small>${(()=>{const d=['w','b'].filter(c=>isDue({due:prog(o.id,i,c).runs?(prog(o.id,i,c).due??today()):null}));return d.length?`<em class="due">À réviser ${d.map(c=>c==='w'?'Blancs':'Noirs').join(' et ')} · </em>`:''})()}${esc(x.d)}</small></button>`).join('');
+  const N=$('note'),num=k=>Math.ceil(k/2)+(k%2?'. ':'… ');
+  if(T.msg)N.innerHTML=`<div class="h">${T.msg.k?`<span class="tag" style="background:${T.msg.k==='ok'?'#81b64c':'#fa412d'}">${T.msg.k==='ok'?'Correct':'Erreur'}</span>`:''}${esc(T.msg.h)}</div><p>${esc(T.msg.t)}</p>`;
+  else if(T.ply===0)N.innerHTML=T.mode==='learn'?`<div class="h">${esc(v.name)}</div><p>${esc(v.d)} Avance avec « Suivant », ou joue toi-même le coup montré par la flèche.</p>`:`<div class="h">À toi : ${esc(v.name)}</div><p>Joue les coups des ${T.mode==='w'?'Blancs':'Noirs'} de mémoire, l’adversaire répond seul. « Indice » montre le coup mais compte comme une erreur.</p>`;
+  else N.innerHTML=`<div class="h"><span class="tag" style="background:#a88865">Théorie</span>${esc(num(T.ply)+fr(v.vm[T.ply-1].san))}</div><p>${esc(v.m[T.ply-1][1])}</p>`;
+  let mh='';const shown=T.mode==='learn'?v.m.length:T.ply;
+  for(let i=0;i<v.vm.length;i+=2){const rc=(i/2)%2?' r':'';mh+=`<span class="n${rc}">${i/2+1}.</span>`;
+    for(const j of [i,i+1]){if(j>=v.vm.length){mh+=`<span class="${rc}"></span>`;continue}
+      mh+=j<shown?`<span class="${rc}"><button data-k="${j+1}" class="${T.ply===j+1?'cur':''}">${esc(fr(v.vm[j].san))}</button></span>`:`<span class="q${rc}">…</span>`}}
+  const mt=$('mtab');mt.innerHTML=mh;const cur=mt.querySelector('.cur');if(cur){const t=cur.offsetTop-mt.offsetTop;if(t<mt.scrollTop||t>mt.scrollTop+mt.clientHeight-30)mt.scrollTop=t-mt.clientHeight/2}
+  const pl=v.plan||o.plan;$('pW').textContent=pl.w;$('pB').textContent=pl.b;
+  const bm=$('bMain');
+  if(T.mode==='learn')bm.textContent=T.ply>=v.m.length?(T.vi<o.vars.length-1?'Variante suivante':'S’entraîner avec les Blancs'):'Suivant';
+  else if(T.S){const S=T.S;bm.textContent=T.done?(S.i<S.items.length-1?`Suivant (${S.i+2}/${S.items.length})`:'Voir le bilan'):'Passer'}
+  else bm.textContent=T.done&&!T.err&&T.vi<o.vars.length-1?'Variante suivante':'Recommencer';
+  $('sbar').hidden=!T.S;
+  if(T.S){const S=T.S;$('stxt').textContent=`${S.label} · ${S.i+1} / ${S.items.length}`;$('sprog').style.width=(S.i/S.items.length*100)+'%'}
+}
+function autoPlay(){
+  const v=V();if(T.mode==='learn'||T.done)return;
+  if(T.ply>=v.m.length){finish();return}
+  if(!myTurn()&&!T.busy){T.busy=setTimeout(()=>{T.busy=0;if(T.mode==='learn'||myTurn()||T.ply>=v.m.length||T.done)return;
+    T.ply++;T.mark=null;T.msg={k:'',h:'L’adversaire joue '+fr(v.vm[T.ply-1].san),t:v.m[T.ply-1][1]};draw();autoPlay()},600)}
+}
+function finish(){
+  T.done=true;const o=T.o,c=T.mode,s=srsDone(o.id,T.vi,c,!T.err);
+  if(T.S)sessRes(!T.err);
+  T.msg=T.err?{k:'bad',h:`Variante terminée avec ${T.err} erreur${T.err>1?'s':''}`,t:`Elle reviendra ${T.S?'en fin de séance, puis ':''}demain. Il faut trois parcours parfaits d’affilée pour trois étoiles.`}:{k:'ok',h:'Parfait, aucune erreur !',t:`Prochaine révision ${inDays(s.due-today())}.`+(s.streak>=3?' Trois étoiles : tu la connais par cœur.':` Encore ${3-s.streak} parcours parfait${3-s.streak>1?'s':''} pour trois étoiles.`)};
+  draw();
+}
+function attempt(from,to,promo){
+  const v=V();if(!myTurn())return false;
+  const exp=v.vm[T.ply],c=new Chess(v.fens[T.ply]),m=c.move({from,to,promotion:promo||'q'});if(!m)return false;
+  T.sel=null;
+  if(m.san===exp.san){T.ply++;T.hint=false;T.miss=0;T.mark={sq:to,k:'okk'};T.msg={k:'ok',h:fr(m.san),t:v.m[T.ply-1][1]};
+    if(T.quiz!=null){T.done=true;const r=rec(T.o.id,T.vi,T.mode),q=T.quiz;if(!T.err&&r.errs&&r.errs[q]){r.errs[q]--;if(!r.errs[q])delete r.errs[q]}markDay();saveP();if(T.S)sessRes(!T.err);
+      T.msg={k:T.err?'bad':'ok',h:(T.err?'Trouvé après une erreur : ':'Bien trouvé : ')+fr(m.san),t:v.m[T.ply-1][1]};draw();return true}
+    draw();autoPlay();return true}
+  T.err++;T.miss++;T.mark={sq:from,k:'ko'};
+  {const r=rec(T.o.id,T.vi,T.mode);r.errs=r.errs||{};r.errs[T.ply]=(r.errs[T.ply]||0)+1;saveP()}
+  const pl=v.plan||T.o.plan;
+  if(T.miss>=2){T.hint=true;T.msg={k:'bad',h:`Le coup de la variante est ${fr(exp.san)}`,t:'Joue-le pour continuer. Pourquoi : '+v.m[T.ply][1]}}
+  else T.msg={k:'bad',h:`${fr(m.san)} n’est pas le coup de la variante`,t:'Réessaie en pensant au plan : '+(T.mode==='w'?pl.w:pl.b)};
+  draw();return true;
+}
+function tryMove(from,to){
+  const v=V();
+  if(T.mode==='learn'){const nx=v.vm[T.ply];if(nx&&nx.from===from&&nx.to===to){T.ply++;T.sel=null;draw();return true}return false}
+  const c=new Chess(v.fens[T.ply]),ms=c.moves({verbose:true}).filter(m=>m.from===from&&m.to===to);
+  if(!ms.length)return false;
+  if(ms.some(m=>m.promotion)){askPromo(c.turn(),p=>attempt(from,to,p));return true}
+  return attempt(from,to);
+}
+function askPromo(col,cb){const pr=$('promo');pr.style.display='grid';
+  $('promoB').innerHTML=['q','r','b','n'].map(p=>`<button data-p="${p}"><span class="pc ${col}">${GL[p]}</span></button>`).join('');
+  pr.onclick=e=>{const b=e.target.closest('button');pr.style.display='none';if(b)cb(b.dataset.p);else draw()}}
+function canPick(sq){const c=new Chess(V().fens[T.ply]),p=c.get(sq);if(!p||p.color!==c.turn())return false;return T.mode==='learn'?T.ply<V().m.length:myTurn()}
+function click(sq){if(T.sel&&T.sel!==sq&&tryMove(T.sel,sq))return;T.sel=canPick(sq)&&T.sel!==sq?sq:null;draw()}
+let drag=null;const bw=$('bw');
+bw.addEventListener('pointerdown',e=>{const el=e.target.closest('[data-sq]');if(!el||e.button>0)return;const sq=el.dataset.sq;
+  drag={sq,x:e.clientX,y:e.clientY,moved:false,can:canPick(sq),fresh:false};bw.setPointerCapture(e.pointerId);
+  if(drag.can&&T.sel!==sq){T.sel=sq;draw();drag.fresh=true}});
+bw.addEventListener('pointermove',e=>{if(!drag||!drag.can)return;
+  if(!drag.moved&&Math.hypot(e.clientX-drag.x,e.clientY-drag.y)>6){drag.moved=true;const p=new Chess(V().fens[T.ply]).get(drag.sq);
+    const g=document.createElement('span');g.className='pc ghost '+p.color;g.textContent=GL[p.type];g.style.fontSize=($('board').clientWidth*0.108)+'px';document.body.appendChild(g);drag.g=g;
+    $('board').querySelector(`[data-sq="${drag.sq}"]`)?.classList.add('dragging')}
+  if(drag.g){drag.g.style.left=e.clientX+'px';drag.g.style.top=e.clientY+'px'}});
+function endDrag(e,cancel){if(!drag)return;const d=drag;drag=null;if(d.g)d.g.remove();if(cancel){draw();return}
+  const el=document.elementFromPoint(e.clientX,e.clientY),t=el&&el.closest&&el.closest('[data-sq]'),to=t&&bw.contains(t)?t.dataset.sq:null;
+  if(d.moved){if(!to||to===d.sq||!tryMove(d.sq,to))draw();return}
+  if(d.fresh)return;click(to||d.sq)}
+bw.addEventListener('pointerup',e=>endDrag(e,false));bw.addEventListener('pointercancel',e=>endDrag(e,true));
+
+const go=k=>{if(T.mode!=='learn')return;T.ply=Math.max(0,Math.min(V().m.length,k));T.sel=null;draw()};
+$('bStart').onclick=()=>go(0);$('bPrev').onclick=()=>go(T.ply-1);$('bNextS').onclick=()=>go(T.ply+1);$('bEnd').onclick=()=>go(V().m.length);
+$('bFlip').onclick=$('bFlip2').onclick=()=>{T.flip=!T.flip;draw()};
+$('bHint').onclick=()=>{if(myTurn()&&!T.hint){T.hint=true;T.err++;T.msg={k:'bad',h:'Indice : suis la flèche verte',t:'Pourquoi ce coup : '+V().m[T.ply][1]};draw()}};
+$('bMain').onclick=()=>{
+  const o=T.o,v=V();
+  if(T.S&&T.mode!=='learn'){if(!T.done)sessRes(false);nextItem();return}
+  if(T.mode==='learn'){if(T.ply<v.m.length){go(T.ply+1);return}if(T.vi<o.vars.length-1){T.vi++;setMode('learn')}else setMode('w');return}
+  if(T.done&&!T.err&&T.vi<o.vars.length-1)T.vi++;
+  setMode(T.mode);
+};
+$('modes').addEventListener('click',e=>{const b=e.target.closest('button');if(b){T.S=null;setMode(b.dataset.m)}});
+$('vars').addEventListener('click',e=>{const b=e.target.closest('button');if(b){T.S=null;T.vi=+b.dataset.v;setMode(T.mode)}});
+$('bQuit').onclick=()=>{if(T.S&&T.S.res.length)T.summary=T.S;T.S=null;location.hash='rev'};
+$('mtab').addEventListener('click',e=>{const b=e.target.closest('button[data-k]');if(b)go(+b.dataset.k)});
+document.addEventListener('keydown',e=>{if($('trainer').hidden)return;if(e.key==='ArrowRight'){go(T.ply+1);e.preventDefault()}else if(e.key==='ArrowLeft'){go(T.ply-1);e.preventDefault()}});
+
+/* séances */
+function sessRes(ok){const S=T.S,it=S.items[S.i];if(S.res.some(r=>r.k===S.i))return;S.res.push({...it,ok,k:S.i});if(!ok&&!it.again&&it.ply==null)S.items.push({...it,again:true})}
+function startSess(items,label){if(!items.length)return;T.summary=null;T.S={items,i:0,res:[],label};loadItem()}
+function loadItem(){const it=T.S.items[T.S.i];T.pend={vi:it.vi,mode:it.c,quiz:it.ply};if(location.hash==='#'+it.id)route();else location.hash=it.id}
+function nextItem(){const S=T.S;if(S.i<S.items.length-1){S.i++;loadItem()}else{T.summary=S;T.S=null;location.hash='rev'}}
+
+/* page de révision */
+let RO={col:'both',cat:'all',n:10,nw:2,mode:'srs'};try{Object.assign(RO,JSON.parse(localStorage.getItem('ouvertures-revopts')||'{}'))}catch(e){}
+const label=x=>`${x.o.name} · ${x.o.vars[x.vi].name}`;
+let RQ={sess:[],quiz:[],due:[]};
+function revPage(){
+  tabs();
+  const t=today(),all=cards(RO),due=all.filter(isDue).sort((a,b)=>a.due-b.due||a.box-b.box),nw=all.filter(x=>x.box<0).sort((a,b)=>a.vi-b.vi),wk=weak(RO);
+  const learned=all.filter(x=>x.box>=0),mast=learned.filter(x=>x.box>=5).length;
+  const nDue=Math.min(RO.n,due.length),nNew=Math.min(RO.nw,nw.length,Math.max(0,RO.n-nDue));
+  const pick=x=>({id:x.o.id,vi:x.vi,c:x.c});
+  const allQ=[...due,...learned.filter(x=>!isDue(x)).sort((a,b)=>a.box-b.box||a.due-b.due),...nw].slice(0,RO.n);
+  RQ={sess:(RO.mode==='all'?allQ:[...due.slice(0,nDue),...nw.slice(0,nNew)]).map(pick),quiz:wk.slice(0,10).map(x=>({...pick(x),ply:x.ply})),due};
+  const ds=dayStreak();
+  $('rstats').innerHTML=`<div class="stat"><b>${due.length}</b><span>à réviser</span></div><div class="stat"><b>${ds}</b><span>jour${ds>1?'s':''} de suite</span></div><div class="stat"><b>${mast}</b><span>maîtrisées</span></div><div class="stat"><b>${learned.length}/${all.length}</b><span>commencées</span></div>`;
+  /* bilan */
+  const S=T.summary;
+  if(S&&S.res.length){const ok=S.res.filter(r=>r.ok).length;
+    $('rsum').innerHTML=`<div class="box" style="margin-top:18px"><h2>Bilan de la séance : ${ok} / ${S.res.length} sans erreur</h2><div class="lst">${S.res.map(r=>{const o=OPEN.find(x=>x.id===r.id),s=prog(r.id,r.vi,r.c),v=o.vars[r.vi];
+      return `<button data-go="${esc(r.id)}" data-vi="${r.vi}" data-c="${r.c}"><span><span class="${r.ok?'rok':'rko'}">${r.ok?'✓':'✗'}</span> ${esc(o.name+' · '+v.name)}</span><span class="st">${r.ply!=null?'quiz':(r.ok?'revient '+inDays(s.due-t):'revient demain')}</span><small>${r.ply!=null?'Coup '+Math.ceil((r.ply+1)/2)+(r.ply%2?'…':'.')+' '+esc(fr(v.vm[r.ply].san))+' ':''}${sideTxt(r.c)}${r.again?' · deuxième essai':''}</small></button>`}).join('')}</div></div>`}
+  else $('rsum').innerHTML='';
+  /* démarrer */
+  const chip=(k,v,txt)=>`<button class="chip ${RO[k]==v?'on':''}" data-o="${k}" data-v="${v}">${txt}</button>`;
+  const opts=`<div class="opt"><div><span>Couleur</span>${chip('col','both','Les deux')}${chip('col','w','Blancs')}${chip('col','b','Noirs')}</div>
+    <div><span>Famille</span>${chip('cat','all','Toutes')}${CATS.map(c=>chip('cat',c[0],c[1])).join('')}</div>
+    <div><span>Séance</span>${chip('n',5,'5')}${chip('n',10,'10')}${chip('n',20,'20')}${chip('n',9999,'Toutes')}</div>
+    ${RO.mode==='all'?'':`<div><span>Nouvelles</span>${chip('nw',0,'0')}${chip('nw',2,'2')}${chip('nw',5,'5')}${chip('nw',9999,'Toutes')}</div>`}</div>`;
+  const tot=RQ.sess.length;
+  const modes=`<div class="seg" style="margin:10px 0 4px;grid-template-columns:1fr 1fr">${[['srs','Du jour'],['all','Tout réviser']].map(([k,l])=>`<button class="${RO.mode===k?'on':''}" data-o="mode" data-v="${k}">${l}</button>`).join('')}</div>`;
+  const ptxt=RO.mode==='all'?`Toutes les variantes des filtres choisis (${all.length}), même celles qui ne sont pas encore dues : d’abord les dues, puis les plus fragiles, puis les nouvelles.`:`${nDue} variante${nDue>1?'s':''} à réviser${nNew?` + ${nNew} nouvelle${nNew>1?'s':''} à découvrir`:''}${due.length>nDue?` (encore ${due.length-nDue} en attente)`:''}.`;
+  $('rstart').innerHTML=`<h2>${RO.mode==='all'?'Révision complète':'Séance du jour'}</h2>${modes}<div class="big">${tot}</div><p>${ptxt}</p>${opts}
+    ${tot?`<button class="gbtn" id="bGo" style="width:100%">Commencer la révision</button>`:`<p>Rien à réviser avec ces filtres. Augmente les nouvelles variantes, ou reviens ${inDays(Math.min(...learned.map(x=>x.due).filter(d=>d>t),t+1)-t)}.</p>`}`;
+  /* coups faibles */
+  $('rweak').innerHTML=`<h2>Coups à retravailler</h2><p>${wk.length?`Les positions où tu t’es trompé, en commençant par les plus ratées. Un quiz réussi du premier coup en retire une.`:'Aucun coup raté pour l’instant : les positions où tu te trompes apparaîtront ici.'}</p>
+    ${wk.length?`<div class="lst">${wk.slice(0,6).map(x=>{const v=x.o.vars[x.vi];return `<button data-q="${esc(x.o.id)}" data-vi="${x.vi}" data-c="${x.c}" data-ply="${x.ply}"><span>${esc(Math.ceil((x.ply+1)/2)+(x.ply%2?'… ':'. ')+fr(v.vm[x.ply].san))} <small style="display:inline">· ${esc(label(x))}</small></span><span class="rko">${x.n}×</span></button>`}).join('')}</div>
+    <button class="gbtn" id="bQuiz" style="width:100%;margin-top:14px">Quiz des coups ratés (${RQ.quiz.length})</button>`:''}`;
+  /* prévisions */
+  const fc=[...Array(7)].map((_,d)=>learned.filter(x=>d?x.due===t+d:x.due<=t).length),mx=Math.max(1,...fc);
+  const dn=d=>d===0?'Auj.':d===1?'Dem.':new Date((t+d)*864e5+12*36e5).toLocaleDateString('fr-FR',{weekday:'short'});
+  const lv=[0,0,0,0,0,0,0];let nn=0;all.forEach(x=>x.box<0?nn++:lv[Math.min(6,x.box)]++);
+  const segs=[['Nouvelles',nn,'#5d5a57'],['Fragiles',lv[0]+lv[1],'#fa412d'],['En cours',lv[2]+lv[3],'#f7c631'],['Solides',lv[4],'#a6c94a'],['Maîtrisées',lv[5]+lv[6],'#81b64c']];
+  $('rfc').innerHTML=`<h2>Prochains jours</h2><p>Nombre de variantes qui reviennent chaque jour.</p><div class="fc">${fc.map((n,d)=>`<div><b>${n}</b><i style="height:${n/mx*100}%"></i>${dn(d)}</div>`).join('')}</div>
+    <h2 style="margin-top:22px">Niveau des variantes</h2><div class="lvls">${segs.map(([l,n,c])=>n?`<i style="width:${n/all.length*100}%;background:${c}" title="${l}"></i>`:'').join('')}</div>
+    <div class="leg">${segs.map(([l,n,c])=>`<span><i style="background:${c}"></i>${l} ${n}</span>`).join('')}</div>`;
+  /* toutes les ouvertures */
+  const cs=RO.col==='both'?['w','b']:[RO.col],cls=RO.cat==='all'?CATS:CATS.filter(c=>c[0]===RO.cat),openSet=new Set(RO.open||[]);
+  const col=b=>b<0?'#5d5a57':b<2?'#fa412d':b<4?'#f7c631':b<5?'#a6c94a':'#81b64c';
+  $('rall').innerHTML=`<h2>Réviser par ouverture</h2><p>Toutes les ouvertures et toutes leurs variantes${RO.col==='both'?', avec les Blancs et les Noirs':' '+sideTxt(RO.col)}. Révise une ouverture entière, ou ouvre-la pour choisir une variante.</p>
+   ${cls.map(([k,tl])=>`<div class="og">${tl}</div><div class="oall">${OPEN.filter(o=>o.cat===k).map(o=>{
+     const cc=all.filter(x=>x.o===o),nd=cc.filter(isDue).length,st=cc.filter(x=>x.box>=0).length;
+     return `<details data-id="${o.id}" ${openSet.has(o.id)?'open':''}><summary><span><b>${esc(o.name)}</b><small>${o.vars.length} variante${o.vars.length>1?'s':''} · ${st}/${cc.length} commencée${st>1?'s':''}${nd?` · <span class="rko">${nd} à réviser</span>`:''}</small></span><span class="mini">${cc.map(x=>`<i style="width:${100/cc.length}%;background:${col(x.box)}"></i>`).join('')}</span><button class="sbtn2" data-oo="${o.id}">Réviser tout</button></summary>
+       <div class="lst">${o.vars.map((v,vi)=>{const vc=cc.filter(x=>x.vi===vi);return `<button data-ov="${o.id}" data-vi="${vi}"><span>${esc(v.name)}</span><span class="st">${vc.map(x=>(x.c==='w'?'Bl. ':'N. ')+(x.box<0?'nouvelle':LV[Math.max(0,x.box)][0].toLowerCase())).join(' · ')}</span><small>${esc(v.d)}</small></button>`}).join('')}</div></details>`}).join('')}</div>`).join('')}`;
+  /* liste */
+  $('rdue').innerHTML=`<h2>À réviser</h2>${due.length?`<p>Clique sur une variante pour la réviser seule.</p><div class="lst">${due.slice(0,10).map(x=>`<button data-one="${esc(x.o.id)}" data-vi="${x.vi}" data-c="${x.c}"><span>${esc(label(x))}</span><span class="st">${esc(LV[Math.max(0,x.box)][0])}</span><small>${sideTxt(x.c)}${x.due<t?` · en retard de ${t-x.due} jour${t-x.due>1?'s':''}`:''}</small></button>`).join('')}</div>`:'<p>Tout est à jour. Les variantes que tu termines en mode « Jouer » entrent automatiquement dans tes révisions.</p>'}`;
+}
+$('review').addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.o){const k=b.dataset.o,v=b.dataset.v;RO[k]=(k==='n'||k==='nw')?+v:v;RO.open=[...document.querySelectorAll('#rall details[open]')].map(d=>d.dataset.id);try{localStorage.setItem('ouvertures-revopts',JSON.stringify(RO))}catch(x){}revPage();return}
+  if(b.id==='bGo')return startSess(RQ.sess,RO.mode==='all'?'Révision complète':'Révision');
+  if(b.dataset.oo){const o=OPEN.find(x=>x.id===b.dataset.oo),cs=RO.col==='both'?['w','b']:[RO.col];return startSess(o.vars.flatMap((_,vi)=>cs.map(c=>({id:o.id,vi,c}))),o.name)}
+  if(b.dataset.ov){const cs=RO.col==='both'?['w','b']:[RO.col];return startSess(cs.map(c=>({id:b.dataset.ov,vi:+b.dataset.vi,c})),'Révision')}
+  if(b.id==='bQuiz')return startSess(RQ.quiz,'Quiz des coups ratés');
+  if(b.dataset.q)return startSess([{id:b.dataset.q,vi:+b.dataset.vi,c:b.dataset.c,ply:+b.dataset.ply}],'Quiz');
+  if(b.dataset.one)return startSess([{id:b.dataset.one,vi:+b.dataset.vi,c:b.dataset.c}],'Révision');
+  if(b.dataset.go){T.summary=null;T.pend={vi:+b.dataset.vi,mode:b.dataset.c};location.hash=b.dataset.go}
+});
+function route(){
+  const h=location.hash.slice(1),o=OPEN.find(x=>x.id===h);
+  $('home').hidden=!!o||h==='rev';$('trainer').hidden=!o;$('review').hidden=h!=='rev';
+  if(o){const p=T.pend;T.pend=null;if(!p)T.S=null;const q=p||{};openO(o,q.vi,q.mode,q.quiz);window.scrollTo(0,0)}
+  else if(h==='rev'){T.S=null;T.o=null;revPage();window.scrollTo(0,0)}
+  else{T.S=null;T.o=null;curTab=h.startsWith('cat-')&&CN[h.slice(4)]?h.slice(4):'all';home();window.scrollTo(0,0)}
+}
+$('back').onclick=e=>{e.preventDefault();location.hash=T.o?'cat-'+T.o.cat:''};
+window.addEventListener('hashchange',route);
+route();
+}
+</script>
+</body>
+</html>
