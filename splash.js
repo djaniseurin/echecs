@@ -29,10 +29,6 @@
 @keyframes spShine{from{transform:translateX(-420px)}to{transform:translateX(520px)}}
 @keyframes spUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 @keyframes spLoad{from{transform:scaleX(0)}to{transform:scaleX(1)}}
-/* appli installée : le logo est déjà affiché par l'écran de lancement du téléphone, l'animation enchaîne */
-#splash.app .sp-tile,#splash.app .sp-pawn,#splash.app .sp-cap,#splash.app .sp-drop{animation:none}
-#splash.app .sp-shine{animation-delay:.15s}#splash.app .sp-tassel{animation-delay:.05s}
-#splash.app .sp-name{animation-delay:.1s}#splash.app .sp-tag{animation-delay:.25s}#splash.app .sp-bar{animation-delay:.3s}#splash.app .sp-bar i{animation-delay:.35s}
 @media(prefers-reduced-motion:reduce){#splash *{animation:none!important}}`;
   var st=document.createElement('style');st.textContent=css;document.head.appendChild(st);
   var d=document.createElement('div');d.id='splash';if(app)d.className='app';d.setAttribute('role','presentation');
@@ -56,5 +52,5 @@
   var fini=false;
   function fermer(){if(fini)return;fini=true;d.classList.add('out');html.style.overflow=ov;setTimeout(function(){d.remove();st.remove()},500)}
   d.addEventListener('click',fermer);
-  setTimeout(fermer,reduit?700:(app?1700:2500));
+  setTimeout(fermer,reduit?700:2500);
 })();
