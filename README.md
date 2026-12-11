@@ -1,7 +1,8 @@
 # Échecs : ouvertures et analyse
 
-Deux applications web d'entraînement aux échecs, installables sur téléphone et utilisables hors ligne.
+Un site d'entraînement aux échecs en trois parties, installables sur téléphone et utilisables hors ligne.
 
+- **Base des échecs** (`bases/`) : les règles en huit leçons (échiquier, pièces, coups spéciaux, échec et mat, parties nulles, notation, mats de base, principes d'ouverture), chacune avec un échiquier interactif et un mini-quiz.
 - **Ouvertures** (`ouvertures/`) : 44 ouvertures et 140 variantes, l'idée de chaque coup, mode apprentissage, rejouer avec les Blancs ou les Noirs, révisions espacées et quiz des coups ratés.
 - **Analyse** (`analyse/`) : on joue les deux camps, Stockfish note chaque coup (brillant, meilleur, imprécision, erreur…), jauge d'évaluation, plans, conseils de mat et de nulle, meilleures variantes.
 

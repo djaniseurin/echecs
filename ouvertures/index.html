@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Ouvertures d'échecs</title>
 <link rel="stylesheet" href="../fonts/fonts.css">
+<link rel="stylesheet" href="../site.css">
 <link rel="manifest" href="../manifest.webmanifest">
 <meta name="theme-color" content="#262421">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -79,7 +80,7 @@ nav{background:var(--pan2);border-bottom:1px solid var(--line);position:sticky;t
 .dragging .pc{opacity:.3}
 .tr{display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,420px);gap:clamp(16px,2.5vw,28px);align-items:start}
 @media(max-width:880px){.tr{grid-template-columns:minmax(0,1fr)}}
-.bcol{max-width:min(100%,calc(100vh - 300px));width:100%;margin-inline:auto}
+.bcol{max-width:min(100%,calc(100vh - 344px));width:100%;margin-inline:auto}
 .who{display:flex;align-items:center;gap:10px;min-height:40px;font-weight:800}
 .who i{width:28px;height:28px;border-radius:4px;display:grid;place-items:center;font-style:normal;font-family:"Noto Sans Symbols 2",sans-serif;font-size:22px;background:var(--pan)}
 .who small{color:var(--mute);font-weight:400}
@@ -171,7 +172,8 @@ nav{background:var(--pan2);border-bottom:1px solid var(--line);position:sticky;t
 </style>
 </head>
 <body>
-<nav><div class="nav"><a class="brand" href="#"><img src="../icons/favicon.svg" alt="" width="34" height="34" style="border-radius:8px;display:block"><b>Ouvertures</b></a><div class="tabs" id="tabs"></div><a class="xlink" href="../analyse/" title="Analyseur de parties">Analyse ↗</a></div></nav>
+<nav class="top"><div class="nav"><a class="brand" href="../"><img src="../icons/favicon.svg" alt="" width="34" height="34"><b>Échecs</b></a><div class="site"><a href="../bases/">Base des échecs</a><a class="on" href="../ouvertures/">Ouvertures</a><a  href="../analyse/">Analyse</a></div></div>
+<div class="nav sub"><div class="tabs" id="tabs"></div></div></nav>
 
 <div class="wrap" id="home">
   <div class="hhead"><div><h1 id="htitle">Toutes les ouvertures</h1><p id="hdesc"></p></div><div class="stats" id="stats"></div></div>
@@ -251,7 +253,7 @@ const LV=[['Nouvelle','#5d5a57'],['Fragile','#fa412d'],['En cours','#e6912c'],['
 /* lignes */
 for(const o of OPEN)for(const v of o.vars){const c=new Chess();v.fens=[c.fen()];v.vm=[];for(const [s] of v.m){const m=c.move(s);v.vm.push(m);v.fens.push(c.fen())}}
 const moveText=(v,n)=>v.vm.slice(0,n).map((m,i)=>(i%2?'':(i/2+1)+'.')+fr(m.san)).join(' ');
-function miniBoard(fen){const c=new Chess(fen);let h='';for(let r=0;r<8;r++)for(let f=0;f<8;f++){const R=8-r,p=c.get(FL[f]+R);h+=`<div class="${(f+R)%2?'l':'d'}">${p?`<span class="pc ${p.color}">${GL[p.type]}</span>`:''}</div>`}return h}
+function miniBoard(fen){const c=new Chess(fen);let h='';for(let r=0;r<8;r++)for(let f=0;f<8;f++){const R=8-r,p=c.get(FL[f]+R);h+=`<div class="${(f+R)%2?'d':'l'}">${p?`<span class="pc ${p.color}">${GL[p.type]}</span>`:''}</div>`}return h}
 
 /* accueil */
 let curTab='all';
@@ -310,7 +312,7 @@ function draw(){
   const tg=T.sel?c.moves({square:T.sel,verbose:true}):[];
   let h='';
   for(let r=0;r<8;r++)for(let f=0;f<8;f++){
-    const F=T.flip?7-f:f,R=T.flip?r+1:8-r,sq=FL[F]+R,p=c.get(sq),cl=[(F+R)%2?'l':'d'];
+    const F=T.flip?7-f:f,R=T.flip?r+1:8-r,sq=FL[F]+R,p=c.get(sq),cl=[(F+R)%2?'d':'l'];
     if(T.mark&&T.mark.sq===sq)cl.push(T.mark.k);else if(last&&(last.from===sq||last.to===sq))cl.push('lm');
     if(T.sel===sq)cl.push('sel');if(tg.some(m=>m.to===sq))cl.push(p?'tc':'tg');
     h+=`<div class="${cl.join(' ')}" data-sq="${sq}">${f===0?`<span class="co r">${R}</span>`:''}${r===7?`<span class="co f">${FL[F]}</span>`:''}${p?`<span class="pc ${p.color}">${GL[p.type]}</span>`:''}</div>`;

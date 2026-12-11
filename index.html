@@ -6,6 +6,7 @@
 <title>Échecs : ouvertures et analyse</title>
 <meta name="description" content="Apprends les ouvertures d'échecs coup par coup avec la répétition espacée, et analyse tes parties avec Stockfish. Fonctionne hors ligne sur téléphone.">
 <link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="site.css">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#262421">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -17,7 +18,7 @@
 <link rel="icon" href="icons/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="shortcut icon" href="icons/favicon.ico">
 <style>
-:root{color-scheme:dark;--bg:#312e2b;--pan:#262421;--pan2:#3c3936;--ink:#fff;--mute:#bab9b8;--g:#81b64c;--gd:#45753c}
+:root{color-scheme:dark;--bg:#312e2b;--pan:#262421;--pan2:#3c3936;--row:#3a3734;--line:#3c3a37;--ink:#fff;--mute:#bab9b8;--g:#81b64c;--gd:#45753c}
 *{box-sizing:border-box;margin:0}
 body{background:var(--bg);color:var(--ink);font-family:'Nunito Sans',system-ui,sans-serif;font-size:16px;line-height:1.55;min-height:100vh;padding-bottom:env(safe-area-inset-bottom)}
 .wrap{max-width:1040px;margin:auto;padding:0 max(18px,4vw)}
@@ -53,13 +54,22 @@ footer{color:var(--mute);font-size:14px;padding:20px 0 40px}
 </style>
 </head>
 <body>
-<nav><div class="wrap"><div class="logo"><img src="icons/favicon.svg" alt="" width="34" height="34" style="border-radius:8px;display:block">Échecs</div></div></nav>
+<nav class="top"><div class="nav"><a class="brand" href="./"><img src="icons/favicon.svg" alt="" width="34" height="34"><b>Échecs</b></a><div class="site"><a href="bases/">Base des échecs</a><a href="ouvertures/">Ouvertures</a><a href="analyse/">Analyse</a></div></div></nav>
 <main class="wrap">
 <header>
-  <h1>Apprends les ouvertures, comprends tes parties.</h1>
-  <p>Deux outils pour progresser aux échecs, dans le navigateur ou installés sur ton téléphone. Tout fonctionne hors ligne et ta progression reste sur ton appareil.</p>
+  <h1>Apprends les règles, les ouvertures, et comprends tes parties.</h1>
+  <p>Trois outils pour progresser aux échecs, dans le navigateur ou installés sur ton téléphone. Tout fonctionne hors ligne et ta progression reste sur ton appareil.</p>
 </header>
 <div class="apps">
+  <a class="app" href="bases/">
+    <div class="vis">♟</div>
+    <div class="in">
+      <h2>Base des échecs</h2>
+      <p>Les règles du jeu en huit leçons courtes, pour bien démarrer.</p>
+      <ul><li>L’échiquier, les pièces et les coups spéciaux</li><li>Échec et mat, parties nulles, notation</li><li>Un échiquier pour essayer et un quiz par leçon</li></ul>
+      <span class="btn">Commencer les leçons</span>
+    </div>
+  </a>
   <a class="app" href="ouvertures/">
     <div class="vis">♞</div>
     <div class="in">

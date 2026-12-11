@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Base des échecs</title>
+<link rel="stylesheet" href="../fonts/fonts.css">
+<link rel="stylesheet" href="../site.css">
+<link rel="manifest" href="../manifest.webmanifest">
+<meta name="theme-color" content="#262421">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Échecs">
+<link rel="apple-touch-icon" href="../icons/icon-180.png">
+<link rel="icon" href="../icons/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../icons/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="shortcut icon" href="../icons/favicon.ico">
+<script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('../sw.js',{scope:'../'}).catch(()=>{}))</script>
+<style>
+:root{color-scheme:dark;--bg:#312e2b;--pan:#262421;--pan2:#21201d;--row:#3a3734;--ink:#fff;--mute:#bababa;--dim:#8b8987;--line:#3c3a37;--g:#81b64c;--gd:#45753c;--lt:#ebecd0;--dk:#739552;--gold:#f7c631;--red:#fa412d}
+:root[data-theme]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Nunito Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Montserrat,"Nunito Sans",sans-serif;font-weight:800;line-height:1.15;margin:0}
+button{font:inherit;cursor:pointer;color:inherit}
+button:focus-visible,a:focus-visible{outline:3px solid #5aa7ff;outline-offset:2px}
+.gbtn{min-height:48px;border:0;border-radius:8px;background:var(--g);color:#fff;font-weight:800;font-size:17px;padding:0 22px;box-shadow:0 4px 0 var(--gd);text-shadow:0 1px 0 #0003;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+.gbtn:active{transform:translateY(2px);box-shadow:0 2px 0 var(--gd)}
+.sbtn{min-height:44px;border:0;border-radius:8px;background:var(--row);font-weight:700;padding:0 16px;box-shadow:0 3px 0 #0000002e;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+.sbtn:hover{filter:brightness(1.15)}
+.wrap{max-width:1240px;margin:auto;padding:clamp(14px,2vw,28px) max(16px,3vw) 60px}
+.hhead{display:flex;flex-wrap:wrap;gap:16px;align-items:end;justify-content:space-between;margin-bottom:8px}
+.hhead h1{font-size:clamp(28px,4vw,40px)}
+.hhead p{color:var(--mute);margin:6px 0 0;max-width:640px}
+.stats{display:flex;gap:10px;flex-wrap:wrap}
+.stat{background:var(--pan);border-radius:8px;padding:10px 16px;min-width:110px}
+.stat b{display:block;font-size:24px;font-family:Montserrat,sans-serif}
+.stat span{color:var(--mute);font-size:13px}
+/* sommaire */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:16px;margin-top:22px}
+.card{background:var(--pan);border-radius:10px;overflow:hidden;text-decoration:none;color:inherit;display:flex;flex-direction:column;transition:transform .12s,background .12s}
+.card:hover{transform:translateY(-3px);background:var(--row)}
+.card .ic{height:110px;display:grid;place-items:center;background:repeating-conic-gradient(var(--dk) 0 25%,var(--lt) 0 50%) 0 0/55px 55px;position:relative}
+.card .ic span{width:72px;height:72px;border-radius:14px;background:var(--pan2);display:grid;place-items:center;font-family:"Noto Sans Symbols 2",Montserrat,sans-serif;font-weight:800;font-size:40px;color:var(--g);box-shadow:0 6px 16px #0006}
+.card .ic .num{position:absolute;top:8px;left:10px;width:auto;height:auto;background:var(--pan2);font:800 13px Montserrat,sans-serif;color:#fff;border-radius:6px;padding:3px 8px;box-shadow:none}
+.card .info{padding:12px 14px 14px;display:grid;gap:4px}
+.card h3{font-size:17px}
+.card p{margin:0;color:var(--mute);font-size:14px}
+.card .meta{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--dim);margin-top:6px}
+.done{color:var(--g);font-weight:800}
+/* leçon */
+.lhead{margin-bottom:18px}
+.lhead a{color:var(--mute);text-decoration:none;font-weight:700;font-size:14px;display:inline-flex;min-height:32px;align-items:center}
+.lhead a:hover{color:var(--ink)}
+.lhead .k{color:var(--g);font-weight:800;font-size:14px;text-transform:uppercase;letter-spacing:.5px;margin-top:2px}
+.lhead h1{font-size:clamp(28px,4vw,40px);margin-top:4px}
+.lhead p{color:var(--mute);font-size:18px;max-width:760px;margin:8px 0 0}
+.lgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,460px);gap:clamp(16px,2vw,24px);align-items:start}
+@media(max-width:900px){.lgrid{grid-template-columns:minmax(0,1fr)}}
+.text{display:grid;gap:14px}
+.box{background:var(--pan);border-radius:10px;padding:18px 20px}
+.box h2{font-size:20px;margin-bottom:8px}
+.box p{margin:8px 0 0}.box p:first-of-type{margin-top:0}
+.box ul,.box ol{margin:6px 0 0;padding-left:22px}.box li{margin:4px 0}
+.box b{color:#fff}
+.box{color:#dcdcdc}
+table.val{border-collapse:collapse;width:100%;margin:4px 0 4px;font-size:15px}
+table.val th{text-align:start;color:var(--mute);font-size:13px;text-transform:uppercase;letter-spacing:.4px;padding:6px 10px;border-bottom:1px solid var(--line)}
+table.val td{padding:7px 10px;border-bottom:1px solid var(--line)}
+table.val tr:last-child td{border-bottom:0}
+/* atelier */
+.lab{position:sticky;top:120px;background:var(--pan);border-radius:10px;overflow:hidden}
+@media(max-width:900px){.lab{position:static}}
+.lab .lh{padding:14px 16px 0}
+.lab .lh h2{font-size:18px}
+.lab .lh h2 small{font:700 13px "Nunito Sans",sans-serif;color:var(--g);text-transform:uppercase;letter-spacing:.5px;display:block;margin-bottom:2px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.chip{min-height:36px;border:0;border-radius:18px;background:var(--pan2);padding:0 13px;font-weight:700;color:var(--mute);font-size:14px}
+.chip.on{background:var(--g);color:#fff}
+.inst{margin:10px 16px 0;background:var(--pan2);border-radius:8px;padding:10px 12px;font-size:15px}
+.bwrap{padding:12px 16px 0}
+.bd{position:relative;aspect-ratio:1;display:grid;grid-template-columns:repeat(8,1fr);grid-template-rows:repeat(8,1fr);container-type:inline-size;user-select:none;-webkit-user-select:none;border-radius:4px;overflow:hidden;box-shadow:0 8px 24px #0005}
+.bd>div{position:relative;display:grid;place-items:center;cursor:pointer}
+.l{background:var(--lt)}.d{background:var(--dk)}
+.pc{font-family:"Noto Sans Symbols 2","Segoe UI Symbol",sans-serif;font-size:10.8cqi;line-height:1;position:relative;z-index:1;pointer-events:none}
+.pc.w{color:#fff;text-shadow:0 0 1px #312e2b,0 0 1px #312e2b,1px 1px 0 #312e2b,-1px -1px 0 #312e2b,1px -1px 0 #312e2b,-1px 1px 0 #312e2b,0 3px 3px #0004}
+.pc.b{color:#3a3734;text-shadow:0 0 1px #fff5,0 3px 3px #0004}
+.co{position:absolute;font-size:max(9px,2.4cqi);font-weight:800;line-height:1;pointer-events:none}
+.co.r{top:4%;left:5%}.co.f{bottom:4%;right:6%}
+.co.all{inset:auto;bottom:5%;left:6%;font-size:max(9px,2.6cqi);opacity:.85}
+.l .co{color:var(--dk)}.d .co{color:var(--lt)}
+.lm::before{content:"";position:absolute;inset:0;background:#ffff3373}
+.sel::before{content:"";position:absolute;inset:0;background:#ffff33a0}
+.tg::after{content:"";position:absolute;width:30%;height:30%;border-radius:50%;background:#00000030}
+.tc::after{content:"";position:absolute;inset:3%;border-radius:50%;border:6px solid #00000030}
+.ok::before{content:"";position:absolute;inset:0;background:#81b64ca8}
+.ko::before{content:"";position:absolute;inset:0;background:#fa412d8c}
+.chk{background:radial-gradient(circle,#ff3b30 0,#ff3b30aa 35%,transparent 72%)!important}
+#promo{position:absolute;inset:0;z-index:5;background:#000a;display:grid;place-items:center}
+#promo div{display:flex;gap:8px;background:var(--pan);padding:10px;border-radius:10px}
+#promo button{width:16cqi;height:16cqi;border:0;border-radius:8px;background:var(--lt);display:grid;place-items:center;padding:0}
+#promo .pc{font-size:12cqi}
+.msg{margin:12px 16px 0;border-radius:8px;padding:10px 12px;background:var(--pan2);min-height:46px;font-weight:700}
+.msg.good{background:#2c3a1f;box-shadow:inset 4px 0 0 var(--g)}
+.msg.bad{background:#3d2220;box-shadow:inset 4px 0 0 var(--red)}
+.msg.info{background:#22303f;box-shadow:inset 4px 0 0 #5aa7ff}
+.msg small{display:block;font-weight:400;color:var(--mute);margin-top:2px}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;padding:12px 16px 16px}
+.ctl .sbtn{flex:1 1 auto;min-height:42px;font-size:15px}
+.nota{margin:10px 16px 0;font-size:15px;background:var(--pan2);border-radius:8px;padding:8px 12px;max-height:120px;overflow:auto}
+.nota span{display:inline-block;margin-right:8px}.nota em{color:var(--dim);font-style:normal}
+.checks{display:flex;flex-wrap:wrap;gap:6px;margin:10px 16px 0}
+.checks span{background:var(--pan2);border-radius:14px;padding:3px 10px;font-size:13px;font-weight:700;color:var(--mute)}
+.checks span.y{color:#fff;background:#2c3a1f}
+/* quiz */
+.quiz{margin-top:22px}
+.quiz>h2{font-size:24px;margin-bottom:4px}
+.quiz>p{color:var(--mute);margin:0 0 14px}
+.qs{display:grid;gap:12px}
+.q{background:var(--pan);border-radius:10px;padding:16px 18px}
+.q h3{font-size:17px;display:flex;gap:10px}
+.q h3 span{color:var(--g)}
+.opts{display:grid;gap:6px;margin-top:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr))}
+.opts button{min-height:46px;border:2px solid transparent;border-radius:8px;background:var(--pan2);text-align:start;padding:8px 12px;font-weight:700}
+.opts button:hover:not(:disabled){background:var(--row)}
+.opts button:disabled{cursor:default}
+.opts button.right{border-color:var(--g);background:#2c3a1f}
+.opts button.wrong{border-color:var(--red);background:#3d2220}
+.ex{margin:10px 0 0;color:var(--mute)}
+.ex b{color:#fff}
+.score{margin-top:14px;display:flex;gap:14px;align-items:center;flex-wrap:wrap;background:var(--pan);border-radius:10px;padding:16px 18px}
+.score .big{font:800 34px Montserrat,sans-serif}
+.score p{margin:0;flex:1 1 220px}
+.pn{display:flex;justify-content:space-between;gap:10px;margin-top:26px;flex-wrap:wrap}
+</style>
+</head>
+<body>
+<nav class="top"><div class="nav"><a class="brand" href="../"><img src="../icons/favicon.svg" alt="" width="34" height="34"><b>Échecs</b></a><div class="site"><a class="on" href="../bases/">Base des échecs</a><a href="../ouvertures/">Ouvertures</a><a href="../analyse/">Analyse</a></div></div>
+<div class="nav sub"><div class="tabs" id="tabs"></div></div></nav>
+
+<div class="wrap" id="home">
+  <div class="hhead"><div><h1>Base des échecs</h1><p>Les règles du jeu en huit leçons courtes. Chaque leçon a un échiquier pour essayer et un mini-quiz pour vérifier que tout est clair.</p></div><div class="stats" id="stats"></div></div>
+  <div class="grid" id="grid"></div>
+</div>
+
+<div class="wrap" id="lesson" hidden>
+  <div class="lhead"><a href="#">‹ Toutes les leçons</a><div class="k" id="lk"></div><h1 id="lt"></h1><p id="li"></p></div>
+  <div class="lgrid">
+    <div class="text" id="ltext"></div>
+    <div class="lab" id="lab">
+      <div class="lh"><h2><small>À toi de jouer</small><span id="labt">Essaie sur l’échiquier</span></h2><div class="chips" id="scs"></div><div class="chips" id="sub"></div></div>
+      <div class="inst" id="inst"></div>
+      <div class="bwrap"><div class="bd" id="bd"></div></div>
+      <div class="checks" id="checks" hidden></div>
+      <div class="nota" id="nota" hidden></div>
+      <div class="msg" id="msg"></div>
+      <div class="ctl" id="ctl"></div>
+    </div>
+  </div>
+  <section class="quiz" id="quiz"></section>
+  <div class="pn" id="pn"></div>
+</div>
+
+<script src="chess.js"></script>
+<script src="lessons.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const FL='abcdefgh';
+const GL={k:'♚',q:'♛',r:'♜',b:'♝',n:'♞',p:'♟︎'};
+const NAME={k:'roi',q:'dame',r:'tour',b:'fou',n:'cavalier',p:'pion'};
+const FRL={K:'R',Q:'D',R:'T',B:'F',N:'C'};
+const fr=san=>san.replace(/[KQRBN]/g,x=>FRL[x]);
+const START='rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1';
+const side=c=>c==='w'?'Blancs':'Noirs';
+const pname=p=>{const fem=p.type==='q'||p.type==='r';return (fem?'Dame ':'').replace('Dame ','')+NAME[p.type].replace(/^./,x=>x.toUpperCase())+' '+(p.color==='w'?(fem?'blanche':'blanc'):(fem?'noire':'noir'))};
+const art=t=>(t==='q'||t==='r')?'la ':'le ';
+
+/* progression */
+const KEY='bases-progres-v1';let PR={};try{PR=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){}
+const saveP=()=>{try{localStorage.setItem(KEY,JSON.stringify(PR))}catch(e){}};
+
+/* onglets du sous-menu */
+function tabs(cur){
+  $('tabs').innerHTML=`<a href="#" class="${!cur?'on':''}">Sommaire</a>`+LESSONS.map((l,i)=>`<a href="#${l.id}" class="${cur===l.id?'on':''}">${i+1}. ${esc(l.short)}${PR[l.id]&&PR[l.id].best===l.quiz.length?' ✓':''}</a>`).join('');
+  const on=$('tabs').querySelector('.on'),tb=$('tabs');if(on)tb.scrollLeft=on.offsetLeft-tb.clientWidth/2+on.clientWidth/2;
+}
+
+/* sommaire */
+function home(){
+  tabs(null);
+  const done=LESSONS.filter(l=>PR[l.id]&&PR[l.id].best===l.quiz.length).length;
+  const tried=LESSONS.filter(l=>PR[l.id]).length;
+  $('stats').innerHTML=`<div class="stat"><b>${done}/${LESSONS.length}</b><span>leçons réussies</span></div><div class="stat"><b>${tried}</b><span>quiz tentés</span></div>`;
+  $('grid').innerHTML=LESSONS.map((l,i)=>{const p=PR[l.id],full=p&&p.best===l.quiz.length;
+    return `<a class="card" href="#${l.id}"><div class="ic"><span class="num">Leçon ${i+1}</span><span style="${/^[\x00-\x7f]+$/.test(l.icon)?'font-family:Montserrat,sans-serif;font-size:30px':''}">${esc(l.icon)}</span></div><div class="info"><h3>${esc(l.title)}</h3><p>${esc(l.intro)}</p>
+    <div class="meta"><span>${l.quiz.length} questions</span>${full?'<span class="done">✓ Réussie</span>':p?`<span>Meilleur score : ${p.best}/${l.quiz.length}</span>`:'<span>À découvrir</span>'}</div></div></a>`}).join('');
+}
+
+/* ===== échiquier ===== */
+const B={c:null,pos:null,sel:null,tg:[],last:null,marks:{},coords:'edge',promo:null,lock:false,onSq:null};
+function getP(sq){if(B.pos)return B.pos[sq]||null;return B.c?B.c.get(sq):null}
+function kingSq(c,col){for(const f of FL)for(let r=1;r<=8;r++){const p=c.get(f+r);if(p&&p.type==='k'&&p.color===col)return f+r}}
+function draw(){
+  let h='';const chk=B.c&&!B.pos&&B.c.in_check()?kingSq(B.c,B.c.turn()):null;
+  for(let r=0;r<8;r++)for(let f=0;f<8;f++){const R=8-r,sq=FL[f]+R,p=getP(sq);
+    const cl=[(f+R)%2?'d':'l'];
+    if(B.last&&(B.last.from===sq||B.last.to===sq))cl.push('lm');
+    if(B.sel===sq)cl.push('sel');
+    if(B.tg.includes(sq))cl.push(p?'tc':'tg');
+    if(B.marks[sq])cl.push(B.marks[sq]);
+    if(chk===sq)cl.push('chk');
+    let co='';
+    if(B.coords==='all')co=`<span class="co all">${sq}</span>`;
+    else{if(f===0)co+=`<span class="co r">${R}</span>`;if(r===7)co+=`<span class="co f">${FL[f]}</span>`}
+    h+=`<div class="${cl.join(' ')}" data-sq="${sq}">${co}${p?`<span class="pc ${p.color}">${GL[p.type]}</span>`:''}</div>`}
+  if(B.promo)h+=`<div id="promo"><div>${['q','r','b','n'].map(t=>`<button data-pr="${t}" title="${NAME[t]}"><span class="pc ${B.c.turn()}">${GL[t]}</span></button>`).join('')}</div></div>`;
+  $('bd').innerHTML=h;
+}
+function setMsg(t,k='',sm=''){$('msg').className='msg '+k;$('msg').innerHTML=t+(sm?`<small>${sm}</small>`:'')}
+function statusTxt(c){
+  if(c.in_checkmate())return ['Échec et mat ! Les '+side(c.turn()==='w'?'b':'w')+' gagnent.','good'];
+  if(c.in_stalemate())return ['Pat : les '+side(c.turn())+' n’ont aucun coup légal et ne sont pas en échec. Partie nulle.','info'];
+  if(c.insufficient_material())return ['Matériel insuffisant : aucun mat n’est possible. Partie nulle.','info'];
+  if(c.in_threefold_repetition())return ['La même position est apparue trois fois : la nulle peut être réclamée.','info'];
+  if(+c.fen().split(' ')[4]>=100)return ['50 coups de chaque camp sans prise ni coup de pion : la nulle peut être réclamée.','info'];
+  if(c.in_check())return ['Échec au roi '+(c.turn()==='w'?'blanc':'noir')+' : il faut parer.','bad'];
+  return ['Trait aux '+side(c.turn())+'.',''];
+}
+
+/* ===== scénarios ===== */
+let L=null,SC=null,ST={},QZ={ans:{}};
+function loadSc(i){
+  SC=L.lab[i];ST={i};B.sel=null;B.tg=[];B.last=null;B.marks={};B.coords='edge';B.promo=null;B.lock=false;B.pos=null;B.onSq=null;
+  $('scs').querySelectorAll('.chip').forEach((b,j)=>b.classList.toggle('on',j===i));
+  $('sub').innerHTML='';$('nota').hidden=true;$('checks').hidden=true;$('inst').innerHTML=esc(SC.msg||'');
+  let ctl='';
+  if(SC.type==='view'){B.c=new Chess(SC.fen==='start'?START:SC.fen);(SC.marks||[]).forEach(([s,k])=>B.marks[s]=k);
+    ctl=`<button class="sbtn" data-a="coords">Afficher les noms des cases</button>`+(SC.fen2?`<button class="sbtn" data-a="other">Voir l’autre</button>`:'');
+    const st=statusTxt(B.c);setMsg(SC.fen2?st[0]:'Clique sur une case.',SC.fen2?st[1]:'');}
+  else if(SC.type==='squares'){B.c=new Chess(START);ST.n=0;ST.ok=0;ST.target=null;setMsg('Appuie sur « Commencer » : une case te sera demandée, clique dessus.','info');ctl=`<button class="gbtn" data-a="sqstart" style="flex:1">Commencer (10 cases)</button>`}
+  else if(SC.type==='piece'){ST.t=ST.t||'n';ST.obs=false;$('sub').innerHTML=['k','q','r','b','n','p'].map(t=>`<button class="chip ${t===ST.t?'on':''}" data-pc="${t}">${GL[t].replace('︎','')} ${NAME[t]}</button>`).join('');setupPiece();
+    ctl=`<button class="sbtn" data-a="obs">Ajouter des obstacles</button><button class="sbtn" data-a="reset">Recommencer</button>`}
+  else{ // jeux avec chess.js
+    B.c=new Chess(SC.fen==='start'?START:SC.fen);(SC.marks||[]).forEach(([s,k])=>B.marks[s]=k);ST.k=0;ST.hist=[];
+    if(SC.type==='free'){const st=statusTxt(B.c);setMsg(st[0],st[1]);if(SC.notation){$('nota').hidden=false;nota()}}
+    if(SC.type==='task'){setMsg('À toi de jouer.','');if(SC.pre){const st0=ST;B.lock=true;setTimeout(()=>{if(ST!==st0)return;const m=B.c.move(SC.pre[0]);B.last=m;B.lock=false;draw();setMsg(`Les Noirs jouent ${fr(m.san)} : à toi !`,'info')},700)}}
+    if(SC.type==='san'){sanPrompt()}
+    if(SC.type==='endgame'){ST.n=0;setMsg('À toi : trait aux Blancs.','')}
+    if(SC.type==='coach'){ST.moved={w:new Set(),b:new Set()};coachChecks();setMsg('Joue un coup avec les Blancs.','')}
+    ctl=`<button class="sbtn" data-a="undo">Annuler</button><button class="sbtn" data-a="reset">Recommencer</button>`+(SC.type==='task'||SC.type==='san'?`<button class="sbtn" data-a="hint">Indice</button>`:'');
+  }
+  $('ctl').innerHTML=ctl;draw();
+}
+
+/* pièce seule */
+const OBS={n:{w:['c3','d3','e3','c4','e4','c5','d5','e5'],b:['b5','e6']},r:{w:['d6'],b:['g4','d2']},b:{w:['f6'],b:['b2','b6']},q:{w:['d6','f6'],b:['b2','g4']},k:{w:['e5'],b:['c3']},p:{w:[],b:['d3','f3']}};
+const VAL={k:'inestimable',q:'9 points',r:'5 points',b:'3 points',n:'3 points',p:'1 point'};
+const RULE={k:'une case dans toutes les directions.',q:'en ligne droite et en diagonale, autant de cases que voulu.',r:'en ligne droite (colonnes et rangées).',b:'en diagonale, toujours sur la même couleur.',n:'en « L », en sautant par-dessus les autres pièces.',p:'tout droit d’une case (deux au premier coup), et prend en diagonale.'};
+function setupPiece(){
+  const t=ST.t;B.pos={};B.pos[t==='p'?'e2':'d4']={type:t,color:'w'};
+  if(ST.obs){OBS[t].w.forEach(s=>B.pos[s]={type:'p',color:'w'});OBS[t].b.forEach(s=>B.pos[s]={type:'p',color:'b'})}
+  ST.sq=t==='p'?'e2':'d4';B.sel=ST.sq;B.tg=pmoves(ST.sq);B.last=null;
+  setMsg(`${art(t).replace(/^./,x=>x.toUpperCase())}${NAME[t]} se déplace ${RULE[t]}`,'',`Valeur : ${VAL[t]}. Clique sur une case marquée pour le déplacer.`+(ST.obs?(t==='n'?' Il saute par-dessus les pions qui l’entourent.':' Les pions blancs bloquent, les pions noirs peuvent être pris.'):''));
+}
+function pmoves(sq){
+  const p=B.pos[sq];if(!p)return[];const f=FL.indexOf(sq[0]),r=+sq[1],out=[];
+  const at=(x,y)=>x>=0&&x<8&&y>=1&&y<=8?FL[x]+y:null;
+  const occ=s=>B.pos[s];
+  const step=(dx,dy,slide)=>{let x=f+dx,y=r+dy;while(true){const s=at(x,y);if(!s)break;const o=occ(s);if(o){if(o.color!==p.color)out.push(s);break}out.push(s);if(!slide)break;x+=dx;y+=dy}};
+  const D8=[[1,0],[-1,0],[0,1],[0,-1],[1,1],[1,-1],[-1,1],[-1,-1]];
+  if(p.type==='k')D8.forEach(([a,b])=>step(a,b,false));
+  if(p.type==='q')D8.forEach(([a,b])=>step(a,b,true));
+  if(p.type==='r')D8.slice(0,4).forEach(([a,b])=>step(a,b,true));
+  if(p.type==='b')D8.slice(4).forEach(([a,b])=>step(a,b,true));
+  if(p.type==='n')[[1,2],[2,1],[-1,2],[-2,1],[1,-2],[2,-1],[-1,-2],[-2,-1]].forEach(([a,b])=>step(a,b,false));
+  if(p.type==='p'){const s1=at(f,r+1);if(s1&&!occ(s1)){out.push(s1);const s2=at(f,r+2);if(r===2&&s2&&!occ(s2))out.push(s2)}
+    [-1,1].forEach(dx=>{const s=at(f+dx,r+1);if(s&&occ(s)&&occ(s).color!==p.color)out.push(s)})}
+  return out;
+}
+
+/* notation */
+function nota(){const h=B.c.history();let s='';for(let i=0;i<h.length;i++)s+=(i%2===0?`<span><em>${i/2+1}.</em> `:'')+esc(h[i])+(i%2===1||i===h.length-1?'</span>':' ');$('nota').innerHTML=s||'<em>Les coups s’afficheront ici.</em>'}
+
+/* suite de coups imposée */
+function sanPrompt(){
+  if(ST.k>=SC.seq.length){setMsg('Bravo, tu as joué toute la suite !','good',SC.seq.map((s,i)=>(i%2===0&&SC.fen==='start'?(i/2+1)+'. ':'')+s).join(' '));return}
+  const s=SC.seq[ST.k],col=B.c.turn();
+  setMsg(`Joue <b>${esc(s)}</b> avec les ${side(col)}.`,'info',s.length>2||s.includes('O')?explainSan(s):'');
+}
+function explainSan(s){
+  if(s==='O-O')return 'O-O = petit roque.';if(s==='O-O-O')return 'O-O-O = grand roque.';
+  const t=[];const m=s.match(/^([KQRBN])?([a-h])?([1-8])?(x)?([a-h][1-8])(=([QRBN]))?([+#])?$/);if(!m)return '';
+  t.push(m[1]?{K:'K = roi',Q:'Q = dame',R:'R = tour',B:'B = fou',N:'N = cavalier'}[m[1]]:'pas de lettre = pion');
+  if(m[4])t.push('x = prise');t.push(m[5]+' = case d’arrivée');if(m[7])t.push('='+m[7]+' = promotion en '+{Q:'dame',R:'tour',B:'fou',N:'cavalier'}[m[7]]);
+  if(m[8])t.push(m[8]==='+'?'+ = échec':'# = mat');return t.join(' · ');
+}
+
+/* défense automatique (finales) */
+function defend(){
+  const ms=B.c.moves({verbose:true});if(!ms.length)return null;
+  // prendre une pièce non défendue
+  for(const m of ms){if(m.captured){return m}}
+  let best=null,bs=-1e9;
+  for(const m of ms){B.c.move(m);const f=FL.indexOf(m.to[0]),r=+m.to[1];
+    const cen=-(Math.abs(3.5-f)+Math.abs(4.5-r));
+    // mobilité du roi noir au coup suivant
+    const fen=B.c.fen().split(' ');fen[1]='b';fen[3]='-';let mob=0;try{const t=new Chess(fen.join(' '));mob=t.moves().length}catch(e){}
+    const s=cen*2+mob+Math.random()*.5;B.c.undo();if(s>bs){bs=s;best=m}}
+  return best;
+}
+
+/* coach d'ouverture */
+const CENTER=['d4','e4','d5','e5'];
+function coach(m){
+  const c=B.c,n=Math.ceil(c.history().length/2),me=m.color,sd=side(me);
+  const set=ST.moved[me];let t,k='';
+  if(m.flags.includes('k')||m.flags.includes('q')){t='Excellent : le roque met le roi à l’abri et relie les tours.';k='good'}
+  else if(m.piece==='k'){t='Le roi bouge sans roquer : il perd le droit de roquer et reste exposé.';k='bad'}
+  else if(m.piece==='q'&&n<=6){t='Attention : la dame sort tôt. Elle risque d’être chassée par les pièces adverses, qui gagneront du temps.';k='bad'}
+  else if(set.has(m.from)&&!m.captured&&m.piece!=='p'&&n<=10){t='Tu rejoues une pièce déjà sortie : pense plutôt à développer les autres.';k='bad'}
+  else if(m.piece==='p'&&['d','e'].includes(m.from[0])&&!m.captured){t='Bien : un pion central occupe ou contrôle le centre.';k='good'}
+  else if(m.piece==='p'&&m.from[0]==='c'){t='Bien : le pion c aide à contrôler la case d4 ou d5.';k='good'}
+  else if(m.piece==='p'&&['a','h'].includes(m.from[0])){t='Coup de pion au bord : il n’aide ni le centre ni le développement.';k='bad'}
+  else if(m.piece==='p'&&m.from[0]==='f'){t='Le pion f s’éloigne du roi : cela peut affaiblir sa protection.';k='bad'}
+  else if(m.piece==='n'&&['a','h'].includes(m.to[0])){t='Cavalier au bord : il contrôle moins de cases qu’au centre.';k='bad'}
+  else if(m.piece==='n'||m.piece==='b'){t='Bien : une pièce mineure se développe.';k='good'}
+  else if(m.captured){t='Prise : vérifie que tu ne perds pas de matériel en échange.'}
+  else{t='Coup jouable. Demande-toi : contrôle-t-il le centre ? développe-t-il une pièce ?'}
+  set.add(m.to);set.delete(m.from);
+  coachChecks();setMsg(`${sd} : ${fr(m.san)}`,k,t);
+}
+function coachChecks(){
+  const c=B.c,out=[];
+  for(const col of ['w','b']){const r=col==='w'?'1':'8';
+    const home=['b','c','f','g'].filter(f=>{const p=c.get(f+r);return p&&p.color===col&&(p.type==='n'||p.type==='b')}).length;
+    const ctr=CENTER.some(s=>{const p=c.get(s);return p&&p.color===col&&p.type==='p'});
+    const k=kingSq(c,col),castled=k&&(k[0]==='g'||k[0]==='c')&&k[1]===r;
+    out.push(`<span class="${ctr?'y':''}">${side(col)} · centre ${ctr?'✓':'✗'}</span><span class="${home===0?'y':''}">pièces mineures ${4-home}/4</span><span class="${castled?'y':''}">roque ${castled?'✓':'✗'}</span>`)}
+  $('checks').hidden=false;$('checks').innerHTML=out.join('');
+}
+
+/* coup joué sur l'échiquier */
+function play(mv){
+  const c=B.c,m=c.move(mv);if(!m)return;B.last=m;B.sel=null;B.tg=[];
+  if(SC.type==='free'){const st=statusTxt(c);let t=st[0],k=st[1];if(m.flags.includes('k'))t='Petit roque. '+t;if(m.flags.includes('q'))t='Grand roque. '+t;setMsg(t,k);if(SC.notation)nota()}
+  else if(SC.type==='task')taskCheck(m);
+  else if(SC.type==='san'){const want=SC.seq[ST.k];
+    if(m.san===want){ST.k++;const note=SC.notes?SC.notes[ST.k-1]:'';draw();if(ST.k<SC.seq.length){sanPrompt();if(note)setMsg($('msg').innerHTML.replace(/<small>.*<\/small>/,''),'info',`${esc(want)} : ${esc(note)}`)}else{sanPrompt();if(note)setMsg('Bravo, tu as joué toute la suite !','good',esc(note))}return}
+    c.undo();B.last=null;setMsg(`Tu as joué <b>${esc(m.san)}</b>, mais le coup demandé est <b>${esc(want)}</b>.`,'bad',explainSan(want));}
+  else if(SC.type==='endgame'){ST.n++;if(endCheck())return draw();B.lock=true;draw();
+    const st0=ST;setTimeout(()=>{if(ST!==st0)return;const r=defend();if(r){const mm=c.move(r);B.last=mm}B.lock=false;if(!endCheck()){const st=statusTxt(c);setMsg(`Coup ${ST.n} : les Noirs jouent ${fr(B.last.san)}.`,'',c.moves().length?'':st[0])}draw()},450);return}
+  else if(SC.type==='coach')coach(m);
+  draw();
+}
+function endCheck(){
+  const c=B.c;
+  if(c.in_checkmate()){setMsg(`Échec et mat en ${ST.n} coup${ST.n>1?'s':''} ! Bravo.`,'good',ST.n<=(SC.fen.includes('Q')?10:16)?'Tu as respecté le nombre de coups maximum.':'Tu peux faire plus court : la méthode permet de gagner plus vite.');return true}
+  if(c.in_stalemate()){setMsg('Pat ! Le roi noir n’a plus de coup et n’est pas en échec : la partie est nulle.','bad','Recommence en laissant toujours une case libre au roi adverse.');return true}
+  if(c.insufficient_material()){setMsg('Le roi noir a pris ta pièce : il ne reste que les rois, partie nulle.','bad','Garde ta pièce protégée ou loin du roi adverse.');return true}
+  return false;
+}
+function taskCheck(m){
+  const c=B.c,g=SC.goal;let ok=false,t='',sm='';
+  if(g==='castle'){ok=m.flags.includes('k')||m.flags.includes('q');t=ok?(m.flags.includes('k')?'Petit roque réussi : roi en g1, tour en f1.':'Grand roque réussi : roi en c1, tour en d1.'):'Ce n’est pas un roque.';sm=ok?'Le roi a bougé de deux cases, la tour est passée de l’autre côté.':'Clique sur le roi, puis sur g1 ou c1.'}
+  if(g==='ep'){ok=m.flags.includes('e');t=ok?'Prise en passant réussie !':'Ce n’est pas la prise en passant.';sm=ok?'Ton pion est allé en d6, la case que le pion noir a sautée, et le pion d5 a disparu.':'Prends le pion d5 en allant en d6.'}
+  if(g==='promo'){ok=m.flags.includes('p');t=ok?`Promotion en ${NAME[m.promotion]} !`:'Avance le pion jusqu’en e8.';sm=ok?(m.promotion==='q'?'La dame est presque toujours le meilleur choix.':'Une sous-promotion : utile surtout pour éviter un pat ou donner un échec de cavalier.'):''}
+  if(g==='mate'){if(c.in_checkmate()){ok=true;t=`${fr(m.san)} : échec et mat !`;sm='Le roi est en échec et n’a aucune parade.'}
+    else if(c.in_stalemate()){t=`${fr(m.san)} : pat ! Partie nulle.`;sm='Le roi noir n’est pas en échec mais n’a aucun coup légal. Cherche un autre coup.'}
+    else if(c.in_check()){t=`${fr(m.san)} : échec, mais pas mat.`;sm='Le roi noir peut encore parer. Cherche un autre coup.'}
+    else{t=`${fr(m.san)} n’est pas un échec.`;sm='Un mat commence toujours par un échec.'}}
+  if(g==='parry'){ok=true;const how=m.piece==='k'?'en déplaçant le roi':m.captured?'en prenant la pièce qui donne échec':'en s’interposant';ST.ways=ST.ways||new Set();ST.ways.add(how);
+    t=`${fr(m.san)} : échec paré ${how}.`;sm=ST.ways.size<3?`Méthodes trouvées : ${ST.ways.size}/3. Clique sur « Annuler » pour essayer une autre façon.`:'Tu as trouvé les trois façons de parer un échec !'}
+  setMsg(t,ok?'good':'bad',sm);
+  if(!ok&&g!=='promo'){B.lock=true;const st0=ST;setTimeout(()=>{if(ST!==st0)return;c.undo();B.last=null;B.lock=false;draw()},1400)}
+}
+
+/* clics */
+$('bd').addEventListener('click',e=>{
+  const pr=e.target.closest('[data-pr]');if(pr){const p=B.promo;B.promo=null;play({from:p.from,to:p.to,promotion:pr.dataset.pr});return}
+  const d=e.target.closest('[data-sq]');if(!d||B.lock||B.promo)return;const sq=d.dataset.sq;
+  if(SC.type==='view'){const p=B.c.get(sq);setMsg(`Case <b>${sq}</b> (${(FL.indexOf(sq[0])+ +sq[1])%2?'foncée':'claire'})`,'',p?pname(p):'Case vide.');B.marks={};(SC.marks||[]).forEach(([s,k])=>B.marks[s]=k);B.sel=sq;draw();return}
+  if(SC.type==='squares'){if(!ST.target)return;const ok=sq===ST.target;ST.n++;if(ok)ST.ok++;B.marks={};B.marks[ST.target]='ok';if(!ok)B.marks[sq]='ko';
+    setMsg(ok?`Oui, c’est ${ST.target} !`:`Non, tu as cliqué ${sq}. La case ${ST.target} est en vert.`,ok?'good':'bad');draw();B.lock=true;const st0=ST;setTimeout(()=>{if(ST!==st0)return;B.lock=false;nextSquare()},ok?650:1300);return}
+  if(SC.type==='piece'){if(B.tg.includes(sq)){const p=B.pos[ST.sq];delete B.pos[ST.sq];const cap=B.pos[sq];B.pos[sq]=p;B.last={from:ST.sq,to:sq};ST.sq=sq;B.sel=sq;B.tg=pmoves(sq);
+      setMsg(cap?`Prise en ${sq} !`:`${NAME[p.type].replace(/^./,x=>x.toUpperCase())} en ${sq}.`,cap?'good':'',`${B.tg.length} case${B.tg.length>1?'s':''} possible${B.tg.length>1?'s':''} depuis ${sq}.`+(p.type==='p'&&sq[1]==='8'?' Arrivé au bout, le pion serait promu (voir la leçon 3).':''));draw()}return}
+  const c=B.c;
+  if(B.sel&&B.tg.includes(sq)){const ms=c.moves({square:B.sel,verbose:true}).filter(m=>m.to===sq);
+    if(ms.length>1&&ms[0].promotion){B.promo={from:B.sel,to:sq};B.sel=null;B.tg=[];draw();return}
+    play({from:B.sel,to:sq,promotion:ms[0]&&ms[0].promotion?'q':undefined});return}
+  const p=c.get(sq);
+  const allowed=SC.type==='free'||SC.type==='san'||SC.type==='coach'||((SC.type==='task'||SC.type==='endgame')&&c.turn()==='w');
+  if(p&&p.color===c.turn()&&allowed&&!c.game_over()){B.sel=sq;B.tg=c.moves({square:sq,verbose:true}).map(m=>m.to);
+    if(!B.tg.length)setMsg(`${art(p.type).replace(/^./,x=>x.toUpperCase())}${NAME[p.type]} en ${sq} n’a aucun coup légal.`,'',c.in_check()?'Ton roi est en échec : seuls les coups qui parent l’échec sont permis.':'');}
+  else{B.sel=null;B.tg=[]}
+  draw();
+});
+function nextSquare(){
+  if(ST.n>=10){B.marks={};setMsg(`Score : ${ST.ok}/10`,ST.ok>=8?'good':'info',ST.ok===10?'Parfait, tu connais l’échiquier par cœur !':'Recommence pour t’améliorer.');ST.target=null;B.coords='edge';draw();$('ctl').innerHTML=`<button class="gbtn" data-a="sqstart" style="flex:1">Rejouer</button>`;return}
+  let s;do{s=FL[Math.floor(Math.random()*8)]+(1+Math.floor(Math.random()*8))}while(s===ST.target);ST.target=s;B.marks={};
+  setMsg(`Clique sur la case <b style="font-size:22px">${s}</b>`,'info',`Question ${ST.n+1}/10 · ${ST.ok} bonne${ST.ok>1?'s':''} réponse${ST.ok>1?'s':''}`);draw();
+}
+$('lab').addEventListener('click',e=>{
+  const sc=e.target.closest('#scs .chip');if(sc){loadSc(+sc.dataset.i);return}
+  const pc=e.target.closest('[data-pc]');if(pc){ST.t=pc.dataset.pc;ST.obs=false;$('sub').querySelectorAll('.chip').forEach(b=>b.classList.toggle('on',b===pc));const ob=$('ctl').querySelector('[data-a=obs]');if(ob)ob.textContent='Ajouter des obstacles';setupPiece();draw();return}
+  const a=e.target.closest('[data-a]');if(!a)return;const act=a.dataset.a;
+  if(act==='coords'){B.coords=B.coords==='all'?'edge':'all';a.textContent=B.coords==='all'?'Masquer les noms des cases':'Afficher les noms des cases';draw()}
+  if(act==='other'){ST.alt=!ST.alt;B.c=new Chess(ST.alt?SC.fen2:SC.fen);const st=statusTxt(B.c);setMsg(st[0],st[1],ST.alt?'Mat avec la tour : tour en a8 sur le bord, rois en opposition (d6 face à d8).':'Mat avec la dame : dame en d7, protégée par le roi d6.');draw()}
+  if(act==='sqstart'){ST.n=0;ST.ok=0;$('ctl').innerHTML='';nextSquare()}
+  if(act==='obs'){ST.obs=!ST.obs;a.textContent=ST.obs?'Retirer les obstacles':'Ajouter des obstacles';setupPiece();draw()}
+  if(act==='reset'){if(SC.type==='piece'){setupPiece();draw()}else loadSc(ST.i)}
+  if(act==='undo'&&B.c&&!B.lock){
+    if(SC.type==='endgame'){if(B.c.history().length>=2){B.c.undo();B.c.undo();ST.n=Math.max(0,ST.n-1)}}
+    else if(SC.type==='san'){if(ST.k>0){B.c.undo();ST.k--}sanPrompt()}
+    else if(SC.type==='task'){if(B.c.history().length>(SC.pre?1:0))B.c.undo()}
+    else{B.c.undo();if(SC.type==='coach'){ST.moved={w:new Set(),b:new Set()};coachChecks()}}
+    B.sel=null;B.tg=[];B.promo=null;const h=B.c.history({verbose:true});B.last=h[h.length-1]||null;
+    if(SC.type==='free'){const st=statusTxt(B.c);setMsg(st[0],st[1]);if(SC.notation)nota()}
+    if(SC.type==='task')setMsg('À toi de jouer.','');
+    draw()}
+  if(act==='hint'){const c=B.c;let mv=null;
+    if(SC.type==='san')mv=SC.seq[ST.k];
+    else if(SC.goal==='mate')mv=c.moves().find(s=>{c.move(s);const r=c.in_checkmate();c.undo();return r});
+    else if(SC.goal==='castle')mv='O-O';else if(SC.goal==='ep')mv='exd6';else if(SC.goal==='promo')mv='e8=Q';else if(SC.goal==='parry')mv=c.moves()[0];
+    if(mv){const m=c.moves({verbose:true}).find(x=>x.san===mv);if(m){B.sel=m.from;B.tg=[m.to];B.marks={};draw();setMsg('Indice : joue la pièce surlignée vers la case marquée.','info')}}}
+});
+
+/* quiz */
+function quiz(){
+  const q=L.quiz;QZ={ans:{}};
+  $('quiz').innerHTML=`<h2>Mini-quiz</h2><p>${q.length} questions pour vérifier que tout est clair.</p><div class="qs">${q.map((x,i)=>`<div class="q" data-q="${i}"><h3><span>${i+1}.</span>${esc(x.q)}</h3><div class="opts">${x.o.map((o,j)=>`<button data-o="${j}">${esc(o)}</button>`).join('')}</div><p class="ex" hidden></p></div>`).join('')}</div><div class="score" id="score" hidden></div>`;
+}
+$('quiz').addEventListener('click',e=>{
+  const b=e.target.closest('[data-o]');if(b){const qd=b.closest('.q'),i=+qd.dataset.q,x=L.quiz[i];if(QZ.ans[i]!=null)return;const j=+b.dataset.o,ok=j===x.a;QZ.ans[i]=ok;
+    qd.querySelectorAll('[data-o]').forEach(o=>{o.disabled=true;if(+o.dataset.o===x.a)o.classList.add('right')});if(!ok)b.classList.add('wrong');
+    const ex=qd.querySelector('.ex');ex.hidden=false;ex.innerHTML=`<b>${ok?'Bonne réponse.':'Pas tout à fait.'}</b> ${esc(x.e)}`;
+    const n=Object.keys(QZ.ans).length;if(n===L.quiz.length){const s=Object.values(QZ.ans).filter(Boolean).length,tot=L.quiz.length;
+      const p=PR[L.id]||{best:0,tries:0};p.tries++;p.best=Math.max(p.best,s);PR[L.id]=p;saveP();tabs(L.id);
+      const sc=$('score');sc.hidden=false;sc.innerHTML=`<div class="big">${s}/${tot}</div><p>${s===tot?'Parfait ! Leçon réussie.':s>=tot-1?'Presque parfait. Relis l’explication de ta réponse fausse.':'Relis la leçon puis recommence le quiz.'}</p><button class="sbtn" data-a="retry">Recommencer le quiz</button>`}
+    return}
+  if(e.target.closest('[data-a=retry]')){quiz();$('quiz').scrollIntoView({block:'start'})}
+});
+
+/* page leçon */
+function lesson(id){
+  const i=LESSONS.findIndex(l=>l.id===id);L=LESSONS[i];tabs(id);
+  $('lk').textContent=`Leçon ${i+1} sur ${LESSONS.length}`;$('lt').textContent=L.title;$('li').textContent=L.intro;
+  $('ltext').innerHTML=L.sections.map(s=>`<div class="box"><h2>${esc(s.h)}</h2>${s.p}</div>`).join('');
+  $('scs').innerHTML=L.lab.length>1?L.lab.map((s,j)=>`<button class="chip" data-i="${j}">${esc(s.name)}</button>`).join(''):'';
+  loadSc(0);quiz();
+  const pv=LESSONS[i-1],nx=LESSONS[i+1];
+  $('pn').innerHTML=(pv?`<a class="sbtn" href="#${pv.id}">‹ ${esc(pv.title)}</a>`:'<span></span>')+(nx?`<a class="gbtn" href="#${nx.id}">Leçon suivante : ${esc(nx.title)} ›</a>`:`<a class="gbtn" href="../ouvertures/">Passer aux ouvertures ›</a>`);
+}
+
+function route(){
+  const h=decodeURIComponent(location.hash.slice(1));const l=LESSONS.find(x=>x.id===h);
+  $('home').hidden=!!l;$('lesson').hidden=!l;
+  if(l)lesson(l.id);else home();
+  scrollTo(0,0);
+}
+addEventListener('hashchange',route);route();
+}
+</script>
+</body>
+</html>
