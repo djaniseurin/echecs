@@ -419,7 +419,9 @@ document.addEventListener('keydown',e=>{
 function route(){
   stop();const id=decodeURIComponent(location.hash.slice(1));const g=GAMES.find(x=>x.id===id);
   $('home').hidden=!!g;$('game').hidden=!g;
-  if(g){open(g);document.title=(g.surnom||g.blancs+' – '+g.noirs)+' · Parties célèbres'}
+  if(!g&&id.startsWith('niveau-')&&(NIV[id.slice(7)]||id==='niveau-tous'))FILTRE=id.slice(7);
+  if(g){open(g);document.title=(g.surnom||g.blancs+' – '+g.noirs)+' · Parties célèbres';
+    try{localStorage.setItem('parties-derniere-v1',JSON.stringify({id:g.id,titre:g.surnom||g.blancs+' – '+g.noirs}))}catch(e){}}
   else{home();document.title='Parties célèbres'}
   window.scrollTo(0,0);
 }

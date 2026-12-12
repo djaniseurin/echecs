@@ -65,6 +65,22 @@ section.inst{margin:40px 0 20px;background:var(--pan);border-radius:12px;padding
 #bInst{max-width:320px;margin-top:16px}
 #ok{margin-top:12px;color:var(--g);font-weight:700}
 footer{color:var(--mute);font-size:14px;padding:20px 0 40px}
+/* Bloc « Aujourd'hui » */
+.today{background:var(--pan);border-radius:12px;padding:18px 18px 8px;margin-top:22px;max-width:520px}
+.today h2{font-family:Montserrat,sans-serif;font-weight:800;font-size:19px;margin-bottom:6px}
+.today .it{display:flex;gap:12px;align-items:center;padding:10px 0;border-top:1px solid var(--line);color:inherit;text-decoration:none}
+.today .it:first-of-type{border-top:0}
+.today .ic{flex:none;width:40px;height:40px;border-radius:9px;background:var(--pan2);display:grid;place-items:center;font-family:'Noto Sans Symbols 2';font-size:24px;line-height:1;color:var(--g)}
+.today .tx{flex:1;min-width:0;line-height:1.35}
+.today .tx b{display:block;font-size:15.5px}
+.today .tx span{color:var(--mute);font-size:14px}
+.today .go{flex:none;background:var(--g);color:#fff;font-weight:800;font-size:14px;border-radius:7px;padding:8px 12px;box-shadow:0 3px 0 var(--gd);white-space:nowrap}
+.today .go.sec{background:var(--row);box-shadow:0 3px 0 #0003}
+.today a.it:hover .tx b{text-decoration:underline}
+.today ol{margin:6px 0 10px;padding-left:22px;color:var(--mute);display:grid;gap:8px}
+.today ol b{color:var(--ink)}
+.today ol a{color:var(--g);font-weight:700}
+@media(min-width:900px){header{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(320px,1fr);gap:40px;align-items:center}.today{margin-top:0;justify-self:end;width:100%}}
 [hidden]{display:none!important}
 </style>
 </head>
@@ -73,8 +89,11 @@ footer{color:var(--mute);font-size:14px;padding:20px 0 40px}
 <nav class="top"><div class="nav"><a class="brand" href="./"><img src="icons/favicon.svg" alt="" width="34" height="34"><b>Échecs</b></a><div class="site"><a href="bases/">Base<span class="lg">&nbsp;des échecs</span></a><a href="ouvertures/">Ouvertures</a><a href="parties/">Parties<span class="lg">&nbsp;célèbres</span></a><a href="analyse/">Analyse</a></div></div></nav>
 <main class="wrap">
 <header>
+  <div>
   <h1>Apprends les règles, les ouvertures, et comprends tes parties.</h1>
   <p>Quatre outils pour progresser aux échecs, dans le navigateur ou installés sur ton téléphone. Tout fonctionne hors ligne et ta progression reste sur ton appareil.</p>
+  </div>
+  <aside class="today" id="today" hidden aria-label="Aujourd’hui"></aside>
 </header>
 <div class="apps">
   <a class="app" href="bases/">
@@ -128,6 +147,40 @@ footer{color:var(--mute);font-size:14px;padding:20px 0 40px}
 </section>
 <footer>Moteur : Stockfish (GPL). Logique des règles : chess.js (BSD). Ta progression est enregistrée uniquement dans ce navigateur.</footer>
 </main>
+<script src="bases/lessons.js"></script>
+<script>
+/* Bloc « Aujourd'hui » : lit la progression enregistrée par chaque partie du site. */
+{
+const rd=k=>{try{return JSON.parse(localStorage.getItem(k)||'null')}catch(e){return null}};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const OP=rd('ouvertures-progres-v2')||{},BA=rd('bases-progres-v1')||{},VU=rd('parties-vues-v1')||{},LAST=rd('parties-derniere-v1');
+const t=(()=>{const d=new Date();return Math.round(new Date(d.getFullYear(),d.getMonth(),d.getDate()).getTime()/864e5)})();
+// Même règle que la page Réviser : une variante déjà jouée est due si sa date est passée.
+let due=0,started=0;
+for(const id in OP){if(id[0]==='_')continue;const o=OP[id]||{};for(const vi in o)for(const c of ['w','b']){const x=(o[vi]||{})[c];if(x&&x.runs){started++;if((x.due??t)<=t)due++}}}
+const L=typeof LESSONS!=='undefined'?LESSONS:[];
+const ok=l=>BA[l.id]&&BA[l.id].best===l.quiz.length;
+const next=L.find(l=>!ok(l)),ni=L.indexOf(next);
+const nouveau=!started&&!Object.keys(BA).length&&!Object.keys(VU).length&&!LAST;
+const it=(href,ic,b,sp,go,sec)=>`<a class="it" href="${href}"><span class="ic" aria-hidden="true">${ic}</span><span class="tx"><b>${b}</b><span>${sp}</span></span>${go?`<span class="go${sec?' sec':''}">${go}</span>`:''}</a>`;
+let h;
+if(nouveau){
+  h=`<h2>Par où commencer ?</h2><ol>
+  <li><a href="bases/">Les bases</a> : <b>huit leçons courtes</b> pour connaître les règles.</li>
+  <li><a href="parties/#niveau-debutant">Les parties de niveau Débutant</a> : des chefs-d’œuvre faciles à suivre.</li>
+  <li>Une ouverture facile : <a href="ouvertures/#londres">Système de Londres</a>, <a href="ouvertures/#scandinave">Défense scandinave</a> ou <a href="ouvertures/#quatrecavaliers">Partie des quatre cavaliers</a>.</li></ol>`;
+}else{
+  h='<h2>Aujourd’hui</h2>';
+  h+=due?it('ouvertures/#rev','♞',`${due} variante${due>1?'s':''} à réviser`,'Ouvertures · quelques minutes suffisent','Réviser')
+        :it(started?'ouvertures/#rev':'ouvertures/','♞',started?'Aucune révision aujourd’hui':'Apprends ta première ouverture',started?'Tes ouvertures sont à jour.':'Ouvertures · commence par une facile','Ouvrir',1);
+  h+=next?it(`bases/#${next.id}`,'♟',`Leçon ${ni+1} : ${esc(next.title)}`,'Base des échecs · prochaine leçon à réussir',BA[next.id]?'Reprendre':'Commencer')
+         :it('bases/','♟','Toutes les leçons sont réussies ✓','Base des échecs','Revoir',1);
+  h+=LAST&&LAST.id?it(`parties/#${encodeURIComponent(LAST.id)}`,'♛',esc(LAST.titre||'Ta dernière partie'),'Parties célèbres · dernière partie ouverte','Reprendre',1)
+                  :it('parties/#niveau-debutant','♛','Découvre une partie célèbre','Parties célèbres · niveau Débutant','Voir',1);
+}
+const el=document.getElementById('today');el.innerHTML=h;el.hidden=false;
+}
+</script>
 <script>
 if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').then(r=>{
   const ok=document.getElementById('ok');
