@@ -206,6 +206,30 @@ nav{background:var(--pan2);border-bottom:1px solid var(--line);position:sticky;t
 /* Téléphone : bulle d'explication déplacée sous l'échiquier (voir placeCoach) */
 .blk.under{background:var(--pan);border-radius:10px;margin-top:6px;border-bottom:0;padding:12px}
 /* Téléphone : « Suivant » sur la même ligne que les flèches quand il y a la place */
+/* Téléphone et tablette : en-tête compact au-dessus de l'échiquier + panneau des variantes qui glisse depuis le bas */
+.thead{display:none}
+@media(max-width:880px){
+ .thead{display:grid;gap:8px;margin-bottom:6px}
+ .tl{display:flex;align-items:center;gap:6px;min-height:40px;font-weight:800}
+ .tl .tb{flex:none;display:grid;place-items:center;width:36px;height:40px;margin-left:-6px;border-radius:6px;color:var(--mute);text-decoration:none;font-size:24px;line-height:1}
+ .tl .on{flex:0 1 auto;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-family:Montserrat,sans-serif;font-size:16px}
+ .tl .sep{flex:none;color:var(--dim)}
+ .tl .vbtn{flex:1 1 auto;min-width:0;display:flex;align-items:center;gap:6px;min-height:40px;border:0;border-radius:8px;background:var(--pan);padding:0 10px;font-weight:800;font-size:14.5px;text-align:start}
+ .tl .vbtn span{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .tl .vbtn i{flex:none;font-style:normal;color:var(--mute);font-size:12px}
+ .thead .seg{margin:0;padding:3px}
+ .thead .seg button{min-height:38px}
+ .panel .ph,.panel .vblk{display:none}
+}
+.sheet{position:fixed;inset:0;z-index:50}
+.sheet .sbg{position:absolute;inset:0;background:#000a;opacity:0;transition:opacity .2s}
+.sheet.open .sbg{opacity:1}
+.spanel{position:absolute;left:0;right:0;bottom:0;max-width:640px;margin:auto;max-height:78vh;display:flex;flex-direction:column;background:var(--pan);border-radius:16px 16px 0 0;box-shadow:0 -8px 30px #0008;transform:translateY(100%);transition:transform .22s ease-out}
+.sheet.open .spanel{transform:none}
+.shd{touch-action:none;cursor:grab;padding:8px 16px 6px;flex:none}
+.shd .grab{width:42px;height:5px;border-radius:3px;background:#5d5a57;margin:0 auto 10px}
+.shd h2{font-size:18px}.shd p{margin:2px 0 0;color:var(--mute);font-size:13.5px}
+.spanel .vars{max-height:none;overflow-y:auto;padding:6px 10px calc(14px + env(safe-area-inset-bottom));overscroll-behavior:contain}
 @media(max-width:560px){.foot{gap:6px;padding:10px}.foot .nav2{gap:4px}.foot .ibtn{min-width:44px}.foot .gbtn{flex:1 1 auto;padding:0 10px;white-space:nowrap}}
 </style>
 </head>
@@ -235,6 +259,10 @@ nav{background:var(--pan2);border-bottom:1px solid var(--line);position:sticky;t
 
 <div class="wrap" id="trainer" hidden>
   <div id="sbar" hidden><div class="sp"><b id="stxt"></b><div class="pbar"><i id="sprog"></i></div></div><button class="sbtn" id="bQuit">Quitter la séance</button></div>
+  <div class="thead" id="thead">
+    <div class="tl"><a href="#" class="tb" id="back2" aria-label="Retour aux ouvertures">‹</a><span class="on" id="hName"></span><span class="sep" aria-hidden="true">›</span><button class="vbtn" id="hVar" aria-haspopup="dialog" aria-label="Changer de variante"><span id="hVname"></span><i aria-hidden="true">▼</i></button></div>
+    <div class="seg" id="modes2"><button data-m="learn">Apprendre</button><button data-m="w">Jouer Blancs</button><button data-m="b">Jouer Noirs</button></div>
+  </div>
   <div class="tr">
     <div class="bcol">
       <div class="who" id="whoTop"></div>
@@ -249,7 +277,7 @@ nav{background:var(--pan2);border-bottom:1px solid var(--line);position:sticky;t
     <div class="panel">
       <div class="ph"><a href="#" id="back">‹ Retour</a><h1 id="tname"></h1><div class="sub" id="tsub"></div>
         <div class="seg" id="modes"><button data-m="learn">Apprendre</button><button data-m="w">Jouer Blancs</button><button data-m="b">Jouer Noirs</button></div></div>
-      <div class="blk"><h3>Variantes</h3><div class="vars" id="vars"></div></div>
+      <div class="blk vblk"><h3>Variantes</h3><div class="vars" id="vars"></div></div>
       <div class="blk"><div class="coach"><div class="av">&#9822;</div><div class="bub" id="note"></div></div></div>
       <div class="blk"><div class="mtab" id="mtab"></div></div>
       <div class="blk"><h3>Plans de la variante</h3><div class="plans"><div><i>&#9817;</i><span id="pW"></span></div><div><i>&#9823;&#xFE0E;</i><span id="pB"></span></div></div></div>
@@ -257,6 +285,7 @@ nav{background:var(--pan2);border-bottom:1px solid var(--line);position:sticky;t
   </div>
 </div>
 
+<div class="sheet" id="sheet" hidden><div class="sbg" id="sbg"></div><div class="spanel" id="spanel" role="dialog" aria-modal="true" aria-labelledby="shT"><div class="shd" id="shd"><div class="grab"></div><h2 id="shT">Variantes</h2><p id="shS"></p></div><div class="vars" id="sheetList"></div></div></div>
 <script src="chess.js"></script>
 <script src="lines.js"></script>
 <script>
@@ -339,7 +368,7 @@ function setMode(m){
   clearTimeout(T.busy);T.busy=0;
   Object.assign(T,{mode:m,ply:0,err:0,miss:0,hint:false,msg:null,done:false,sel:null,mark:null,quiz:null});
   T.flip=m==='b';
-  [...$('modes').children].forEach(b=>b.classList.toggle('on',b.dataset.m===m));
+  [...$('modes').children,...$('modes2').children].forEach(b=>b.classList.toggle('on',b.dataset.m===m));
   $('navL').hidden=m!=='learn';$('navT').hidden=m==='learn';
   draw();autoPlay();
 }
@@ -368,6 +397,7 @@ function draw(){
   const role=c=>T.mode==='learn'?'':(c===T.mode?' <small>· toi</small>':' <small>· adversaire</small>');
   $('whoTop').innerHTML=`<i>${ic(top)}</i>${lab(top)}${role(top)}`;$('whoBot').innerHTML=`<i>${ic(bot)}</i>${lab(bot)}${role(bot)}`;
   $('vars').innerHTML=o.vars.map((x,i)=>`<button data-v="${i}" class="${i===T.vi?'on':''}"><b>${esc(x.name)}</b><span class="vs">Bl. ${stars(prog(o.id,i,'w').streak)} N. ${stars(prog(o.id,i,'b').streak)}</span><small>${(()=>{const d=['w','b'].filter(c=>isDue({due:prog(o.id,i,c).runs?(prog(o.id,i,c).due??today()):null}));return d.length?`<em class="due">À réviser ${d.map(c=>c==='w'?'Blancs':'Noirs').join(' et ')} · </em>`:''})()}${esc(x.d)}</small></button>`).join('');
+  $('hName').textContent=o.name;$('hVname').textContent=v.name;if(!$('sheet').hidden)$('sheetList').innerHTML=$('vars').innerHTML;
   const N=$('note'),num=k=>Math.ceil(k/2)+(k%2?'. ':'… ');
   if(T.msg)N.innerHTML=`<div class="h">${T.msg.k?`<span class="tag" style="background:${T.msg.k==='ok'?'#81b64c':'#fa412d'}">${T.msg.k==='ok'?'Correct':'Erreur'}</span>`:''}${esc(T.msg.h)}</div><p>${esc(T.msg.t)}</p>`;
   else if(T.ply===0)N.innerHTML=T.mode==='learn'?`<div class="h">${esc(v.name)}</div><p>${esc(v.d)} Avance avec « Suivant », ou joue toi-même le coup montré par la flèche.</p>`:`<div class="h">À toi : ${esc(v.name)}</div><p>Joue les coups des ${T.mode==='w'?'Blancs':'Noirs'} de mémoire, l’adversaire répond seul. « Indice » montre le coup mais compte comme une erreur.</p>`;
@@ -444,15 +474,37 @@ const go=k=>{if(T.mode!=='learn')return;T.ply=Math.max(0,Math.min(V().m.length,k
 $('bStart').onclick=()=>go(0);$('bPrev').onclick=()=>go(T.ply-1);$('bNextS').onclick=()=>go(T.ply+1);$('bEnd').onclick=()=>go(V().m.length);
 $('bFlip').onclick=$('bFlip2').onclick=()=>{T.flip=!T.flip;draw()};
 $('bHint').onclick=()=>{if(myTurn()&&!T.hint){T.hint=true;T.err++;T.msg={k:'bad',h:'Indice : suis la flèche verte',t:'Pourquoi ce coup : '+V().m[T.ply][1]};draw()}};
-$('bMain').onclick=()=>{
+$('bMain').onclick=()=>{const k=T.vi+T.mode;main();if(T.vi+T.mode!==k)showBoard()};
+function main(){
   const o=T.o,v=V();
   if(T.S&&T.mode!=='learn'){if(!T.done)sessRes(false);nextItem();return}
   if(T.mode==='learn'){if(T.ply<v.m.length){go(T.ply+1);return}if(T.vi<o.vars.length-1){T.vi++;setMode('learn')}else setMode('w');return}
   if(T.done&&!T.err&&T.vi<o.vars.length-1)T.vi++;
   setMode(T.mode);
-};
-$('modes').addEventListener('click',e=>{const b=e.target.closest('button');if(b){T.S=null;setMode(b.dataset.m)}});
-$('vars').addEventListener('click',e=>{const b=e.target.closest('button');if(b){T.S=null;T.vi=+b.dataset.v;setMode(T.mode)}});
+}
+const pickMode=e=>{const b=e.target.closest('button');if(b){T.S=null;setMode(b.dataset.m);showBoard()}};
+$('modes').addEventListener('click',pickMode);$('modes2').addEventListener('click',pickMode);
+const pickVar=e=>{const b=e.target.closest('button[data-v]');if(b){T.S=null;T.vi=+b.dataset.v;setMode(T.mode);closeSheet();showBoard()}};
+$('vars').addEventListener('click',pickVar);$('sheetList').addEventListener('click',pickVar);
+/* Téléphone : remonte la page pour que l'en-tête et l'échiquier soient entièrement visibles */
+const MQ=matchMedia('(max-width:880px)'),RM=matchMedia('(prefers-reduced-motion: reduce)');
+function showBoard(){if(!MQ.matches||$('trainer').hidden)return;
+  const navB=document.querySelector('nav.top').getBoundingClientRect().bottom,y=$('thead').getBoundingClientRect().top-navB-8;
+  if(Math.abs(y)>2)window.scrollTo({top:Math.max(0,scrollY+y),behavior:RM.matches?'auto':'smooth'})}
+/* Panneau des variantes (bottom sheet) */
+let shTimer=0,lastFocus=null;
+function openSheet(){clearTimeout(shTimer);const sh=$('sheet');$('sheetList').innerHTML=$('vars').innerHTML;$('shS').textContent=T.o.name+' · '+T.o.vars.length+' variantes';
+  lastFocus=document.activeElement;sh.hidden=false;$('spanel').style.transform='';void sh.offsetWidth;sh.classList.add('open');
+  const on=$('sheetList').querySelector('.on');if(on){on.scrollIntoView({block:'nearest'});on.focus({preventScroll:true})}}
+function closeSheet(){const sh=$('sheet');if(sh.hidden)return;sh.classList.remove('open');$('spanel').style.transform='';
+  shTimer=setTimeout(()=>{sh.hidden=true},RM.matches?0:230);if(lastFocus&&lastFocus.focus)lastFocus.focus({preventScroll:true})}
+$('hVar').onclick=openSheet;$('sbg').onclick=closeSheet;
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('sheet').hidden)closeSheet()});
+{let sw=null;const hd=$('shd'),pn=$('spanel');
+ hd.addEventListener('pointerdown',e=>{sw={y:e.clientY,dy:0};hd.setPointerCapture(e.pointerId);pn.style.transition='none'});
+ hd.addEventListener('pointermove',e=>{if(!sw)return;sw.dy=Math.max(0,e.clientY-sw.y);pn.style.transform=`translateY(${sw.dy}px)`});
+ const end=()=>{if(!sw)return;const d=sw.dy;sw=null;pn.style.transition='';if(d>70)closeSheet();else pn.style.transform=''};
+ hd.addEventListener('pointerup',end);hd.addEventListener('pointercancel',end);}
 $('bQuit').onclick=()=>{if(T.S&&T.S.res.length)T.summary=T.S;T.S=null;location.hash='rev'};
 $('mtab').addEventListener('click',e=>{const b=e.target.closest('button[data-k]');if(b)go(+b.dataset.k)});
 document.addEventListener('keydown',e=>{if($('trainer').hidden)return;if(e.key==='ArrowRight'){go(T.ply+1);e.preventDefault()}else if(e.key==='ArrowLeft'){go(T.ply-1);e.preventDefault()}});
@@ -529,13 +581,13 @@ $('review').addEventListener('click',e=>{
   if(b.dataset.go){T.summary=null;T.pend={vi:+b.dataset.vi,mode:b.dataset.c};location.hash=b.dataset.go}
 });
 function route(){
-  const h=location.hash.slice(1),o=OPEN.find(x=>x.id===h);
+  const h=location.hash.slice(1),o=OPEN.find(x=>x.id===h);closeSheet();
   $('home').hidden=!!o||h==='rev';$('trainer').hidden=!o;$('review').hidden=h!=='rev';
   if(o){const p=T.pend;T.pend=null;if(!p)T.S=null;const q=p||{};openO(o,q.vi,q.mode,q.quiz);window.scrollTo(0,0)}
   else if(h==='rev'){T.S=null;T.o=null;revPage();window.scrollTo(0,0)}
   else{T.S=null;T.o=null;curTab=h.startsWith('cat-')&&CN[h.slice(4)]?h.slice(4):'all';home();window.scrollTo(0,0)}
 }
-$('back').onclick=e=>{e.preventDefault();location.hash=T.o?'cat-'+T.o.cat:''};
+$('back').onclick=$('back2').onclick=e=>{e.preventDefault();location.hash=T.o?'cat-'+T.o.cat:''};
 // Sur téléphone et tablette (une seule colonne), l'explication du coup passe juste sous
 // l'échiquier : plus besoin de descendre puis remonter à chaque coup.
 {const blk=$('note').closest('.blk'),home=blk.parentNode,next=blk.nextElementSibling,col=$('bw').parentNode,mq=matchMedia('(max-width:880px)');
