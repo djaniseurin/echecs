@@ -291,6 +291,8 @@ nav{background:var(--pan2);border-bottom:1px solid var(--line);position:sticky;t
 <script>
 {
 const $=id=>document.getElementById(id);
+// Sons (site.js est chargé en defer : on vérifie qu'il est prêt)
+const SND=(f,a)=>{const E=window.Echecs;if(E&&E[f])E[f](a)};
 const FL='abcdefgh';
 const GL={k:'♚',q:'♛',r:'♜',b:'♝',n:'♞',p:'♟︎'};
 // Notation internationale (K, Q, R, B, N) partout sur le site.
@@ -419,10 +421,10 @@ function autoPlay(){
   const v=V();if(T.mode==='learn'||T.done)return;
   if(T.ply>=v.m.length){finish();return}
   if(!myTurn()&&!T.busy){T.busy=setTimeout(()=>{T.busy=0;if(T.mode==='learn'||myTurn()||T.ply>=v.m.length||T.done)return;
-    T.ply++;T.mark=null;T.msg={k:'',h:'L’adversaire joue '+fr(v.vm[T.ply-1].san),t:v.m[T.ply-1][1]};draw();autoPlay()},600)}
+    T.ply++;SND('coup',v.vm[T.ply-1]);T.mark=null;T.msg={k:'',h:'L’adversaire joue '+fr(v.vm[T.ply-1].san),t:v.m[T.ply-1][1]};draw();autoPlay()},600)}
 }
 function finish(){
-  T.done=true;const o=T.o,c=T.mode,s=srsDone(o.id,T.vi,c,!T.err);
+  T.done=true;const o=T.o,c=T.mode,s=srsDone(o.id,T.vi,c,!T.err);if(!T.err)setTimeout(()=>SND('son','reussite'),250);
   if(T.S)sessRes(!T.err);
   T.msg=T.err?{k:'bad',h:`Variante terminée avec ${T.err} erreur${T.err>1?'s':''}`,t:`Elle reviendra ${T.S?'en fin de séance, puis ':''}demain. Il faut trois parcours parfaits d’affilée pour trois étoiles.`}:{k:'ok',h:'Parfait, aucune erreur !',t:`Prochaine révision ${inDays(s.due-today())}.`+(s.streak>=3?' Trois étoiles : tu la connais par cœur.':` Encore ${3-s.streak} parcours parfait${3-s.streak>1?'s':''} pour trois étoiles.`)};
   draw();
@@ -431,11 +433,11 @@ function attempt(from,to,promo){
   const v=V();if(!myTurn())return false;
   const exp=v.vm[T.ply],c=new Chess(v.fens[T.ply]),m=c.move({from,to,promotion:promo||'q'});if(!m)return false;
   T.sel=null;
-  if(m.san===exp.san){T.ply++;T.hint=false;T.miss=0;T.mark={sq:to,k:'okk'};T.msg={k:'ok',h:fr(m.san),t:v.m[T.ply-1][1]};
+  if(m.san===exp.san){SND('coup',m);T.ply++;T.hint=false;T.miss=0;T.mark={sq:to,k:'okk'};T.msg={k:'ok',h:fr(m.san),t:v.m[T.ply-1][1]};
     if(T.quiz!=null){T.done=true;const r=rec(T.o.id,T.vi,T.mode),q=T.quiz;if(!T.err&&r.errs&&r.errs[q]){r.errs[q]--;if(!r.errs[q])delete r.errs[q]}markDay();saveP();if(T.S)sessRes(!T.err);
       T.msg={k:T.err?'bad':'ok',h:(T.err?'Trouvé après une erreur : ':'Bien trouvé : ')+fr(m.san),t:v.m[T.ply-1][1]};draw();return true}
     draw();autoPlay();return true}
-  T.err++;T.miss++;T.mark={sq:from,k:'ko'};
+  T.err++;T.miss++;T.mark={sq:from,k:'ko'};SND('erreur');
   {const r=rec(T.o.id,T.vi,T.mode);r.errs=r.errs||{};r.errs[T.ply]=(r.errs[T.ply]||0)+1;saveP()}
   const pl=v.plan||T.o.plan;
   if(T.miss>=2){T.hint=true;T.msg={k:'bad',h:`Le coup de la variante est ${fr(exp.san)}`,t:'Joue-le pour continuer. Pourquoi : '+v.m[T.ply][1]}}
@@ -444,7 +446,7 @@ function attempt(from,to,promo){
 }
 function tryMove(from,to){
   const v=V();
-  if(T.mode==='learn'){const nx=v.vm[T.ply];if(nx&&nx.from===from&&nx.to===to){T.ply++;T.sel=null;draw();return true}return false}
+  if(T.mode==='learn'){const nx=v.vm[T.ply];if(nx&&nx.from===from&&nx.to===to){T.ply++;SND('coup',nx);T.sel=null;draw();return true}return false}
   const c=new Chess(v.fens[T.ply]),ms=c.moves({verbose:true}).filter(m=>m.from===from&&m.to===to);
   if(!ms.length)return false;
   if(ms.some(m=>m.promotion)){askPromo(c.turn(),p=>attempt(from,to,p));return true}
@@ -470,7 +472,7 @@ function endDrag(e,cancel){if(!drag)return;const d=drag;drag=null;if(d.g)d.g.rem
   if(d.fresh)return;click(to||d.sq)}
 bw.addEventListener('pointerup',e=>endDrag(e,false));bw.addEventListener('pointercancel',e=>endDrag(e,true));
 
-const go=k=>{if(T.mode!=='learn')return;T.ply=Math.max(0,Math.min(V().m.length,k));T.sel=null;draw()};
+const go=k=>{if(T.mode!=='learn')return;const p0=T.ply;T.ply=Math.max(0,Math.min(V().m.length,k));if(T.ply===p0+1)SND('coup',V().vm[p0]);T.sel=null;draw()};
 $('bStart').onclick=()=>go(0);$('bPrev').onclick=()=>go(T.ply-1);$('bNextS').onclick=()=>go(T.ply+1);$('bEnd').onclick=()=>go(V().m.length);
 $('bFlip').onclick=$('bFlip2').onclick=()=>{T.flip=!T.flip;draw()};
 $('bHint').onclick=()=>{if(myTurn()&&!T.hint){T.hint=true;T.err++;T.msg={k:'bad',h:'Indice : suis la flèche verte',t:'Pourquoi ce coup : '+V().m[T.ply][1]};draw()}};

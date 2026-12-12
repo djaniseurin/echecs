@@ -316,6 +316,8 @@ const BOOK=[
  ['d4 Nf6 c4 c5 d5 e6','Benoni moderne','Majorité centrale : prépare e4-e5.','Majorité à l’aile dame, …b5 et fou g7 actif.']
 ];
 const $=id=>document.getElementById(id);
+// Sons (site.js est chargé en defer : on vérifie qu'il est prêt)
+const SND=(f,a)=>{const E=window.Echecs;if(E&&E[f])E[f](a)};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fr=s=>s; // notation internationale (K, Q, R, B, N) partout sur le site
 const side=c=>c==='w'?'les Blancs':'les Noirs';
@@ -747,7 +749,7 @@ function doMove(uci){
   S.sel=null;
   if(S.ply<S.moves.length&&S.moves[S.ply]===uci)S.ply++;
   else{S.moves=S.moves.slice(0,S.ply).concat(uci);S.ply++}
-  recompute();render();
+  recompute();SND('coup',D.vm[S.ply-1]);render();
 }
 function tryMove(from,to){
   if(S.prev){flash();return false}
@@ -818,8 +820,8 @@ $('vars').addEventListener('click',e=>{
 $('moves').addEventListener('click',e=>{const b=e.target.closest('button');if(b)goPly(+b.dataset.k)});
 $('graph').addEventListener('click',e=>{const g=$('graph'),n=D.fens.length;if(n<2)return;goPly(Math.round((e.clientX-g.getBoundingClientRect().left)/g.clientWidth*(n-1)))});
 function nav(d){
-  if(S.prev){const p=S.prev;p.i=Math.max(0,Math.min(p.fens.length-1,p.i+d));render();return}
-  goPly(S.ply+d);
+  if(S.prev){const p=S.prev,i0=p.i;p.i=Math.max(0,Math.min(p.fens.length-1,p.i+d));if(p.i===i0+1)SND('coup',p.vm[p.i-1]);render();return}
+  const k0=S.ply;goPly(S.ply+d);if(S.ply===k0+1)SND('coup',D.vm[S.ply-1]);
 }
 $('bPrev').onclick=()=>nav(-1);$('bNext').onclick=()=>nav(1);
 $('bFirst').onclick=()=>S.prev?(S.prev.i=0,render()):goPly(0);

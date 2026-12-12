@@ -228,6 +228,8 @@ table.val tr:last-child td{border-bottom:0}
 <script>
 {
 const $=id=>document.getElementById(id);
+// Sons (site.js est chargé en defer : on vérifie qu'il est prêt)
+const SND=(f,a)=>{const E=window.Echecs;if(E&&E[f])E[f](a)};
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const FL='abcdefgh';
 const GL={k:'♚',q:'♛',r:'♜',b:'♝',n:'♞',p:'♟︎'};
@@ -309,7 +311,7 @@ function loadSc(i){
   else{ // jeux avec chess.js
     B.c=new Chess(SC.fen==='start'?START:SC.fen);(SC.marks||[]).forEach(([s,k])=>B.marks[s]=k);ST.k=0;ST.hist=[];
     if(SC.type==='free'){const st=statusTxt(B.c);setMsg(st[0],st[1]);if(SC.notation){$('nota').hidden=false;nota()}}
-    if(SC.type==='task'){setMsg('À toi de jouer.','');if(SC.pre){const st0=ST;B.lock=true;setTimeout(()=>{if(ST!==st0)return;const m=B.c.move(SC.pre[0]);B.last=m;B.lock=false;draw();setMsg(`Les Noirs jouent ${fr(m.san)} : à toi !`,'info')},700)}}
+    if(SC.type==='task'){setMsg('À toi de jouer.','');if(SC.pre){const st0=ST;B.lock=true;setTimeout(()=>{if(ST!==st0)return;const m=B.c.move(SC.pre[0]);B.last=m;SND('coup',m);B.lock=false;draw();setMsg(`Les Noirs jouent ${fr(m.san)} : à toi !`,'info')},700)}}
     if(SC.type==='san'){sanPrompt()}
     if(SC.type==='endgame'){ST.n=0;setMsg('À toi : trait aux Blancs.','')}
     if(SC.type==='coach'){ST.moved={w:new Set(),b:new Set()};coachChecks();setMsg('Joue un coup avec les Blancs.','')}
@@ -411,21 +413,21 @@ function coachChecks(){
 
 /* coup joué sur l'échiquier */
 function play(mv){
-  const c=B.c,m=c.move(mv);if(!m)return;B.last=m;B.sel=null;B.tg=[];
+  const c=B.c,m=c.move(mv);if(!m)return;B.last=m;B.sel=null;B.tg=[];SND('coup',m);
   if(SC.type==='free'){const st=statusTxt(c);let t=st[0],k=st[1];if(m.flags.includes('k'))t='Petit roque. '+t;if(m.flags.includes('q'))t='Grand roque. '+t;setMsg(t,k);if(SC.notation)nota()}
   else if(SC.type==='task')taskCheck(m);
   else if(SC.type==='san'){const want=SC.seq[ST.k];
     if(m.san===want){ST.k++;const note=SC.notes?SC.notes[ST.k-1]:'';draw();if(ST.k<SC.seq.length){sanPrompt();if(note)setMsg($('msg').innerHTML.replace(/<small>.*<\/small>/,''),'info',`${esc(want)} : ${esc(note)}`)}else{sanPrompt();if(note)setMsg('Bravo, tu as joué toute la suite !','good',esc(note))}return}
-    c.undo();B.last=null;setMsg(`Tu as joué <b>${esc(m.san)}</b>, mais le coup demandé est <b>${esc(want)}</b>.`,'bad',explainSan(want));}
+    c.undo();B.last=null;SND('erreur');setMsg(`Tu as joué <b>${esc(m.san)}</b>, mais le coup demandé est <b>${esc(want)}</b>.`,'bad',explainSan(want));}
   else if(SC.type==='endgame'){ST.n++;if(endCheck())return draw();B.lock=true;draw();
-    const st0=ST;setTimeout(()=>{if(ST!==st0)return;const r=defend();if(r){const mm=c.move(r);B.last=mm}B.lock=false;if(!endCheck()){const st=statusTxt(c);setMsg(`Coup ${ST.n} : les Noirs jouent ${fr(B.last.san)}.`,'',c.moves().length?'':st[0])}draw()},450);return}
+    const st0=ST;setTimeout(()=>{if(ST!==st0)return;const r=defend();if(r){const mm=c.move(r);B.last=mm;SND('coup',mm)}B.lock=false;if(!endCheck()){const st=statusTxt(c);setMsg(`Coup ${ST.n} : les Noirs jouent ${fr(B.last.san)}.`,'',c.moves().length?'':st[0])}draw()},450);return}
   else if(SC.type==='coach')coach(m);
   draw();
 }
 function endCheck(){
   const c=B.c;
-  if(c.in_checkmate()){setMsg(`Échec et mat en ${ST.n} coup${ST.n>1?'s':''} ! Bravo.`,'good',ST.n<=(SC.fen.includes('Q')?10:16)?'Tu as respecté le nombre de coups maximum.':'Tu peux faire plus court : la méthode permet de gagner plus vite.');return true}
-  if(c.in_stalemate()){setMsg('Pat ! Le roi noir n’a plus de coup et n’est pas en échec : la partie est nulle.','bad','Recommence en laissant toujours une case libre au roi adverse.');return true}
+  if(c.in_checkmate()){setTimeout(()=>SND('son','reussite'),120);setMsg(`Échec et mat en ${ST.n} coup${ST.n>1?'s':''} ! Bravo.`,'good',ST.n<=(SC.fen.includes('Q')?10:16)?'Tu as respecté le nombre de coups maximum.':'Tu peux faire plus court : la méthode permet de gagner plus vite.');return true}
+  if(c.in_stalemate()){SND('erreur');setMsg('Pat ! Le roi noir n’a plus de coup et n’est pas en échec : la partie est nulle.','bad','Recommence en laissant toujours une case libre au roi adverse.');return true}
   if(c.insufficient_material()){setMsg('Le roi noir a pris ta pièce : il ne reste que les rois, partie nulle.','bad','Garde ta pièce protégée ou loin du roi adverse.');return true}
   return false;
 }
@@ -440,7 +442,7 @@ function taskCheck(m){
     else{t=`${fr(m.san)} n’est pas un échec.`;sm='Un mat commence toujours par un échec.'}}
   if(g==='parry'){ok=true;const how=m.piece==='k'?'en déplaçant le roi':m.captured?'en prenant la pièce qui donne échec':'en s’interposant';ST.ways=ST.ways||new Set();ST.ways.add(how);
     t=`${fr(m.san)} : échec paré ${how}.`;sm=ST.ways.size<3?`Méthodes trouvées : ${ST.ways.size}/3. Clique sur « Annuler » pour essayer une autre façon.`:'Tu as trouvé les trois façons de parer un échec !'}
-  setMsg(t,ok?'good':'bad',sm);
+  setMsg(t,ok?'good':'bad',sm);setTimeout(()=>ok?SND('son','reussite'):SND('erreur'),120);
   if(!ok&&g!=='promo'){B.lock=true;const st0=ST;setTimeout(()=>{if(ST!==st0)return;c.undo();B.last=null;B.lock=false;draw()},1400)}
 }
 
@@ -448,14 +450,14 @@ function taskCheck(m){
 $('bd').addEventListener('click',e=>{
   const pr=e.target.closest('[data-pr]');if(pr){const p=B.promo;B.promo=null;play({from:p.from,to:p.to,promotion:pr.dataset.pr});return}
   const d=e.target.closest('[data-sq]');if(!d||B.lock||B.promo)return;const sq=d.dataset.sq;
-  if(SC.type==='find'){if(SC.find.includes(sq)){if(ST.found.has(sq))return;ST.found.add(sq);B.marks[sq]='ok';const n=ST.found.size,t=SC.find.length;
+  if(SC.type==='find'){if(SC.find.includes(sq)){if(ST.found.has(sq))return;ST.found.add(sq);B.marks[sq]='ok';const n=ST.found.size,t=SC.find.length;SND('son',n===t?'reussite':'coup');
       setMsg(n===t?(t>1?'Bravo, tout est trouvé !':`Bravo, c’est bien ${sq} !`):`Oui, ${sq} !`,'good',n===t?'Tu peux continuer.':`${n}/${t} trouvée${n>1?'s':''}`)}
-    else{const k=B.marks[sq];B.marks[sq]='ko';setMsg(`Non, ici c’est ${sq}.`,'bad','Regarde les lettres en bas et les chiffres à gauche.');const st0=ST;setTimeout(()=>{if(ST!==st0)return;if(k)B.marks[sq]=k;else delete B.marks[sq];draw()},900)}
+    else{SND('erreur');const k=B.marks[sq];B.marks[sq]='ko';setMsg(`Non, ici c’est ${sq}.`,'bad','Regarde les lettres en bas et les chiffres à gauche.');const st0=ST;setTimeout(()=>{if(ST!==st0)return;if(k)B.marks[sq]=k;else delete B.marks[sq];draw()},900)}
     draw();return}
   if(SC.type==='view'){const p=getP(sq);setMsg(`Case <b>${sq}</b> (${(FL.indexOf(sq[0])+ +sq[1])%2?'foncée':'claire'})`,'',p?pname(p):'Case vide.');B.marks={};(SC.marks||[]).forEach(([s,k])=>B.marks[s]=k);B.sel=sq;draw();return}
-  if(SC.type==='squares'){if(!ST.target)return;const ok=sq===ST.target;ST.n++;if(ok)ST.ok++;B.marks={};B.marks[ST.target]='ok';if(!ok)B.marks[sq]='ko';
+  if(SC.type==='squares'){if(!ST.target)return;const ok=sq===ST.target;ST.n++;if(ok)ST.ok++;ok?SND('son','coup'):SND('erreur');B.marks={};B.marks[ST.target]='ok';if(!ok)B.marks[sq]='ko';
     setMsg(ok?`Oui, c’est ${ST.target} !`:`Non, tu as cliqué ${sq}. La case ${ST.target} est en vert.`,ok?'good':'bad');draw();B.lock=true;const st0=ST;setTimeout(()=>{if(ST!==st0)return;B.lock=false;nextSquare()},ok?650:1300);return}
-  if(SC.type==='piece'){if(B.tg.includes(sq)){const p=B.pos[ST.sq];delete B.pos[ST.sq];const cap=B.pos[sq];B.pos[sq]=p;B.last={from:ST.sq,to:sq};ST.sq=sq;B.sel=sq;B.tg=pmoves(sq);
+  if(SC.type==='piece'){if(B.tg.includes(sq)){const p=B.pos[ST.sq];delete B.pos[ST.sq];const cap=B.pos[sq];B.pos[sq]=p;SND('son',cap?'prise':'coup');B.last={from:ST.sq,to:sq};ST.sq=sq;B.sel=sq;B.tg=pmoves(sq);
       setMsg(cap?`Prise en ${sq} !`:`${NAME[p.type].replace(/^./,x=>x.toUpperCase())} en ${sq}.`,cap?'good':'',`${B.tg.length} case${B.tg.length>1?'s':''} possible${B.tg.length>1?'s':''} depuis ${sq}.`+(p.type==='p'&&sq[1]==='8'?' Arrivé au bout, le pion serait promu (voir la leçon 3).':''));draw()}return}
   const c=B.c;
   if(B.sel&&B.tg.includes(sq)){const ms=c.moves({square:B.sel,verbose:true}).filter(m=>m.to===sq);
@@ -469,7 +471,7 @@ $('bd').addEventListener('click',e=>{
   draw();
 });
 function nextSquare(){
-  if(ST.n>=10){B.marks={};setMsg(`Score : ${ST.ok}/10`,ST.ok>=8?'good':'info',ST.ok===10?'Parfait, tu connais l’échiquier par cœur !':'Recommence pour t’améliorer.');ST.target=null;B.coords='edge';draw();$('ctl').innerHTML=`<button class="gbtn" data-a="sqstart" style="flex:1">Rejouer</button>`;return}
+  if(ST.n>=10){if(ST.ok>=8)SND('son','reussite');B.marks={};setMsg(`Score : ${ST.ok}/10`,ST.ok>=8?'good':'info',ST.ok===10?'Parfait, tu connais l’échiquier par cœur !':'Recommence pour t’améliorer.');ST.target=null;B.coords='edge';draw();$('ctl').innerHTML=`<button class="gbtn" data-a="sqstart" style="flex:1">Rejouer</button>`;return}
   let s;do{s=FL[Math.floor(Math.random()*8)]+(1+Math.floor(Math.random()*8))}while(s===ST.target);ST.target=s;B.marks={};
   setMsg(`Clique sur la case <b style="font-size:22px">${s}</b>`,'info',`Question ${ST.n+1}/10 · ${ST.ok} bonne${ST.ok>1?'s':''} réponse${ST.ok>1?'s':''}`);draw();
 }
@@ -504,12 +506,12 @@ function quiz(){
   $('quiz').innerHTML=`<h2>Mini-quiz</h2><p>${q.length} questions pour vérifier que tout est clair.</p><div class="qs">${q.map((x,i)=>`<div class="q" data-q="${i}"><h3><span>${i+1}.</span>${esc(x.q)}</h3><div class="opts">${x.o.map((o,j)=>`<button data-o="${j}">${esc(o)}</button>`).join('')}</div><p class="ex" hidden></p></div>`).join('')}</div><div class="score" id="score" hidden></div>`;
 }
 $('quiz').addEventListener('click',e=>{
-  const b=e.target.closest('[data-o]');if(b){const qd=b.closest('.q'),i=+qd.dataset.q,x=L.quiz[i];if(QZ.ans[i]!=null)return;const j=+b.dataset.o,ok=j===x.a;QZ.ans[i]=ok;
+  const b=e.target.closest('[data-o]');if(b){const qd=b.closest('.q'),i=+qd.dataset.q,x=L.quiz[i];if(QZ.ans[i]!=null)return;const j=+b.dataset.o,ok=j===x.a;QZ.ans[i]=ok;ok?SND('son','coup'):SND('erreur');
     qd.querySelectorAll('[data-o]').forEach(o=>{o.disabled=true;if(+o.dataset.o===x.a)o.classList.add('right')});if(!ok)b.classList.add('wrong');
     const ex=qd.querySelector('.ex');ex.hidden=false;ex.innerHTML=`<b>${ok?'Bonne réponse.':'Pas tout à fait.'}</b> ${esc(x.e)}`;
     const n=Object.keys(QZ.ans).length;if(n===L.quiz.length){const s=Object.values(QZ.ans).filter(Boolean).length,tot=L.quiz.length;
       const p=PR[L.id]||{best:0,tries:0};p.tries++;p.best=Math.max(p.best,s);PR[L.id]=p;saveP();tabs(L.id);
-      const sc=$('score');sc.hidden=false;sc.innerHTML=`<div class="big">${s}/${tot}</div><p>${s===tot?'Parfait ! Leçon réussie.':s>=tot-1?'Presque parfait. Relis l’explication de ta réponse fausse.':'Relis la leçon puis recommence le quiz.'}</p><button class="sbtn" data-a="retry">Recommencer le quiz</button>`}
+      if(s===tot)setTimeout(()=>SND('son','reussite'),150);const sc=$('score');sc.hidden=false;sc.innerHTML=`<div class="big">${s}/${tot}</div><p>${s===tot?'Parfait ! Leçon réussie.':s>=tot-1?'Presque parfait. Relis l’explication de ta réponse fausse.':'Relis la leçon puis recommence le quiz.'}</p><button class="sbtn" data-a="retry">Recommencer le quiz</button>`}
     return}
   if(e.target.closest('[data-a=retry]')){quiz();$('quiz').scrollIntoView({block:'start'})}
 });
@@ -560,7 +562,7 @@ function stepClick(e){
   const nv=e.target.closest('[data-s]');
   if(nv){const d=+nv.dataset.s;STEP=d===0?0:Math.max(0,Math.min(L.steps.length,STEP+d));showStep();window.scrollTo(0,0);return}
   const o=e.target.closest('[data-qo]');if(!o)return;
-  const box=o.closest('.sq'),x=L.steps[STEP].q,j=+o.dataset.qo,ok=j===x.a;if(box.dataset.done)return;box.dataset.done=1;
+  const box=o.closest('.sq'),x=L.steps[STEP].q,j=+o.dataset.qo,ok=j===x.a;if(box.dataset.done)return;box.dataset.done=1;ok?SND('son','reussite'):SND('erreur');
   box.querySelectorAll('[data-qo]').forEach(b=>{b.disabled=true;if(+b.dataset.qo===x.a)b.classList.add('right')});if(!ok)o.classList.add('wrong');
   const ex=box.querySelector('.ex');ex.hidden=false;ex.innerHTML=`<b>${ok?'Bonne réponse.':'Pas tout à fait.'}</b> ${esc(x.e)}`;
 }

@@ -247,6 +247,8 @@ b{color:#fff}
 <script>
 {
 const $=id=>document.getElementById(id);
+// Sons (site.js est chargé en defer : on vérifie qu'il est prêt)
+const SND=(f,a)=>{const E=window.Echecs;if(E&&E[f])E[f](a)};
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 // Notation internationale (K, Q, R, B, N), comme dans les fichiers JSON.
 const fr=s=>String(s);
@@ -407,9 +409,9 @@ function render(){
   ctl.querySelector('[data-a=play]').setAttribute('aria-label',TIMER?'Pause':'Lecture automatique');
   fit();
 }
-function go(p){V=null;P=Math.max(0,Math.min(G.coups.length,p));render()}
+function go(p){V=null;const p0=P;P=Math.max(0,Math.min(G.coups.length,p));if(P===p0+1)SND('coup',G.mv[P-1]);render()}
 function step(d){
-  if(V){V.k=Math.max(-1,Math.min(V.mv.length-1,V.k+d));render();return}
+  if(V){const k0=V.k;V.k=Math.max(-1,Math.min(V.mv.length-1,V.k+d));if(V.k===k0+1)SND('coup',V.mv[V.k]);render();return}
   go(P+d);
 }
 function stop(){if(TIMER){clearTimeout(TIMER);TIMER=null}}
