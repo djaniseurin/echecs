@@ -223,7 +223,12 @@ b{color:#fff}
 {
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const rich=s=>esc(s).replace(/ ([?!:;]+)(?=[\s,.)]|$)/g,'\u202f$1').replace(/\*\*(.+?)\*\*/g,'<b>$1</b>');
+// Notation française (R, D, T, F, C) à l'affichage, comme dans Ouvertures et Analyse.
+// Les fichiers JSON restent en notation anglaise (chess.js et verifier.js en ont besoin).
+const FRP={K:'R',Q:'D',R:'T',B:'F',N:'C'};
+const fr=s=>String(s).replace(/[KQRBN]/g,c=>FRP[c]);
+const frTxt=s=>String(s).replace(/(^|[^\w’'-])([KQRBN])([a-h]?[1-8]?x?[a-h][1-8](?:=[QRBN])?[+#]?)(?!\w)/g,(a,p,k,r)=>p+FRP[k]+r.replace(/=([QRBN])/,(x,q)=>'='+FRP[q])).replace(/([a-h][1-8])=([QRBN])(?![\w])/g,(a,sq,q)=>sq+'='+FRP[q]);
+const rich=s=>esc(frTxt(s)).replace(/ ([?!:;]+)(?=[\s,.)]|$)/g,'\u202f$1').replace(/\*\*(.+?)\*\*/g,'<b>$1</b>');
 const FL='abcdefgh';
 const GL={k:'♚',q:'♛',r:'♜',b:'♝',n:'♞',p:'♟︎'};
 const NIV={debutant:'Débutant',intermediaire:'Intermédiaire',avance:'Avancé'};
@@ -256,7 +261,7 @@ function mini(fen){const rows=fen.split(' ')[0].split('/');let h='';
 function era(y){return y<1800?['#a0712f','#3b2410']:y<1900?['#8c4a2f','#2c1810']:y<1940?['#2f5b8c','#101d30']:y<1990?['#8c2f3e','#2a1016']:['#2f7c78','#0f2427']}
 function cle(g){let i=g.coups.findIndex(m=>m.nag==='!!');if(i<0)i=g.coups.findIndex(m=>m.nag==='!');if(i<0)i=g.coups.length-1;return i}
 function cover(g){const i=g.couverture?.coup??cle(g),m=g.coups[i],c=g.mv[i],[c1,c2]=era(+String(g.annee).replace(/\D/g,''));
-  const num=Math.floor(i/2)+1,san=`${num}${i%2?'…':'.'}${m.san}`;
+  const num=Math.floor(i/2)+1,san=`${num}${i%2?'…':'.'}${fr(m.san)}`;
   return `<div class="cover" style="--c1:${c1};--c2:${c2}" aria-hidden="true"><span class="nb">Partie ${ORDER.indexOf(g.id)+1}</span><span class="pc ${c.color}">${GL[c.piece]}</span><span class="yr">${String(g.annee).replace(/^vers\s*/,'<small>vers </small>')}</span><span class="pl2">${esc(g.lieu.replace(/\s*\(.*\)/,''))}</span><span class="km">${esc(san)}${m.nag?`<em>${esc(m.nag)}</em>`:''}</span></div>`}
 function home(){
   const n=k=>GAMES.filter(g=>k==='tous'||g.niveau===k).length;
@@ -284,8 +289,8 @@ function open(g){
   $('ml').innerHTML=g.coups.map((m,i)=>{const p=g.ply0+i;let h='';
     if(i===0&&p%2)h+=`<span class="n">${Math.floor(p/2)+1}.</span><span></span>`;
     if(p%2===0)h+=`<span class="n">${p/2+1}.</span>`;
-    h+=`<button data-p="${i+1}" class="${m.detail?'k':''}">${esc(m.san)}${m.nag?`<span style="color:${NAG[m.nag][1]}">${esc(m.nag)}</span>`:''}</button>`;return h}).join('')+`<div class="res">${esc(g.resultat.replace('1/2-1/2','½-½'))} · ${FIN[g.fin]}</div>`;
-  $('lecons').innerHTML=`<h2>Ce qu’il faut retenir</h2><p>Les leçons de cette partie, à appliquer dans les tiennes.</p><div class="lgrid">${g.lecons.map((l,i)=>`<div class="lec"><span class="i">${i+1}</span><h3>${esc(l.titre)}</h3><p>${rich(l.texte)}</p></div>`).join('')}</div>`;
+    h+=`<button data-p="${i+1}" class="${m.detail?'k':''}">${esc(fr(m.san))}${m.nag?`<span style="color:${NAG[m.nag][1]}">${esc(m.nag)}</span>`:''}</button>`;return h}).join('')+`<div class="res">${esc(g.resultat.replace('1/2-1/2','½-½'))} · ${FIN[g.fin]}</div>`;
+  $('lecons').innerHTML=`<h2>Ce qu’il faut retenir</h2><p>Les leçons de cette partie, à appliquer dans les tiennes.</p><div class="lgrid">${g.lecons.map((l,i)=>`<div class="lec"><span class="i">${i+1}</span><h3>${esc(frTxt(l.titre))}</h3><p>${rich(l.texte)}</p></div>`).join('')}</div>`;
   const k=ORDER.indexOf(g.id),prev=GAMES.find(x=>x.id===ORDER[k-1]),next=GAMES.find(x=>x.id===ORDER[k+1]);
   $('pn').innerHTML=(prev?`<a class="sbtn" href="#${prev.id}">‹ ${esc(prev.surnom||prev.blancs)}</a>`:'<span></span>')+(next?`<a class="sbtn" href="#${next.id}">${esc(next.surnom||next.blancs)} ›</a>`:'');
   render();
@@ -327,7 +332,7 @@ function nagHtml(n){if(!n||!NAG[n])return '';const [t,c]=NAG[n];return `<span cl
 function varMoves(g,i,v){ // libellés + positions d'une variante
   const base=v.depart==='apres'?i+1:i,c=new Chess(g.fens[base]),fens=[c.fen()],mv=[];
   for(const s of v.coups){const r=c.move(s);if(!r)break;mv.push(r);fens.push(c.fen())}
-  const labels=mv.map((m,k)=>{const p=g.ply0+base+k;return (k===0||p%2===0)?(Math.floor(p/2)+1)+(p%2?'…':'.')+m.san:m.san});
+  const labels=mv.map((m,k)=>{const p=g.ply0+base+k;return (k===0||p%2===0)?(Math.floor(p/2)+1)+(p%2?'…':'.')+fr(m.san):fr(m.san)});
   return {base,fens,mv,labels};
 }
 function legend(arr){if(!arr||!arr.length)return '';const used=[...new Set(arr.map(a=>a[1]===':'?a[0]:'g'))];
@@ -337,12 +342,12 @@ function comment(){
   const g=G;
   if(P===0){$('cm').innerHTML=`<div class="start"><div class="mh"><span class="mv">Position de départ</span></div><p>${esc(g.blancs)} a les Blancs, ${esc(g.noirs)} les Noirs. Appuie sur <b>▶</b> ou sur la flèche <b>→</b> du clavier pour jouer le premier coup, ou clique sur un coup dans la liste.</p></div>`;return}
   const i=P-1,m=g.coups[i],col=(g.ply0+i)%2?'Noirs':'Blancs';
-  let h=`<div class="mh"><span class="mv">${label(g,i)} ${esc(m.san)}${m.nag?esc(m.nag):''}</span>${nagHtml(m.nag)}${m.detail?'<span class="key">Coup clé</span>':''}<span class="who2">${col}</span></div><p>${rich(m.c)}</p>`;
+  let h=`<div class="mh"><span class="mv">${label(g,i)} ${esc(fr(m.san))}${m.nag?esc(m.nag):''}</span>${nagHtml(m.nag)}${m.detail?'<span class="key">Coup clé</span>':''}<span class="who2">${col}</span></div><p>${rich(m.c)}</p>`;
   if(m.detail)h+=`<div class="det"><h3>Explication</h3><p>${rich(m.detail)}</p></div>`;
   (m.variantes||[]).forEach((v,vi)=>{const vm=varMoves(g,i,v);
-    h+=`<div class="var"><h3>Variante : ${esc(v.titre)}</h3><div class="vm">${vm.labels.map((t,k)=>`<button data-v="${vi}" data-k="${k}" class="${V&&V.vi===vi&&V.k===k?'on':''}">${esc(t)}</button>`).join('')}</div>${v.texte?`<p>${rich(v.texte)}</p>`:''}</div>`});
+    h+=`<div class="var"><h3>Variante : ${esc(frTxt(v.titre))}</h3><div class="vm">${vm.labels.map((t,k)=>`<button data-v="${vi}" data-k="${k}" class="${V&&V.vi===vi&&V.k===k?'on':''}">${esc(t)}</button>`).join('')}</div>${v.texte?`<p>${rich(v.texte)}</p>`:''}</div>`});
   h+=legend(m.fleches);
-  if(P===g.coups.length)h+=`<div class="endb">${esc(g.resultat.replace('1/2-1/2','½-½'))} · ${esc(g.fin_texte||FIN[g.fin])} <a href="#lecons" data-a="lecons">Voir les leçons à retenir ↓</a></div>`;
+  if(P===g.coups.length)h+=`<div class="endb">${esc(g.resultat.replace('1/2-1/2','½-½'))} · ${esc(frTxt(g.fin_texte||FIN[g.fin]))} <a href="#lecons" data-a="lecons">Voir les leçons à retenir ↓</a></div>`;
   $('cm').innerHTML=h;
 }
 function render(){

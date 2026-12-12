@@ -184,6 +184,10 @@ nav{background:var(--pan2);border-bottom:1px solid var(--line);position:sticky;t
 .due{color:#fa412d;font-weight:800;font-style:normal}
 @media(prefers-reduced-motion:reduce){.card{transition:none}}
 .xlink{margin-left:auto;flex:none;color:var(--mute);font-weight:700;font-size:14px;text-decoration:none;padding:8px 10px;border-radius:6px}.xlink:hover{color:var(--ink);background:var(--pan2)}@media(max-width:700px){.xlink{display:none}}
+/* Téléphone : bulle d'explication déplacée sous l'échiquier (voir placeCoach) */
+.blk.under{background:var(--pan);border-radius:10px;margin-top:6px;border-bottom:0;padding:12px}
+/* Téléphone : « Suivant » sur la même ligne que les flèches quand il y a la place */
+@media(max-width:560px){.foot{gap:6px;padding:10px}.foot .nav2{gap:4px}.foot .ibtn{min-width:44px}.foot .gbtn{flex:1 1 auto;padding:0 10px;white-space:nowrap}}
 </style>
 </head>
 <body>
@@ -508,6 +512,11 @@ function route(){
   else{T.S=null;T.o=null;curTab=h.startsWith('cat-')&&CN[h.slice(4)]?h.slice(4):'all';home();window.scrollTo(0,0)}
 }
 $('back').onclick=e=>{e.preventDefault();location.hash=T.o?'cat-'+T.o.cat:''};
+// Sur téléphone et tablette (une seule colonne), l'explication du coup passe juste sous
+// l'échiquier : plus besoin de descendre puis remonter à chaque coup.
+{const blk=$('note').closest('.blk'),home=blk.parentNode,next=blk.nextElementSibling,col=$('bw').parentNode,mq=matchMedia('(max-width:880px)');
+ const placeCoach=()=>{if(mq.matches){col.appendChild(blk);blk.classList.add('under')}else{home.insertBefore(blk,next);blk.classList.remove('under')}};
+ mq.addEventListener?mq.addEventListener('change',placeCoach):mq.addListener(placeCoach);placeCoach();}
 window.addEventListener('hashchange',route);
 route();
 }

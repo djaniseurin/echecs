@@ -1,5 +1,5 @@
 // Met tout le site en cache pour qu'il fonctionne hors ligne.
-const VERSION='echecs-v11';
+const VERSION='echecs-v12';
 const FILES=[
   './','./index.html','./manifest.webmanifest','./fonts/fonts.css',
   "./fonts/1dad90af07.woff2",
@@ -20,7 +20,12 @@ const FILES=[
   './parties/','./parties/index.html','./parties/chess.js','./parties/games/index.json','./parties/games/opera.json',
   './analyse/','./analyse/index.html','./analyse/chess.js','./analyse/stockfish.js'
 ];
-self.addEventListener('install',e=>{e.waitUntil(caches.open(VERSION).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting()))});
+// Met aussi en cache toutes les parties listées dans games/index.json,
+// pour que les Parties célèbres marchent hors ligne sans avoir à les ajouter ici une par une.
+const cacheParties=c=>fetch('./parties/games/index.json',{cache:'no-cache'}).then(r=>r.json())
+  .then(idx=>Promise.all(idx.parties.map(id=>c.add(`./parties/games/${id}.json`).catch(()=>{}))))
+  .catch(()=>{});
+self.addEventListener('install',e=>{e.waitUntil(caches.open(VERSION).then(c=>c.addAll(FILES).then(()=>cacheParties(c))).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==VERSION).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});
 // Réseau d'abord pour les pages (mises à jour), cache d'abord pour le reste.
 self.addEventListener('fetch',e=>{
