@@ -292,7 +292,7 @@ function home(){
   const n=k=>GAMES.filter(g=>k==='tous'||g.niveau===k).length;
   $('filters').innerHTML=[['tous','Toutes'],...Object.entries(NIV)].map(([k,t])=>`<button class="chip ${FILTRE===k?'on':''}" data-f="${k}">${t}<span>${n(k)}</span></button>`).join('');
   const vus=GAMES.filter(g=>VU[g.id]).length;
-  $('stat').hidden=!GAMES.length;$('stat').innerHTML=`<b>${vus}/${GAMES.length}</b><span>parties étudiées</span>`;
+  $('stat').hidden=!GAMES.length;$('stat').className=vus?'stat':'stat inv';$('stat').innerHTML=vus?`<b>${vus}/${GAMES.length}</b><span>partie${vus>1?'s':''} étudiée${vus>1?'s':''}</span>`:'<a href="#niveau-debutant" style="color:inherit;text-decoration:none">Lis ta première partie</a>';
   const list=GAMES.filter(g=>FILTRE==='tous'||g.niveau===FILTRE);
   $('grid').innerHTML=list.length?list.map(g=>`<a class="card" href="#${g.id}"><div class="top">${cover(g)}<div class="txt"><h3>${esc(g.surnom||g.blancs+' – '+g.noirs)}</h3><div class="pl">${esc(g.blancs)} – ${esc(g.noirs)}</div></div></div>
     <div class="info"><div class="where">${esc(g.lieu)}, ${esc(g.annee)} · ${esc(g.ouverture)}</div><div class="meta"><span class="tag ${g.niveau}">${NIV[g.niveau]}</span><span class="tag">${esc(g.resultat.replace('1/2-1/2','½-½'))} · ${FIN[g.fin]}</span><span class="tag">${Math.ceil(g.coups.length/2)} coups</span>${VU[g.id]?'<span class="tag vu">✓ Étudiée</span>':''}</div></div></a>`).join(''):'<div class="empty">Aucune partie de ce niveau pour l’instant.</div>';

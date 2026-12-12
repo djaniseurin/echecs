@@ -214,11 +214,13 @@ if(nouveau){
 const el=document.getElementById('today');el.innerHTML=h;el.hidden=false;
 // Progression affichée sur les cartes compactes (téléphone)
 const pg=(k,v)=>{const e=document.getElementById('pg-'+k);if(e)e.textContent=v};
-pg('bases',`${L.filter(ok).length}/${L.length||8} leçons réussies`);
+// Pas de « 0 » pour un nouveau venu : une invitation tant qu'il n'y a aucune progression.
+let ET={};try{ET=JSON.parse(localStorage.getItem('bases-etape-v1')||'{}')||{}}catch(e){}
+pg('bases',Object.keys(BA).length||Object.values(ET).some(v=>v>0)?`${L.filter(ok).length}/${L.length||8} leçons réussies`:'Commence ta première leçon');
 let m=0;for(const id in OP){if(id[0]==='_')continue;const o=OP[id]||{};for(const vi in o)for(const c of ['w','b']){const x=(o[vi]||{})[c];if(x)m+=Math.min(3,x.streak||0)}}
-pg('ouv',`${Math.round(m/(140*6)*100)} % maîtrisé`); // 140 variantes × 6 étoiles, comme la page Ouvertures
-const vus=Object.keys(VU).length;pg('parties',`${vus}/20 parties étudiées`);
-fetch('parties/games/index.json').then(r=>r.json()).then(j=>pg('parties',`${vus}/${j.parties.length} parties étudiées`)).catch(()=>{});
+pg('ouv',started?(m?`${Math.max(1,Math.round(m/(140*6)*100))} % maîtrisé`:`${started} variante${started>1?'s':''} commencée${started>1?'s':''}`):'Choisis ta première ouverture'); // 140 variantes × 6 étoiles, comme la page Ouvertures
+const vus=Object.keys(VU).length;pg('parties',vus?`${vus}/20 parties étudiées`:'Lis ta première partie');
+if(vus)fetch('parties/games/index.json').then(r=>r.json()).then(j=>pg('parties',`${vus}/${j.parties.length} parties étudiées`)).catch(()=>{});
 pg('analyse','Stockfish · hors ligne');
 });
 </script>

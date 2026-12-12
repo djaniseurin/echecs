@@ -348,7 +348,7 @@ function home(){
   $('htitle').textContent=curTab==='all'?'Toutes les ouvertures':CN[curTab];
   $('hdesc').textContent=curTab==='all'?'Choisis une ouverture, apprends ses variantes coup par coup, puis rejoue-les de mémoire avec les Blancs ou les Noirs.':CATS.find(c=>c[0]===curTab)[2];
   let tot=0,done=0,lines=0;for(const o of OPEN)o.vars.forEach((v,vi)=>{lines++;tot+=6;done+=mastered(o,vi)});
-  $('stats').innerHTML=`<div class="stat"><b>${OPEN.length}</b><span>ouvertures</span></div><div class="stat"><b>${lines}</b><span>variantes</span></div><div class="stat"><b>${Math.round(done/tot*100)} %</b><span>maîtrisé</span></div>`;
+  $('stats').innerHTML=`<div class="stat"><b>${OPEN.length}</b><span>ouvertures</span></div><div class="stat"><b>${lines}</b><span>variantes</span></div>${cards().some(x=>x.box>=0)?`<div class="stat"><b>${Math.round(done/tot*100)} %</b><span>maîtrisé</span></div>`:'<a class="stat inv" href="#londres">Choisis ta première ouverture</a>'}`;
   const nz=x=>x.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase(),q=nz(($('q')||{}).value||'').trim();
   const hitV=o=>q?o.vars.filter(v=>nz(v.name).includes(q)).map(v=>v.name):[];
   const match=o=>(CAMP==='all'||o.camp===CAMP)&&(!q||nz(o.name).includes(q)||hitV(o).length>0);campBar();
@@ -357,7 +357,7 @@ function home(){
     return `<section class="sec"><h2>${t} <small>${esc(d.split(' : ')[0])}</small></h2><div class="grid">${list.map(o=>{
       const v=o.vars[0];let m=0;o.vars.forEach((_,vi)=>m+=mastered(o,vi));const pct=Math.round(m/(o.vars.length*6)*100);
       const nd=cards().filter(x=>x.o===o&&isDue(x)).length;
-      return `<a class="card" href="#${o.id}"><div class="mb">${miniBoard(v.fens[o.key])}</div><div class="info"><h3>${esc(o.name)}${nd?`<span class="dot" title="À réviser">${nd}</span>`:''}</h3><div class="mv">${esc(moveText(v,o.key))}</div>${hitV(o).length?`<span class="hitv">${esc(hitV(o).slice(0,3).join(' · '))}</span>`:''}<div class="meta"><span>${o.vars.length} variante${o.vars.length>1?'s':''} · ${pct} %</span><span class="lvl" title="Difficulté">${'●'.repeat(o.lvl)}<span style="color:var(--line)">${'●'.repeat(3-o.lvl)}</span></span></div><div class="pbar"><i style="width:${pct}%"></i></div></div></a>`}).join('')}</div></section>`}).join('');
+      return `<a class="card" href="#${o.id}"><div class="mb">${miniBoard(v.fens[o.key])}</div><div class="info"><h3>${esc(o.name)}${nd?`<span class="dot" title="À réviser">${nd}</span>`:''}</h3><div class="mv">${esc(moveText(v,o.key))}</div>${hitV(o).length?`<span class="hitv">${esc(hitV(o).slice(0,3).join(' · '))}</span>`:''}<div class="meta"><span>${o.vars.length} variante${o.vars.length>1?'s':''}${pct?` · ${pct} %`:''}</span><span class="lvl" title="Difficulté">${'●'.repeat(o.lvl)}<span style="color:var(--line)">${'●'.repeat(3-o.lvl)}</span></span></div>${pct?`<div class="pbar"><i style="width:${pct}%"></i></div>`:''}</div></a>`}).join('')}</div></section>`}).join('');
 }
 
 $('camp').addEventListener('click',e=>{const b=e.target.closest('[data-camp]');if(!b)return;CAMP=b.dataset.camp;try{localStorage.setItem('ouvertures-camp',CAMP)}catch(x){}home();if(!$('secs').innerHTML)$('secs').innerHTML='<p class="empty">Aucune ouverture ne correspond.</p>'});
@@ -534,7 +534,7 @@ function revPage(){
   const allQ=[...due,...learned.filter(x=>!isDue(x)).sort((a,b)=>a.box-b.box||a.due-b.due),...nw].slice(0,RO.n);
   RQ={sess:(RO.mode==='all'?allQ:[...due.slice(0,nDue),...nw.slice(0,nNew)]).map(pick),quiz:wk.slice(0,10).map(x=>({...pick(x),ply:x.ply})),due};
   const ds=dayStreak();
-  $('rstats').innerHTML=`<div class="stat"><b>${due.length}</b><span>à réviser</span></div><div class="stat"><b>${ds}</b><span>jour${ds>1?'s':''} de suite</span></div><div class="stat"><b>${mast}</b><span>maîtrisées</span></div><div class="stat"><b>${learned.length}/${all.length}</b><span>commencées</span></div>`;
+  $('rstats').innerHTML=!cards().some(x=>x.box>=0)?'<a class="stat inv" href="#">Choisis ta première ouverture : elle entrera ici dès que tu l’auras jouée avec les Blancs ou les Noirs</a>':`<div class="stat"><b>${due.length}</b><span>à réviser</span></div><div class="stat"><b>${ds}</b><span>jour${ds>1?'s':''} de suite</span></div><div class="stat"><b>${mast}</b><span>maîtrisées</span></div><div class="stat"><b>${learned.length}/${all.length}</b><span>commencées</span></div>`;
   /* bilan */
   const S=T.summary;
   if(S&&S.res.length){const ok=S.res.filter(r=>r.ok).length;

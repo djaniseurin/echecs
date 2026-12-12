@@ -256,7 +256,7 @@ function home(){
   tabs(null);
   const done=LESSONS.filter(l=>PR[l.id]&&PR[l.id].best===l.quiz.length).length;
   const tried=LESSONS.filter(l=>PR[l.id]).length;
-  $('stats').innerHTML=`<div class="stat"><b>${done}/${LESSONS.length}</b><span>leçons réussies</span></div><div class="stat"><b>${tried}</b><span>quiz tentés</span></div>`;
+  $('stats').innerHTML=tried?`<div class="stat"><b>${done}/${LESSONS.length}</b><span>leçons réussies</span></div><div class="stat"><b>${tried}</b><span>quiz tenté${tried>1?'s':''}</span></div>`:`<a class="stat inv" href="#${LESSONS[0].id}">Commence ta première leçon</a>`;
   $('grid').innerHTML=LESSONS.map((l,i)=>{const p=PR[l.id],full=p&&p.best===l.quiz.length;
     return `<a class="card" href="#${l.id}"><div class="ic"><span class="num">Leçon ${i+1}</span><span style="${/^[\x00-\x7f]+$/.test(l.icon)?'font-family:Montserrat,sans-serif;font-size:30px':''}">${esc(l.icon)}</span></div><div class="info"><h3>${esc(l.title)}</h3><p>${esc(l.intro)}</p>
     <div class="meta"><span>${l.quiz.length} questions</span>${full?'<span class="done">✓ Réussie</span>':p?`<span>Meilleur score : ${p.best}/${l.quiz.length}</span>`:'<span>À découvrir</span>'}</div></div></a>`}).join('');
