@@ -388,8 +388,10 @@ function draw(){
     h+=`<div class="${cl.join(' ')}" data-sq="${sq}">${f===0?`<span class="co r">${R}</span>`:''}${r===7?`<span class="co f">${FL[F]}</span>`:''}${p?`<span class="pc pm ${p.color}${p.type}"></span>`:''}</div>`;
   }
   $('board').innerHTML=h;
-  const nx=v.vm[T.ply];
-  $('arr').innerHTML=nx&&(T.mode==='learn'||(T.hint&&myTurn()))?arrow(nx,T.mode==='learn'?'#ffaa00':'#81b64c'):'';
+  const nx=v.vm[T.ply],lvl=hintLvl();
+  if(lvl>=2&&nx&&myTurn())$('board').querySelector(`[data-sq="${nx.from}"]`)?.classList.add('indp');
+  {const bh=$('bHint');bh.textContent=lvl?`Indice ${Math.min(3,lvl+1)}/3`:'Indice';bh.disabled=!myTurn()||lvl>=3||T.hint}
+  $('arr').innerHTML=nx&&(T.mode==='learn'||((T.hint||lvl>=3)&&myTurn()))?arrow(nx,T.mode==='learn'?'#ffaa00':'#81b64c'):'';
   const top=T.flip?'w':'b',bot=T.flip?'b':'w',lab=c=>c==='w'?'Blancs':'Noirs',ic=c=>`<span class="pm ${c}k"></span>`;
   const role=c=>T.mode==='learn'?'':(c===T.mode?' <small>· toi</small>':' <small>· adversaire</small>');
   $('whoTop').innerHTML=`<i>${ic(top)}</i>${lab(top)}${role(top)}`;$('whoBot').innerHTML=`<i>${ic(bot)}</i>${lab(bot)}${role(bot)}`;
@@ -397,7 +399,7 @@ function draw(){
   $('hName').textContent=o.name;$('hVname').textContent=v.name;if(!$('sheet').hidden)$('sheetList').innerHTML=$('vars').innerHTML;
   const N=$('note'),num=k=>Math.ceil(k/2)+(k%2?'. ':'… ');
   const CO=o=>{const E=window.Echecs;if(E&&E.coach)E.coach(N,{qui:'cavalier',...o});else N.innerHTML=`<p>${o.titre||''} ${o.texte||''}</p>`};
-  if(T.msg)CO({expr:T.msg.k==='ok'?'bravo':T.msg.k==='bad'?'oups':'explique',tag:T.msg.k?{t:T.msg.k==='ok'?'Correct':'Erreur',c:T.msg.k==='ok'?'#5d9b2e':'#d9412b'}:null,titre:esc(T.msg.h),texte:esc(T.msg.t),cle:v.fens[T.ply]+T.msg.h});
+  if(T.msg)CO({expr:T.msg.k==='ok'?'bravo':T.msg.k==='bad'?'oups':T.msg.k==='tip'?'astuce':'explique',tag:T.msg.k?{t:T.msg.k==='ok'?'Correct':T.msg.k==='tip'?esc(T.msg.h):'Erreur',c:T.msg.k==='ok'?'#5d9b2e':T.msg.k==='tip'?'#b9822a':'#d9412b'}:null,titre:T.msg.k==='tip'?'':esc(T.msg.h),texte:esc(T.msg.t),cle:v.fens[T.ply]+T.msg.h});
   else if(T.ply===0)CO(T.mode==='learn'?{titre:esc(v.name),texte:`${esc(v.d)} Avance avec « Suivant », ou joue toi-même le coup montré par la flèche.`,cle:v.name}:{expr:'reflechit',titre:'À toi : '+esc(v.name),texte:`Joue les coups des ${T.mode==='w'?'Blancs':'Noirs'} de mémoire, l’adversaire répond seul. « Indice » montre le coup mais compte comme une erreur.`,cle:v.name+T.mode});
   else CO({tag:{t:'Théorie',c:'#8a6d4e'},titre:esc(num(T.ply)+fr(v.vm[T.ply-1].san)),texte:esc(v.m[T.ply-1][1]),cle:v.fens[T.ply]});
   let mh='';const shown=T.mode==='learn'?v.m.length:T.ply;
@@ -471,7 +473,14 @@ bw.addEventListener('pointerup',e=>endDrag(e,false));bw.addEventListener('pointe
 const go=k=>{if(T.mode!=='learn')return;const p0=T.ply;T.ply=Math.max(0,Math.min(V().m.length,k));if(T.ply===p0+1)SND('coup',V().vm[p0]);T.sel=null;draw()};
 $('bStart').onclick=()=>go(0);$('bPrev').onclick=()=>go(T.ply-1);$('bNextS').onclick=()=>go(T.ply+1);$('bEnd').onclick=()=>go(V().m.length);
 $('bFlip').onclick=$('bFlip2').onclick=()=>{T.flip=!T.flip;draw()};
-$('bHint').onclick=()=>{if(myTurn()&&!T.hint){T.hint=true;T.err++;T.msg={k:'bad',h:'Indice : suis la flèche verte',t:'Pourquoi ce coup : '+V().m[T.ply][1]};draw()}};
+const hintKey=()=>{const v=V(),nx=v.vm[T.ply];return nx?v.fens[T.ply]+'|'+nx.san:''};
+const hintLvl=()=>T.IS&&T.IS.cle===hintKey()?T.IS.niveau||0:0;
+/* Indice en 3 niveaux : l'idée (gratuite), la pièce (compte), le coup (compte).
+   Le niveau 1 ne montre jamais le commentaire de lines.js : il peut citer la case d'arrivée. */
+$('bHint').onclick=()=>{const E=window.Echecs;if(!myTurn()||T.hint||!E||!E.indice)return;const v=V();
+  const r=E.indice(T.IS||(T.IS={}),v.fens[T.ply],v.vm[T.ply].san);if(!r.nouveau)return;
+  if(r.compte){T.err++;const rc=rec(T.o.id,T.vi,T.mode);rc.errs=rc.errs||{};rc.errs[T.ply]=(rc.errs[T.ply]||0)+1;saveP()}
+  T.msg={k:'tip',h:`Indice ${r.niveau}/3`,t:r.texte+(r.niveau===1?'':' (cet indice compte comme une erreur)')};T.sel=null;draw()};
 $('bMain').onclick=()=>{const k=T.vi+T.mode;main();if(T.vi+T.mode!==k)showBoard()};
 function main(){
   const o=T.o,v=V();

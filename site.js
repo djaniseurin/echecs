@@ -301,3 +301,35 @@
   // Mot d'une mascotte pour un coup impossible (expression « oups »).
   E.expliqueIllegal=(fen,de,vers)=>{const X=window.Explique;if(!X)return null;try{return X.illegal(fen,de,vers)}catch(e){return null}};
 })();
+
+// ===== Indices progressifs (3 niveaux) =====
+// Echecs.indice(st, fen, coup) : st est un petit objet d'état gardé par la page ({}).
+//   niveau 1 : l'idée, sans dévoiler le coup (ne compte pas comme une erreur)
+//   niveau 2 : la pièce à jouer (à mettre en surbrillance)      → compte
+//   niveau 3 : le coup lui-même (à montrer par une flèche)      → compte
+// Renvoie {niveau, texte, de, vers, san, nouveau, compte}.
+(function(){
+  const E=window.Echecs=window.Echecs||{};
+  const NOMS={p:'pion',n:'cavalier',b:'fou',r:'tour',q:'dame',k:'roi'},FEMI={r:1,q:1};
+  // Flèche SVG (viewBox 800×800) à poser par-dessus un échiquier en position relative.
+  E.fleche=(de,vers,o)=>{o=o||{};const xy=q=>{let c='abcdefgh'.indexOf(q[0]),r=8-(+q[1]);if(o.flip){c=7-c;r=7-r}return [c*100+50,r*100+50]};
+    const [x1,y1]=xy(de),[x2,y2]=xy(vers),dx=x2-x1,dy=y2-y1,L=Math.hypot(dx,dy)||1,ux=dx/L,uy=dy/L,px=-uy,py=ux,w=20,hl=44,hw=32;
+    const sx=x1+ux*16,sy=y1+uy*16,ex=x2-ux*6,ey=y2-uy*6,bx=ex-ux*hl,by=ey-uy*hl;
+    const pts=[[sx+px*w/2,sy+py*w/2],[bx+px*w/2,by+py*w/2],[bx+px*hw,by+py*hw],[ex,ey],[bx-px*hw,by-py*hw],[bx-px*w/2,by-py*w/2],[sx-px*w/2,sy-py*w/2]];
+    return `<svg class="fleche" viewBox="0 0 800 800" aria-hidden="true"><polygon points="${pts.map(p=>p.map(v=>v.toFixed(1)).join(',')).join(' ')}" fill="${o.c||'#81b64c'}" opacity=".85"/></svg>`};
+  E.indice=(st,fen,coup,o)=>{
+    o=o||{};const k=fen+'|'+(typeof coup==='string'?coup:JSON.stringify(coup));
+    if(st.cle!==k){st.cle=k;st.niveau=0}
+    const avant=st.niveau||0;st.niveau=Math.min(3,avant+1);
+    let m=null;try{const C=window.Chess,c=new C(fen);
+      m=typeof coup==='string'&&/^[a-h][1-8][a-h][1-8][qrbn]?$/.test(coup)?c.move({from:coup.slice(0,2),to:coup.slice(2,4),promotion:coup[4]||'q'}):c.move(coup,{sloppy:true})}catch(e){}
+    const r={niveau:st.niveau,nouveau:st.niveau>avant,compte:st.niveau>=2&&st.niveau>avant,de:m&&m.from,vers:m&&m.to,san:m&&m.san};
+    if(st.niveau===1){let t=o.idee||'';
+      if(!t&&window.Explique&&m){try{t=window.Explique.indice(fen,m.san).texte}catch(e){}}
+      r.texte=t||'Regarde ce que chaque camp attaque avant de choisir ton coup.'}
+    else if(!m)r.texte='Je n’ai pas d’autre indice ici.';
+    else if(st.niveau===2){const f=FEMI[m.piece];r.texte=`C’est ${f?'ta':'ton'} ${NOMS[m.piece]} ${m.from} qu’il faut jouer : ${f?'elle':'il'} est en surbrillance.`}
+    else r.texte=`Voici le coup : ${m.san}. Suis la flèche.`;
+    return r;
+  };
+})();

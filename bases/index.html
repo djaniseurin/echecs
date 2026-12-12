@@ -270,10 +270,12 @@ function home(){
 }
 
 /* ===== échiquier ===== */
-const B={c:null,pos:null,sel:null,tg:[],last:null,marks:{},coords:'edge',promo:null,lock:false,onSq:null};
+const B={c:null,pos:null,sel:null,tg:[],last:null,marks:{},coords:'edge',promo:null,lock:false,onSq:null,hl:null,arrow:null};
 function getP(sq){if(B.pos)return B.pos[sq]||null;return B.c?B.c.get(sq):null}
 function kingSq(c,col){for(const f of FL)for(let r=1;r<=8;r++){const p=c.get(f+r);if(p&&p.type==='k'&&p.color===col)return f+r}}
 function draw(){
+  {const lv=B.c&&ST.IS&&ST.IS.cle&&ST.IS.cle.startsWith(B.c.fen()+'|')?ST.IS.niveau||0:0;if(!lv){B.hl=null;B.arrow=null}
+    const hb=$('ctl').querySelector('[data-a=hint]');if(hb){hb.textContent=lv?`Indice ${Math.min(3,lv+1)}/3`:'Indice';hb.disabled=lv>=3}}
   let h='';const chk=B.c&&!B.pos&&B.c.in_check()?kingSq(B.c,B.c.turn()):null;
   for(let r=0;r<8;r++)for(let f=0;f<8;f++){const R=8-r,sq=FL[f]+R,p=getP(sq);
     const cl=[(f+R)%2?'d':'l'];
@@ -282,10 +284,12 @@ function draw(){
     if(B.tg.includes(sq))cl.push(p?'tc':'tg');
     if(B.marks[sq])cl.push(B.marks[sq]);
     if(chk===sq)cl.push('chk');
+    if(B.hl===sq)cl.push('indp');
     let co='';
     if(B.coords==='all')co=`<span class="co all">${sq}</span>`;
     else{if(f===0)co+=`<span class="co r">${R}</span>`;if(r===7)co+=`<span class="co f">${FL[f]}</span>`}
     h+=`<div class="${cl.join(' ')}" data-sq="${sq}">${co}${p?`<span class="pc pm ${p.color}${p.type}"></span>`:''}</div>`}
+  if(B.arrow&&window.Echecs&&Echecs.fleche)h+=Echecs.fleche(B.arrow.from,B.arrow.to);
   if(B.promo)h+=`<div id="promo"><div>${['q','r','b','n'].map(t=>`<button data-pr="${t}" title="${NAME[t]}"><span class="pc pm ${B.c.turn()}${t}"></span></button>`).join('')}</div></div>`;
   $('bd').innerHTML=h;
 }
@@ -306,7 +310,7 @@ function statusTxt(c){
 /* ===== scénarios ===== */
 let L=null,SC=null,ST={},QZ={ans:{}};
 function loadSc(i){
-  SC=typeof i==='number'?L.lab[i]:i;ST={i};B.sel=null;B.tg=[];B.last=null;B.marks={};B.coords='edge';B.promo=null;B.lock=false;B.pos=null;B.onSq=null;
+  SC=typeof i==='number'?L.lab[i]:i;ST={i};B.hl=null;B.arrow=null;B.sel=null;B.tg=[];B.last=null;B.marks={};B.coords='edge';B.promo=null;B.lock=false;B.pos=null;B.onSq=null;
   $('scs').querySelectorAll('.chip').forEach((b,j)=>b.classList.toggle('on',j===i));
   $('sub').innerHTML='';$('nota').hidden=true;$('checks').hidden=true;$('inst').innerHTML=esc(SC.msg||'');
   let ctl='';
@@ -393,6 +397,15 @@ function defend(){
   return best;
 }
 
+/* Idée de l'indice de niveau 1 pour chaque exercice (la règle, sans donner le coup) */
+const IDEE={
+  castle:'Le roque déplace le roi de deux cases vers une tour, puis la tour saute par-dessus le roi.',
+  ep:'Un pion adverse vient d’avancer de deux cases juste à côté du tien : il peut être pris « en passant ».',
+  promo:'Un pion qui atteint la dernière rangée se transforme en une autre pièce, le plus souvent en dame.',
+  parry:'Pour parer un échec, il y a trois façons : bouger le roi, prendre la pièce qui attaque, ou mettre une pièce entre les deux.',
+  mate:null,
+  san:mv=>'Décode la notation : '+explainSan(mv)
+};
 /* coach d'ouverture */
 const CENTER=['d4','e4','d5','e5'];
 function coach(m){
@@ -425,7 +438,7 @@ function coachChecks(){
 
 /* coup joué sur l'échiquier */
 function play(mv){
-  const c=B.c,m=c.move(mv);if(!m)return;B.last=m;B.sel=null;B.tg=[];SND('coup',m);
+  const c=B.c,m=c.move(mv);if(!m)return;B.last=m;B.sel=null;B.tg=[];B.hl=null;B.arrow=null;SND('coup',m);
   if(SC.type==='free'){const st=statusTxt(c);let t=st[0],k=st[1];if(m.flags.includes('k'))t='Petit roque. '+t;if(m.flags.includes('q'))t='Grand roque. '+t;setMsg(t,k);if(SC.notation)nota()}
   else if(SC.type==='task')taskCheck(m);
   else if(SC.type==='san'){const want=SC.seq[ST.k];
@@ -509,7 +522,11 @@ $('lesson').addEventListener('click',e=>{
     if(SC.type==='san')mv=SC.seq[ST.k];
     else if(SC.goal==='mate')mv=c.moves().find(s=>{c.move(s);const r=c.in_checkmate();c.undo();return r});
     else if(SC.goal==='castle')mv='O-O';else if(SC.goal==='ep')mv='exd6';else if(SC.goal==='promo')mv='e8=Q';else if(SC.goal==='parry')mv=c.moves()[0];
-    if(mv){const m=c.moves({verbose:true}).find(x=>x.san===mv);if(m){B.sel=m.from;B.tg=[m.to];B.marks={};draw();setMsg('Indice : joue la pièce surlignée vers la case marquée.','info')}}}
+    if(mv&&window.Echecs&&Echecs.indice){const id=SC.type==='san'?'san':SC.goal,idee=IDEE[id];
+      const r=Echecs.indice(ST.IS||(ST.IS={}),c.fen(),mv,{idee:typeof idee==='function'?idee(mv):idee});
+      if(!r.nouveau)return;if(r.compte)ST.err=(ST.err||0)+1;
+      B.sel=null;B.tg=[];if(r.niveau>=2)B.hl=r.de;if(r.niveau>=3)B.arrow={from:r.de,to:r.vers};
+      draw();setMsg(`Indice ${r.niveau}/3`,'tip',esc(r.texte)+(r.niveau>=2?' <i>(compte comme une erreur)</i>':''));}}
 });
 
 /* quiz */

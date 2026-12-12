@@ -173,3 +173,7 @@ h1,h2,h3{overflow-wrap:break-word;hyphens:auto}
 .coachm .regle{display:block;margin-top:4px;color:var(--mute,#bababa);font-size:.94em}
 .coachm .regle::before{content:"Règle : ";font-weight:800;color:var(--g,#81b64c)}
 .coachm .chiffres{color:var(--mute,#bababa);white-space:nowrap}
+
+/* Indices progressifs : pièce à jouer (niveau 2) et flèche du coup (niveau 3) */
+.indp::before{content:"";position:absolute;inset:0;background:#e2aa5066;box-shadow:inset 0 0 0 4px #e2aa50}
+svg.fleche{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:4}
