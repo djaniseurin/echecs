@@ -142,6 +142,8 @@ footer.band{padding-bottom:60px}
 #verdict .dot{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-size:14px;color:#fff;flex:none;box-shadow:0 2px 0 #0003}
 #verdict p{margin:8px 0 0;color:var(--ink)}
 #verdict .coachm p{margin:2px 0 0}
+#verdict .theo{margin-top:6px;font-size:.94em;color:var(--mute)}
+#verdict .theo a{color:var(--g);font-weight:800}
 .kmom{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0 0 10px;font-size:13.5px}
 .kmom b{color:var(--mute);font-weight:800;margin-right:2px}
 .kmom button[aria-current]{box-shadow:inset 0 0 0 2px var(--g)}
@@ -288,6 +290,7 @@ html{scroll-behavior:smooth}
 
 <script src="chess.js"></script>
 <script src="../explique.js"></script>
+<script src="../ouvertures/lines.js"></script>
 <script>
 {
 const START='rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1';
@@ -460,16 +463,45 @@ function numOf(k){ // numéro du coup k (1-based ply) en tenant compte de la pos
 }
 
 /* ---------- ouvertures ---------- */
-function opening(){
+/* Livre d'ouvertures : les 140 variantes de la page Ouvertures (lines.js) + les entrées de BOOK qui n'y sont pas.
+   Un coup est « Théorie » s'il suit une de ces lignes depuis la position de départ.
+   Le nom affiché est celui de la position atteinte AU coup affiché. */
+const LIGNES=(typeof OPEN!=='undefined'?OPEN:[]).flatMap(o=>o.vars.map((v,vi)=>({o,v,vi,sans:v.m.map(x=>x[0])})));
+// Ply à partir duquel le nom de la variante est mérité : quand elle se sépare de toutes les autres variantes de l'ouverture.
+LIGNES.forEach(L=>{let d=0;for(const M of LIGNES){if(M===L||M.o!==L.o)continue;let c=0;while(c<L.sans.length&&c<M.sans.length&&L.sans[c]===M.sans[c])c++;d=Math.max(d,c)}L.d=d+1});
+const THEO=new Set();
+for(const L of LIGNES)for(let k=1;k<=L.sans.length;k++)THEO.add(L.sans.slice(0,k).join(' '));
+for(const b of BOOK){const t=b[0].split(' ');for(let k=1;k<=t.length;k++)THEO.add(t.slice(0,k).join(' '))}
+const OPM={};
+function opening(k){
   if(S.start!==START)return null;
+  const vp=k==null&&S.prev;if(k==null)k=vp?S.prev.root+S.prev.i:S.ply;
+  const sans=vp?D.sans.slice(0,S.prev.root).concat(S.prev.vm.slice(0,S.prev.i).map(m=>m.san)):D.sans,key0=sans.slice(0,k).join(' ');
+  // Hors théorie, on garde le nom de la dernière position de théorie atteinte
+  while(k>0&&!THEO.has(sans.slice(0,k).join(' ')))k--;
+  const P=sans.slice(0,k),key=key0;
+  if(key in OPM)return OPM[key];
   let best=null,plan=null;
-  for(const b of BOOK){const s=b[0].split(' ');if(s.length<=D.sans.length&&s.every((x,i)=>x===D.sans[i])){if(!best||s.length>=best[0].split(' ').length)best=b;if(b[2]&&(!plan||s.length>=plan[0].split(' ').length))plan=b}}
-  return best?{name:best[1],w:plan&&plan[2],b:plan&&plan[3]}:null;
+  const cand=(len,name,w,b,lien)=>{if(!best||len>=best.len)best={len,name,lien};if(w&&(!plan||len>=plan.len))plan={len,w,b}};
+  for(const b of BOOK){const t=b[0].split(' ');if(t.length<=k&&t.every((x,i)=>x===P[i]))cand(t.length,b[1],b[2],b[3])}
+  const parO=new Map();
+  for(const L of LIGNES){const n=Math.min(k,L.sans.length);let ok=true;for(let i=0;i<n;i++)if(L.sans[i]!==P[i]){ok=false;break}
+    if(ok&&(k<=L.sans.length||true)){if(!parO.has(L.o))parO.set(L.o,[]);parO.get(L.o).push(L)}}
+  for(const [o,Ls] of parO){
+    if(k>=o.key)cand(o.key,o.name,o.plan&&o.plan.w,o.plan&&o.plan.b,{id:o.id,vi:Ls[0].vi});
+    if(Ls.length===1&&k>=Ls[0].d&&k>=o.key){const L=Ls[0],pl=L.v.plan||o.plan;cand(L.d,o.name+' : '+L.v.name,pl&&pl.w,pl&&pl.b,{id:o.id,vi:L.vi})}}
+  return OPM[key]=best?{name:best.name,w:plan&&plan.w,b:plan&&plan.b,lien:best.lien||lienPour(P)}:null;
 }
+// Variante de la page Ouvertures la plus proche de ces coups (pour « Apprendre cette ouverture »)
+function lienPour(P){let bl=null,bc=0;
+  for(const L of LIGNES){let c=0;while(c<P.length&&c<L.sans.length&&L.sans[c]===P[c])c++;if(c>=L.o.key&&c>bc){bc=c;bl=L}}
+  return bl?{id:bl.o.id,vi:bl.vi}:null}
 function isBook(k){
   if(S.start!==START)return false;
-  return BOOK.some(b=>{const s=b[0].split(' ');return s.length>=k&&D.sans.slice(0,k).every((x,i)=>x===s[i])});
+  return THEO.has(D.sans.slice(0,k).join(' '));
 }
+// Premier coup hors théorie de la partie (0 s'il n'y en a pas)
+function sortieTheorie(){if(S.start!==START)return 0;for(let k=1;k<=D.sans.length;k++)if(!isBook(k))return k;return 0}
 
 /* ---------- classement des coups ---------- */
 function isSac(fb,m){
@@ -506,7 +538,7 @@ function judge(k){
 function explain(j){
   const {cl,col,rb,ra,m,fb,fa}=j,b0=rb.lines[0],bestSan=pvSan(fb,b0.pv,1)[0];
   const bs=bestSan?fr(bestSan.san):'?',me=fr(m.san);let t=[];
-  const op=opening();
+  const op=opening(j.k);
   switch(cl){
     case 'brilliant':t.push(`Sacrifice brillant ! ${me} donne du matériel, mais le moteur confirme que c’est le meilleur choix.`);break;
     case 'great':t.push(`Seul coup qui garde la position : les autres coups perdaient beaucoup (le 2e choix, ${fr(pvSan(fb,rb.lines[1].pv,1)[0]?.san||'?')}, ne valait que ${fmt(rb.lines[1].sc)}).`);break;
@@ -787,7 +819,9 @@ function verdictCoach(j){const k=CL[j.cl],m=j.m,x=explication(j),faute=FAUTES.in
   {const b0=j.rb.lines[0];if('m' in b0.sc&&(b0.sc.m>0)===(j.col==='w')&&!('m' in j.ra.lines[0].sc&&(j.ra.lines[0].sc.m>0)===(j.col==='w')))pq=(pq?pq+'<br>':'')+esc(`Il y avait un mat en ${Math.abs(b0.sc.m)} : ${lineTxt(j.fb,b0.pv,12)}.`)}
   const bt=[];if(faute)bt.push({a:'retry',t:'Réessayer',p:1},{a:'best',t:'Meilleur coup'});
   if(j.k<D.vm.length)bt.push({a:'next',t:'Suivant'});
-  return {ex:1,expr:BONS.includes(j.cl)?'bravo':faute?'oups':'explique',tag:{t:esc(k.s)+' '+k.t,c:k.c},titre:esc(numOf(j.k)+' '+fr(m.san)),texte,pourquoi:pq,boutons:bt,cle:j.fb+m.san}}
+  let suite='';if(j.k===sortieTheorie()){const op=opening(j.k-1),l=op&&op.lien||lienPour(D.sans.slice(0,j.k));
+    if(l)suite=`<p class="theo">Fin de la théorie${op?' ('+esc(op.name)+')':''}. <a href="../ouvertures/#${encodeURIComponent(l.id)}/${l.vi}">Apprendre cette ouverture ›</a></p>`}
+  return {suite,ex:1,expr:BONS.includes(j.cl)?'bravo':faute?'oups':'explique',tag:{t:esc(k.s)+' '+k.t,c:k.c},titre:esc(numOf(j.k)+' '+fr(m.san)),texte,pourquoi:pq,boutons:bt,cle:j.fb+m.san}}
 /* En direct (on joue les deux camps) : le robot ne parle que si c'est utile */
 function liveCoach(j,m,fen){const X=window.Explique,t=esc(numOf(S.ply)+' '+fr(m.san));
   if(j&&['blunder','mistake','brilliant','great'].includes(j.cl))return verdictCoach(j);

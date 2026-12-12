@@ -612,7 +612,10 @@ $('review').addEventListener('click',e=>{
   if(b.dataset.go){T.summary=null;T.pend={vi:+b.dataset.vi,mode:b.dataset.c};location.hash=b.dataset.go}
 });
 function route(){
-  const h=location.hash.slice(1),o=OPEN.find(x=>x.id===h);closeSheet();
+  let h=decodeURIComponent(location.hash.slice(1));
+  // Lien direct vers une variante : #id/numéro (depuis l'Analyse, « Apprendre cette ouverture »)
+  {const m=h.match(/^([\w-]+)\/(\d+)$/);if(m){const oo=OPEN.find(x=>x.id===m[1]);if(oo&&!T.pend)T.pend={vi:Math.min(+m[2],oo.vars.length-1),mode:'learn'};h=m[1]}}
+  const o=OPEN.find(x=>x.id===h);closeSheet();
   $('home').hidden=!!o||h==='rev';$('trainer').hidden=!o;$('review').hidden=h!=='rev';
   if(o){const p=T.pend;T.pend=null;if(!p)T.S=null;const q=p||{};openO(o,q.vi,q.mode,q.quiz);window.scrollTo(0,0)}
   else if(h==='rev'){T.S=null;T.o=null;revPage();window.scrollTo(0,0)}
