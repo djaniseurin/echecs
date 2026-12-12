@@ -182,6 +182,24 @@ nav{background:var(--pan2);border-bottom:1px solid var(--line);position:sticky;t
 .leg{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;color:var(--mute)}
 .leg i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px}
 .due{color:#fa412d;font-weight:800;font-style:normal}
+/* Filtre « Je joue » + légende de difficulté */
+.ftr{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;margin:-6px 0 6px}
+.ftr .lab{color:var(--mute);font-size:14px;font-weight:700}
+.ftr .chips{display:flex;gap:6px}
+.leg{display:flex;flex-wrap:wrap;gap:4px 12px;color:var(--dim);font-size:13px}
+.leg span{white-space:nowrap}
+/* Téléphone : une ouverture par ligne, petit échiquier à gauche */
+@media(max-width:640px){
+ .grid{grid-template-columns:1fr;gap:8px;margin-top:10px}
+ .card{flex-direction:row;align-items:center}
+ .card:hover{transform:none}
+ .card .mb{width:80px;flex:none;margin:8px 0 8px 8px;border-radius:4px;overflow:hidden}
+ .card .info{flex:1;min-width:0;padding:8px 12px;gap:2px}
+ .card h3{font-size:15px}
+ .card .mv{font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .card .meta{margin-top:2px;font-size:12.5px}
+ .card .pbar{height:6px;margin-top:4px}
+}
 @media(prefers-reduced-motion:reduce){.card{transition:none}}
 .xlink{margin-left:auto;flex:none;color:var(--mute);font-weight:700;font-size:14px;text-decoration:none;padding:8px 10px;border-radius:6px}.xlink:hover{color:var(--ink);background:var(--pan2)}@media(max-width:700px){.xlink{display:none}}
 /* Téléphone : bulle d'explication déplacée sous l'échiquier (voir placeCoach) */
@@ -198,6 +216,7 @@ nav{background:var(--pan2);border-bottom:1px solid var(--line);position:sticky;t
 <div class="wrap" id="home">
   <div class="hhead"><div><h1 id="htitle">Toutes les ouvertures</h1><p id="hdesc"></p></div><div class="stats" id="stats"></div></div>
   <div class="srch"><input id="q" type="search" placeholder="Rechercher une ouverture ou une variante (ex. Najdorf, Marshall, gambit…)" autocomplete="off"></div>
+  <div class="ftr"><span class="lab">Je joue :</span><div class="chips" id="camp"></div><div class="leg" aria-label="Difficulté"><span><b class="lvl">●</b><b class="lvl" style="color:var(--line)">●●</b> facile</span><span><b class="lvl">●●</b><b class="lvl" style="color:var(--line)">●</b> moyen</span><span><b class="lvl">●●●</b> difficile</span></div></div>
   <div id="secs"></div>
 </div>
 
@@ -277,6 +296,8 @@ function miniBoard(fen){const c=new Chess(fen);let h='';for(let r=0;r<8;r++)for(
 
 /* accueil */
 let curTab='all';
+let CAMP='all';try{CAMP=localStorage.getItem('ouvertures-camp')||'all'}catch(e){}
+function campBar(){$('camp').innerHTML=[['all','Tout'],['w','Blancs'],['b','Noirs']].map(([k,t])=>`<button class="chip ${CAMP===k?'on':''}" data-camp="${k}" aria-pressed="${CAMP===k}">${t}</button>`).join('')}
 const T={o:null,vi:0,mode:'learn',ply:0,flip:false,sel:null,err:0,miss:0,hint:false,msg:null,done:false,busy:0,mark:null,pend:null};
 function tabs(){
   const items=[['all','Toutes',''],...CATS.map(c=>[c[0],c[1],'cat-'+c[0]]),['rev','Réviser','rev']];
@@ -293,7 +314,7 @@ function home(){
   $('stats').innerHTML=`<div class="stat"><b>${OPEN.length}</b><span>ouvertures</span></div><div class="stat"><b>${lines}</b><span>variantes</span></div><div class="stat"><b>${Math.round(done/tot*100)} %</b><span>maîtrisé</span></div>`;
   const nz=x=>x.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase(),q=nz(($('q')||{}).value||'').trim();
   const hitV=o=>q?o.vars.filter(v=>nz(v.name).includes(q)).map(v=>v.name):[];
-  const match=o=>!q||nz(o.name).includes(q)||hitV(o).length>0;
+  const match=o=>(CAMP==='all'||o.camp===CAMP)&&(!q||nz(o.name).includes(q)||hitV(o).length>0);campBar();
   const cs=q?CATS:cats;
   $('secs').innerHTML=cs.filter(([k])=>OPEN.some(o=>o.cat===k&&match(o))).map(([k,t,d])=>{const list=OPEN.filter(o=>o.cat===k&&match(o));
     return `<section class="sec"><h2>${t} <small>${esc(d.split(' : ')[0])}</small></h2><div class="grid">${list.map(o=>{
@@ -302,6 +323,7 @@ function home(){
       return `<a class="card" href="#${o.id}"><div class="mb">${miniBoard(v.fens[o.key])}</div><div class="info"><h3>${esc(o.name)}${nd?`<span class="dot" title="À réviser">${nd}</span>`:''}</h3><div class="mv">${esc(moveText(v,o.key))}</div>${hitV(o).length?`<span class="hitv">${esc(hitV(o).slice(0,3).join(' · '))}</span>`:''}<div class="meta"><span>${o.vars.length} variante${o.vars.length>1?'s':''} · ${pct} %</span><span class="lvl" title="Difficulté">${'●'.repeat(o.lvl)}<span style="color:var(--line)">${'●'.repeat(3-o.lvl)}</span></span></div><div class="pbar"><i style="width:${pct}%"></i></div></div></a>`}).join('')}</div></section>`}).join('');
 }
 
+$('camp').addEventListener('click',e=>{const b=e.target.closest('[data-camp]');if(!b)return;CAMP=b.dataset.camp;try{localStorage.setItem('ouvertures-camp',CAMP)}catch(x){}home();if(!$('secs').innerHTML)$('secs').innerHTML='<p class="empty">Aucune ouverture ne correspond.</p>'});
 $('q').addEventListener('input',()=>{home();if(!$('secs').innerHTML)$('secs').innerHTML='<p class="empty">Aucune ouverture ne correspond à cette recherche.</p>'});
 /* entraîneur */
 const V=()=>T.o.vars[T.vi];
