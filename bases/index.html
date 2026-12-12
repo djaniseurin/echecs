@@ -73,7 +73,7 @@ button:focus-visible,a:focus-visible{outline:3px solid #5aa7ff;outline-offset:2p
 .done{color:var(--g);font-weight:800}
 /* leçon */
 .lhead{margin-bottom:18px}
-.lhead a{color:var(--mute);text-decoration:none;font-weight:700;font-size:14px;display:inline-flex;min-height:32px;align-items:center}
+.lhead a{gap:4px;color:var(--mute);text-decoration:none;font-weight:700;font-size:14px;display:inline-flex;min-height:32px;align-items:center}
 .lhead a:hover{color:var(--ink)}
 .lhead .k{color:var(--g);font-weight:800;font-size:14px;text-transform:uppercase;letter-spacing:.5px;margin-top:2px}
 .lhead h1{font-size:clamp(28px,4vw,40px);margin-top:4px}
@@ -192,35 +192,28 @@ table.val tr:last-child td{border-bottom:0}
 #wsE .msg{position:sticky;bottom:0;margin:0 -14px;padding:6px 14px 0;background:var(--pan);box-shadow:0 -6px 10px var(--pan);flex:none}
 #wsE .msg:empty{display:none}
 #wsE::after{content:"";flex:none;height:12px}
-#wsC{display:grid;gap:6px}
-#wsC .ctl{padding:0;flex-wrap:nowrap;gap:6px}
-#wsC .ctl .sbtn{min-height:40px;font-size:14px;line-height:1.15;padding:4px 10px}
-#wsC .ctl:empty{display:none}
-#wsC .snav{margin:0}
 /* Boutons d'outils (icône + texte) */
 .sbtn.ib{gap:8px}
 .sbtn.ib svg{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 /* Écran de travail : progression toujours visible en haut, le texte défile dessous ;
    une seule rangée de boutons : Retour · outils (icônes) · Continuer. */
-#wsE{padding-top:0}
+#wsE{padding-top:12px}
 #wsP{position:sticky;top:0;z-index:3;background:var(--pan);margin:0 -14px;padding:10px 14px 6px;flex:none}
 #wsP:empty{display:none}
 #wsP .spro{font-size:14px}
 #wsE .msg{position:static;margin:0;padding:0;box-shadow:none;background:none}
-#wsC{display:flex;gap:6px;align-items:stretch}
-#wsC .ctl,#wsC .snav{display:contents}
-#wsC .snav [data-s="-1"]{order:0}
-#wsC .ctl button{order:1;flex:none}
-#wsC .snav .gbtn{order:2;flex:1 1 auto;min-width:0}
-#wsC .sbtn.ib{width:46px;min-height:46px;padding:0}
-#wsC .sbtn.ib .lb{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-#wsC .sbtn.ib[data-a=hint]{width:auto;padding:0 10px}
-#wsC .sbtn.ib[data-a=hint] .lb{position:static;width:auto;height:auto;clip-path:none;font-size:14px}
-#wsC .gbtn,#wsC .snav .sbtn{min-height:46px;font-size:16px;padding:0 14px;white-space:nowrap}
-#wsC .ctl .gbtn{order:1;flex:1 1 auto;font-size:15px;padding:0 10px}
-/* Téléphone en portrait : le texte de l'étape garde 38 % de l'écran de travail, l'échiquier prend le reste. */
+/* Barre de lecture commune (site.css, .lect) : Retour et outils dans un seul bloc d'icônes, « Continuer » à droite. */
+#wsC #ctl,#wsC .snav{display:contents}
+#wsG .sbtn{min-height:0;border-radius:0;background:none;box-shadow:none;filter:none}
+#wsG .sbtn.ib .lb{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+#wsG .sbtn.ib[data-a=hint]{width:auto;padding:0 12px;gap:6px}
+#wsG .sbtn.ib[data-a=hint] .lb{position:static;width:auto;height:auto;clip-path:none;font-size:14px}
+#wsG .sbtn:not(.ib),#wsG .gbtn{width:auto;padding:0 12px;font-size:14px;white-space:nowrap}
+#wsG .gbtn{background:var(--gb);border-radius:0;box-shadow:none}
+#wsC .lect-r{flex-wrap:nowrap}
+/* Téléphone en portrait : le texte de l'étape garde 35 % de l'écran de travail, l'échiquier prend le reste. */
 @media(orientation:portrait){
-  #lws{--exp-min:0px;grid-template-rows:auto minmax(0,1fr) calc(var(--ws-dispo)*.38) auto}
+  #lws{--exp-min:0px;grid-template-rows:auto minmax(0,1fr) calc(var(--ws-dispo)*.35) auto}
   #lws .ws-exp{max-height:none;height:auto}
 }
 /* Mascotte plus petite, le texte de la bulle prend toute la largeur (la mascotte est logée dans le coin). */
@@ -262,7 +255,10 @@ table.val tr:last-child td{border-bottom:0}
     <div class="ws-head" id="wsH"></div>
     <div class="ws-board" id="wsB"></div>
     <div class="ws-exp" id="wsE"><div id="wsP"></div></div>
-    <div class="ws-ctl" id="wsC"><div class="snav" id="snav"></div></div>
+    <div class="ws-ctl lect" id="wsC">
+      <div class="lect-h"><span class="lect-n" id="bN"></span><div class="lect-pr"><i></i></div></div>
+      <div class="lect-r"><div class="lect-g" id="wsG"><button id="bRet" data-s="-1" aria-label="Retour à l’étape précédente" title="Retour"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button></div><div class="snav" id="snav"></div></div>
+    </div>
   </div>
   <div id="qhead"></div>
   <section class="quiz" id="quiz"></section>
@@ -647,7 +643,7 @@ function wsMode(on){
   if(!WSP.length)[['lhd','wsH'],['bwrap','wsB'],['ltext','wsE'],['sub','wsE'],['checks','wsE'],['nota','wsE'],['msg','wsE'],['ctl','wsC']].forEach(([id,to])=>{
     const el=id==='lhd'?document.querySelector('#lesson .lhead'):id==='bwrap'?document.querySelector('#lab .bwrap'):$(id);
     const m=document.createComment(id);el.before(m);WSP.push({el,m,to})});
-  WSP.forEach(p=>{if(on){if(p.el.parentNode!==$(p.to))$(p.to).insertBefore(p.el,p.to==='wsC'?$('snav'):null)}else if(p.el.parentNode!==p.m.parentNode)p.m.after(p.el)});
+  WSP.forEach(p=>{if(on){if(p.el.parentNode!==$(p.to))(p.to==='wsC'?$('wsG'):$(p.to)).appendChild(p.el)}else if(p.el.parentNode!==p.m.parentNode)p.m.after(p.el)});
   $('bd').classList.toggle('ws-sq',on);$('lws').hidden=!on;$('lesson').classList.toggle('ws-vue',on);
   const E=window.Echecs;if(E&&E.ws)E.ws();
 }
@@ -664,9 +660,10 @@ function showStep(){
   $('qhead').innerHTML='';
   const s=L.steps[STEP];
   const q=s.q?`<div class="q sq"><h3>${esc(s.q.q)}</h3><div class="opts">${s.q.o.map((o,j)=>`<button data-qo="${j}">${esc(o)}</button>`).join('')}</div><p class="ex" hidden></p></div>`:'';
-  $('wsP').innerHTML=pro;
+  $('wsP').innerHTML='';{const E=window.Echecs;if(E&&E.lectProg)E.lectProg($('wsC'),STEP+1,tot,'Étape')}
   $('ltext').innerHTML=`<div class="box stp"><h2>${esc(s.h)}</h2>${s.t}${q}</div>`;$('wsE').scrollTop=0;
-  $('snav').innerHTML=`<button class="sbtn" data-s="-1" ${STEP?'':'disabled'}>‹ Retour</button><button class="gbtn" data-s="1">${STEP===n-1?'Passer au quiz ›':'Continuer ›'}</button>`;
+  $('bRet').disabled=!STEP;
+  $('snav').innerHTML=`<button class="lect-m" data-s="1"><span>${STEP===n-1?'Passer au quiz':'Continuer'}</span>${window.Echecs&&Echecs.ico?Echecs.ico('fleche'):''}</button>`;
   loadSc(s.sc);$('wsE').scrollTop=0;
 }
 function stepClick(e){
@@ -677,7 +674,7 @@ function stepClick(e){
   box.querySelectorAll('[data-qo]').forEach(b=>{b.disabled=true;if(+b.dataset.qo===x.a)b.classList.add('right')});if(!ok)o.classList.add('wrong');
   const ex=box.querySelector('.ex');ex.hidden=false;ex.innerHTML=`<b>${ok?'Bonne réponse.':'Pas tout à fait.'}</b> ${esc(x.e)}`;
 }
-$('ltext').addEventListener('click',stepClick);$('qhead').addEventListener('click',stepClick);$('snav').addEventListener('click',stepClick);
+$('ltext').addEventListener('click',stepClick);$('qhead').addEventListener('click',stepClick);$('snav').addEventListener('click',stepClick);$('bRet').addEventListener('click',stepClick);
 $('bMode').onclick=()=>{FULL=!FULL;try{localStorage.setItem('bases-affichage',FULL?'tout':'pas')}catch(e){}lesson(L.id);window.scrollTo(0,0)};
 
 function route(){

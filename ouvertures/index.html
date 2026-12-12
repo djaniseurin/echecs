@@ -97,8 +97,6 @@ nav{background:var(--pan2);border-bottom:1px solid var(--line);position:sticky;t
 .bstack{display:grid;justify-items:center;align-content:center}
 .bstack>*{width:var(--sq)}
 .ws .who{min-height:30px}
-.foot{container-type:inline-size}
-@container (max-width:420px){.foot .nav2{flex:1 1 auto;flex-wrap:nowrap;gap:4px}.foot .nav2 .ibtn{flex:1 1 0;min-width:0;padding:0}.foot .gbtn{flex:0 0 auto;padding:0 14px;font-size:16px}}
 .thead{container-type:inline-size}
 @container (max-width:360px){.thead .seg .j{display:none}}
 .ws>.panel{background:var(--pan)}
@@ -140,9 +138,7 @@ nav{background:var(--pan2);border-bottom:1px solid var(--line);position:sticky;t
 .plans{display:grid;gap:10px}
 .plans div{display:grid;grid-template-columns:22px minmax(0,1fr);gap:8px;font-size:15px}
 .plans i{font-size:22px;margin-top:-1px}
-.foot{display:flex;gap:8px;padding:10px;flex-wrap:wrap;align-items:center;background:var(--pan);border-radius:10px}
-.foot .nav2{display:flex;gap:6px;flex-wrap:wrap}
-.foot .gbtn{flex:1 1 160px}
+/* Barre de lecture : composant commun (site.css, .lect) */
 #sbar{display:flex;gap:10px 14px;align-items:center;flex-wrap:wrap;background:var(--pan);border-radius:10px;padding:10px 14px;margin-bottom:14px}
 #sbar .sp{flex:1 1 220px}#sbar b{font-family:Montserrat,sans-serif}
 #sbar .pbar{margin:6px 0 0}
@@ -268,11 +264,14 @@ nav{background:var(--pan2);border-bottom:1px solid var(--line);position:sticky;t
       <div class="who ws-opt" id="whoBot"></div>
     </div></div>
     <div class="ws-exp" id="coachBox"><div id="note" aria-live="polite"></div></div>
-    <div class="foot ws-ctl">
-        <div class="nav2" id="navL"><button class="ibtn" id="bStart" aria-label="Début">«</button><button class="ibtn" id="bPrev" aria-label="Coup précédent">‹</button><button class="ibtn" id="bNextS" aria-label="Coup suivant">›</button><button class="ibtn" id="bEnd" aria-label="Fin">»</button><button class="ibtn" id="bFlip" aria-label="Retourner l'échiquier">⇅</button></div>
-        <div class="nav2" id="navT" hidden><button class="sbtn" id="bHint">Indice</button><button class="ibtn" id="bFlip2" aria-label="Retourner l'échiquier">⇅</button></div>
-        <button class="gbtn" id="bMain">Suivant</button>
+    <div class="foot ws-ctl lect" id="lectO">
+      <div class="lect-h"><span class="lect-n" id="oN"></span><div class="lect-pr"><i></i></div></div>
+      <div class="lect-r">
+        <div class="lect-g" id="navL"><button class="o2" id="bStart" aria-label="Début" title="Début"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5v14M18 6l-7 6 7 6"/></svg></button><button id="bPrev" aria-label="Coup précédent" title="Coup précédent (←)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button><button id="bNextS" aria-label="Coup suivant" title="Coup suivant (→)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button><button class="o1" id="bEnd" aria-label="Fin" title="Fin"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 5v14M6 6l7 6-7 6"/></svg></button><button id="bFlip" aria-label="Retourner l'échiquier" title="Retourner l'échiquier"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 20V4M4 8l4-4 4 4"/><path d="M16 4v16M12 16l4 4 4-4"/></svg></button></div>
+        <div class="lect-g" id="navT" hidden><button class="txt" id="bHint"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.7.5 1.1 1.3 1.1 2.2h5c0-.9.4-1.7 1.1-2.2A6 6 0 0 0 12 3Z"/></svg><span>Indice</span></button><button id="bFlip2" aria-label="Retourner l'échiquier" title="Retourner l'échiquier"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 20V4M4 8l4-4 4 4"/><path d="M16 4v16M12 16l4 4 4-4"/></svg></button></div>
+        <button class="lect-m" id="bMain"><span>Suivant</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6.5l5.5 5.5-5.5 5.5"/></svg></button>
       </div>
+    </div>
     <div class="panel ws-more" data-ws="grand">
       <div class="blk vblk"><h3>Variantes</h3><div class="vars" id="vars"></div></div>
       <div class="blk"><div class="mtab" id="mtab"></div></div>
@@ -403,7 +402,7 @@ function draw(){
   $('board').innerHTML=h;
   const nx=v.vm[T.ply],lvl=hintLvl();
   if(lvl>=2&&nx&&myTurn())$('board').querySelector(`[data-sq="${nx.from}"]`)?.classList.add('indp');
-  {const bh=$('bHint');bh.textContent=lvl?`Indice ${Math.min(3,lvl+1)}/3`:'Indice';bh.disabled=!myTurn()||lvl>=3||T.hint}
+  {const bh=$('bHint');bh.lastChild.textContent=lvl?`Indice ${Math.min(3,lvl+1)}/3`:'Indice';bh.disabled=!myTurn()||lvl>=3||T.hint}
   $('arr').innerHTML=nx&&(T.mode==='learn'||((T.hint||lvl>=3)&&myTurn()))?arrow(nx,T.mode==='learn'?'#ffaa00':'#81b64c'):'';
   const top=T.flip?'w':'b',bot=T.flip?'b':'w',lab=c=>c==='w'?'Blancs':'Noirs',ic=c=>`<span class="pm ${c}k"></span>`;
   const role=c=>T.mode==='learn'?'':(c===T.mode?' <small>· toi</small>':' <small>· adversaire</small>');
@@ -421,7 +420,9 @@ function draw(){
       mh+=j<shown?`<span class="${rc}"><button data-k="${j+1}" class="${T.ply===j+1?'cur':''}">${esc(fr(v.vm[j].san))}</button></span>`:`<span class="q${rc}">…</span>`}}
   const mt=$('mtab');mt.innerHTML=mh;const cur=mt.querySelector('.cur');if(cur){const t=cur.offsetTop-mt.offsetTop;if(t<mt.scrollTop||t>mt.scrollTop+mt.clientHeight-30)mt.scrollTop=t-mt.clientHeight/2}
   const pl=v.plan||o.plan;$('pW').textContent=pl.w;$('pB').textContent=pl.b;
-  const bm=$('bMain');
+  const bm=$('bMain').firstElementChild,E=window.Echecs,n=v.m.length;
+  if(E&&E.lectProg)E.lectProg($('lectO'),T.ply,n,'Coup');
+  $('bStart').disabled=$('bPrev').disabled=T.ply<=0;$('bNextS').disabled=$('bEnd').disabled=T.ply>=n;
   if(T.mode==='learn')bm.textContent=T.ply>=v.m.length?(T.vi<o.vars.length-1?'Variante suivante':'S’entraîner avec les Blancs'):'Suivant';
   else if(T.S){const S=T.S;bm.textContent=T.done?(S.i<S.items.length-1?`Suivant (${S.i+2}/${S.items.length})`:'Voir le bilan'):'Passer'}
   else bm.textContent=T.done&&!T.err&&T.vi<o.vars.length-1?'Variante suivante':'Recommencer';
@@ -513,6 +514,8 @@ bw.addEventListener('pointerup',e=>endDrag(e,false));bw.addEventListener('pointe
 const go=k=>{if(T.mode!=='learn')return;const p0=T.ply;T.ply=Math.max(0,Math.min(V().m.length,k));if(T.ply===p0+1)SND('coup',V().vm[p0]);T.sel=null;draw()};
 $('bStart').onclick=()=>go(0);$('bPrev').onclick=()=>go(T.ply-1);$('bNextS').onclick=()=>go(T.ply+1);$('bEnd').onclick=()=>go(V().m.length);
 $('bFlip').onclick=$('bFlip2').onclick=()=>{T.flip=!T.flip;draw()};
+// Mode Apprendre sur écran tactile : glisser le doigt sur l'explication avance ou recule d'un coup (pas sur l'échiquier).
+if(window.Echecs&&Echecs.glisser)Echecs.glisser($('coachBox'),()=>go(T.ply+1),()=>go(T.ply-1),()=>T.mode==='learn');
 const hintKey=()=>{const v=V(),nx=v.vm[T.ply];return nx?v.fens[T.ply]+'|'+nx.san:''};
 const hintLvl=()=>T.IS&&T.IS.cle===hintKey()?T.IS.niveau||0:0;
 /* Indice en 3 niveaux : l'idée (gratuite), la pièce (compte), le coup (compte).

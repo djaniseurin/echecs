@@ -76,7 +76,7 @@ nav.top .gear svg{width:24px;height:24px;display:block}
    Structure : .ws > .ws-head (en-tête compact) · .ws-board (zone de l'échiquier) · .ws-exp (explication) · .ws-ctl (boutons) · .ws-more (facultatif).
    L'échiquier (.ws-sq) prend tout l'espace restant, toujours carré, sans dépasser ni la largeur ni la hauteur de sa zone.
    --nav-h et --bar-h (hauteur des barres fixes) sont mesurées par site.js ; les valeurs ci-dessous servent avant la mesure. */
-:root{--nav-h:57px;--bar-h:0px;--ws-gap:clamp(6px,1.6vmin,14px)}
+:root{--nav-h:57px;--bar-h:env(safe-area-inset-bottom,0px);--ws-gap:clamp(6px,1.6vmin,14px)}
 @media(max-width:640px) and (orientation:portrait){:root{--bar-h:calc(59px + env(safe-area-inset-bottom))}}
 .ws{--ws-dispo:calc(100vh - var(--nav-h) - var(--bar-h));--bx:0px;--by:0px;
   container:ws/inline-size;display:grid;gap:var(--ws-gap);padding-block:var(--ws-gap);box-sizing:border-box;
@@ -204,3 +204,37 @@ nav.top{view-transition-name:barre-haut}
 :where(button,a,summary,label,[role=button],.chip,.bd,.ws-sq){touch-action:manipulation}
 :where(button,a.btn,a.gbtn,a.sbtn,.chip,summary):active:not(:disabled){transform:translateY(1px) scale(.98);filter:brightness(.88)}
 :where(nav.top a):active{filter:brightness(1.25);transform:none}
+
+/* ===== Barre de lecture (commune : Ouvertures, Parties, Bases, Analyse) =====
+   .lect > .lect-h (compteur « Coup 5 / 12 » + fine barre de progression) · .lect-r (groupe d'icônes .lect-g + bouton principal .lect-m).
+   Même style que la barre d'onglets du bas : fond --pan2, filet, ombre douce. */
+.lect{display:flex;flex-direction:column;gap:7px;padding:8px 10px 10px;background:var(--pan2,#21201d);border:1px solid var(--line,#3c3a37);border-radius:14px;box-shadow:0 -4px 16px #0003}
+.lect-h{display:flex;align-items:center;gap:10px;min-height:16px}
+.lect-n{flex:none;font-size:12.5px;font-weight:800;color:var(--mute,#bababa);white-space:nowrap;font-variant-numeric:tabular-nums;letter-spacing:.2px}
+.lect-pr{flex:1 1 auto;height:4px;border-radius:2px;background:var(--line,#3c3a37);overflow:hidden}
+.lect-pr i{display:block;height:100%;width:0;background:var(--g,#81b64c);border-radius:2px;transition:width .2s}
+.lect-r{display:flex;align-items:stretch;gap:8px;container:lectr/inline-size}
+.lect-g{display:flex;flex:none;background:var(--row,#3a3734);border-radius:12px;overflow:hidden;box-shadow:0 3px 0 #0000002e}
+.lect-g[hidden]{display:none}
+.lect-g button{flex:none;width:44px;min-width:44px;height:46px;display:grid;place-items:center;padding:0;border:0;border-radius:0;background:none;color:#fff;font:inherit;font-weight:800;font-size:14px;cursor:pointer;box-shadow:none}
+.lect-g button+button{border-left:1px solid #0000003a}
+.lect-g button.txt{width:auto;padding:0 12px;display:flex;gap:6px;align-items:center;white-space:nowrap}
+.lect-g svg,.lect-m svg{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.lect-g svg .pl{fill:currentColor;stroke:none}
+@media(hover:hover){.lect-g button:hover:not(:disabled){background:#ffffff12}}
+.lect-g button:active:not(:disabled){background:#00000030;transform:translateY(1px);filter:none}
+.lect-g button:disabled{opacity:.32;cursor:default}
+.lect-g button[aria-pressed=true]{color:var(--g,#81b64c)}
+.lect-g button:focus-visible,.lect-m:focus-visible{outline:2px solid #81b64c!important;outline-offset:-3px}
+.lect-m{flex:1 1 6rem;min-width:6rem;min-height:46px;display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:0 10px;border:0;border-radius:12px;
+  background:var(--gb);color:#fff;font:inherit;font-weight:800;font-size:16px;line-height:1.15;text-align:center;text-shadow:0 1px 0 #0003;box-shadow:0 3px 0 var(--gbd);cursor:pointer}
+.lect-m:active:not(:disabled){transform:translateY(2px);box-shadow:0 1px 0 var(--gbd);filter:none}
+.lect-m:disabled{opacity:.45;cursor:default}
+.lect-m.sec{background:var(--row,#3a3734);box-shadow:0 3px 0 #0000002e}
+@media(hover:hover){.lect-m:hover:not(:disabled){background:var(--gbh)}.lect-m.sec:hover:not(:disabled){filter:brightness(1.15)}}
+@media(max-width:640px){.lect{padding:6px 8px 8px;gap:5px;border-radius:12px}.lect-n{font-size:12px}}
+/* Barre étroite : tout tient sur une ligne ; les boutons « Fin » puis « Début » (classes o1, o2) laissent la place au bouton principal. */
+@container lectr (max-width:330px){.lect-g button.o1{display:none}}
+@container lectr (max-width:286px){.lect-g button.o2{display:none}}
+/* Zone d'explication où l'on peut glisser le doigt pour avancer ou reculer d'un coup */
+.glisse{touch-action:pan-y}

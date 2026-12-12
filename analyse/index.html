@@ -113,25 +113,18 @@ footer.band{padding-bottom:60px}
 #promo{position:absolute;inset:0;z-index:5;background:#000a;display:none;place-items:center}
 #promo div{display:flex;gap:8px;background:var(--pan);padding:10px;border-radius:10px}
 #promo button{width:16cqi;height:16cqi;padding:0;background:var(--lt);box-shadow:none}
-/* commandes sous l'échiquier, comme la barre de Ouvertures */
-.ctl{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px;padding:12px;background:var(--pan);border-radius:10px;align-items:center}
-.ctl .ibar{display:flex;gap:6px;width:100%}
-.ctl .ibar button{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:3px;flex:1 1 auto;min-width:0;min-height:56px;padding:7px 4px 6px;font-size:11.5px;white-space:nowrap;font-weight:800;line-height:1.15;color:var(--mute);text-align:center}
-.ctl .ibar button:hover{color:#fff}
-.ctl .ibar svg{width:22px;height:22px;flex:none;color:#fff}
-.ctl #bUndo span{white-space:normal;max-width:4.8em}
-.ctl #bArr[aria-pressed=true] svg{color:var(--g)}
-.ctl #bArr[aria-pressed=false] svg{opacity:.45}
-.ctl button.p{flex:1 1 200px;min-height:48px;background:var(--gb);color:#fff;font-weight:800;font-size:17px;box-shadow:0 4px 0 var(--gbd);text-shadow:0 1px 0 #0003}
-.ctl button.p:active{transform:translateY(2px);box-shadow:0 2px 0 var(--gbd)}
+/* Barre de lecture : composant commun (site.css, .lect).
+   Elle s'adapte à SA largeur : assez de place → toutes les icônes ; moins → Nouvelle, Retourner et Flèches passent dans « ⋯ » ;
+   très étroit → Début et Fin disparaissent aussi (Précédent et Suivant restent). */
+.ctl{margin-top:8px;position:relative}
 #demo{margin:8px 0 0}
-/* La barre s'adapte à SA largeur (container query), pas à celle de l'écran :
-   assez de place → icône + libellé ; moins → icônes seules ; très étroit → Nouvelle, Retourner et Flèches dans « ⋯ ». */
-.ctl{container:actl/inline-size;position:relative}
-#bMore{display:none}
-@container actl (max-width:34rem){.ctl .ibar{gap:2px}.ctl .ibar button{font-size:10.5px;padding:6px 3px 5px}.ctl button.p{flex-basis:100%;font-size:16px}}
-@container actl (max-width:27rem){.ctl .ibar button span{display:none}.ctl .ibar button{min-height:46px;justify-content:center;padding:0}}
-@container actl (max-width:19rem){.ctl #bNew,.ctl #bFlip,.ctl #bArr{display:none}.ctl #bMore{display:flex}}
+#bArr[aria-pressed=false] svg{opacity:.45}
+#bBest .cap{text-transform:uppercase}
+#bMore{display:none!important}
+@container lectr (max-width:520px){#aG .w{display:none}#bMore{display:grid!important}}
+@container lectr (max-width:640px){#bBest .lg{display:none}}
+@container lectr (min-width:641px){#bBest .cap{text-transform:none}}
+@container lectr (max-width:375px){#aG .m{display:none}}
 .mmenu{position:absolute;right:8px;bottom:calc(100% + 6px);z-index:8;display:grid;gap:4px;background:var(--pan2);border:1px solid var(--line);border-radius:10px;padding:6px;box-shadow:0 10px 30px #0009;min-width:13rem}
 .mmenu button{text-align:start;background:transparent;box-shadow:none;min-height:44px}
 .mmenu button:hover{background:var(--row)}
@@ -225,20 +218,13 @@ html{scroll-behavior:smooth}
   </div></div>
   <div class="card ws-exp" id="verdict" aria-live="polite"><p>Joue un coup sur l'échiquier : chaque coup sera classé et expliqué.</p></div>
   <div class="ws-ctl">
-    <div class="ctl">
-      <div class="ibar">
-        <button id="bNew" aria-label="Nouvelle partie" title="Nouvelle partie"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></g></svg><span>Nouvelle</span></button>
-        <button id="bUndo" aria-label="Annuler le coup" title="Annuler le coup"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></g></svg><span>Annuler le coup</span></button>
-        <button id="bFirst" aria-label="Début de la partie" title="Début de la partie"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6 5h2v14H6zM20 5v14L9 12z"/></svg><span>Début</span></button>
-        <button id="bPrev" aria-label="Coup précédent" title="Coup précédent"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17 5v14L6 12z"/></svg><span>Préc.</span></button>
-        <button id="bNext" aria-label="Coup suivant" title="Coup suivant"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7 5v14l11-7z"/></svg><span>Suiv.</span></button>
-        <button id="bLast" aria-label="Fin de la partie" title="Fin de la partie"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16 5h2v14h-2zM4 5v14l11-7z"/></svg><span>Fin</span></button>
-        <button id="bFlip" aria-label="Retourner l'échiquier" title="Retourner l'échiquier"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 20V4M4 8l4-4 4 4"/><path d="M16 4v16M12 16l4 4 4-4"/></g></svg><span>Retourner</span></button>
-        <button id="bArr" aria-label="Flèches sur l'échiquier" title="Flèches sur l'échiquier" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M10 5h9v9"/></g></svg><span>Flèches</span></button>
-        <button id="bMore" aria-label="Autres actions : nouvelle partie, retourner, flèches" title="Autres actions" aria-haspopup="true" aria-expanded="false" aria-controls="moreMenu"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="currentColor"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></g></svg><span>Plus</span></button>
+    <div class="ctl lect" id="actl">
+      <div class="lect-h"><span class="lect-n" id="aN"></span><div class="lect-pr"><i></i></div></div>
+      <div class="lect-r">
+        <div class="lect-g" id="aG"><button class="w" id="bNew" aria-label="Nouvelle partie" title="Nouvelle partie"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></g></svg></button><button id="bUndo" aria-label="Annuler le coup" title="Annuler le coup"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></g></svg></button><button class="m" id="bFirst" aria-label="Début de la partie" title="Début de la partie"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5v14M18 6l-7 6 7 6"/></svg></button><button id="bPrev" aria-label="Coup précédent" title="Coup précédent (←)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button><button id="bNext" aria-label="Coup suivant" title="Coup suivant (→)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button><button class="m" id="bLast" aria-label="Fin de la partie" title="Fin de la partie"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 5v14M6 6l7 6-7 6"/></svg></button><button class="w" id="bFlip" aria-label="Retourner l'échiquier" title="Retourner l'échiquier"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 20V4M4 8l4-4 4 4"/><path d="M16 4v16M12 16l4 4 4-4"/></svg></button><button class="w" id="bArr" aria-label="Flèches sur l'échiquier" title="Flèches sur l'échiquier" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M10 5h9v9"/></g></svg></button><button id="bMore" aria-label="Autres actions : nouvelle partie, retourner, flèches" title="Autres actions" aria-haspopup="true" aria-expanded="false" aria-controls="moreMenu"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="currentColor"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></g></svg></button></div>
+        <button id="bBest" class="lect-m" aria-label="Jouer le meilleur coup"><span><span class="lg">Jouer le </span><span class="cap">m</span>eilleur coup</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6.5l5.5 5.5-5.5 5.5"/></svg></button>
       </div>
       <div class="mmenu" id="moreMenu" hidden><button data-p="bNew">Nouvelle partie</button><button data-p="bFlip">Retourner l’échiquier</button><button data-p="bArr" id="mArr">Flèches : oui</button></div>
-      <button id="bBest" class="p" aria-label="Jouer le meilleur coup">Jouer le meilleur coup</button>
     </div>
     <p class="sm ws-opt" id="demo" style="text-align:center;display:none">Exemple chargé : attaque Fegatello (italienne). Clique « Nouvelle » pour commencer ta propre partie.</p>
     <div id="pbar"><span id="ptxt"></span><button id="bPlay">Reprendre d'ici</button><button id="bBack">Revenir à la partie</button></div>
@@ -713,7 +699,7 @@ function drawAdv(F,r,fen){
 /* ---------- rendu ---------- */
 const sqs=$('sqs'),svg=$('arrows');
 function sqXY(sq){let c=FL.indexOf(sq[0]),r=8-(+sq[1]);if(S.flip){c=7-c;r=7-r}return [c*100+50,r*100+50]}
-function renderBoard(){
+function renderBoard(){queueMicrotask(lect);
   const g=curGame(),fen=curFen(),last=S.prev?S.prev.vm[S.prev.i-1]:D.vm[S.ply-1];
   const tg=S.sel?g.moves({square:S.sel,verbose:true}):[];
   const chk=g.in_check()?g.board().flat().find(x=>x&&x.type==='k'&&x.color===g.turn()):null;
@@ -999,7 +985,11 @@ function graph(){
 }
 let rq=0,rqB=false;
 function soon(full){rqB=rqB||full;if(!rq)rq=setTimeout(()=>{rq=0;if(rqB&&!drag)renderBoard();rqB=false;info()},150)}
-function render(){renderBoard();info();save();nudge()}
+function render(){renderBoard();info();save();nudge();lect()}
+// Barre de lecture : compteur, progression et boutons désactivés au début et à la fin.
+function lect(){const E=window.Echecs,pv=S.prev,n=pv?pv.fens.length-1:D.vm.length,k=pv?pv.i:S.ply;
+  if(E&&E.lectProg)E.lectProg($('actl'),k,n,pv?'Variante':'Coup');
+  $('bFirst').disabled=$('bPrev').disabled=k<=0;$('bNext').disabled=$('bLast').disabled=k>=n;$('bUndo').disabled=!pv&&!S.moves.length}
 
 /* ---------- interactions ---------- */
 function goPly(p){S.prev=null;S.sel=null;S.live=false;S.retry=null;stopAuto();S.ply=Math.max(0,Math.min(D.vm.length,p));render()}

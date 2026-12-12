@@ -119,12 +119,8 @@ b{color:#fff}
 .vbar{margin-top:10px;background:#22303f;box-shadow:inset 4px 0 0 var(--blue);border-radius:8px;padding:8px 10px 8px 14px;display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;font-size:14.5px}
 .vbar b{font-size:13px;text-transform:uppercase;letter-spacing:.4px;color:#9cc8ff}
 .vbar .sbtn{min-height:36px;margin-left:auto;font-size:14px;padding:0 12px}
-.ctl{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin-top:10px}
-.ctl button{min-height:48px;border:0;border-radius:8px;background:var(--pan);font-size:20px;font-weight:800;display:grid;place-items:center;box-shadow:0 3px 0 #0000002e}
-.ctl button:hover:not(:disabled){background:var(--row)}
-.ctl button:disabled{opacity:.35;cursor:default}
-.ctl button.play{background:var(--gb);box-shadow:0 3px 0 var(--gbd)}
-.ctl svg{width:22px;height:22px;fill:currentColor}
+/* Barre de lecture : composant commun (site.css, .lect) */
+.ctl{margin-top:10px}
 .keys{color:var(--dim);font-size:13px;margin-top:8px;text-align:center}
 @media not (hover:hover){.keys{display:none!important}}
 .side{display:grid;gap:12px}
@@ -267,13 +263,12 @@ b{color:#fff}
     <div class="cm ws-exp" id="cm" aria-live="polite"></div>
     <div class="ws-ctl" id="ctlz">
       <div class="vbar" id="vbar" hidden></div>
-      <div class="ctl" id="ctl">
-        <button data-a="first" title="Début (Origine)" aria-label="Début"><svg viewBox="0 0 24 24"><path d="M6 5h2v14H6zM20 5v14L9 12z"/></svg></button>
-        <button data-a="prev" title="Coup précédent (←)" aria-label="Coup précédent"><svg viewBox="0 0 24 24"><path d="M17 5v14L6 12z"/></svg></button>
-        <button data-a="play" class="play" title="Lecture automatique (Espace)" aria-label="Lecture automatique"><svg viewBox="0 0 24 24"><path d="M7 4v16l13-8z"/></svg></button>
-        <button data-a="next" title="Coup suivant (→)" aria-label="Coup suivant"><svg viewBox="0 0 24 24"><path d="M7 5v14l11-7z"/></svg></button>
-        <button data-a="last" title="Fin (Fin)" aria-label="Fin"><svg viewBox="0 0 24 24"><path d="M16 5h2v14h-2zM4 5v14l11-7z"/></svg></button>
-        <button data-a="flip" title="Retourner l’échiquier (F)" aria-label="Retourner l’échiquier"><svg viewBox="0 0 24 24"><path d="M7 3 3 7h3v9h2V7h3zm10 18 4-4h-3V8h-2v9h-3z"/></svg></button>
+      <div class="ctl lect" id="ctl">
+        <div class="lect-h"><span class="lect-n" id="pN"></span><div class="lect-pr"><i></i></div></div>
+        <div class="lect-r">
+          <div class="lect-g"><button class="o2" data-a="first" title="Début (Origine)" aria-label="Début"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5v14M18 6l-7 6 7 6"/></svg></button><button data-a="prev" title="Coup précédent (←)" aria-label="Coup précédent"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button><button data-a="play" title="Lecture automatique (Espace)" aria-label="Lecture automatique"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="pl" d="M8 5.5v13l10.5-6.5z"/></svg></button><button class="o1" data-a="last" title="Fin (Fin)" aria-label="Fin"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 5v14M6 6l7 6-7 6"/></svg></button><button data-a="flip" title="Retourner l’échiquier (F)" aria-label="Retourner l’échiquier"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 20V4M4 8l4-4 4 4"/><path d="M16 4v16M12 16l4 4 4-4"/></svg></button></div>
+          <button class="lect-m" data-a="next" title="Coup suivant (→)"><span>Suivant</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6.5l5.5 5.5-5.5 5.5"/></svg></button>
+        </div>
       </div>
       <div class="dvbar" id="dvbar"><button class="sbtn dv" type="button" id="bDev">🎯 Devine le coup</button><span class="dvsc" id="dvsc"></span></div>
       <div class="keys ws-opt">Clavier : ← → pour avancer, Espace pour la lecture, F pour retourner</div>
@@ -529,8 +524,10 @@ function render(){
   ctl.querySelector('[data-a=prev]').disabled=V?V.k<0:P===0;
   ctl.querySelector('[data-a=next]').disabled=V?V.k>=V.mv.length-1:P===G.coups.length;
   ctl.querySelector('[data-a=last]').disabled=!V&&P===G.coups.length;
-  ctl.querySelector('[data-a=play]').innerHTML=TIMER?'<svg viewBox="0 0 24 24"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>':'<svg viewBox="0 0 24 24"><path d="M7 4v16l13-8z"/></svg>';
-  ctl.querySelector('[data-a=play]').setAttribute('aria-label',TIMER?'Pause':'Lecture automatique');
+  const E=window.Echecs,pb=ctl.querySelector('[data-a=play]');
+  if(E&&E.ico)pb.innerHTML=E.ico(TIMER?'pause':'lecture');
+  pb.setAttribute('aria-label',TIMER?'Pause':'Lecture automatique');pb.setAttribute('aria-pressed',!!TIMER);
+  if(E&&E.lectProg){if(V)E.lectProg(ctl,V.k+1,V.mv.length,'Variante');else E.lectProg(ctl,P,G.coups.length,'Coup')}
 }
 function go(p){V=null;const p0=P;P=Math.max(0,Math.min(G.coups.length,p));if(P===p0+1)SND('coup',G.mv[P-1]);render()}
 function step(d){
@@ -560,6 +557,8 @@ $('ctl').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||
   if(a!=='play')stop();
   if(a==='first')go(0);else if(a==='last')go(G.coups.length);else if(a==='prev')step(-1);else if(a==='next')step(1);else if(a==='play')play();
   else if(a==='flip'){FLIP=!FLIP;render()}});
+// Écran tactile : glisser le doigt sur le commentaire avance ou recule d'un coup (pas sur l'échiquier ; pas en « Devine le coup »).
+if(window.Echecs&&Echecs.glisser)Echecs.glisser($('cm'),()=>{stop();step(1)},()=>{stop();step(-1)},()=>!!G&&!DV);
 $('ml').addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(!b)return;stop();if(DV)dvStop();go(+b.dataset.p);toBoard()});
 document.addEventListener('click',e=>{
   const v=e.target.closest('.vm [data-v]');if(v){showVar(+v.dataset.v,+v.dataset.k);return}

@@ -149,7 +149,8 @@
     const n=document.querySelector('nav.top');if(!n)return;
     R.style.setProperty('--nav-h',n.offsetHeight+'px');
     const s=n.querySelector('.site'),fixe=s&&getComputedStyle(s).position==='fixed';
-    R.style.setProperty('--bar-h',fixe?s.offsetHeight+'px':'0px');
+    // Sans barre d'onglets en bas (paysage, grand écran) : on garde la marge du bord bas de l'écran (iPhone), pour que la barre de lecture ne passe pas dessous.
+    R.style.setProperty('--bar-h',fixe?s.offsetHeight+'px':'env(safe-area-inset-bottom,0px)');
   }
   function inscrire(){
     document.querySelectorAll('.ws [data-ws]').forEach(el=>{
@@ -353,5 +354,25 @@
     document.addEventListener('touchstart',pre,{passive:true});
   }
   document.addEventListener('touchstart',()=>{},{passive:true});
+})();
+
+// ===== Barre de lecture (voir site.css, .lect) =====
+// Echecs.ICO / Echecs.ico(nom) : icônes SVG communes (début, précédent, suivant, fin, retourner, lecture, pause, flèche).
+// Echecs.lectProg(barre, k, n, mot) : compteur « mot k / n » et fine barre de progression.
+// Echecs.glisser(zone, suivant, precedent) : sur écran tactile, glisser le doigt vers la gauche avance, vers la droite recule.
+(function(){
+  const E=window.Echecs=window.Echecs||{};
+  E.ICO={debut:'<path d="M6 5v14M18 6l-7 6 7 6"/>',prec:'<path d="M15 6l-6 6 6 6"/>',suiv:'<path d="M9 6l6 6-6 6"/>',fin:'<path d="M18 5v14M6 6l7 6-7 6"/>',
+    flip:'<path d="M8 20V4M4 8l4-4 4 4"/><path d="M16 4v16M12 16l4 4 4-4"/>',lecture:'<path class="pl" d="M8 5.5v13l10.5-6.5z"/>',pause:'<path d="M8.5 5.5v13M15.5 5.5v13"/>',
+    fleche:'<path d="M5 12h13M13 6.5l5.5 5.5-5.5 5.5"/>'};
+  E.ico=k=>`<svg viewBox="0 0 24 24" aria-hidden="true">${E.ICO[k]||''}</svg>`;
+  E.lectProg=(bar,k,n,mot)=>{if(!bar)return;const t=bar.querySelector('.lect-n'),pr=bar.querySelector('.lect-pr'),i=pr&&pr.querySelector('i');
+    k=Math.max(0,Math.min(n,k));if(t)t.textContent=`${mot||'Coup'} ${k} / ${n}`;
+    if(i)i.style.width=(n?k/n*100:0)+'%';if(pr){pr.setAttribute('role','progressbar');pr.setAttribute('aria-valuemin',0);pr.setAttribute('aria-valuemax',n);pr.setAttribute('aria-valuenow',k);pr.setAttribute('aria-label',mot||'Coup')}};
+  E.glisser=(zone,suiv,prec,actif)=>{if(!zone||zone.dataset.glisse)return;zone.dataset.glisse=1;zone.classList.add('glisse');let d=null;
+    zone.addEventListener('pointerdown',e=>{d=e.pointerType==='touch'&&(!actif||actif())?{x:e.clientX,y:e.clientY,t:Date.now()}:null},{passive:true});
+    zone.addEventListener('pointercancel',()=>{d=null});
+    zone.addEventListener('pointerup',e=>{if(!d)return;const dx=e.clientX-d.x,dy=e.clientY-d.y,dt=Date.now()-d.t;d=null;
+      if(Math.abs(dx)>=50&&Math.abs(dx)>1.6*Math.abs(dy)&&dt<800){(dx<0?suiv:prec)()}},{passive:true});};
 })();
 
