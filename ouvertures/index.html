@@ -51,7 +51,6 @@ button:focus-visible,a:focus-visible{outline:3px solid #5aa7ff;outline-offset:2p
 nav{background:var(--pan2);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}
 .nav{max-width:1240px;margin:auto;display:flex;align-items:center;gap:0 18px;padding:0 max(16px,3vw);flex-wrap:wrap}
 .brand{display:flex;align-items:center;gap:10px;color:inherit;text-decoration:none;min-height:56px}
-.brand span{font-family:"Noto Sans Symbols 2",sans-serif;font-size:30px;color:var(--g);line-height:1}
 .brand b{font-family:Montserrat,sans-serif;font-size:20px;font-weight:800}
 .tabs{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;flex:1 1 auto}
 .tabs a{flex:none;display:flex;align-items:center;min-height:52px;padding:0 14px;color:var(--mute);text-decoration:none;font-weight:800;border-bottom:3px solid transparent}
@@ -81,9 +80,6 @@ nav{background:var(--pan2);border-bottom:1px solid var(--line);position:sticky;t
 .mb{aspect-ratio:1;display:grid;grid-template-columns:repeat(8,1fr);grid-template-rows:repeat(8,1fr);container-type:inline-size;user-select:none;-webkit-user-select:none}
 .mb>div{position:relative;display:grid;place-items:center}
 .l{background:var(--lt)}.d{background:var(--dk)}
-.pc{font-family:"Noto Sans Symbols 2","Segoe UI Symbol",sans-serif;font-size:10.8cqi;line-height:1;position:relative;z-index:1;pointer-events:none}
-.pc.w{color:#fff;text-shadow:0 0 1px #312e2b,0 0 1px #312e2b,1px 1px 0 #312e2b,-1px -1px 0 #312e2b,1px -1px 0 #312e2b,-1px 1px 0 #312e2b,0 3px 3px #0004}
-.pc.b{color:#3a3734;text-shadow:0 0 1px #fff5,0 3px 3px #0004}
 .co{position:absolute;font-size:max(9px,2.3cqi);font-weight:800;line-height:1;pointer-events:none}
 .co.r{top:4%;left:5%}.co.f{bottom:4%;right:6%}
 .l .co{color:var(--dk)}.d .co{color:var(--lt)}
@@ -93,7 +89,6 @@ nav{background:var(--pan2);border-bottom:1px solid var(--line);position:sticky;t
 .tc::after{content:"";position:absolute;inset:3%;border-radius:50%;border:6px solid #00000024}
 .okk::before{content:"";position:absolute;inset:0;background:#81b64c99}
 .ko::before{content:"";position:absolute;inset:0;background:#fa412d80}
-.ghost{position:fixed;z-index:60;transform:translate(-50%,-50%);pointer-events:none}
 .dragging .pc{opacity:.3}
 /* Écran de travail (disposition commune dans site.css) */
 #tws{--by:60px;--exp-min:6.2em}
@@ -110,14 +105,13 @@ nav{background:var(--pan2);border-bottom:1px solid var(--line);position:sticky;t
 .ws>.panel{background:var(--pan)}
 #trainer>.panel{margin-top:6px}
 .who{display:flex;align-items:center;gap:10px;min-height:40px;font-weight:800;white-space:nowrap;overflow:hidden}
-.who i{width:28px;height:28px;border-radius:4px;display:grid;place-items:center;font-style:normal;font-family:"Noto Sans Symbols 2",sans-serif;font-size:22px;background:var(--pan)}
+.who i{width:28px;height:28px;border-radius:4px;display:grid;place-items:center;font-style:normal;font-size:24px;background:var(--pan)}
 .who small{color:var(--mute);font-weight:400}
 .bw{position:relative;touch-action:none;border-radius:4px;overflow:hidden;box-shadow:0 8px 24px #0005}
 #arr{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:3}
 #promo{position:absolute;inset:0;z-index:6;background:#000a;display:none;place-items:center}
 #promo>div{display:flex;gap:8px;background:var(--lt);padding:10px;border-radius:10px}
-#promo button{width:64px;height:64px;border:0;border-radius:8px;background:#fff;container-type:inline-size}
-#promo .pc{font-size:70cqi}
+#promo button{width:64px;height:64px;border:0;border-radius:8px;background:#fff;padding:0;display:grid;place-items:center}
 .panel{background:var(--pan);border-radius:10px;overflow:hidden;display:flex;flex-direction:column}
 .ph{padding:14px 18px 12px;border-bottom:1px solid var(--line)}
 .ph a{color:var(--mute);text-decoration:none;font-weight:700;font-size:14px;display:inline-flex;min-height:32px;align-items:center}
@@ -137,7 +131,7 @@ nav{background:var(--pan2);border-bottom:1px solid var(--line);position:sticky;t
 .st{color:var(--gold);font-size:13px;letter-spacing:1px;white-space:nowrap}.st i{color:var(--line);font-style:normal}
 .vs{color:var(--mute);font-size:13px;white-space:nowrap}
 .coach{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;align-items:start}
-.av{width:44px;height:44px;border-radius:8px;background:var(--g);display:grid;place-items:center;font-family:"Noto Sans Symbols 2",sans-serif;font-size:30px;color:#fff;box-shadow:0 3px 0 var(--gd)}
+.av{width:44px;height:44px;border-radius:8px;background:var(--g);display:grid;place-items:center;font-size:36px;color:#fff;box-shadow:0 3px 0 var(--gd)}
 .bub{background:var(--pan2);border-radius:10px;padding:12px 14px;position:relative;min-height:84px}
 .bub::before{content:"";position:absolute;left:-7px;top:14px;border:7px solid transparent;border-left:0;border-right-color:var(--pan2)}
 .bub .h{font-weight:800;font-size:17px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
@@ -152,7 +146,7 @@ nav{background:var(--pan2);border-bottom:1px solid var(--line);position:sticky;t
 .mtab .q{color:var(--dim);padding:0 10px}
 .plans{display:grid;gap:10px}
 .plans div{display:grid;grid-template-columns:22px minmax(0,1fr);gap:8px;font-size:15px}
-.plans i{font-style:normal;font-family:"Noto Sans Symbols 2",sans-serif;font-size:20px;line-height:1.2}
+.plans i{font-size:22px;margin-top:-1px}
 .foot{display:flex;gap:8px;padding:10px;flex-wrap:wrap;align-items:center;background:var(--pan);border-radius:10px}
 .foot .nav2{display:flex;gap:6px;flex-wrap:wrap}
 .foot .gbtn{flex:1 1 160px}
@@ -277,7 +271,7 @@ nav{background:var(--pan2);border-bottom:1px solid var(--line);position:sticky;t
       <div class="bw ws-sq" id="bw"><div class="mb" id="board"></div><svg id="arr" viewBox="0 0 800 800"></svg><div id="promo"><div id="promoB"></div></div></div>
       <div class="who ws-opt" id="whoBot"></div>
     </div></div>
-    <div class="ws-exp" id="coachBox"><div class="coach"><div class="av" aria-hidden="true">&#9822;</div><div class="bub" id="note" aria-live="polite"></div></div></div>
+    <div class="ws-exp" id="coachBox"><div class="coach"><div class="av" aria-hidden="true"><i class="pm wn"></i></div><div class="bub" id="note" aria-live="polite"></div></div></div>
     <div class="foot ws-ctl">
         <div class="nav2" id="navL"><button class="ibtn" id="bStart" aria-label="Début">«</button><button class="ibtn" id="bPrev" aria-label="Coup précédent">‹</button><button class="ibtn" id="bNextS" aria-label="Coup suivant">›</button><button class="ibtn" id="bEnd" aria-label="Fin">»</button><button class="ibtn" id="bFlip" aria-label="Retourner l'échiquier">⇅</button></div>
         <div class="nav2" id="navT" hidden><button class="sbtn" id="bHint">Indice</button><button class="ibtn" id="bFlip2" aria-label="Retourner l'échiquier">⇅</button></div>
@@ -286,7 +280,7 @@ nav{background:var(--pan2);border-bottom:1px solid var(--line);position:sticky;t
     <div class="panel ws-more" data-ws="grand">
       <div class="blk vblk"><h3>Variantes</h3><div class="vars" id="vars"></div></div>
       <div class="blk"><div class="mtab" id="mtab"></div></div>
-      <div class="blk"><h3>Plans de la variante</h3><div class="plans"><div><i>&#9817;</i><span id="pW"></span></div><div><i>&#9823;&#xFE0E;</i><span id="pB"></span></div></div></div>
+      <div class="blk"><h3>Plans de la variante</h3><div class="plans"><div><i class="pm wp"></i><span id="pW"></span></div><div><i class="pm bp"></i><span id="pB"></span></div></div></div>
     </div>
   </div>
 </div>
@@ -300,7 +294,6 @@ const $=id=>document.getElementById(id);
 // Sons (site.js est chargé en defer : on vérifie qu'il est prêt)
 const SND=(f,a)=>{const E=window.Echecs;if(E&&E[f])E[f](a)};
 const FL='abcdefgh';
-const GL={k:'♚',q:'♛',r:'♜',b:'♝',n:'♞',p:'♟︎'};
 // Notation internationale (K, Q, R, B, N) partout sur le site.
 const fr=s=>s;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -335,7 +328,7 @@ const LV=[['Nouvelle','#5d5a57'],['Fragile','#fa412d'],['En cours','#e6912c'],['
 /* lignes */
 for(const o of OPEN)for(const v of o.vars){const c=new Chess();v.fens=[c.fen()];v.vm=[];for(const [s] of v.m){const m=c.move(s);v.vm.push(m);v.fens.push(c.fen())}}
 const moveText=(v,n)=>v.vm.slice(0,n).map((m,i)=>(i%2?'':(i/2+1)+'.')+fr(m.san)).join(' ');
-function miniBoard(fen){const c=new Chess(fen);let h='';for(let r=0;r<8;r++)for(let f=0;f<8;f++){const R=8-r,p=c.get(FL[f]+R);h+=`<div class="${(f+R)%2?'d':'l'}">${p?`<span class="pc ${p.color}">${GL[p.type]}</span>`:''}</div>`}return h}
+function miniBoard(fen){const c=new Chess(fen);let h='';for(let r=0;r<8;r++)for(let f=0;f<8;f++){const R=8-r,p=c.get(FL[f]+R);h+=`<div class="${(f+R)%2?'d':'l'}">${p?`<span class="pc pm ${p.color}${p.type}"></span>`:''}</div>`}return h}
 
 /* accueil */
 let curTab='all';
@@ -400,12 +393,12 @@ function draw(){
     const F=T.flip?7-f:f,R=T.flip?r+1:8-r,sq=FL[F]+R,p=c.get(sq),cl=[(F+R)%2?'d':'l'];
     if(T.mark&&T.mark.sq===sq)cl.push(T.mark.k);else if(last&&(last.from===sq||last.to===sq))cl.push('lm');
     if(T.sel===sq)cl.push('sel');if(tg.some(m=>m.to===sq))cl.push(p?'tc':'tg');
-    h+=`<div class="${cl.join(' ')}" data-sq="${sq}">${f===0?`<span class="co r">${R}</span>`:''}${r===7?`<span class="co f">${FL[F]}</span>`:''}${p?`<span class="pc ${p.color}">${GL[p.type]}</span>`:''}</div>`;
+    h+=`<div class="${cl.join(' ')}" data-sq="${sq}">${f===0?`<span class="co r">${R}</span>`:''}${r===7?`<span class="co f">${FL[F]}</span>`:''}${p?`<span class="pc pm ${p.color}${p.type}"></span>`:''}</div>`;
   }
   $('board').innerHTML=h;
   const nx=v.vm[T.ply];
   $('arr').innerHTML=nx&&(T.mode==='learn'||(T.hint&&myTurn()))?arrow(nx,T.mode==='learn'?'#ffaa00':'#81b64c'):'';
-  const top=T.flip?'w':'b',bot=T.flip?'b':'w',lab=c=>c==='w'?'Blancs':'Noirs',ic=c=>c==='w'?'&#9812;':'&#9818;';
+  const top=T.flip?'w':'b',bot=T.flip?'b':'w',lab=c=>c==='w'?'Blancs':'Noirs',ic=c=>`<span class="pm ${c}k"></span>`;
   const role=c=>T.mode==='learn'?'':(c===T.mode?' <small>· toi</small>':' <small>· adversaire</small>');
   $('whoTop').innerHTML=`<i>${ic(top)}</i>${lab(top)}${role(top)}`;$('whoBot').innerHTML=`<i>${ic(bot)}</i>${lab(bot)}${role(bot)}`;
   $('vars').innerHTML=o.vars.map((x,i)=>`<button data-v="${i}" class="${i===T.vi?'on':''}"><b>${esc(x.name)}</b><span class="vs">Bl. ${stars(prog(o.id,i,'w').streak)} N. ${stars(prog(o.id,i,'b').streak)}</span><small>${(()=>{const d=['w','b'].filter(c=>isDue({due:prog(o.id,i,c).runs?(prog(o.id,i,c).due??today()):null}));return d.length?`<em class="due">À réviser ${d.map(c=>c==='w'?'Blancs':'Noirs').join(' et ')} · </em>`:''})()}${esc(x.d)}</small></button>`).join('');
@@ -463,7 +456,7 @@ function tryMove(from,to){
   return attempt(from,to);
 }
 function askPromo(col,cb){const pr=$('promo');pr.style.display='grid';
-  $('promoB').innerHTML=['q','r','b','n'].map(p=>`<button data-p="${p}"><span class="pc ${col}">${GL[p]}</span></button>`).join('');
+  $('promoB').innerHTML=['q','r','b','n'].map(p=>`<button data-p="${p}"><span class="pc pm ${col}${p}"></span></button>`).join('');
   pr.onclick=e=>{const b=e.target.closest('button');pr.style.display='none';if(b)cb(b.dataset.p);else draw()}}
 function canPick(sq){const c=new Chess(V().fens[T.ply]),p=c.get(sq);if(!p||p.color!==c.turn())return false;return T.mode==='learn'?T.ply<V().m.length:myTurn()}
 function click(sq){if(T.sel&&T.sel!==sq&&tryMove(T.sel,sq))return;T.sel=canPick(sq)&&T.sel!==sq?sq:null;draw()}
@@ -473,7 +466,7 @@ bw.addEventListener('pointerdown',e=>{const el=e.target.closest('[data-sq]');if(
   if(drag.can&&T.sel!==sq){T.sel=sq;draw();drag.fresh=true}});
 bw.addEventListener('pointermove',e=>{if(!drag||!drag.can)return;
   if(!drag.moved&&Math.hypot(e.clientX-drag.x,e.clientY-drag.y)>6){drag.moved=true;const p=new Chess(V().fens[T.ply]).get(drag.sq);
-    const g=document.createElement('span');g.className='pc ghost '+p.color;g.textContent=GL[p.type];g.style.fontSize=($('board').clientWidth*0.108)+'px';document.body.appendChild(g);drag.g=g;
+    const g=document.createElement('span');g.className='pm ghost '+p.color+p.type;g.style.fontSize=($('board').clientWidth*0.1125)+'px';document.body.appendChild(g);drag.g=g;
     $('board').querySelector(`[data-sq="${drag.sq}"]`)?.classList.add('dragging')}
   if(drag.g){drag.g.style.left=e.clientX+'px';drag.g.style.top=e.clientY+'px'}});
 function endDrag(e,cancel){if(!drag)return;const d=drag;drag=null;if(d.g)d.g.remove();if(cancel){draw();return}

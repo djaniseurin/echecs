@@ -53,7 +53,6 @@ button:focus-visible,a:focus-visible,.sq:focus-visible,textarea:focus-visible{ou
 nav.top{background:var(--pan2);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20;padding-top:env(safe-area-inset-top)}
 .nav{max-width:1240px;margin:auto;display:flex;align-items:center;gap:0 18px;padding:0 max(16px,3vw);flex-wrap:wrap}
 .brand{display:flex;align-items:center;gap:10px;color:inherit;text-decoration:none;min-height:56px}
-.brand span{font-family:"Noto Sans Symbols 2",sans-serif;font-size:30px;color:var(--g);line-height:1}
 .brand b{font-family:Montserrat,sans-serif;font-size:20px;font-weight:800}
 .tabs{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;flex:1 1 auto}
 .tabs::-webkit-scrollbar{display:none}
@@ -103,17 +102,12 @@ footer.band{padding-bottom:60px}
 .co.r{top:4%;left:5%}.co.f{bottom:4%;right:6%}
 @media(pointer:coarse){.co{font-size:max(11px,2.3cqi)}}
 .l .co{color:var(--dk)}.d .co{color:var(--lt)}
-.pc{font-family:"Noto Sans Symbols 2","Segoe UI Symbol",sans-serif;font-size:10.8cqi;line-height:1;position:relative;z-index:1;pointer-events:none}
-.pc.w{color:#fff;text-shadow:0 0 1px #312e2b,0 0 1px #312e2b,1px 1px 0 #312e2b,-1px -1px 0 #312e2b,1px -1px 0 #312e2b,-1px 1px 0 #312e2b,0 3px 3px #0004}
-.pc.b{color:#3a3734;text-shadow:0 0 1px #fff5,0 3px 3px #0004}
-.pc.ghost{position:fixed;z-index:50;transform:translate(-50%,-50%);pointer-events:none}
 .sq.drag .pc{opacity:.3}
 #arrows{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}
 .badge{position:absolute;top:3%;right:3%;z-index:3;min-width:38%;height:38%;padding:0 3%;border-radius:999px;display:grid;place-items:center;color:#fff;font-weight:800;font-size:max(10px,2.6cqi);box-shadow:0 1px 3px #0007;pointer-events:none}
 #promo{position:absolute;inset:0;z-index:5;background:#000a;display:none;place-items:center}
 #promo div{display:flex;gap:8px;background:var(--pan);padding:10px;border-radius:10px}
 #promo button{width:16cqi;height:16cqi;padding:0;background:var(--lt);box-shadow:none}
-#promo .pc{font-size:12cqi}
 /* commandes sous l'échiquier, comme la barre de Ouvertures */
 .ctl{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px;padding:12px;background:var(--pan);border-radius:10px;align-items:center}
 .ctl .ibar{display:flex;gap:6px;width:100%}
@@ -282,7 +276,6 @@ html{scroll-behavior:smooth}
 const START='rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1';
 const DEMO=['e2e4','e7e5','g1f3','b8c6','f1c4','g8f6','f3g5','d7d5','e4d5','f6d5','g5f7'];
 const DEPTH=14, FL='abcdefgh', V={p:1,n:3,b:3,r:5,q:9,k:0};
-const GL={k:'♚',q:'♛',r:'♜',b:'♝',n:'♞',p:'♟︎'};
 const FRP={k:'K',q:'Q',r:'R',b:'B',n:'N',p:''}; // notation internationale
 const CL={
  brilliant:{t:'Brillant',s:'!!',c:'#1baaa6'},
@@ -682,7 +675,7 @@ function renderBoard(){
     h+=`<div class="${cls.join(' ')}" data-sq="${sq}">`;
     if(c===0)h+=`<span class="co r">${rk}</span>`;
     if(r===7)h+=`<span class="co f">${FL[f]}</span>`;
-    if(p)h+=`<span class="pc ${p.color}">${GL[p.type]}</span>`;
+    if(p)h+=`<span class="pc pm ${p.color}${p.type}"></span>`;
     if(j&&last&&last.to===sq&&PAST.includes(j.cl)){const k=CL[j.cl];h+=`<span class="badge" style="background:${k.c}">${esc(k.s)}</span>`}
     h+='</div>';
   }
@@ -789,7 +782,7 @@ function tryMove(from,to){
 }
 function askPromo(col,cb){
   const pr=$('promo');pr.style.display='grid';
-  $('promoBtns').innerHTML=['q','r','b','n'].map(p=>`<button data-p="${p}" aria-label="${FRP[p]}"><span class="pc ${col}">${GL[p]}</span></button>`).join('');
+  $('promoBtns').innerHTML=['q','r','b','n'].map(p=>`<button data-p="${p}" aria-label="${FRP[p]}"><span class="pc pm ${col}${p}"></span></button>`).join('');
   pr.onclick=e=>{const b=e.target.closest('button');pr.style.display='none';if(b)cb(b.dataset.p);else{S.sel=null;renderBoard()}};
 }
 function flash(){const p=$('pbar');p.animate?.([{transform:'scale(1.03)'},{transform:'scale(1)'}],{duration:250})}
@@ -811,8 +804,8 @@ bEl.addEventListener('pointerdown',e=>{
 bEl.addEventListener('pointermove',e=>{
   if(!drag||!drag.can)return;
   if(!drag.moved&&Math.hypot(e.clientX-drag.x,e.clientY-drag.y)>6){
-    drag.moved=true;const gh=document.createElement('span');gh.className='pc ghost '+drag.p.color;gh.textContent=GL[drag.p.type];
-    gh.style.fontSize=(bEl.clientWidth*0.104)+'px';document.body.appendChild(gh);drag.gh=gh;drag.el.classList.add('drag')}
+    drag.moved=true;const gh=document.createElement('span');gh.className='pm ghost '+drag.p.color+drag.p.type;
+    gh.style.fontSize=(bEl.clientWidth*0.1125)+'px';document.body.appendChild(gh);drag.gh=gh;drag.el.classList.add('drag')}
   if(drag.gh){drag.gh.style.left=e.clientX+'px';drag.gh.style.top=e.clientY+'px'}
 });
 function endDrag(e,cancel){

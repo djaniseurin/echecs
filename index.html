@@ -42,7 +42,6 @@ body{background:var(--bg);color:var(--ink);font-family:'Nunito Sans',system-ui,s
 nav{background:var(--pan);padding-top:env(safe-area-inset-top)}
 nav .wrap{display:flex;align-items:center;gap:10px;min-height:58px}
 .logo{font-family:Montserrat,sans-serif;font-weight:800;font-size:20px;display:flex;align-items:center;gap:8px}
-.logo span{font-family:'Noto Sans Symbols 2';color:var(--g);font-size:28px;line-height:1}
 header{padding:clamp(28px,6vw,56px) 0 clamp(22px,4vw,34px)}
 h1{font-family:Montserrat,sans-serif;font-weight:800;font-size:clamp(2rem,1.1rem + 4.2vw,3.6rem);line-height:1.08;letter-spacing:-.5px;max-width:16ch}
 header p{color:var(--mute);font-size:clamp(1rem,.9rem + .5vw,1.15rem);max-width:58ch;margin-top:14px}
@@ -53,7 +52,8 @@ header.court .go1{display:none}
 .apps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px}
 .app{display:flex;flex-direction:column;background:var(--pan);border-radius:12px;overflow:hidden;text-decoration:none;color:inherit;transition:transform .15s}
 @media(hover:hover){.app:hover{transform:translateY(-3px)}}
-.vis{height:150px;display:grid;place-items:center;font-family:'Noto Sans Symbols 2';font-size:96px;line-height:1;background:repeating-conic-gradient(var(--dk,#769656) 0 25%,var(--lt,#eeeed2) 0 50%) 0 0/50px 50px;color:#fff;text-shadow:0 3px 0 #0006,0 0 20px #0005}
+.vis{height:150px;display:grid;place-items:center;font-size:104px;line-height:1;background:repeating-conic-gradient(var(--dk,#769656) 0 25%,var(--lt,#eeeed2) 0 50%) 0 0/50px 50px}
+.vis .pm{filter:drop-shadow(0 4px 3px rgb(0 0 0 / .4))}
 .app .in{padding:20px 22px 22px;display:flex;flex-direction:column;gap:8px;flex:1}
 .app h2{font-family:Montserrat,sans-serif;font-weight:800;font-size:22px}
 .app p{color:var(--mute)}
@@ -84,7 +84,8 @@ footer{color:var(--mute);font-size:14px;padding:20px 0 40px}
 .apps{container:apps/inline-size}
 @container apps (max-width:38rem){
  .app{flex-direction:row;align-items:center;gap:14px;padding:14px}
- .vis{flex:none;width:54px;height:54px;border-radius:12px;background:var(--pan2);font-size:34px;color:var(--g);text-shadow:none}
+ .vis{flex:none;width:54px;height:54px;border-radius:12px;background:var(--pan2);font-size:40px}
+ .vis .pm{filter:none}
  .app .in{padding:0;gap:2px;min-width:0}
  .app h2{font-size:18px}
  .app p{font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -97,7 +98,7 @@ footer{color:var(--mute);font-size:14px;padding:20px 0 40px}
 .today h2{font-family:Montserrat,sans-serif;font-weight:800;font-size:19px;margin-bottom:6px}
 .today .it{display:flex;gap:12px;align-items:center;padding:10px 0;border-top:1px solid var(--line);color:inherit;text-decoration:none}
 .today .it:first-of-type{border-top:0}
-.today .ic{flex:none;width:40px;height:40px;border-radius:9px;background:var(--pan2);display:grid;place-items:center;font-family:'Noto Sans Symbols 2';font-size:24px;line-height:1;color:var(--g)}
+.today .ic{flex:none;width:40px;height:40px;border-radius:9px;background:var(--pan2);display:grid;place-items:center;font-size:30px;line-height:1}
 .today .tx{flex:1;min-width:0;line-height:1.35}
 .today .tx b{display:block;font-size:15.5px}
 .today .tx span{color:var(--mute);font-size:14px}
@@ -153,7 +154,7 @@ header.court .today{container:today/inline-size}
 </script>
 <div class="apps">
   <a class="app" href="bases/">
-    <div class="vis">♟</div>
+    <div class="vis"><i class="pm wp"></i></div>
     <div class="in">
       <h2>Base des échecs</h2>
       <p>Les règles du jeu en huit leçons courtes, pour bien démarrer.</p>
@@ -163,7 +164,7 @@ header.court .today{container:today/inline-size}
     </div>
   </a>
   <a class="app" href="ouvertures/">
-    <div class="vis">♞</div>
+    <div class="vis"><i class="pm wn"></i></div>
     <div class="in">
       <h2>Ouvertures</h2>
       <p>44 ouvertures et 140 variantes, de l’italienne à la catalane, avec l’idée de chaque coup.</p>
@@ -173,7 +174,7 @@ header.court .today{container:today/inline-size}
     </div>
   </a>
   <a class="app" href="parties/">
-    <div class="vis">♛</div>
+    <div class="vis"><i class="pm wq"></i></div>
     <div class="in">
       <h2>Parties célèbres</h2>
       <p>Les plus belles parties de l’histoire, commentées coup par coup.</p>
@@ -183,7 +184,7 @@ header.court .today{container:today/inline-size}
     </div>
   </a>
   <a class="app" href="analyse/">
-    <div class="vis">♚</div>
+    <div class="vis"><i class="pm wk"></i></div>
     <div class="in">
       <h2>Analyse</h2>
       <p>Joue les deux camps : le moteur Stockfish note chaque coup et t’explique le plan.</p>
@@ -230,7 +231,7 @@ const L=typeof LESSONS!=='undefined'?LESSONS:[];
 const ok=l=>BA[l.id]&&BA[l.id].best===l.quiz.length;
 const next=L.find(l=>!ok(l)),ni=L.indexOf(next);
 const nouveau=!started&&!Object.keys(BA).length&&!Object.keys(VU).length&&!LAST;
-const it=(href,ic,b,sp,go,sec)=>`<a class="it" href="${href}"><span class="ic" aria-hidden="true">${ic}</span><span class="tx"><b>${b}</b><span>${sp}</span></span>${go?`<span class="go${sec?' sec':''}">${go}</span>`:''}</a>`;
+const it=(href,ic,b,sp,go,sec)=>`<a class="it" href="${href}"><span class="ic" aria-hidden="true"><i class="pm ${ic}"></i></span><span class="tx"><b>${b}</b><span>${sp}</span></span>${go?`<span class="go${sec?' sec':''}">${go}</span>`:''}</a>`;
 let h;
 if(nouveau){
   h=`<h2>Par où commencer ?</h2><ol>
@@ -244,12 +245,12 @@ if(nouveau){
   h+=`<div class="hab"><span class="fl">${se?`🔥 <b>${se} jour${se>1?'s':''} de suite</b>`:'🔥 <b>Lance ta série aujourd’hui</b>'}</span>
     <div class="obj${nr>=ob?' fait':''}"><div class="ol"><span>Objectif du jour</span><b>${nr>=ob?'✓ ':''}${Math.min(nr,ob)}/${ob} révision${ob>1?'s':''}</b></div><div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="${ob}" aria-valuenow="${Math.min(nr,ob)}" aria-label="Objectif du jour"><i style="width:${pc}%"></i></div></div></div>`;
   h+='<div class="its">';
-  h+=due?it('ouvertures/#rev','♞',`${due} variante${due>1?'s':''} à réviser`,'Ouvertures · quelques minutes suffisent','Réviser')
-        :it(started?'ouvertures/#rev':'ouvertures/','♞',started?'Aucune révision aujourd’hui':'Apprends ta première ouverture',started?'Tes ouvertures sont à jour.':'Ouvertures · commence par une facile','Ouvrir',1);
-  h+=next?it(`bases/#${next.id}`,'♟',`Leçon ${ni+1} : ${esc(next.title)}`,'Base des échecs · prochaine leçon à réussir',BA[next.id]?'Reprendre':'Commencer')
-         :it('bases/','♟','Toutes les leçons sont réussies ✓','Base des échecs','Revoir',1);
-  h+=LAST&&LAST.id?it(`parties/#${encodeURIComponent(LAST.id)}`,'♛',esc(LAST.titre||'Ta dernière partie'),'Parties célèbres · dernière partie ouverte','Reprendre',1)
-                  :it('parties/#niveau-debutant','♛','Découvre une partie célèbre','Parties célèbres · niveau Débutant','Voir',1);
+  h+=due?it('ouvertures/#rev','wn',`${due} variante${due>1?'s':''} à réviser`,'Ouvertures · quelques minutes suffisent','Réviser')
+        :it(started?'ouvertures/#rev':'ouvertures/','wn',started?'Aucune révision aujourd’hui':'Apprends ta première ouverture',started?'Tes ouvertures sont à jour.':'Ouvertures · commence par une facile','Ouvrir',1);
+  h+=next?it(`bases/#${next.id}`,'wp',`Leçon ${ni+1} : ${esc(next.title)}`,'Base des échecs · prochaine leçon à réussir',BA[next.id]?'Reprendre':'Commencer')
+         :it('bases/','wp','Toutes les leçons sont réussies ✓','Base des échecs','Revoir',1);
+  h+=LAST&&LAST.id?it(`parties/#${encodeURIComponent(LAST.id)}`,'wq',esc(LAST.titre||'Ta dernière partie'),'Parties célèbres · dernière partie ouverte','Reprendre',1)
+                  :it('parties/#niveau-debutant','wq','Découvre une partie célèbre','Parties célèbres · niveau Débutant','Voir',1);
   h+='</div>';
 }
 const el=document.getElementById('today');el.innerHTML=h;el.hidden=false;

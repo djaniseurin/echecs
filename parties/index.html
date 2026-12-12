@@ -65,9 +65,7 @@ b{color:#fff}
 .cover{position:relative;aspect-ratio:16/7;overflow:hidden;background:linear-gradient(135deg,var(--c1),var(--c2));isolation:isolate}
 .cover::before{content:"";position:absolute;left:-30%;right:-30%;bottom:-48%;height:95%;background:repeating-conic-gradient(#ffffff26 0 25%,#0000 0 50%) 0 0/16.66% 25%;transform:perspective(260px) rotateX(58deg);transform-origin:50% 100%;-webkit-mask:linear-gradient(#0000,#000 70%);mask:linear-gradient(#0000,#000 70%);z-index:-1}
 .cover::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 28% 45%,#ffffff2e,#0000 45%);z-index:-1}
-.cover .pc{position:absolute;left:8%;bottom:4%;font-family:"Noto Sans Symbols 2","Segoe UI Symbol",sans-serif;font-size:min(30cqi,128px);line-height:1;transform:rotate(-8deg);filter:drop-shadow(0 8px 14px #0008)}
-.cover .pc.w{color:#fff;text-shadow:0 0 2px #0006}
-.cover .pc.b{color:#1d1b19;text-shadow:0 0 1px #fff9,0 0 1px #fff9,0 0 18px #fff4}
+.cover .cp{position:absolute;left:7%;bottom:5%;font-size:min(30cqi,128px);transform:rotate(-8deg);filter:drop-shadow(0 8px 14px #0008)}
 .cover .yr{position:absolute;right:5%;top:8%;font:900 min(15cqi,62px)/1 Montserrat,sans-serif;color:#fff;opacity:.92;letter-spacing:-1px;text-shadow:0 3px 12px #0006}
 .cover .pl2{position:absolute;right:5%;top:calc(8% + min(15cqi,62px) + 4px);font:700 12px Montserrat,sans-serif;color:#ffffffb8;text-transform:uppercase;letter-spacing:.8px;text-align:right;max-width:55%}
 .cover .yr small{font-size:.4em;font-weight:700;letter-spacing:0}
@@ -77,7 +75,7 @@ b{color:#fff}
 .card .top{display:block;container-type:inline-size}
 .card .txt{padding:12px 14px 0}
 .mini{width:104px;flex:none;aspect-ratio:1;display:grid;grid-template-columns:repeat(8,1fr);border-radius:4px;overflow:hidden;box-shadow:0 4px 12px #0005;container-type:inline-size}
-.mini i{display:grid;place-items:center;font-style:normal;font-family:"Noto Sans Symbols 2","Segoe UI Symbol",sans-serif;font-size:10.5cqi;line-height:1}
+.mini i{display:grid;place-items:center;font-style:normal;font-size:11.2cqi;line-height:1}
 .card .num{font:800 12px Montserrat,sans-serif;color:var(--dim);text-transform:uppercase;letter-spacing:.5px}
 .card h3{font-size:18px;margin-top:2px}
 .card .pl{font-size:14px;color:#ddd;margin-top:6px;line-height:1.35}
@@ -110,11 +108,6 @@ b{color:#fff}
 .bd{position:relative;aspect-ratio:1;display:grid;grid-template-columns:repeat(8,1fr);grid-template-rows:repeat(8,1fr);container-type:inline-size;user-select:none;-webkit-user-select:none;border-radius:4px;overflow:hidden;box-shadow:0 8px 24px #0005}
 .bd>div{position:relative;display:grid;place-items:center}
 .l{background:var(--lt)}.d{background:var(--dk)}
-.pc{font-family:"Noto Sans Symbols 2","Segoe UI Symbol",sans-serif;font-size:10.8cqi;line-height:1;position:relative;z-index:1;pointer-events:none}
-.pc.w{color:#fff;text-shadow:0 0 1px #312e2b,0 0 1px #312e2b,1px 1px 0 #312e2b,-1px -1px 0 #312e2b,1px -1px 0 #312e2b,-1px 1px 0 #312e2b,0 3px 3px #0004}
-.pc.b{color:#3a3734;text-shadow:0 0 1px #fff5,0 3px 3px #0004}
-.mini .w{color:#fff;text-shadow:0 0 1px #312e2b,0 0 1px #312e2b,0 0 1px #312e2b}
-.mini .b{color:#3a3734}
 .co{position:absolute;font-size:max(9px,2.4cqi);font-weight:800;line-height:1;pointer-events:none}
 .co.r{top:4%;left:5%}.co.f{bottom:4%;right:6%}
 .l .co{color:var(--dk)}.d .co{color:var(--lt)}
@@ -255,7 +248,6 @@ const fr=s=>String(s);
 const frTxt=s=>String(s);
 const rich=s=>esc(frTxt(s)).replace(/ ([?!:;]+)(?=[\s,.)]|$)/g,'\u202f$1').replace(/\*\*(.+?)\*\*/g,'<b>$1</b>');
 const FL='abcdefgh';
-const GL={k:'♚',q:'♛',r:'♜',b:'♝',n:'♞',p:'♟︎'};
 const NIV={debutant:'Débutant',intermediaire:'Intermédiaire',avance:'Avancé'};
 const NAG={'!!':['Coup brillant','#26c2a3'],'!':['Très bon coup','#7fb0e6'],'!?':['Coup intéressant','#a7c7e7'],'?!':['Coup douteux','#f7c631'],'?':['Erreur','#ffa459'],'??':['Gaffe','#fa412d']};
 const ARC={g:'#81b64c',r:'#f05a3c',b:'#4aa3df',y:'#f7c631'};
@@ -281,13 +273,13 @@ async function load(){
 /* ===== liste ===== */
 let FILTRE='tous';
 function mini(fen){const rows=fen.split(' ')[0].split('/');let h='';
-  rows.forEach((row,r)=>{let f=0;for(const ch of row){if(/\d/.test(ch)){for(let k=0;k<+ch;k++){h+=`<i class="${(f+8-r)%2?'d':'l'}"></i>`;f++}}else{const col=ch===ch.toUpperCase()?'w':'b';h+=`<i class="${(f+8-r)%2?'d':'l'}"><span class="${col}">${GL[ch.toLowerCase()]}</span></i>`;f++}}});
+  rows.forEach((row,r)=>{let f=0;for(const ch of row){if(/\d/.test(ch)){for(let k=0;k<+ch;k++){h+=`<i class="${(f+8-r)%2?'d':'l'}"></i>`;f++}}else{const col=ch===ch.toUpperCase()?'w':'b';h+=`<i class="${(f+8-r)%2?'d':'l'}"><span class="pm ${col}${ch.toLowerCase()}"></span></i>`;f++}}});
   return `<div class="mini" aria-hidden="true">${h}</div>`}
 function era(y){return y<1800?['#a0712f','#3b2410']:y<1900?['#8c4a2f','#2c1810']:y<1940?['#2f5b8c','#101d30']:y<1990?['#8c2f3e','#2a1016']:['#2f7c78','#0f2427']}
 function cle(g){let i=g.coups.findIndex(m=>m.nag==='!!');if(i<0)i=g.coups.findIndex(m=>m.nag==='!');if(i<0)i=g.coups.length-1;return i}
 function cover(g){const i=g.couverture?.coup??cle(g),m=g.coups[i],c=g.mv[i],[c1,c2]=era(+String(g.annee).replace(/\D/g,''));
   const num=Math.floor(i/2)+1,san=`${num}${i%2?'…':'.'}${fr(m.san)}`;
-  return `<div class="cover" style="--c1:${c1};--c2:${c2}" aria-hidden="true"><span class="nb">Partie ${ORDER.indexOf(g.id)+1}</span><span class="pc ${c.color}">${GL[c.piece]}</span><span class="yr">${String(g.annee).replace(/^vers\s*/,'<small>vers </small>')}</span><span class="pl2">${esc(g.lieu.replace(/\s*\(.*\)/,''))}</span><span class="km">${esc(san)}${m.nag?`<em>${esc(m.nag)}</em>`:''}</span></div>`}
+  return `<div class="cover" style="--c1:${c1};--c2:${c2}" aria-hidden="true"><span class="nb">Partie ${ORDER.indexOf(g.id)+1}</span><span class="cp pm ${c.color}${c.piece}"></span><span class="yr">${String(g.annee).replace(/^vers\s*/,'<small>vers </small>')}</span><span class="pl2">${esc(g.lieu.replace(/\s*\(.*\)/,''))}</span><span class="km">${esc(san)}${m.nag?`<em>${esc(m.nag)}</em>`:''}</span></div>`}
 function home(){
   const n=k=>GAMES.filter(g=>k==='tous'||g.niveau===k).length;
   $('filters').innerHTML=[['tous','Toutes'],...Object.entries(NIV)].map(([k,t])=>`<button class="chip ${FILTRE===k?'on':''}" data-f="${k}">${t}<span>${n(k)}</span></button>`).join('');
@@ -351,7 +343,7 @@ function drawBoard(arrows){
     if(last&&(last.from===sq||last.to===sq))cl.push('lm');
     if(chk===sq)cl.push('chk');
     let co='';if(j===0)co+=`<span class="co r">${R}</span>`;if(i===7)co+=`<span class="co f">${FL[f]}</span>`;
-    h+=`<div class="${cl.join(' ')}">${co}${p?`<span class="pc ${p.color}">${GL[p.type]}</span>`:''}</div>`}
+    h+=`<div class="${cl.join(' ')}">${co}${p?`<span class="pc pm ${p.color}${p.type}"></span>`:''}</div>`}
   h+=`<svg viewBox="0 0 800 800" aria-hidden="true">${(arrows||[]).map(arrow).join('')}</svg>`;
   $('bd').innerHTML=h;
   $('wTop').innerHTML=who(FLIP?'w':'b');$('wBot').innerHTML=who(FLIP?'b':'w');

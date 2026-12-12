@@ -5,6 +5,8 @@
   var app=(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone===true||/splash-app/.test(location.search);
   var interne=false;try{interne=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
   if(interne)return;
+  // Pion merida (pieces/merida, à côté de ce script), quel que soit le dossier de la page.
+  var PIECES=((document.currentScript&&document.currentScript.src)||'').replace(/[^/]*$/,'')+'pieces/merida/';
   var reduit=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
   var css=`
 #splash{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;background:#262421;color:#fff;transition:opacity .45s ease,visibility .45s;cursor:pointer}
@@ -38,7 +40,7 @@
  <g class="sp-tile"><rect width="512" height="512" rx="112" fill="#2e5a4e"/>
   <g clip-path="url(#spClip)"><rect class="sp-shine" x="-60" y="-100" width="140" height="720" fill="url(#spGl)" transform="rotate(20 256 256)"/></g></g>
  <g transform="translate(256 262) scale(.84) translate(-256 -297)">
-  <g class="sp-pawn" fill="#f1e7d2"><circle cx="256" cy="246" r="44"/><rect x="198" y="296" width="116" height="26" rx="13"/><path d="M222 322 H290 C292 360 304 392 330 418 H182 C208 392 220 360 222 322 Z"/><rect x="160" y="414" width="192" height="40" rx="12"/></g>
+  <image class="sp-pawn" href="${PIECES}wP.svg" x="94" y="154" width="324" height="324"/>
   <g class="sp-cap"><path d="M196 196 H316 V238 C282 258 230 258 196 238 Z" fill="#c8913c"/><path d="M256 140 L372 186 L256 232 L140 186 Z" fill="#e2aa50"/></g>
   <g class="sp-drop"><g class="sp-tassel"><path d="M256 186 L336 196 V246" fill="none" stroke="#f1e7d2" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="336" cy="256" r="12" fill="#f1e7d2"/></g></g>
  </g>

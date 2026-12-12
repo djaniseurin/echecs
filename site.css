@@ -33,13 +33,13 @@ nav.top .sub .tabs.fd-l.fd-r{-webkit-mask-image:linear-gradient(to right,#0000,#
   nav.top .site{position:fixed;left:0;right:0;bottom:0;z-index:30;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;overflow:hidden;
     background:var(--pan2,#21201d);border-top:1px solid var(--line,#3c3a37);padding-bottom:env(safe-area-inset-bottom);box-shadow:0 -4px 16px #0004}
   nav.top .site a{flex-direction:column;justify-content:center;gap:2px;min-height:58px;padding:4px 2px 6px;font-size:clamp(9px,3vw,11.5px);min-width:0;overflow:hidden;white-space:nowrap;letter-spacing:.1px;border-bottom:0;border-top:3px solid transparent;text-align:center}
-  nav.top .site a::before{font-family:'Noto Sans Symbols 2',sans-serif;font-size:22px;line-height:1;font-weight:400}
-  nav.top .site a[href$="bases/"]::before{content:"♟"}
-  nav.top .site a[href$="ouvertures/"]::before{content:"♞"}
-  nav.top .site a[href$="parties/"]::before{content:"♛"}
-  nav.top .site a[href$="analyse/"]::before{content:"♚"}
+  nav.top .site a::before{content:"";width:24px;height:24px;background:center/contain no-repeat;opacity:.55;filter:grayscale(1)}
+  nav.top .site a[href$="bases/"]::before{background-image:url(pieces/merida/wP.svg)}
+  nav.top .site a[href$="ouvertures/"]::before{background-image:url(pieces/merida/wN.svg)}
+  nav.top .site a[href$="parties/"]::before{background-image:url(pieces/merida/wQ.svg)}
+  nav.top .site a[href$="analyse/"]::before{background-image:url(pieces/merida/wK.svg)}
   nav.top .site a.on{border-color:var(--g,#81b64c)}
-  nav.top .site a.on::before{color:var(--g,#81b64c)}
+  nav.top .site a.on::before{opacity:1;filter:none}
   nav.top .brand b{display:inline}
   nav.top .brand{min-height:52px}
   /* Place pour la barre : aucun bouton ne doit passer dessous. */
@@ -121,3 +121,24 @@ nav.top .gear svg{width:24px;height:24px;display:block}
 .ws-vue{padding-top:0!important}
 /* Très étroit (ou texte zoomé) : un mot long peut passer à la ligne plutôt que de déborder */
 h1,h2,h3{overflow-wrap:break-word;hyphens:auto}
+
+/* ===== Pièces « merida » (pieces/merida, Armando Hernandez Marroquin, GPLv2+) : le seul jeu de pièces du site =====
+   <span class="pm wn"></span> = cavalier blanc ; classes w|b + k q r b n p. Taille 1em par défaut (pièces décoratives). */
+.pm{display:inline-block;width:1em;height:1em;flex:none;vertical-align:-.15em;background:center/contain no-repeat;font-style:normal}
+.pm.wk{background-image:url(pieces/merida/wK.svg)}
+.pm.wq{background-image:url(pieces/merida/wQ.svg)}
+.pm.wr{background-image:url(pieces/merida/wR.svg)}
+.pm.wb{background-image:url(pieces/merida/wB.svg)}
+.pm.wn{background-image:url(pieces/merida/wN.svg)}
+.pm.wp{background-image:url(pieces/merida/wP.svg)}
+.pm.bk{background-image:url(pieces/merida/bK.svg)}
+.pm.bq{background-image:url(pieces/merida/bQ.svg)}
+.pm.br{background-image:url(pieces/merida/bR.svg)}
+.pm.bb{background-image:url(pieces/merida/bB.svg)}
+.pm.bn{background-image:url(pieces/merida/bN.svg)}
+.pm.bp{background-image:url(pieces/merida/bP.svg)}
+/* Sur un échiquier : environ 90 % de la case, ombre très légère (lisible sur les 4 thèmes). */
+.pc.pm{display:block;width:90%;height:90%;font-size:0;line-height:0;text-shadow:none;position:relative;z-index:1;pointer-events:none;
+  filter:drop-shadow(0 1px 1.2px rgb(0 0 0 / .28))}
+/* Pièce qui suit le doigt ou la souris pendant un glisser-déposer : sa taille est donnée par la page (width/height). */
+.pm.ghost{position:fixed;z-index:60;transform:translate(-50%,-50%);pointer-events:none;filter:drop-shadow(0 6px 8px rgb(0 0 0 / .35))}

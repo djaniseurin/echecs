@@ -61,7 +61,8 @@ button:focus-visible,a:focus-visible{outline:3px solid #5aa7ff;outline-offset:2p
 .card{background:var(--pan);border-radius:10px;overflow:hidden;text-decoration:none;color:inherit;display:flex;flex-direction:column;transition:transform .12s,background .12s}
 @media(hover:hover){.card:hover{transform:translateY(-3px);background:var(--row)}}
 .card .ic{height:110px;display:grid;place-items:center;background:repeating-conic-gradient(var(--dk) 0 25%,var(--lt) 0 50%) 0 0/55px 55px;position:relative}
-.card .ic span{width:72px;height:72px;border-radius:14px;background:var(--pan2);display:grid;place-items:center;font-family:"Noto Sans Symbols 2",Montserrat,sans-serif;font-weight:800;font-size:40px;color:var(--g);box-shadow:0 6px 16px #0006}
+.card .ic span{width:72px;height:72px;border-radius:14px;background:var(--lt);display:grid;place-items:center;font:800 40px Montserrat,sans-serif;color:var(--gd,#3d6b1f);box-shadow:0 6px 16px #0006}
+.card .ic span.p{font-size:60px}
 .card .ic .num{position:absolute;top:8px;left:10px;width:auto;height:auto;background:var(--pan2);font:800 13px Montserrat,sans-serif;color:#fff;border-radius:6px;padding:3px 8px;box-shadow:none}
 .card .info{padding:12px 14px 14px;display:grid;gap:4px}
 .card h3{font-size:17px}
@@ -102,9 +103,6 @@ table.val tr:last-child td{border-bottom:0}
 .bd{position:relative;aspect-ratio:1;display:grid;grid-template-columns:repeat(8,1fr);grid-template-rows:repeat(8,1fr);container-type:inline-size;user-select:none;-webkit-user-select:none;border-radius:4px;overflow:hidden;box-shadow:0 8px 24px #0005}
 .bd>div{position:relative;display:grid;place-items:center;cursor:pointer}
 .l{background:var(--lt)}.d{background:var(--dk)}
-.pc{font-family:"Noto Sans Symbols 2","Segoe UI Symbol",sans-serif;font-size:10.8cqi;line-height:1;position:relative;z-index:1;pointer-events:none}
-.pc.w{color:#fff;text-shadow:0 0 1px #312e2b,0 0 1px #312e2b,1px 1px 0 #312e2b,-1px -1px 0 #312e2b,1px -1px 0 #312e2b,-1px 1px 0 #312e2b,0 3px 3px #0004}
-.pc.b{color:#3a3734;text-shadow:0 0 1px #fff5,0 3px 3px #0004}
 .co{position:absolute;font-size:max(9px,2.4cqi);font-weight:800;line-height:1;pointer-events:none}
 .co.r{top:4%;left:5%}.co.f{bottom:4%;right:6%}
 .co.all{inset:auto;bottom:5%;left:6%;font-size:max(9px,2.6cqi);opacity:.85}
@@ -239,7 +237,6 @@ const $=id=>document.getElementById(id);
 const SND=(f,a)=>{const E=window.Echecs;if(E&&E[f])E[f](a)};
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const FL='abcdefgh';
-const GL={k:'♚',q:'♛',r:'♜',b:'♝',n:'♞',p:'♟︎'};
 const NAME={k:'roi',q:'dame',r:'tour',b:'fou',n:'cavalier',p:'pion'};
 // Notation internationale (K, Q, R, B, N) partout sur le site.
 const fr=san=>san;
@@ -265,7 +262,7 @@ function home(){
   const tried=LESSONS.filter(l=>PR[l.id]).length;
   $('stats').innerHTML=tried?`<div class="stat"><b>${done}/${LESSONS.length}</b><span>leçons réussies</span></div><div class="stat"><b>${tried}</b><span>quiz tenté${tried>1?'s':''}</span></div>`:`<a class="stat inv" href="#${LESSONS[0].id}">Commence ta première leçon</a>`;
   $('grid').innerHTML=LESSONS.map((l,i)=>{const p=PR[l.id],full=p&&p.best===l.quiz.length;
-    return `<a class="card" href="#${l.id}"><div class="ic"><span class="num">Leçon ${i+1}</span><span style="${/^[\x00-\x7f]+$/.test(l.icon)?'font-family:Montserrat,sans-serif;font-size:30px':''}">${esc(l.icon)}</span></div><div class="info"><h3>${esc(l.title)}</h3><p>${esc(l.intro)}</p>
+    return `<a class="card" href="#${l.id}"><div class="ic"><span class="num">Leçon ${i+1}</span>${/^[wb][kqrbnp]$/.test(l.icon)?`<span class="p"><i class="pm ${l.icon}"></i></span>`:`<span style="${/^[\x00-\x7f]+$/.test(l.icon)?'font-size:30px':''}">${esc(l.icon)}</span>`}</div><div class="info"><h3>${esc(l.title)}</h3><p>${esc(l.intro)}</p>
     <div class="meta"><span>${l.quiz.length} questions</span>${full?'<span class="done">✓ Réussie</span>':p?`<span>Meilleur score : ${p.best}/${l.quiz.length}</span>`:'<span>À découvrir</span>'}</div></div></a>`}).join('');
 }
 
@@ -285,8 +282,8 @@ function draw(){
     let co='';
     if(B.coords==='all')co=`<span class="co all">${sq}</span>`;
     else{if(f===0)co+=`<span class="co r">${R}</span>`;if(r===7)co+=`<span class="co f">${FL[f]}</span>`}
-    h+=`<div class="${cl.join(' ')}" data-sq="${sq}">${co}${p?`<span class="pc ${p.color}">${GL[p.type]}</span>`:''}</div>`}
-  if(B.promo)h+=`<div id="promo"><div>${['q','r','b','n'].map(t=>`<button data-pr="${t}" title="${NAME[t]}"><span class="pc ${B.c.turn()}">${GL[t]}</span></button>`).join('')}</div></div>`;
+    h+=`<div class="${cl.join(' ')}" data-sq="${sq}">${co}${p?`<span class="pc pm ${p.color}${p.type}"></span>`:''}</div>`}
+  if(B.promo)h+=`<div id="promo"><div>${['q','r','b','n'].map(t=>`<button data-pr="${t}" title="${NAME[t]}"><span class="pc pm ${B.c.turn()}${t}"></span></button>`).join('')}</div></div>`;
   $('bd').innerHTML=h;
 }
 function setMsg(t,k='',sm=''){$('msg').className='msg '+k;$('msg').innerHTML=t+(sm?`<small>${sm}</small>`:'')}
@@ -313,7 +310,7 @@ function loadSc(i){
   else if(SC.type==='find'){if(SC.fen==='empty'){B.c=null;B.pos={}}else B.c=new Chess(SC.fen==='start'?START:SC.fen);ST.found=new Set();
     setMsg(SC.msg,'info',SC.find.length>1?`0/${SC.find.length} trouvée`:'');ctl=`<button class="sbtn" data-a="reset">Recommencer</button>`}
   else if(SC.type==='squares'){B.c=new Chess(START);ST.n=0;ST.ok=0;ST.target=null;setMsg('Appuie sur « Commencer » : une case te sera demandée, clique dessus.','info');ctl=`<button class="gbtn" data-a="sqstart" style="flex:1">Commencer (10 cases)</button>`}
-  else if(SC.type==='piece'){ST.t=SC.t||'n';ST.obs=!!SC.obs;$('sub').innerHTML=['k','q','r','b','n','p'].map(t=>`<button class="chip ${t===ST.t?'on':''}" data-pc="${t}">${GL[t].replace('︎','')} ${NAME[t]}</button>`).join('');setupPiece();
+  else if(SC.type==='piece'){ST.t=SC.t||'n';ST.obs=!!SC.obs;$('sub').innerHTML=['k','q','r','b','n','p'].map(t=>`<button class="chip ${t===ST.t?'on':''}" data-pc="${t}"><i class="pm w${t}"></i> ${NAME[t]}</button>`).join('');setupPiece();
     ctl=`<button class="sbtn" data-a="obs">${ST.obs?'Retirer':'Ajouter'} des obstacles</button><button class="sbtn" data-a="reset">Recommencer</button>`}
   else{ // jeux avec chess.js
     B.c=new Chess(SC.fen==='start'?START:SC.fen);(SC.marks||[]).forEach(([s,k])=>B.marks[s]=k);ST.k=0;ST.hist=[];

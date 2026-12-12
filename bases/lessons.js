@@ -1,7 +1,7 @@
 // Contenu des leçons « Base des échecs ».
 // Chaque leçon : texte (sections), atelier (scénarios pour l'échiquier) et quiz.
 const LESSONS=[
-{id:'echiquier',short:'L’échiquier',title:'L’échiquier',icon:'♜',
+{id:'echiquier',short:'L’échiquier',title:'L’échiquier',icon:'br',
  intro:'Avant de jouer, il faut savoir lire le terrain : 64 cases, des noms pour chacune et une mise en place toujours identique.',
  sections:[
   {h:'64 cases et leurs noms',p:`<p>L’échiquier compte <b>64 cases</b> (8 × 8), alternativement claires et foncées.</p>
@@ -27,7 +27,7 @@ const LESSONS=[
   {q:'Sur quelle case commence le roi noir ?',o:['d8','e8','e1','f8'],a:1,e:'Le roi noir est en e8, face au roi blanc en e1.'},
   {q:'Qui joue le premier coup ?',o:['Les Blancs','Les Noirs','On tire au sort à chaque partie'],a:0,e:'Les Blancs commencent toujours. On tire au sort seulement qui aura les Blancs.'}]},
 
-{id:'pieces',short:'Les pièces',title:'Les pièces',icon:'♞',
+{id:'pieces',short:'Les pièces',title:'Les pièces',icon:'bn',
  intro:'Chaque pièce a sa façon de se déplacer et une valeur approximative en points, utile pour savoir si un échange est intéressant.',
  sections:[
   {h:'Comment bougent les pièces',p:`<ul>
@@ -50,7 +50,7 @@ const LESSONS=[
   {q:'Comment le pion prend-il une pièce ?',o:['Tout droit vers l’avant','En diagonale, une case vers l’avant','En diagonale, vers l’avant ou l’arrière','Comme un cavalier'],a:1,e:'Le pion avance tout droit mais prend en diagonale, une case vers l’avant.'},
   {q:'Combien vaut la dame ?',o:['5 points','7 points','9 points','12 points'],a:2,e:'La dame vaut 9 points : c’est la pièce la plus puissante.'}]},
 
-{id:'speciaux',short:'Coups spéciaux',title:'Les coups spéciaux',icon:'♚',
+{id:'speciaux',short:'Coups spéciaux',title:'Les coups spéciaux',icon:'bk',
  intro:'Trois coups sortent de l’ordinaire : le roque, la prise en passant et la promotion. Ils sont rares mais essentiels.',
  sections:[
   {h:'Le roque',p:`<p>Le seul coup où l’on bouge deux pièces : le <b>roi avance de deux cases vers une tour</b>, puis la tour passe juste de l’autre côté du roi.</p>
@@ -80,7 +80,7 @@ const LESSONS=[
   {q:'En quoi un pion peut-il se promouvoir ?',o:['Seulement en dame','En dame, tour, fou ou cavalier','En n’importe quelle pièce, roi compris','Seulement en une pièce déjà prise'],a:1,e:'Dame, tour, fou ou cavalier, au choix, même si cette pièce est encore sur l’échiquier.'},
   {q:'La tour h1 a bougé puis est revenue sur h1. Peut-on faire le petit roque ?',o:['Oui','Non'],a:1,e:'Une tour qui a déjà bougé ne peut plus roquer, même revenue à sa place.'}]},
 
-{id:'mat',short:'Échec et mat',title:'Échec et échec et mat',icon:'♔',
+{id:'mat',short:'Échec et mat',title:'Échec et échec et mat',icon:'wk',
  intro:'Le but du jeu n’est pas de prendre le roi, mais de le mettre dans une situation sans issue : l’échec et mat.',
  sections:[
   {h:'L’échec',p:`<p>Un roi est <b>en échec</b> quand il est attaqué par une pièce adverse. Le joueur doit <b>immédiatement</b> parer l’échec, de l’une de ces trois façons :</p>
@@ -158,7 +158,7 @@ const LESSONS=[
   {q:'Un pion d prend une pièce en e5. Comment l’écrire ?',o:['Pxe5','dxe5','de5','e5xd'],a:1,e:'Pour un pion qui prend, on note sa colonne de départ : dxe5.'},
   {q:'Que signifie le symbole # ?',o:['Échec','Échec et mat','Prise','Promotion'],a:1,e:'# = échec et mat, + = échec.'}]},
 
-{id:'mats',short:'Mats de base',title:'Les mats de base',icon:'♛',
+{id:'mats',short:'Mats de base',title:'Les mats de base',icon:'bq',
  intro:'Avec une dame ou une tour contre un roi seul, le mat est toujours possible, à condition de connaître la méthode.',
  sections:[
   {h:'Roi et dame contre roi',p:`<ol><li><b>Repousse le roi vers un bord</b> : place ta dame à un saut de cavalier du roi adverse. Elle l’enferme dans un rectangle qui rétrécit à chaque coup.</li>
@@ -180,7 +180,7 @@ const LESSONS=[
   {q:'Qu’est-ce que l’opposition ?',o:['Les rois face à face avec une case entre eux','Les rois côte à côte','La tour face au roi'],a:0,e:'Rois face à face sur une colonne ou une rangée, séparés par une seule case.'},
   {q:'En combien de coups au maximum se gagne roi et dame contre roi ?',o:['5','10','25','50'],a:1,e:'Avec une bonne méthode, 10 coups suffisent dans toutes les positions.'}]},
 
-{id:'principes',short:'Principes d’ouverture',title:'Les principes d’ouverture',icon:'♙',
+{id:'principes',short:'Principes d’ouverture',title:'Les principes d’ouverture',icon:'wp',
  intro:'Pas besoin de connaître des variantes par cœur pour bien commencer une partie : trois principes suffisent.',
  sections:[
   {h:'1. Contrôle le centre',p:`<p>Les cases <b>d4, e4, d5 et e5</b> forment le centre. Les pièces qui y sont ou qui le visent ont plus de cases à leur disposition. Commence souvent par <b>e4</b> ou <b>d4</b>.</p>`},
