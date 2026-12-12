@@ -42,7 +42,7 @@ legend{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)
 .opt .ok{margin-left:auto;width:22px;height:22px;border-radius:50%;border:2px solid var(--dim);flex:none;display:grid;place-items:center}
 .opt:has(input:checked) .ok{border-color:var(--g);background:var(--g)}
 .opt:has(input:checked) .ok::after{content:"";width:8px;height:8px;border-radius:50%;background:#fff}
-.themes{grid-template-columns:repeat(4,1fr)}
+.themes{grid-template-columns:repeat(auto-fit,minmax(min(100%,4.6rem),1fr))}
 section{container-type:inline-size}
 @container (max-width:30rem){.themes{gap:8px}.themes .opt{padding:6px 6px 8px;font-size:14px}.themes .mini{font-size:28px}.themes .opt .ok{width:18px;height:18px;top:4px;right:4px}}
 .themes .opt{flex-direction:column;align-items:stretch;gap:8px;padding:10px;text-align:center}
