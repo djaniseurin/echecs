@@ -124,7 +124,8 @@ table.val tr:last-child td{border-bottom:0}
 .msg.bad .bulle{background:#3d2220;box-shadow:inset 4px 0 0 var(--red)}.msg.bad .bulle::before{border-right-color:#3d2220}
 .msg.info .bulle{background:#22303f;box-shadow:inset 4px 0 0 #5aa7ff}.msg.info .bulle::before{border-right-color:#22303f}
 .msg.tip .bulle{background:#3a3120;box-shadow:inset 4px 0 0 #e2aa50}.msg.tip .bulle::before{border-right-color:#3a3120}
-.msg small{display:block;font-weight:400;color:var(--mute);margin-top:2px}
+/* Texte secondaire (valeur, consigne) : 16 px, gris clair (contraste ≥ 7,8:1 sur toutes les bulles) */
+.msg small{display:block;font-weight:400;font-size:16px;color:#d6d6d6;margin-top:2px}
 .ctl{display:flex;flex-wrap:wrap;gap:8px;padding:12px 16px 16px}
 .ctl .sbtn{flex:1 1 auto;min-height:42px;font-size:15px}
 .nota{margin:10px 16px 0;font-size:15px;background:var(--pan2);border-radius:8px;padding:8px 12px;max-height:120px;overflow:auto}
@@ -181,6 +182,7 @@ table.val tr:last-child td{border-bottom:0}
 #lws .bwrap{padding:0}
 #wsE{background:var(--pan);border-radius:10px;padding:12px 14px 0;display:flex;flex-direction:column;gap:8px}
 #wsE .stp{background:none;padding:0}
+#wsE table.val td{padding:4px 10px}#wsE table.val th{padding:4px 10px}
 #wsE .stp h2{font-size:clamp(18px,1rem + .6vw,22px)}
 #wsE .chips{margin:0;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;flex:none}
 #wsE .chips .chip{flex:none}
@@ -193,6 +195,41 @@ table.val tr:last-child td{border-bottom:0}
 #wsC .ctl .sbtn{min-height:40px;font-size:14px;line-height:1.15;padding:4px 10px}
 #wsC .ctl:empty{display:none}
 #wsC .snav{margin:0}
+/* Boutons d'outils (icône + texte) */
+.sbtn.ib{gap:8px}
+.sbtn.ib svg{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+/* Écran de travail : progression toujours visible en haut, le texte défile dessous ;
+   une seule rangée de boutons : Retour · outils (icônes) · Continuer. */
+#wsE{padding-top:0}
+#wsP{position:sticky;top:0;z-index:3;background:var(--pan);margin:0 -14px;padding:10px 14px 6px;flex:none}
+#wsP:empty{display:none}
+#wsP .spro{font-size:14px}
+#wsE .msg{position:static;margin:0;padding:0;box-shadow:none;background:none}
+#wsC{display:flex;gap:6px;align-items:stretch}
+#wsC .ctl,#wsC .snav{display:contents}
+#wsC .snav [data-s="-1"]{order:0}
+#wsC .ctl button{order:1;flex:none}
+#wsC .snav .gbtn{order:2;flex:1 1 auto;min-width:0}
+#wsC .sbtn.ib{width:46px;min-height:46px;padding:0}
+#wsC .sbtn.ib .lb{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+#wsC .sbtn.ib[data-a=hint]{width:auto;padding:0 10px}
+#wsC .sbtn.ib[data-a=hint] .lb{position:static;width:auto;height:auto;clip-path:none;font-size:14px}
+#wsC .gbtn,#wsC .snav .sbtn{min-height:46px;font-size:16px;padding:0 14px;white-space:nowrap}
+#wsC .ctl .gbtn{order:1;flex:1 1 auto;font-size:15px;padding:0 10px}
+/* Téléphone en portrait : le texte de l'étape garde 38 % de l'écran de travail, l'échiquier prend le reste. */
+@media(orientation:portrait){
+  #lws{--exp-min:0px;grid-template-rows:auto minmax(0,1fr) calc(var(--ws-dispo)*.38) auto}
+  #lws .ws-exp{max-height:none;height:auto}
+}
+/* Mascotte plus petite, le texte de la bulle prend toute la largeur (la mascotte est logée dans le coin). */
+@container ws (max-width:520px){
+  #wsE .coachm{display:block;--masc:38px}
+  #wsE .coachm .masc{float:left;width:38px;height:38px;margin:2px 8px 2px -2px;position:relative;z-index:1}
+  #wsE .coachm .bulle{display:block;overflow:visible;max-height:none;padding:8px 10px 8px 6px;min-height:46px}
+  #wsE .coachm .bulle::before{display:none}
+  #wsE .coachm .bc{overflow:visible}
+  #wsE .coachm .bh,#wsE .coachm .ct{overflow:visible}
+}
 </style>
 </head>
 <body>
@@ -222,7 +259,7 @@ table.val tr:last-child td{border-bottom:0}
   <div class="ws" id="lws" hidden>
     <div class="ws-head" id="wsH"></div>
     <div class="ws-board" id="wsB"></div>
-    <div class="ws-exp" id="wsE"></div>
+    <div class="ws-exp" id="wsE"><div id="wsP"></div></div>
     <div class="ws-ctl" id="wsC"><div class="snav" id="snav"></div></div>
   </div>
   <div id="qhead"></div>
@@ -269,13 +306,23 @@ function home(){
     <div class="meta"><span>${l.quiz.length} questions</span>${full?'<span class="done">✓ Réussie</span>':p?`<span>Meilleur score : ${p.best}/${l.quiz.length}</span>`:'<span>À découvrir</span>'}</div></div></a>`}).join('');
 }
 
+/* Boutons d'outils : icône + texte (le texte disparaît dans l'écran de travail, il reste en aria-label). */
+const ICO={
+  reset:'<path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v4.5h4.5"/>',
+  undo:'<path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/>',
+  obs:'<rect x="3" y="5" width="8" height="6" rx="1"/><rect x="13" y="5" width="8" height="6" rx="1"/><rect x="8" y="13" width="8" height="6" rx="1"/>',
+  coords:'<path d="M4 20V4M4 20h16"/><path d="M8 8h3M8 12h3M13 16v-3M17 16v-3"/>',
+  hint:'<path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.7.5 1.1 1.3 1.1 2.2h5c0-.9.4-1.7 1.1-2.2A6 6 0 0 0 12 3Z"/>'};
+const ib=(a,t,extra='')=>`<button class="sbtn ib" data-a="${a}" aria-label="${t}" title="${t}"${extra}><svg viewBox="0 0 24 24" aria-hidden="true">${ICO[a]}</svg><span class="lb">${t}</span></button>`;
+const setLb=(b,t)=>{if(!b)return;b.setAttribute('aria-label',t);b.title=t;const l=b.querySelector('.lb');if(l)l.textContent=t;else b.textContent=t};
+
 /* ===== échiquier ===== */
 const B={c:null,pos:null,sel:null,tg:[],last:null,marks:{},coords:'edge',promo:null,lock:false,onSq:null,hl:null,arrow:null};
 function getP(sq){if(B.pos)return B.pos[sq]||null;return B.c?B.c.get(sq):null}
 function kingSq(c,col){for(const f of FL)for(let r=1;r<=8;r++){const p=c.get(f+r);if(p&&p.type==='k'&&p.color===col)return f+r}}
 function draw(){
   {const lv=B.c&&ST.IS&&ST.IS.cle&&ST.IS.cle.startsWith(B.c.fen()+'|')?ST.IS.niveau||0:0;if(!lv){B.hl=null;B.arrow=null}
-    const hb=$('ctl').querySelector('[data-a=hint]');if(hb){hb.textContent=lv?`Indice ${Math.min(3,lv+1)}/3`:'Indice';hb.disabled=lv>=3}}
+    const hb=$('ctl').querySelector('[data-a=hint]');if(hb){setLb(hb,lv?`Indice ${Math.min(3,lv+1)}/3`:'Indice');hb.disabled=lv>=3}}
   let h='';const chk=B.c&&!B.pos&&B.c.in_check()?kingSq(B.c,B.c.turn()):null;
   for(let r=0;r<8;r++)for(let f=0;f<8;f++){const R=8-r,sq=FL[f]+R,p=getP(sq);
     const cl=[(f+R)%2?'d':'l'];
@@ -296,7 +343,9 @@ function draw(){
 // Messages de l'échiquier : bulle du petit prof (bravo, oups, astuce ou explique selon la situation).
 function setMsg(t,k='',sm='',o){const M=$('msg');M.className='msg '+k;M.dataset.t=t;const E=window.Echecs,expr=(o&&o.expr)||(k==='good'?'bravo':k==='bad'?'oups':k==='tip'?'astuce':'explique');
   if(E&&E.coach)E.coach(M,Object.assign({qui:'prof',expr,texte:t+(sm?`<small>${sm}</small>`:''),voix:k==='good'||k==='bad'||k==='tip',cle:t+sm,auto:true},o||{}));
-  else M.innerHTML=t+(sm?`<small>${sm}</small>`:'')}
+  else M.innerHTML=t+(sm?`<small>${sm}</small>`:'');
+  // Dans l'écran de travail : la bulle reste visible quand elle change.
+  const z=$('wsE');if(!$('lws').hidden&&M.parentNode===z){const b=M.offsetTop+M.offsetHeight-z.clientHeight+8;if(b>z.scrollTop)z.scrollTop=b}}
 function statusTxt(c){
   if(c.in_checkmate())return ['Échec et mat ! Les '+side(c.turn()==='w'?'b':'w')+' gagnent.','good'];
   if(c.in_stalemate())return ['Pat : les '+side(c.turn())+' n’ont aucun coup légal et ne sont pas en échec. Partie nulle.','info'];
@@ -315,13 +364,13 @@ function loadSc(i){
   $('sub').innerHTML='';$('nota').hidden=true;$('checks').hidden=true;$('inst').innerHTML=esc(SC.msg||'');
   let ctl='';
   if(SC.type==='view'){if(SC.fen==='empty'){B.c=null;B.pos={}}else B.c=new Chess(SC.fen==='start'?START:SC.fen);(SC.marks||[]).forEach(([s,k])=>B.marks[s]=k);
-    ctl=`<button class="sbtn" data-a="coords">Afficher les noms des cases</button>`+(SC.fen2?`<button class="sbtn" data-a="other">Voir l’autre</button>`:'');
+    ctl=ib('coords','Afficher les noms des cases')+(SC.fen2?`<button class="sbtn" data-a="other">Voir l’autre</button>`:'');
     const st=B.c?statusTxt(B.c):['',''],stt=SC.fen2||SC.status;setMsg(stt?st[0]:'Clique sur une case.',stt?st[1]:'');}
   else if(SC.type==='find'){if(SC.fen==='empty'){B.c=null;B.pos={}}else B.c=new Chess(SC.fen==='start'?START:SC.fen);ST.found=new Set();
-    setMsg(SC.msg,'info',SC.find.length>1?`0/${SC.find.length} trouvée`:'');ctl=`<button class="sbtn" data-a="reset">Recommencer</button>`}
+    setMsg(SC.msg,'info',SC.find.length>1?`0/${SC.find.length} trouvée`:'');ctl=ib('reset','Recommencer')}
   else if(SC.type==='squares'){B.c=new Chess(START);ST.n=0;ST.ok=0;ST.target=null;setMsg('Appuie sur « Commencer » : une case te sera demandée, clique dessus.','info');ctl=`<button class="gbtn" data-a="sqstart" style="flex:1">Commencer (10 cases)</button>`}
   else if(SC.type==='piece'){ST.t=SC.t||'n';ST.obs=!!SC.obs;$('sub').innerHTML=['k','q','r','b','n','p'].map(t=>`<button class="chip ${t===ST.t?'on':''}" data-pc="${t}"><i class="pm w${t}"></i> ${NAME[t]}</button>`).join('');setupPiece();
-    ctl=`<button class="sbtn" data-a="obs">${ST.obs?'Retirer':'Ajouter'} des obstacles</button><button class="sbtn" data-a="reset">Recommencer</button>`}
+    ctl=ib('obs',ST.obs?'Retirer les obstacles':'Ajouter des obstacles')+ib('reset','Recommencer')}
   else{ // jeux avec chess.js
     B.c=new Chess(SC.fen==='start'?START:SC.fen);(SC.marks||[]).forEach(([s,k])=>B.marks[s]=k);ST.k=0;ST.hist=[];
     if(SC.type==='free'){const st=statusTxt(B.c);setMsg(st[0],st[1]);if(SC.notation){$('nota').hidden=false;nota()}}
@@ -329,7 +378,7 @@ function loadSc(i){
     if(SC.type==='san'){sanPrompt()}
     if(SC.type==='endgame'){ST.n=0;setMsg('À toi : trait aux Blancs.','')}
     if(SC.type==='coach'){ST.moved={w:new Set(),b:new Set()};coachChecks();setMsg('Joue un coup avec les Blancs.','')}
-    ctl=`<button class="sbtn" data-a="undo">Annuler</button><button class="sbtn" data-a="reset">Recommencer</button>`+(SC.type==='task'||SC.type==='san'?`<button class="sbtn" data-a="hint">Indice</button>`:'');
+    ctl=ib('undo','Annuler le coup')+ib('reset','Recommencer')+(SC.type==='task'||SC.type==='san'?ib('hint','Indice'):'');
   }
   $('ctl').innerHTML=ctl;draw();
   if($('lgrid').classList.contains('st')&&SC.msg&&!['san','squares','piece','find'].includes(SC.type)){
@@ -524,12 +573,12 @@ function nextSquare(){
 }
 $('lesson').addEventListener('click',e=>{
   const sc=e.target.closest('#scs .chip');if(sc){loadSc(+sc.dataset.i);return}
-  const pc=e.target.closest('[data-pc]');if(pc){ST.t=pc.dataset.pc;ST.obs=false;$('sub').querySelectorAll('.chip').forEach(b=>b.classList.toggle('on',b===pc));const ob=$('ctl').querySelector('[data-a=obs]');if(ob)ob.textContent='Ajouter des obstacles';setupPiece();draw();return}
+  const pc=e.target.closest('[data-pc]');if(pc){ST.t=pc.dataset.pc;ST.obs=false;$('sub').querySelectorAll('.chip').forEach(b=>b.classList.toggle('on',b===pc));const ob=$('ctl').querySelector('[data-a=obs]');setLb(ob,'Ajouter des obstacles');setupPiece();draw();return}
   const a=e.target.closest('[data-a]');if(!a)return;const act=a.dataset.a;
-  if(act==='coords'){B.coords=B.coords==='all'?'edge':'all';a.textContent=B.coords==='all'?'Masquer les noms des cases':'Afficher les noms des cases';draw()}
+  if(act==='coords'){B.coords=B.coords==='all'?'edge':'all';setLb(a,B.coords==='all'?'Masquer les noms des cases':'Afficher les noms des cases');draw()}
   if(act==='other'){ST.alt=!ST.alt;B.c=new Chess(ST.alt?SC.fen2:SC.fen);const st=statusTxt(B.c);setMsg(st[0],st[1],ST.alt?'Mat avec la tour : tour en a8 sur le bord, rois en opposition (d6 face à d8).':'Mat avec la dame : dame en d7, protégée par le roi d6.');draw()}
   if(act==='sqstart'){ST.n=0;ST.ok=0;$('ctl').innerHTML='';nextSquare()}
-  if(act==='obs'){ST.obs=!ST.obs;a.textContent=ST.obs?'Retirer les obstacles':'Ajouter des obstacles';setupPiece();draw()}
+  if(act==='obs'){ST.obs=!ST.obs;setLb(a,ST.obs?'Retirer les obstacles':'Ajouter des obstacles');setupPiece();draw()}
   if(act==='reset'){if(SC.type==='piece'){setupPiece();draw()}else loadSc(ST.i)}
   if(act==='undo'&&B.c&&!B.lock){
     if(SC.type==='endgame'){if(B.c.history().length>=2){B.c.undo();B.c.undo();ST.n=Math.max(0,ST.n-1)}}
@@ -613,9 +662,10 @@ function showStep(){
   $('qhead').innerHTML='';
   const s=L.steps[STEP];
   const q=s.q?`<div class="q sq"><h3>${esc(s.q.q)}</h3><div class="opts">${s.q.o.map((o,j)=>`<button data-qo="${j}">${esc(o)}</button>`).join('')}</div><p class="ex" hidden></p></div>`:'';
-  $('ltext').innerHTML=`<div class="box stp">${pro}<h2>${esc(s.h)}</h2>${s.t}${q}</div>`;
+  $('wsP').innerHTML=pro;
+  $('ltext').innerHTML=`<div class="box stp"><h2>${esc(s.h)}</h2>${s.t}${q}</div>`;$('wsE').scrollTop=0;
   $('snav').innerHTML=`<button class="sbtn" data-s="-1" ${STEP?'':'disabled'}>‹ Retour</button><button class="gbtn" data-s="1">${STEP===n-1?'Passer au quiz ›':'Continuer ›'}</button>`;
-  loadSc(s.sc);
+  loadSc(s.sc);$('wsE').scrollTop=0;
 }
 function stepClick(e){
   const nv=e.target.closest('[data-s]');
