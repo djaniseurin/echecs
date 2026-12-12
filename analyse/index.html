@@ -107,11 +107,17 @@ footer.band{padding-bottom:60px}
 #promo .pc{font-size:12cqi}
 /* commandes sous l'échiquier, comme la barre de Ouvertures */
 .ctl{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px;padding:12px;background:var(--pan);border-radius:10px;align-items:center}
-.ctl #bFirst,.ctl #bPrev,.ctl #bNext,.ctl #bLast{min-width:48px;padding:0;font-size:18px;font-weight:800}
+.ctl .ibar{display:flex;gap:6px;width:100%}
+.ctl .ibar button{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:3px;flex:1 1 auto;min-width:0;min-height:56px;padding:7px 4px 6px;font-size:11.5px;white-space:nowrap;font-weight:800;line-height:1.15;color:var(--mute);text-align:center}
+.ctl .ibar button:hover{color:#fff}
+.ctl .ibar svg{width:22px;height:22px;flex:none;color:#fff}
+.ctl #bUndo span{white-space:normal;max-width:4.8em}
+.ctl #bArr[aria-pressed=true] svg{color:var(--g)}
+.ctl #bArr[aria-pressed=false] svg{opacity:.45}
 .ctl button.p{flex:1 1 200px;min-height:48px;background:var(--gb);color:#fff;font-weight:800;font-size:17px;box-shadow:0 4px 0 var(--gbd);text-shadow:0 1px 0 #0003}
 .ctl button.p:active{transform:translateY(2px);box-shadow:0 2px 0 var(--gbd)}
 #demo{margin:8px 0 0}
-@media(max-width:560px){.ctl{gap:6px;padding:8px}.ctl button{padding:0 10px;font-size:14px}.ctl #bFirst,.ctl #bPrev,.ctl #bNext,.ctl #bLast{min-width:40px;flex:1}.ctl button.p{flex-basis:100%;font-size:16px}}
+@media(max-width:560px){.ctl{gap:6px;padding:8px}.ctl .ibar{gap:2px}.ctl .ibar button{font-size:10.5px;padding:6px 3px 5px}.ctl button.p{flex-basis:100%;font-size:16px}}
 #pbar{margin-top:8px;background:#2b3d55;color:#fff;border-radius:10px;padding:10px 14px;display:none;gap:10px;align-items:center;flex-wrap:wrap}
 #pbar span{flex:1 1 200px;font-weight:700}
 #pbar button{background:#fff;color:#1d2a3a}
@@ -187,15 +193,17 @@ html{scroll-behavior:smooth}
       <div id="board"><div id="sqs"></div><svg id="arrows" viewBox="0 0 800 800"></svg><div id="promo"><div id="promoBtns"></div></div></div>
     </div>
     <div class="ctl">
-      <button id="bNew" title="Nouvelle partie">Nouvelle</button>
-      <button id="bUndo" title="Annuler le dernier coup">Annuler</button>
-      <button id="bFirst" aria-label="Début">«</button>
-      <button id="bPrev" aria-label="Coup précédent">‹</button>
-      <button id="bNext" aria-label="Coup suivant">›</button>
-      <button id="bLast" aria-label="Fin">»</button>
-      <button id="bFlip">Retourner</button>
-      <button id="bArr">Flèches : oui</button>
-      <button id="bBest" class="p">Jouer le meilleur coup</button>
+      <div class="ibar">
+        <button id="bNew" aria-label="Nouvelle partie" title="Nouvelle partie"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></g></svg><span>Nouvelle</span></button>
+        <button id="bUndo" aria-label="Annuler le coup" title="Annuler le coup"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></g></svg><span>Annuler le coup</span></button>
+        <button id="bFirst" aria-label="Début de la partie" title="Début de la partie"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6 5h2v14H6zM20 5v14L9 12z"/></svg><span>Début</span></button>
+        <button id="bPrev" aria-label="Coup précédent" title="Coup précédent"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17 5v14L6 12z"/></svg><span>Préc.</span></button>
+        <button id="bNext" aria-label="Coup suivant" title="Coup suivant"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7 5v14l11-7z"/></svg><span>Suiv.</span></button>
+        <button id="bLast" aria-label="Fin de la partie" title="Fin de la partie"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16 5h2v14h-2zM4 5v14l11-7z"/></svg><span>Fin</span></button>
+        <button id="bFlip" aria-label="Retourner l'échiquier" title="Retourner l'échiquier"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 20V4M4 8l4-4 4 4"/><path d="M16 4v16M12 16l4 4 4-4"/></g></svg><span>Retourner</span></button>
+        <button id="bArr" aria-label="Flèches sur l'échiquier" title="Flèches sur l'échiquier" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M10 5h9v9"/></g></svg><span>Flèches</span></button>
+      </div>
+      <button id="bBest" class="p" aria-label="Jouer le meilleur coup">Jouer le meilleur coup</button>
     </div>
     <p class="sm" id="demo" style="text-align:center;display:none">Exemple chargé : attaque Fegatello (italienne). Clique « Nouvelle » pour commencer ta propre partie.</p>
     <div id="pbar"><span id="ptxt"></span><button id="bPlay">Reprendre d'ici</button><button id="bBack">Revenir à la partie</button></div>
@@ -714,7 +722,7 @@ function info(){
   summary();graph();
   $('pbar').style.display=S.prev?'flex':'none';if(S.prev)$('ptxt').textContent=S.prev.label+` (${S.prev.i}/${S.prev.fens.length-1})`;
   $('demo').style.display=S.moves.join()===DEMO.join()?'block':'none';
-  $('bArr').textContent='Flèches : '+(S.arrows?'oui':'non');
+  $('bArr').setAttribute('aria-pressed',S.arrows?'true':'false');$('bArr').title=S.arrows?'Flèches affichées':'Flèches masquées';
 }
 function summary(){
   const st={w:{n:0,a:0,c:{}},b:{n:0,a:0,c:{}}},cards=[];
