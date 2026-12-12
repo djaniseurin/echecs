@@ -43,3 +43,9 @@ nav.top .sub .tabs.fd-l.fd-r{-webkit-mask-image:linear-gradient(to right,#0000,#
   /* Place pour la barre : aucun bouton ne doit passer dessous. */
   body{padding-bottom:calc(66px + env(safe-area-inset-bottom))!important}
 }
+/* Pas de surlignage bleu au toucher ni de contour au clic : le contour ne reste que pour la navigation au clavier */
+*{-webkit-tap-highlight-color:transparent}
+:focus:not(:focus-visible){outline:none}
+button:focus-visible,a:focus-visible,[tabindex]:focus-visible,textarea:focus-visible,input:focus-visible{outline:2px solid #81b64c!important;outline-offset:2px}
+button,a,nav,[role=button],.sq,.chips,.tabs,label{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+input,textarea{-webkit-user-select:text;user-select:text}
