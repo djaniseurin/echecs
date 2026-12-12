@@ -812,16 +812,51 @@ function explication(j){
     qualite:faute?'mauvais':'bon',meilleur:faute&&best?best.san:undefined,reponse:faute&&ref?ref.san:undefined,
     ligne:faute&&b0.pv.length?lineTxt(j.fb,b0.pv,6):'',eval:fmt(b0.sc)+' → '+fmt(ra0.sc),precision:j.acc.toFixed(0)+' %'})}catch(e){}
   return EXPL[key]=r}
+/* La meilleure réponse adverse donnée par le moteur, en mots simples (pour une faute sans motif clair) */
+const NOMF={p:'ton pion',n:'ton cavalier',b:'ton fou',r:'ta tour',q:'ta dame',k:'ton roi'};
+function reponseMots(j){
+  const ra0=j.ra.lines[0],b0=j.rb.lines[0],ref=pvSan(j.fa,ra0.pv,1)[0];if(!ref)return '';
+  const X=window.Explique,adv=side(opp(j.col));let ids=[],ms=[];
+  try{const A=X&&X.analyser(j.fa,ref.san,{leger:true});ms=A?A.motifs:[];ids=ms.map(m=>m.id)}catch(e){}
+  const c=new Chess(j.fa);let ks=null;for(const f of FL)for(let r=1;r<=8;r++){const p=c.get(f+r);if(p&&p.type==='k'&&p.color===j.col)ks=f+r}
+  const pres=ks&&Math.max(Math.abs(FL.indexOf(ks[0])-FL.indexOf(ref.to[0])),Math.abs(+ks[1]-+ref.to[1]))<=1;
+  const echec=/[+#]/.test(ref.san),sac=ms.some(m=>m.id==='enPrise'&&m.piece&&m.piece.sq===ref.to&&!m.deja)&&!ids.includes('gain');
+  const matC='m' in ra0.sc&&(ra0.sc.m>0)===(j.col==='b');
+  let mots;
+  if(matC)mots=`qui mène à un mat en ${Math.abs(ra0.sc.m)}`;
+  else if(ids.includes('fourchette'))mots='une fourchette : une seule pièce en attaque deux';
+  else if(sac)mots='un sacrifice '+(echec||pres?'qui attaque ton roi':'qui ouvre le jeu');
+  else if(ref.captured)mots=`qui prend ${NOMF[ref.captured]} ${ref.to}`;
+  else if(ids.includes('clouage'))mots='un clouage qui immobilise une de tes pièces';
+  else if(ids.includes('enfilade'))mots='une enfilade sur deux de tes pièces';
+  else if(ids.includes('menaceMat'))mots='qui menace de mater';
+  else if(ids.includes('attaqueDecouverte')||ids.includes('echecDecouverte'))mots='une attaque à la découverte';
+  else if(echec)mots='un échec qui gêne ton roi';
+  else{let cib=null;try{const c2=new Chess(j.fa);c2.move(ref.san);const B=X.lire(c2.fen()).B,VV={p:1,n:3,b:3,r:5,q:9,k:0};
+      X.attaques(c2.fen(),ref.to).forEach(q=>{const T=B[q];if(T&&T.c===j.col&&T.t!=='k'&&(!cib||VV[T.t]>VV[cib.t]))cib={t:T.t,q}})}catch(e){}
+    mots=cib&&cib.t!=='p'?`qui attaque ${NOMF[cib.t]} ${cib.q}`:'un coup fort qui améliore leur position'}
+  const wa=wcF(j.col,ra0.sc),wb=wcF(j.col,b0.sc);
+  const cons=matC?'':wa<0.2?'et ta position devient très difficile':wa<0.4?'et ta position devient difficile':wb>=0.6&&wa<0.55?'et tu perds ton avantage':wb-wa>0.1?'et l’adversaire reprend l’initiative':'';
+  return `Après ça, ${adv} jouent ${ref.san}${sac?' !':''}${mots.startsWith('qui ')?', ':' : '}${mots}${cons?', '+cons:''}.`;
+}
+const GENERIQUE=/(Ce coup laisse passer une meilleure occasion|Il y avait plus précis dans cette position)\.\s*/g;
+// Petite phrase du robot seulement sur les coups importants
+const VOIX=['brilliant','great','mistake','blunder'];
 /* Le robot : catégorie d'abord (badge), puis le pourquoi ; les chiffres vont dans « Pourquoi ? » */
-function verdictCoach(j){const k=CL[j.cl],m=j.m,x=explication(j),faute=FAUTES.includes(j.cl);
+function verdictCoach(j){const k=CL[j.cl],m=j.m,x=explication(j),faute=FAUTES.includes(j.cl),Ec=window.Echecs,conf=Ec&&Ec.explNiveau&&Ec.explNiveau()==='confirme';
   let texte=x?x.texte:esc(explain(j)),pq=x?x.pourquoi:'';
-  if(j.cl==='book'||j.cl==='forced'||j.cl==='brilliant'||j.cl==='great')texte=esc(explain(j))+(x&&j.cl!=='forced'&&j.cl!=='book'?' '+x.texte:'');
+  if(faute){const ref=pvSan(j.fa,j.ra.lines[0].pv,1)[0],rm=reponseMots(j);
+    if(rm&&!(x&&ref&&x.res&&x.res.phrase.includes(ref.san))){texte=esc(rm)+' '+(x?x.texte.replace(GENERIQUE,''):'')}}
+  else if(j.cl==='great'){const l2=j.rb.lines[1],s2=l2&&pvSan(j.fb,l2.pv,1)[0];
+    texte='Seul coup qui garde la position : les autres coups perdaient beaucoup.'+(conf&&s2?` <span class="chiffres">(2e choix ${esc(fr(s2.san))} : ${esc(fmt(l2.sc))})</span>`:'')+(x?' '+x.texte:'');
+    if(!conf&&s2)pq=(pq?pq+'<br>':'')+esc(`Le 2e choix, ${fr(s2.san)}, ne valait que ${fmt(l2.sc)}.`)}
+  else if(j.cl==='book'||j.cl==='forced'||j.cl==='brilliant')texte=esc(explain(j))+(x&&j.cl==='brilliant'?' '+x.texte:'');
   {const b0=j.rb.lines[0];if('m' in b0.sc&&(b0.sc.m>0)===(j.col==='w')&&!('m' in j.ra.lines[0].sc&&(j.ra.lines[0].sc.m>0)===(j.col==='w')))pq=(pq?pq+'<br>':'')+esc(`Il y avait un mat en ${Math.abs(b0.sc.m)} : ${lineTxt(j.fb,b0.pv,12)}.`)}
   const bt=[];if(faute)bt.push({a:'retry',t:'Réessayer',p:1},{a:'best',t:'Meilleur coup'});
   if(j.k<D.vm.length)bt.push({a:'next',t:'Suivant'});
   let suite='';if(j.k===sortieTheorie()){const op=opening(j.k-1),l=op&&op.lien||lienPour(D.sans.slice(0,j.k));
     if(l)suite=`<p class="theo">Fin de la théorie${op?' ('+esc(op.name)+')':''}. <a href="../ouvertures/#${encodeURIComponent(l.id)}/${l.vi}">Apprendre cette ouverture ›</a></p>`}
-  return {suite,ex:1,expr:BONS.includes(j.cl)?'bravo':faute?'oups':'explique',tag:{t:esc(k.s)+' '+k.t,c:k.c},titre:esc(numOf(j.k)+' '+fr(m.san)),texte,pourquoi:pq,boutons:bt,cle:j.fb+m.san}}
+  return {suite,voix:VOIX.includes(j.cl),ex:1,expr:BONS.includes(j.cl)?'bravo':faute?'oups':'explique',tag:{t:esc(k.s)+' '+k.t,c:k.c},titre:esc(numOf(j.k)+' '+fr(m.san)),texte,pourquoi:pq,boutons:bt,cle:j.fb+m.san}}
 /* En direct (on joue les deux camps) : le robot ne parle que si c'est utile */
 function liveCoach(j,m,fen){const X=window.Explique,t=esc(numOf(S.ply)+' '+fr(m.san));
   if(j&&['blunder','mistake','brilliant','great'].includes(j.cl))return verdictCoach(j);
