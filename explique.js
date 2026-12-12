@@ -614,7 +614,8 @@
       forme = p.t === 'r' ? ligne : p.t === 'b' ? diag : (ligne || diag);
       if (forme) { const sx = Math.sign(df), sy = Math.sign(dr); let x = fOf(de) + sx, y = rOf(de) + sy; while (sqOf(x, y) !== vers) { const s = sqOf(x, y); if (B[s]) { bloque = s; break; } x += sx; y += sy; } }
     }
-    if (!forme) return R('deplacement', cap(DEPL[p.t]) + (p.t === 'b' && (fOf(de) + rOf(de)) % 2 !== (fOf(vers) + rOf(vers)) % 2 ? ` : il ne peut jamais aller en ${vers}.` : '.'));
+    // Une seule fois « : » par phrase.
+    if (!forme) return R('deplacement', p.t === 'b' && (fOf(de) + rOf(de)) % 2 !== (fOf(vers) + rOf(vers)) % 2 ? `Le fou se déplace en diagonale et reste toujours sur les cases de sa couleur : il ne peut jamais aller en ${vers}.` : cap(DEPL[p.t]) + '.');
     if (bloque) return R('bloque', `${cap(nomP({ t: B[bloque].t, c: B[bloque].c, sq: bloque }, k))} bloque le chemin de ${nom}.`);
     // Le déplacement est possible, mais le roi serait en échec.
     const B2 = Object.assign({}, B); delete B2[de]; B2[vers] = p;

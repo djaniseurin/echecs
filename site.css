@@ -179,3 +179,10 @@ h1,h2,h3{overflow-wrap:break-word;hyphens:auto}
 .indp::before{content:"";position:absolute;inset:0;background:#e2aa5066;box-shadow:inset 0 0 0 4px #e2aa50}
 svg.fleche{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:4}
 .coachm .pq summary,.coachm .pq>div{scroll-margin-bottom:60px}
+/* Bulle dans la zone d'explication : les boutons restent toujours visibles en bas de la bulle, seul le texte défile. */
+.ws-exp:has(>#note>.coachm,>.coachm){display:flex;flex-direction:column;overflow:hidden}
+.ws-exp>#note:has(>.coachm){flex:0 1 auto;min-height:0;display:flex;flex-direction:column}
+.ws-exp .coachm{flex:0 1 auto;min-height:0;grid-template-rows:minmax(0,auto)}
+.ws-exp .coachm .bulle{display:flex;flex-direction:column;min-height:0;max-height:100%;overflow:hidden}
+.ws-exp .coachm .bc{flex:0 1 auto;min-height:0;overflow:auto;overscroll-behavior:contain}
+.ws-exp .coachm .cb{flex:none;position:static;box-shadow:none}

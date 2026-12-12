@@ -232,7 +232,7 @@
     const bt=(o.boutons||[]).length?`<div class="cb">${o.boutons.map(b=>`<button type="button" data-coach="${b.a}" class="${b.p?'p':''}"${b.titre?` title="${b.titre}"`:''}>${b.t}</button>`).join('')}</div>`:'';
     const nom=(E.MASCOTTES[qui]||{}).nom||'';
     const old=el.querySelector(':scope>.coachm');const anim=old&&old.dataset.expr!==expr;
-    el.innerHTML=`<div class="coachm${anim?' pop':''}" data-qui="${qui}" data-expr="${expr}"><img class="masc" src="${E.mascotte(qui,expr)}" alt="" width="200" height="200" aria-hidden="true"><div class="bulle" role="group" aria-label="Explication de ${nom}">${tete}${auto&&corps.trim()?`<p class="ct">${corps}</p>`:''}${o.suite||''}${pq}${bt}</div></div>`;
+    el.innerHTML=`<div class="coachm${anim?' pop':''}" data-qui="${qui}" data-expr="${expr}"><img class="masc" src="${E.mascotte(qui,expr)}" alt="" width="200" height="200" aria-hidden="true"><div class="bulle" role="group" aria-label="Explication de ${nom}"><div class="bc">${tete}${auto&&corps.trim()?`<p class="ct">${corps}</p>`:''}${o.suite||''}${pq}</div>${bt}</div></div>`;
     return el;
   };
 })();
