@@ -1,0 +1,353 @@
+{
+ "id": "levitsky-marshall",
+ "surnom": "La pluie d’or",
+ "blancs": "Stepan Levitsky",
+ "noirs": "Frank Marshall",
+ "lieu": "Breslau",
+ "annee": 1912,
+ "ouverture": "Défense française",
+ "eco": "C10",
+ "niveau": "intermediaire",
+ "resultat": "0-1",
+ "fin": "abandon",
+ "fin_texte": "Les Blancs abandonnent après 23…Qg3 !! : toutes les prises de la dame perdent.",
+ "resume": "Marshall place sa dame là où trois pièces peuvent la prendre. Chaque prise perd.",
+ "intro": [
+  "Breslau (aujourd’hui Wrocław, en Pologne), 1912. L’Américain **Frank Marshall**, l’un des attaquants les plus brillants de son époque, affronte le Russe **Stepan Levitsky**.",
+  "La partie se termine par l’un des coups les plus célèbres de l’histoire : 23…Qg3 !!. La dame noire se pose sur une case où **trois pièces blanches peuvent la prendre**, et pourtant toutes les prises perdent. La légende, racontée par Marshall lui-même, dit que les spectateurs, enthousiasmés, ont jeté des pièces d’or sur l’échiquier. D’où le surnom de « **pluie d’or** ».",
+  "La partie montre l’importance des **pièces actives**, de la **colonne f** et des **fourchettes de cavalier**."
+ ],
+ "coups": [
+  {
+   "san": "d4",
+   "c": "Le pion dame prend le centre."
+  },
+  {
+   "san": "e6",
+   "c": "Les Noirs préparent …d5."
+  },
+  {
+   "san": "e4",
+   "c": "Les Blancs prennent le centre avec deux pions."
+  },
+  {
+   "san": "d5",
+   "c": "La **défense française** : les Noirs attaquent e4.",
+   "fleches": [
+    "r:d5e4"
+   ]
+  },
+  {
+   "san": "Nc3",
+   "c": "Le cavalier protège e4 en se développant.",
+   "fleches": [
+    "g:c3e4"
+   ]
+  },
+  {
+   "san": "c5",
+   "c": "Les Noirs attaquent aussi d4.",
+   "fleches": [
+    "r:c5d4"
+   ]
+  },
+  {
+   "san": "Nf3",
+   "c": "Le cavalier se développe et protège d4.",
+   "fleches": [
+    "g:f3d4"
+   ]
+  },
+  {
+   "san": "Nc6",
+   "c": "Le cavalier attaque d4 une deuxième fois.",
+   "fleches": [
+    "r:c6d4"
+   ]
+  },
+  {
+   "san": "exd5",
+   "c": "Les Blancs échangent au centre."
+  },
+  {
+   "san": "exd5",
+   "c": "Les Noirs reprennent avec le pion. La colonne e est maintenant ouverte."
+  },
+  {
+   "san": "Be2",
+   "c": "Le fou se développe, prudemment."
+  },
+  {
+   "san": "Nf6",
+   "c": "Le cavalier se développe et protège d5.",
+   "fleches": [
+    "g:f6d5"
+   ]
+  },
+  {
+   "san": "O-O",
+   "c": "Les Blancs roquent."
+  },
+  {
+   "san": "Be7",
+   "c": "Le fou se développe et prépare le roque."
+  },
+  {
+   "san": "Bg5",
+   "c": "Le fou cloue le cavalier f6 contre le fou e7 et met la pression sur d5.",
+   "fleches": [
+    "r:g5f6"
+   ]
+  },
+  {
+   "san": "O-O",
+   "c": "Les Noirs roquent : les deux rois sont à l’abri."
+  },
+  {
+   "san": "dxc5",
+   "c": "Les Blancs prennent le pion c5."
+  },
+  {
+   "san": "Be6",
+   "c": "Les Noirs ne reprennent pas tout de suite : ils développent d’abord et protègent d5.",
+   "fleches": [
+    "g:e6d5"
+   ]
+  },
+  {
+   "san": "Nd4",
+   "c": "Le cavalier se place en d4 pour échanger le fou e6.",
+   "fleches": [
+    "r:d4e6"
+   ]
+  },
+  {
+   "san": "Bxc5",
+   "c": "Le fou reprend le pion et attaque le cavalier d4.",
+   "fleches": [
+    "r:c5d4"
+   ]
+  },
+  {
+   "san": "Nxe6",
+   "c": "Les Blancs échangent le cavalier contre le fou."
+  },
+  {
+   "san": "fxe6",
+   "c": "Le pion reprend. La **colonne f** s’ouvre pour les tours noires : elle va jouer un grand rôle.",
+   "fleches": [
+    "b:f8f2"
+   ],
+   "detail": "Reprendre vers le centre avec le pion f est souvent une bonne idée : la tour f8 voit maintenant jusqu’à f2, à côté du roi blanc."
+  },
+  {
+   "san": "Bg4",
+   "c": "Le fou attaque le pion e6.",
+   "fleches": [
+    "r:g4e6"
+   ]
+  },
+  {
+   "san": "Qd6",
+   "c": "La dame protège e6 et vise h2.",
+   "fleches": [
+    "g:d6e6",
+    "b:d6h2"
+   ]
+  },
+  {
+   "san": "Bh3",
+   "c": "Le fou se retire en h3, en gardant e6 sous pression."
+  },
+  {
+   "san": "Rae8",
+   "c": "La tour protège e6. Toutes les pièces noires sont en jeu."
+  },
+  {
+   "san": "Qd2",
+   "c": "La dame blanche se développe."
+  },
+  {
+   "san": "Bb4",
+   "c": "Le fou cloue le cavalier c3 contre la dame d2.",
+   "fleches": [
+    "r:b4d2"
+   ]
+  },
+  {
+   "san": "Bxf6",
+   "c": "Les Blancs échangent le fou contre le cavalier."
+  },
+  {
+   "san": "Rxf6",
+   "c": "La tour reprend : elle est active sur la 6e rangée et la colonne f.",
+   "fleches": [
+    "b:f6f2"
+   ]
+  },
+  {
+   "san": "Rad1",
+   "c": "La tour prend la colonne d, derrière la dame : ensemble, elles visent le pion d5.",
+   "fleches": [
+    "r:d2d5"
+   ]
+  },
+  {
+   "san": "Qc5",
+   "c": "La dame attaque c3 avec le fou, et f2.",
+   "fleches": [
+    "r:c5c3",
+    "r:c5f2"
+   ]
+  },
+  {
+   "san": "Qe2",
+   "c": "La dame quitte le clouage."
+  },
+  {
+   "san": "Bxc3",
+   "c": "Le fou prend le cavalier."
+  },
+  {
+   "san": "bxc3",
+   "c": "Le pion reprend."
+  },
+  {
+   "san": "Qxc3",
+   "c": "La dame prend le pion c3. Les Noirs ont un pion de plus."
+  },
+  {
+   "san": "Rxd5",
+   "c": "La tour reprend le pion d5 : le matériel est de nouveau égal."
+  },
+  {
+   "san": "Nd4",
+   "c": "Le cavalier saute en d4 et attaque la dame e2. Il vise aussi e2 et f3, à côté du roi blanc.",
+   "fleches": [
+    "r:d4e2",
+    "r:d4f3"
+   ]
+  },
+  {
+   "san": "Qh5",
+   "c": "La dame s’éloigne en h5… mais elle laisse le centre et le roque sans défense.",
+   "nag": "??",
+   "detail": "La dame menace e8, mais elle ne surveille plus les cases e2 et f3, où le cavalier noir peut sauter. 20.Qe4 gardait l’équilibre. Désormais, les Noirs vont attaquer la colonne f et le roi blanc."
+  },
+  {
+   "san": "Ref8",
+   "c": "La tour e8 rejoint la colonne f. Deux tours noires visent f2.",
+   "nag": "!",
+   "fleches": [
+    "r:f6f2",
+    "b:f8f2"
+   ]
+  },
+  {
+   "san": "Re5",
+   "c": "La tour attaque e6 et revient défendre."
+  },
+  {
+   "san": "Rh6",
+   "c": "La tour passe sur la colonne h et attaque la dame h5.",
+   "fleches": [
+    "r:h6h5"
+   ]
+  },
+  {
+   "san": "Qg5",
+   "c": "La dame échappe à la tour en allant en g5."
+  },
+  {
+   "san": "Rxh3",
+   "c": "La tour prend le fou h3. Si 23.gxh3, alors 23…Nf3+ fourchette le roi et la dame g5.",
+   "nag": "!",
+   "fleches": [
+    "r:h6h3"
+   ],
+   "detail": "Le cavalier d4 surveille f3 : après la prise du pion g2, il donnerait échec au roi et attaquerait la dame en même temps. C’est une **fourchette**.",
+   "variantes": [
+    {
+     "titre": "Si le pion prend la tour",
+     "depart": "apres",
+     "coups": [
+      "gxh3",
+      "Nf3+"
+     ],
+     "texte": "La fourchette gagne la dame blanche."
+    }
+   ]
+  },
+  {
+   "san": "Rc5",
+   "c": "La tour attaque la dame c3. Les Blancs pensent gagner du temps.",
+   "fleches": [
+    "r:c5c3"
+   ]
+  },
+  {
+   "san": "Qg3",
+   "c": "Le coup le plus célèbre de Marshall : la dame se pose en g3, où trois pièces blanches peuvent la prendre !",
+   "nag": "!!",
+   "fleches": [
+    "r:d4e2",
+    "b:h3h2",
+    "b:f8f1"
+   ],
+   "detail": "La dame est attaquée par le pion h2, le pion f2 et la dame g5. Mais toutes les prises perdent : 24.hxg3 Ne2#, et le roi n’a plus de case ; 24.fxg3 Ne2+ 25.Kh1 Rxf1#, car la colonne f s’ouvre pour la tour f8 ; 24.Qxg3 Ne2+ 25.Kh1 Nxg3+ 26.Kg1 Ne2+, et les Noirs ont une pièce de plus. Et si les Blancs ne prennent pas, …Qxh2# ou …Ne2+ arrivent. Levitsky abandonne.",
+   "variantes": [
+    {
+     "titre": "Si 24.hxg3",
+     "depart": "apres",
+     "coups": [
+      "hxg3",
+      "Ne2#"
+     ],
+     "texte": "Le cavalier mate : le roi ne peut pas aller en h2 à cause de la tour h3."
+    },
+    {
+     "titre": "Si 24.fxg3",
+     "depart": "apres",
+     "coups": [
+      "fxg3",
+      "Ne2+",
+      "Kh1",
+      "Rxf1#"
+     ],
+     "texte": "La colonne f s’ouvre et la tour f8 mate."
+    },
+    {
+     "titre": "Si 24.Qxg3",
+     "depart": "apres",
+     "coups": [
+      "Qxg3",
+      "Ne2+",
+      "Kh1",
+      "Nxg3+",
+      "Kg1",
+      "Ne2+"
+     ],
+     "texte": "Une fourchette : les Noirs reprennent la dame et gardent une pièce de plus."
+    }
+   ]
+  }
+ ],
+ "lecons": [
+  {
+   "titre": "Garde tes pièces près de ton roi",
+   "texte": "20.Qh5 ?? a éloigné la dame blanche de la défense. Le cavalier noir et les tours ont aussitôt envahi les cases autour du roi."
+  },
+  {
+   "titre": "Les colonnes ouvertes sont pour les tours",
+   "texte": "Après 11…fxe6, la colonne f a donné aux tours noires une route directe vers f2 et f1. Ouvre des colonnes là où tu attaques."
+  },
+  {
+   "titre": "Pense aux fourchettes de cavalier",
+   "texte": "Le cavalier d4 menaçait de sauter en e2 ou f3 avec échec, en attaquant une autre pièce. Repère les cases d’où un cavalier attaque deux pièces à la fois."
+  },
+  {
+   "titre": "Vérifie toutes les prises",
+   "texte": "Avant de jouer 23…Qg3 !!, Marshall a vérifié chaque façon de prendre la dame. Quand ton coup peut être pris de plusieurs façons, calcule chacune."
+  }
+ ]
+}

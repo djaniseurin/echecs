@@ -1,0 +1,372 @@
+{
+ "id": "toujours-jeune",
+ "surnom": "La Toujours Jeune",
+ "blancs": "Adolf Anderssen",
+ "noirs": "Jean Dufresne",
+ "lieu": "Berlin",
+ "annee": 1852,
+ "ouverture": "Gambit Evans",
+ "eco": "C52",
+ "niveau": "intermediaire",
+ "resultat": "1-0",
+ "fin": "mat",
+ "fin_texte": "Les Blancs gagnent par échec et mat au 24e coup.",
+ "resume": "Anderssen ignore une menace de mat, sacrifie sa dame et mate avec ses deux fous.",
+ "intro": [
+  "Berlin, 1852. Un an après l’Immortelle, **Adolf Anderssen** joue une partie amicale contre **Jean Dufresne**, un ami berlinois, auteur de livres d’échecs très lus à l’époque.",
+  "Le champion du monde Wilhelm Steinitz l’a décrite comme « la toujours jeune » (*evergreen*) parmi les lauriers d’Anderssen : une partie qui ne vieillit jamais.",
+  "On y voit une course de vitesse : les deux rois sont menacés de mat, et c’est celui qui frappe le premier qui gagne. Anderssen termine par un sacrifice de dame et un **échec double**, puis mate avec ses deux fous."
+ ],
+ "coups": [
+  {
+   "san": "e4",
+   "c": "Le pion du roi prend le centre."
+  },
+  {
+   "san": "e5",
+   "c": "Les Noirs répondent symétriquement."
+  },
+  {
+   "san": "Nf3",
+   "c": "Le cavalier se développe et attaque e5.",
+   "fleches": [
+    "r:f3e5"
+   ]
+  },
+  {
+   "san": "Nc6",
+   "c": "Le cavalier protège e5 en se développant.",
+   "fleches": [
+    "g:c6e5"
+   ]
+  },
+  {
+   "san": "Bc4",
+   "c": "La partie italienne : le fou vise f7.",
+   "fleches": [
+    "b:c4f7"
+   ]
+  },
+  {
+   "san": "Bc5",
+   "c": "Le fou noir se développe aussi et vise f2.",
+   "fleches": [
+    "b:c5f2"
+   ]
+  },
+  {
+   "san": "b4",
+   "c": "Le **gambit Evans** : les Blancs offrent un pion pour gagner du temps et construire un grand centre.",
+   "fleches": [
+    "r:b4c5"
+   ],
+   "detail": "Si les Noirs prennent, les Blancs joueront c3 en attaquant le fou, puis d4. Ils auront un centre fort et une avance de développement. Ce gambit était très à la mode au XIXe siècle."
+  },
+  {
+   "san": "Bxb4",
+   "c": "Les Noirs acceptent le pion."
+  },
+  {
+   "san": "c3",
+   "c": "Le pion chasse le fou et prépare d4.",
+   "fleches": [
+    "r:c3b4",
+    "g:d2d4"
+   ]
+  },
+  {
+   "san": "Ba5",
+   "c": "Le fou recule, en restant sur la diagonale qui mène au roi blanc.",
+   "fleches": [
+    "b:a5e1"
+   ]
+  },
+  {
+   "san": "d4",
+   "c": "Les Blancs ouvrent le centre. Ils ont donné un pion, mais leurs pièces vont sortir vite.",
+   "fleches": [
+    "r:d4e5"
+   ]
+  },
+  {
+   "san": "exd4",
+   "c": "Les Noirs prennent : ils ont deux pions de plus pour l’instant."
+  },
+  {
+   "san": "O-O",
+   "c": "Le roi se met à l’abri. Les Blancs ne se pressent pas de reprendre le pion : le développement d’abord."
+  },
+  {
+   "san": "d3",
+   "c": "Les Noirs gardent leur pion avancé, qui gêne le développement blanc.",
+   "nag": "?!",
+   "detail": "Ce pion sera difficile à défendre. Les ordinateurs préfèrent 7…Nf6 ou 7…Nge7, qui sortent une pièce."
+  },
+  {
+   "san": "Qb3",
+   "c": "La dame attaque f7, avec le fou c4.",
+   "fleches": [
+    "r:b3f7"
+   ]
+  },
+  {
+   "san": "Qf6",
+   "c": "La dame défend f7.",
+   "fleches": [
+    "g:f6f7"
+   ]
+  },
+  {
+   "san": "e5",
+   "c": "Le pion chasse la dame avec gain de temps.",
+   "fleches": [
+    "r:e5f6"
+   ]
+  },
+  {
+   "san": "Qg6",
+   "c": "La dame recule en g6, d’où elle surveille le roque blanc.",
+   "fleches": [
+    "b:g6g2"
+   ]
+  },
+  {
+   "san": "Re1",
+   "c": "La tour soutient le pion e5 et prend la colonne e, où se trouve le roi noir.",
+   "fleches": [
+    "b:e1e8"
+   ]
+  },
+  {
+   "san": "Nge7",
+   "c": "Le cavalier se développe, en préparant le roque."
+  },
+  {
+   "san": "Ba3",
+   "c": "Le fou vise e7 et la diagonale qui mène au roi noir. Il gêne le roque.",
+   "fleches": [
+    "b:a3f8"
+   ],
+   "detail": "Si le cavalier e7 bouge, la case f8 sera contrôlée par le fou et le roi noir ne pourra plus roquer."
+  },
+  {
+   "san": "b5",
+   "c": "Les Noirs rendent un pion pour chasser la dame ou le fou.",
+   "nag": "?",
+   "detail": "Ce coup ne développe rien. Les ordinateurs proposent 11…d5, qui ouvre le jeu pour le fou c8 et prépare le roque."
+  },
+  {
+   "san": "Qxb5",
+   "c": "La dame prend le pion."
+  },
+  {
+   "san": "Rb8",
+   "c": "La tour attaque la dame sur la colonne b ouverte.",
+   "fleches": [
+    "r:b8b5"
+   ]
+  },
+  {
+   "san": "Qa4",
+   "c": "La dame recule en attaquant le fou a5 et en gardant un œil sur le cavalier c6.",
+   "fleches": [
+    "r:a4a5"
+   ]
+  },
+  {
+   "san": "Bb6",
+   "c": "Le fou se met à l’abri."
+  },
+  {
+   "san": "Nbd2",
+   "c": "Le cavalier se développe et vise e4.",
+   "fleches": [
+    "g:d2e4"
+   ]
+  },
+  {
+   "san": "Bb7",
+   "c": "Le fou se développe sur la grande diagonale.",
+   "nag": "?",
+   "detail": "Les Noirs ne roquent toujours pas. Il était temps de jouer 14…O-O pour mettre le roi à l’abri. Le roi noir va rester au centre jusqu’à la fin.",
+   "variantes": [
+    {
+     "titre": "Mieux : roquer",
+     "depart": "avant",
+     "coups": [
+      "O-O"
+     ],
+     "texte": "Le roi est à l’abri et les tours se relient."
+    }
+   ]
+  },
+  {
+   "san": "Ne4",
+   "c": "Le cavalier se place au centre et vise f6 et d6.",
+   "fleches": [
+    "g:e4f6",
+    "g:e4d6"
+   ]
+  },
+  {
+   "san": "Qf5",
+   "c": "La dame attaque le cavalier e4 et veut soutenir le pion d3.",
+   "nag": "?",
+   "fleches": [
+    "r:f5d3"
+   ]
+  },
+  {
+   "san": "Bxd3",
+   "c": "Le fou prend le pion d3 et protège le cavalier e4.",
+   "fleches": [
+    "g:d3e4"
+   ]
+  },
+  {
+   "san": "Qh5",
+   "c": "La dame recule en h5, toujours près du roque blanc."
+  },
+  {
+   "san": "Nf6+",
+   "c": "Sacrifice ! Le cavalier se donne pour ouvrir la colonne g… et attirer les pièces noires.",
+   "nag": "!?",
+   "fleches": [
+    "r:f6e8",
+    "r:f6h5"
+   ],
+   "detail": "Le cavalier fait échec et attaque la dame h5 : si le roi se déplace, la dame est perdue. Les Noirs le prennent donc avec le pion g7. Les ordinateurs préfèrent 17.Ng3, plus solide, mais Anderssen cherche l’attaque directe."
+  },
+  {
+   "san": "gxf6",
+   "c": "Les Noirs prennent : sinon, ils perdent leur dame."
+  },
+  {
+   "san": "exf6",
+   "c": "Le pion reprend et attaque le cavalier e7. La colonne e s’ouvre vers le roi noir.",
+   "fleches": [
+    "r:f6e7",
+    "b:e1e7"
+   ]
+  },
+  {
+   "san": "Rg8",
+   "c": "La tour prend la colonne g ouverte. Les Noirs menacent maintenant le roi blanc : la tour vise g2.",
+   "fleches": [
+    "r:g8g2"
+   ]
+  },
+  {
+   "san": "Rad1",
+   "c": "Un coup calme et très fin : la tour prend la colonne d, et les Blancs laissent le cavalier f3 en prise.",
+   "nag": "!",
+   "fleches": [
+    "b:d1d7"
+   ],
+   "detail": "Anderssen prépare une combinaison sur la colonne d : la pièce d7 va devenir la cible. Mais il laisse faire les Noirs, qui menacent son roi. C’est une course : qui sera le plus rapide ? Les ordinateurs indiquent que les Noirs pouvaient se défendre avec 19…Bd4 !, mais le piège est profond."
+  },
+  {
+   "san": "Qxf3",
+   "c": "La dame prend le cavalier et menace …Qxg2#. Mais c’est la faute décisive.",
+   "nag": "??",
+   "fleches": [
+    "r:f3g2"
+   ],
+   "detail": "Les Noirs pensent gagner : ils ont une pièce de plus et menacent de mater. Mais ce sont les Blancs qui jouent, et ils ont une suite d’échecs qui ne laisse jamais le temps aux Noirs d’exécuter leur menace.",
+   "variantes": [
+    {
+     "titre": "La défense : 19…Bd4 !",
+     "depart": "avant",
+     "coups": [
+      "Bd4",
+      "cxd4",
+      "Qxf3"
+     ],
+     "texte": "Le fou bloque la colonne d et la partie reste à peu près équilibrée."
+    }
+   ]
+  },
+  {
+   "san": "Rxe7+",
+   "c": "Échec ! La tour prend le cavalier e7 : à partir de maintenant, chaque coup blanc est un échec.",
+   "nag": "!",
+   "fleches": [
+    "r:e7e8"
+   ]
+  },
+  {
+   "san": "Nxe7",
+   "c": "Le cavalier reprend.",
+   "nag": "??",
+   "detail": "La reprise perd tout de suite. 20…Kd8 tenait plus longtemps, même si les Blancs restaient gagnants."
+  },
+  {
+   "san": "Qxd7+",
+   "c": "Le sacrifice de la dame ! Elle prend d7 avec échec, pour attirer le roi sur la colonne d.",
+   "nag": "!!",
+   "fleches": [
+    "r:d7e8"
+   ],
+   "detail": "Le roi doit prendre la dame (21…Kf8 22.Qxe7# serait mat tout de suite). Mais en d7, il se retrouve sur la colonne de la tour d1, avec le fou d3 caché derrière… Un échec à la découverte se prépare."
+  },
+  {
+   "san": "Kxd7",
+   "c": "Le roi prend la dame."
+  },
+  {
+   "san": "Bf5+",
+   "c": "**Échec double** ! Le fou donne échec, et la tour d1 aussi, à la découverte.",
+   "fleches": [
+    "r:f5d7",
+    "r:d1d7"
+   ],
+   "detail": "Contre un échec double, on ne peut ni prendre ni interposer : il faut bouger le roi. Si 22…Kc6, alors 23.Bd7# est mat."
+  },
+  {
+   "san": "Ke8",
+   "c": "Le roi revient en e8."
+  },
+  {
+   "san": "Bd7+",
+   "c": "Nouvel échec : le fou revient en d7, protégé par la tour d1.",
+   "fleches": [
+    "r:d7e8",
+    "g:d1d7"
+   ]
+  },
+  {
+   "san": "Kf8",
+   "c": "Le roi n’a plus que la case f8."
+  },
+  {
+   "san": "Bxe7#",
+   "c": "Échec et mat ! Le fou a3 prend e7 et mate le roi.",
+   "fleches": [
+    "r:e7f8"
+   ],
+   "detail": "Le fou e7 est protégé par le pion f6, et le fou d7 contrôle e8. Les deux fous et un simple pion ont maté. Et la menace noire …Qxg2# n’a jamais eu le temps d’être jouée."
+  }
+ ],
+ "lecons": [
+  {
+   "titre": "Dans une course, compte les temps",
+   "texte": "Les deux camps menaçaient de mater. Les Blancs ont gagné parce que chacun de leurs coups était un échec : l’adversaire n’a jamais eu le temps de jouer sa menace."
+  },
+  {
+   "titre": "Les échecs forcent la réponse",
+   "texte": "Une suite d’échecs (20.Rxe7+, 21.Qxd7+, 22.Bf5+, 23.Bd7+) ne laisse aucun choix à l’adversaire. C’est la façon la plus sûre de calculer une attaque."
+  },
+  {
+   "titre": "L’échec double est la plus forte arme",
+   "texte": "Après 22.Bf5+, deux pièces donnent échec en même temps : le roi est obligé de bouger. Prépare-les en plaçant une pièce devant une autre sur la même ligne."
+  },
+  {
+   "titre": "Roque à temps",
+   "texte": "Les Noirs n’ont jamais roqué (14…O-O était possible). Leur roi resté au centre a été la cible de toutes les pièces blanches."
+  },
+  {
+   "titre": "Un pion avancé peut être une faiblesse",
+   "texte": "Le pion d3 noir a coûté du temps à défendre, puis il a été perdu. Gagner du matériel en ouverture coûte souvent du développement."
+  }
+ ]
+}

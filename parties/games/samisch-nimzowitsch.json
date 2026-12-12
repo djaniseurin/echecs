@@ -1,0 +1,311 @@
+{
+ "id": "samisch-nimzowitsch",
+ "surnom": "L’Immortelle du zugzwang",
+ "blancs": "Friedrich Sämisch",
+ "noirs": "Aron Nimzowitsch",
+ "lieu": "Copenhague",
+ "annee": 1923,
+ "ouverture": "Défense ouest-indienne",
+ "niveau": "avance",
+ "resultat": "0-1",
+ "fin": "abandon",
+ "fin_texte": "Les Blancs abandonnent : ils n’ont plus aucun coup qui ne perde pas de matériel.",
+ "resume": "Les Blancs ne sont pas en danger de mat… mais tous leurs coups perdent. C’est le zugzwang.",
+ "intro": [
+  "Copenhague, 1923. **Aron Nimzowitsch** est l’un des grands théoriciens des échecs : son livre « Mon système » a appris à des générations de joueurs l’importance de la **prophylaxie** (empêcher les plans adverses) et du **blocage**. Il affronte l’Allemand **Friedrich Sämisch**.",
+  "Le mot allemand **zugzwang** désigne une situation où le joueur qui doit jouer est obligé d’affaiblir sa position : il aimerait « passer son tour », mais c’est interdit aux échecs.",
+  "À la fin de cette partie, les Blancs ont encore presque tout leur matériel et aucun mat n’est menacé. Pourtant, chacun de leurs coups perd quelque chose. C’est pourquoi on l’appelle « **l’Immortelle du zugzwang** »."
+ ],
+ "coups": [
+  {
+   "san": "d4",
+   "c": "Le pion dame prend le centre."
+  },
+  {
+   "san": "Nf6",
+   "c": "Le cavalier se développe et contrôle e4."
+  },
+  {
+   "san": "c4",
+   "c": "Les Blancs gagnent de l’espace sur l’aile dame."
+  },
+  {
+   "san": "e6",
+   "c": "Le pion ouvre la diagonale du fou f8."
+  },
+  {
+   "san": "Nf3",
+   "c": "Le cavalier se développe."
+  },
+  {
+   "san": "b6",
+   "c": "La **défense ouest-indienne** : le fou ira en b7 pour contrôler e4.",
+   "fleches": [
+    "b:c8b7"
+   ]
+  },
+  {
+   "san": "g3",
+   "c": "Les Blancs préparent Bg2 pour contester la grande diagonale."
+  },
+  {
+   "san": "Bb7",
+   "c": "Le fou se place sur la grande diagonale.",
+   "fleches": [
+    "b:b7e4"
+   ]
+  },
+  {
+   "san": "Bg2",
+   "c": "Les deux fous se font face sur la grande diagonale.",
+   "fleches": [
+    "b:g2b7"
+   ]
+  },
+  {
+   "san": "Be7",
+   "c": "Le fou se développe simplement."
+  },
+  {
+   "san": "Nc3",
+   "c": "Le cavalier contrôle e4 et d5."
+  },
+  {
+   "san": "O-O",
+   "c": "Les Noirs roquent."
+  },
+  {
+   "san": "O-O",
+   "c": "Les Blancs roquent aussi."
+  },
+  {
+   "san": "d5",
+   "c": "Le pion prend sa part du centre."
+  },
+  {
+   "san": "Ne5",
+   "c": "Le cavalier s’installe au centre, en e5."
+  },
+  {
+   "san": "c6",
+   "c": "Le pion soutient d5."
+  },
+  {
+   "san": "cxd5",
+   "c": "Les Blancs échangent."
+  },
+  {
+   "san": "cxd5",
+   "c": "Les Noirs reprennent avec le pion : la structure est symétrique."
+  },
+  {
+   "san": "Bf4",
+   "c": "Le fou se développe."
+  },
+  {
+   "san": "a6",
+   "c": "Les Noirs préparent …b5 pour gagner de l’espace sur l’aile dame."
+  },
+  {
+   "san": "Rc1",
+   "c": "La tour prend la colonne c ouverte."
+  },
+  {
+   "san": "b5",
+   "c": "Le pion avance : les Noirs prennent de l’espace et préparent …b4 pour chasser le cavalier c3.",
+   "fleches": [
+    "g:b5b4"
+   ]
+  },
+  {
+   "san": "Qb3",
+   "c": "La dame se développe en visant d5 et b5."
+  },
+  {
+   "san": "Nc6",
+   "c": "Les Noirs proposent l’échange du cavalier e5.",
+   "fleches": [
+    "r:c6e5"
+   ]
+  },
+  {
+   "san": "Nxc6",
+   "c": "Les Blancs échangent."
+  },
+  {
+   "san": "Bxc6",
+   "c": "Le fou reprend. Il protège d5 et b5."
+  },
+  {
+   "san": "h3",
+   "c": "Un coup d’attente : les Blancs empêchent …Ng4 et donnent une case au roi."
+  },
+  {
+   "san": "Qd7",
+   "c": "La dame protège le fou c6 et se prépare à aller vers l’aile roi."
+  },
+  {
+   "san": "Kh2",
+   "c": "Le roi va en h2. Ce coup n’est pas très utile.",
+   "nag": "?!"
+  },
+  {
+   "san": "Nh5",
+   "c": "Le cavalier attaque le fou f4.",
+   "fleches": [
+    "r:h5f4"
+   ]
+  },
+  {
+   "san": "Bd2",
+   "c": "Le fou recule."
+  },
+  {
+   "san": "f5",
+   "c": "Les Noirs prennent l’espace sur l’aile roi et empêchent e4. Le cavalier h5 n’est plus menacé par g4.",
+   "fleches": [
+    "g:f5e4",
+    "g:f5g4"
+   ],
+   "detail": "Nimzowitsch utilise un principe qu’il aimait : **bloquer** les pions adverses. Le pion f5 empêche la poussée e2-e4, qui aurait libéré le jeu blanc."
+  },
+  {
+   "san": "Qd1",
+   "c": "La dame revient défendre.",
+   "nag": "?!"
+  },
+  {
+   "san": "b4",
+   "c": "Le pion chasse le cavalier c3.",
+   "fleches": [
+    "r:b4c3"
+   ]
+  },
+  {
+   "san": "Nb1",
+   "c": "Le cavalier recule en b1, très passif. Toutes les pièces blanches sont sur les deux premières rangées."
+  },
+  {
+   "san": "Bb5",
+   "c": "Le fou se place sur la diagonale f1-a6, d’où il pourra entrer en d3.",
+   "fleches": [
+    "b:b5e2"
+   ]
+  },
+  {
+   "san": "Rg1",
+   "c": "Un coup d’attente peu utile : les Blancs ne savent plus quoi faire.",
+   "nag": "?!"
+  },
+  {
+   "san": "Bd6",
+   "c": "Le fou vise g3, le pion devant le roi blanc.",
+   "fleches": [
+    "r:d6g3"
+   ]
+  },
+  {
+   "san": "e4",
+   "c": "Les Blancs veulent enfin libérer leur jeu au centre… mais c’est une erreur.",
+   "nag": "?",
+   "detail": "Ce coup ouvre la colonne f pour les tours noires. Il semble gagner le cavalier h5, mais Nimzowitsch a prévu de le sacrifier."
+  },
+  {
+   "san": "fxe4",
+   "c": "Les Noirs prennent, et laissent le cavalier h5 en prise.",
+   "nag": "!",
+   "fleches": [
+    "b:f8f2"
+   ],
+   "detail": "Le cavalier h5 est attaqué par la dame d1. Nimzowitsch le laisse : en échange, il gagne le pion f2 et installe une tour sur la 2e rangée blanche."
+  },
+  {
+   "san": "Qxh5",
+   "c": "La dame prend le cavalier. Les Blancs ont une pièce de plus."
+  },
+  {
+   "san": "Rxf2",
+   "c": "La tour prend f2 et s’installe sur la 2e rangée, où elle attaque les fous d2 et g2.",
+   "fleches": [
+    "r:f2d2",
+    "r:f2g2"
+   ],
+   "detail": "La tour sur la 2e rangée paralyse les Blancs, dont la dame est partie loin, en h5. Pour la pièce, les Noirs ont deux pions et une position écrasante."
+  },
+  {
+   "san": "Qg5",
+   "c": "La dame revient vers le centre par g5.",
+   "nag": "?"
+  },
+  {
+   "san": "Raf8",
+   "c": "La deuxième tour rejoint la colonne f. Les Noirs contrôlent la colonne f et la 2e rangée.",
+   "fleches": [
+    "b:f8f1"
+   ]
+  },
+  {
+   "san": "Kh1",
+   "c": "Le roi se met dans le coin."
+  },
+  {
+   "san": "R8f5",
+   "c": "La tour attaque la dame g5.",
+   "fleches": [
+    "r:f5g5"
+   ]
+  },
+  {
+   "san": "Qe3",
+   "c": "La dame recule en e3."
+  },
+  {
+   "san": "Bd3",
+   "c": "Le fou entre en d3 et attaque le cavalier b1.",
+   "fleches": [
+    "b:d3b1"
+   ]
+  },
+  {
+   "san": "Rce1",
+   "c": "La tour protège e3 et e2."
+  },
+  {
+   "san": "h6",
+   "c": "Un coup d’attente génial : les Noirs ne font rien… et ce sont les Blancs qui sont coincés. Ils abandonnent.",
+   "nag": "!!",
+   "detail": "Les Noirs ne menacent rien de précis, mais les Blancs n’ont plus de bon coup : **zugzwang**. Chaque pièce blanche est occupée à défendre. Par exemple, 26.g4 R5f3 ! attaque la dame, qui doit se donner contre une tour. Le roi, les tours et la dame ne peuvent pas bouger sans perdre du matériel. Les quelques coups de pions (a3, a4) retardent seulement l’inévitable. Sämisch préfère abandonner.",
+   "variantes": [
+    {
+     "titre": "Si les Blancs poussent 26.g4",
+     "depart": "apres",
+     "coups": [
+      "g4",
+      "R5f3",
+      "Qxf2",
+      "Rxf2"
+     ],
+     "texte": "La dame blanche est perdue contre une tour."
+    }
+   ]
+  }
+ ],
+ "lecons": [
+  {
+   "titre": "Le zugzwang : être obligé de jouer",
+   "texte": "Aux échecs, on ne peut pas passer son tour. Quand toutes tes pièces sont occupées à défendre, chaque coup peut en affaiblir une. Le zugzwang est surtout fréquent en finale, mais il existe aussi en milieu de partie."
+  },
+  {
+   "titre": "Une tour sur la 2e rangée adverse est très forte",
+   "texte": "La tour f2 attaquait les pièces blanches et paralysait la défense. Pour y arriver, Nimzowitsch a même donné un cavalier."
+  },
+  {
+   "titre": "Le matériel ne fait pas tout",
+   "texte": "À la fin, les Blancs ont une pièce de plus, mais leurs pièces sont passives : le cavalier b1 et la tour g1 ne jouent pas. Des pièces actives valent plus qu’une pièce de plus inutile."
+  },
+  {
+   "titre": "Bloque les poussées libératrices",
+   "texte": "16…f5 a empêché e4 pendant longtemps. Quand l’adversaire est à l’étroit, empêche-le de libérer son jeu : c’est la prophylaxie chère à Nimzowitsch."
+  }
+ ]
+}

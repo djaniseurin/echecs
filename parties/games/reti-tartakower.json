@@ -1,0 +1,186 @@
+{
+ "id": "reti-tartakower",
+ "surnom": "Le mat en 11 coups",
+ "blancs": "Richard Réti",
+ "noirs": "Savielly Tartakower",
+ "lieu": "Vienne",
+ "annee": 1910,
+ "ouverture": "Défense Caro-Kann",
+ "eco": "B15",
+ "niveau": "debutant",
+ "resultat": "1-0",
+ "fin": "mat",
+ "fin_texte": "Les Blancs gagnent par échec et mat au 11e coup.",
+ "resume": "Un roi resté au centre, un sacrifice de dame et un échec double : mat en 11 coups.",
+ "intro": [
+  "Vienne, 1910. Deux futurs grands maîtres jouent une partie amicale : **Richard Réti**, 21 ans, qui deviendra l’un des penseurs les plus originaux des échecs, et **Savielly Tartakower**, célèbre pour son humour et ses formules (« Les fautes sont là, sur l’échiquier, elles n’attendent que d’être commises »).",
+  "La partie est très courte : en 11 coups, Réti profite d’un seul moment d’inattention. C’est l’exemple parfait du **sacrifice de dame** suivi d’un **échec double**.",
+  "À retenir : quand ton roi est encore au centre et que l’adversaire a déjà roqué avec une tour sur la colonne d, chaque coup gourmand est dangereux."
+ ],
+ "coups": [
+  {
+   "san": "e4",
+   "c": "Le pion du roi prend le centre."
+  },
+  {
+   "san": "c6",
+   "c": "La **défense Caro-Kann** : le pion c6 prépare …d5 pour attaquer e4.",
+   "fleches": [
+    "g:c6d5"
+   ]
+  },
+  {
+   "san": "d4",
+   "c": "Les Blancs construisent un centre avec deux pions."
+  },
+  {
+   "san": "d5",
+   "c": "Les Noirs attaquent le pion e4.",
+   "fleches": [
+    "r:d5e4"
+   ]
+  },
+  {
+   "san": "Nc3",
+   "c": "Le cavalier se développe et protège e4.",
+   "fleches": [
+    "g:c3e4"
+   ]
+  },
+  {
+   "san": "dxe4",
+   "c": "Les Noirs échangent au centre."
+  },
+  {
+   "san": "Nxe4",
+   "c": "Le cavalier reprend et s’installe au centre."
+  },
+  {
+   "san": "Nf6",
+   "c": "Le cavalier noir se développe et attaque le cavalier e4.",
+   "fleches": [
+    "r:f6e4"
+   ]
+  },
+  {
+   "san": "Qd3",
+   "c": "Une idée originale : la dame protège le cavalier e4. Elle se place aussi sur la colonne d, qui pourra s’ouvrir vers la dame noire d8.",
+   "fleches": [
+    "g:d3e4",
+    "b:d3d8"
+   ],
+   "detail": "Sortir la dame si tôt n’est pas la méthode habituelle (5.Nxf6+ était plus simple), mais Réti prépare un piège : la colonne d."
+  },
+  {
+   "san": "e5",
+   "c": "Les Noirs proposent un pion pour ouvrir le jeu.",
+   "nag": "?!",
+   "fleches": [
+    "r:e5d4"
+   ],
+   "detail": "Plus simple était 5…Nxe4 6.Qxe4 Qd5, qui échange les pièces. Après 5…e5, le jeu s’ouvre alors que le roi noir est au centre."
+  },
+  {
+   "san": "dxe5",
+   "c": "Les Blancs prennent le pion."
+  },
+  {
+   "san": "Qa5+",
+   "c": "Échec ! La dame noire attaque aussi le pion e5.",
+   "fleches": [
+    "r:a5e1",
+    "r:a5e5"
+   ]
+  },
+  {
+   "san": "Bd2",
+   "c": "Le fou s’interpose et se développe."
+  },
+  {
+   "san": "Qxe5",
+   "c": "La dame reprend le pion. Elle attaque maintenant le cavalier e4, cloué contre le roi blanc.",
+   "fleches": [
+    "r:e5e4"
+   ],
+   "detail": "Le cavalier e4 est attaqué par la dame et par le cavalier f6. Si le cavalier bouge, la dame noire fait échec au roi e1."
+  },
+  {
+   "san": "O-O-O",
+   "c": "Le grand roque ! Le roi part à l’abri, le cavalier n’est plus cloué, et la tour arrive sur la colonne d. Un vrai piège.",
+   "nag": "!",
+   "fleches": [
+    "b:d1d8",
+    "b:d3d8"
+   ],
+   "detail": "La dame d3 et la tour d1 sont alignées sur la colonne d, en direction de d8. Si les Noirs prennent le cavalier e4, les Blancs ont une combinaison."
+  },
+  {
+   "san": "Nxe4",
+   "c": "Les Noirs prennent le cavalier, qui paraissait gratuit. C’est la gaffe.",
+   "nag": "??",
+   "detail": "Les Noirs pensent gagner une pièce. Mais leur roi est toujours au centre, sans défenseurs, et la colonne d est ouverte. Il fallait développer : 8…Be7 ou 8…Bf5.",
+   "variantes": [
+    {
+     "titre": "Mieux : 8…Be7",
+     "depart": "avant",
+     "coups": [
+      "Be7"
+     ],
+     "texte": "Les Noirs développent et préparent le roque."
+    }
+   ]
+  },
+  {
+   "san": "Qd8+",
+   "c": "Sacrifice de dame ! La dame se jette en d8 avec échec.",
+   "nag": "!!",
+   "fleches": [
+    "r:d8e8"
+   ],
+   "detail": "La dame est protégée par la tour d1, donc le roi doit la prendre : c’est le seul coup légal. Le roi sera alors en d8, sur la colonne de la tour d1, et le fou d2 pourra le rejoindre en g5."
+  },
+  {
+   "san": "Kxd8",
+   "c": "Forcé : le roi prend la dame."
+  },
+  {
+   "san": "Bg5+",
+   "c": "**Échec double** ! Le fou donne échec, et la tour d1 aussi, à la découverte.",
+   "fleches": [
+    "r:g5d8",
+    "r:d1d8"
+   ],
+   "detail": "Contre un échec double, il faut bouger le roi. Si 10…Ke8, alors 11.Rd8# est mat. Il reste 10…Kc7."
+  },
+  {
+   "san": "Kc7",
+   "c": "Le roi fuit en c7."
+  },
+  {
+   "san": "Bd8#",
+   "c": "Échec et mat ! Le fou va en d8, protégé par la tour d1.",
+   "fleches": [
+    "r:d8c7"
+   ],
+   "detail": "Le fou d8 attaque c7. Le roi ne peut pas le prendre, car la tour d1 le protège. Les cases d6 et d7 sont contrôlées par la tour, b6 par le fou, et c8, b8, b7, c6 sont occupées par des pièces noires. Les Noirs ont une dame de plus, mais leur roi est maté."
+  }
+ ],
+ "lecons": [
+  {
+   "titre": "Méfie-toi des colonnes ouvertes",
+   "texte": "La dame d3 et la tour d1 étaient alignées sur la colonne d. Dès que cette colonne s’est ouverte, le roi a été perdu."
+  },
+  {
+   "titre": "Le grand roque met une tour en jeu",
+   "texte": "8.O-O-O ! a mis le roi blanc à l’abri et placé la tour sur la colonne d en un seul coup."
+  },
+  {
+   "titre": "Un cadeau peut être un piège",
+   "texte": "8…Nxe4 ?? gagnait un cavalier, mais permettait un mat en 3 coups. Avant de prendre, regarde les échecs que l’adversaire peut donner."
+  },
+  {
+   "titre": "L’échec double oblige le roi à bouger",
+   "texte": "Après 10.Bg5+, deux pièces donnaient échec : impossible de prendre ou de s’interposer. Les échecs doubles mènent souvent au mat."
+  }
+ ]
+}

@@ -1,0 +1,527 @@
+{
+ "id": "topalov-shirov",
+ "surnom": "Le fou h3 de Shirov",
+ "blancs": "Veselin Topalov",
+ "noirs": "Alexeï Shirov",
+ "lieu": "Linares (Espagne)",
+ "annee": 1998,
+ "ouverture": "Défense Grünfeld",
+ "eco": "D85",
+ "niveau": "avance",
+ "resultat": "0-1",
+ "fin": "abandon",
+ "fin_texte": "Topalov abandonne : le fou blanc ne peut pas arrêter à la fois le pion a et le pion d, soutenus par le roi noir.",
+ "resume": "Une finale de fous de couleurs opposées qui semble nulle… jusqu’au sacrifice de fou le plus célèbre de l’histoire des finales.",
+ "intro": [
+  "Linares (Espagne), 1998. **Veselin Topalov** (Blancs) affronte **Alexeï Shirov** (Noirs). On cite souvent cette partie sous le nom « Shirov–Topalov », mais c’est bien Shirov qui avait les Noirs et qui a gagné.",
+  "Après un milieu de partie compliqué, on arrive à une **finale de fous de couleurs opposées** : un fou sur cases blanches contre un fou sur cases noires. Ces finales sont souvent nulles, même avec deux pions de plus, car le fou de la défense bloque les pions sur les cases de sa couleur.",
+  "Au 47e coup, Shirov joue **47…Bh3 !!**, un sacrifice de fou qui libère la route de son roi. C’est l’un des coups les plus célèbres de l’histoire des finales. Les premiers coups sont commentés brièvement : le cœur de la partie est la finale."
+ ],
+ "coups": [
+  {
+   "san": "d4",
+   "c": "Le pion dame prend le centre."
+  },
+  {
+   "san": "Nf6",
+   "c": "Le cavalier contrôle e4."
+  },
+  {
+   "san": "c4",
+   "c": "Les Blancs gagnent de l’espace."
+  },
+  {
+   "san": "g6",
+   "c": "Les Noirs préparent Bg7."
+  },
+  {
+   "san": "Nc3",
+   "c": "Le cavalier prépare e4."
+  },
+  {
+   "san": "d5",
+   "c": "La **défense Grünfeld** : les Noirs attaquent le centre avec un pion.",
+   "fleches": [
+    "r:d5c4"
+   ]
+  },
+  {
+   "san": "cxd5",
+   "c": "La variante d’échange : les Blancs prennent."
+  },
+  {
+   "san": "Nxd5",
+   "c": "Le cavalier reprend."
+  },
+  {
+   "san": "e4",
+   "c": "Le pion chasse le cavalier et prend le centre."
+  },
+  {
+   "san": "Nxc3",
+   "c": "Les Noirs échangent."
+  },
+  {
+   "san": "bxc3",
+   "c": "Les Blancs ont un grand centre (c3, d4, e4) que les Noirs vont attaquer.",
+   "fleches": [
+    "b:g7d4"
+   ]
+  },
+  {
+   "san": "Bg7",
+   "c": "Le fou vise d4 et c3."
+  },
+  {
+   "san": "Bb5+",
+   "c": "Échec du fou."
+  },
+  {
+   "san": "c6",
+   "c": "Le pion s’interpose."
+  },
+  {
+   "san": "Ba4",
+   "c": "Le fou recule."
+  },
+  {
+   "san": "O-O",
+   "c": "Les Noirs roquent."
+  },
+  {
+   "san": "Ne2",
+   "c": "Le cavalier se développe en e2 pour soutenir d4 sans être cloué."
+  },
+  {
+   "san": "Nd7",
+   "c": "Le cavalier se développe."
+  },
+  {
+   "san": "O-O",
+   "c": "Les Blancs roquent."
+  },
+  {
+   "san": "e5",
+   "c": "Les Noirs attaquent d4."
+  },
+  {
+   "san": "f3",
+   "c": "Les Blancs consolident e4."
+  },
+  {
+   "san": "Qe7",
+   "c": "La dame se développe."
+  },
+  {
+   "san": "Be3",
+   "c": "Le fou défend d4."
+  },
+  {
+   "san": "Rd8",
+   "c": "La tour vise d4."
+  },
+  {
+   "san": "Qc2",
+   "c": "La dame se développe."
+  },
+  {
+   "san": "Nb6",
+   "c": "Le cavalier se replace."
+  },
+  {
+   "san": "Bb3",
+   "c": "Le fou se met sur la diagonale a2-g8."
+  },
+  {
+   "san": "Be6",
+   "c": "Les Noirs proposent l’échange."
+  },
+  {
+   "san": "Rad1",
+   "c": "La tour soutient d4."
+  },
+  {
+   "san": "Nc4",
+   "c": "Le cavalier entre en c4 et attaque le fou e3.",
+   "fleches": [
+    "r:c4e3"
+   ]
+  },
+  {
+   "san": "Bc1",
+   "c": "Le fou recule."
+  },
+  {
+   "san": "b5",
+   "c": "Le pion soutient le cavalier c4."
+  },
+  {
+   "san": "f4",
+   "c": "Les Blancs avancent à l’aile roi."
+  },
+  {
+   "san": "exd4",
+   "c": "Les Noirs ouvrent le centre."
+  },
+  {
+   "san": "Nxd4",
+   "c": "Le cavalier reprend."
+  },
+  {
+   "san": "Bg4",
+   "c": "Le fou attaque la tour d1."
+  },
+  {
+   "san": "Rde1",
+   "c": "La tour s’écarte."
+  },
+  {
+   "san": "Qc5",
+   "c": "La dame cloue le cavalier d4 (contre le roi g1).",
+   "fleches": [
+    "r:c5g1"
+   ]
+  },
+  {
+   "san": "Kh1",
+   "c": "Le roi sort du clouage."
+  },
+  {
+   "san": "a5",
+   "c": "Les Noirs avancent leur pion a."
+  },
+  {
+   "san": "h3",
+   "c": "Les Blancs chassent le fou."
+  },
+  {
+   "san": "Bd7",
+   "c": "Le fou recule."
+  },
+  {
+   "san": "a4",
+   "c": "Les Blancs attaquent b5."
+  },
+  {
+   "san": "bxa4",
+   "c": "Les Noirs prennent : ils ont maintenant un pion a passé."
+  },
+  {
+   "san": "Ba2",
+   "c": "Le fou se replace."
+  },
+  {
+   "san": "Be8",
+   "c": "Le fou se replace."
+  },
+  {
+   "san": "e5",
+   "c": "Les Blancs avancent leurs pions vers le roi noir."
+  },
+  {
+   "san": "Nb6",
+   "c": "Le cavalier recule."
+  },
+  {
+   "san": "f5",
+   "c": "L’attaque blanche continue."
+  },
+  {
+   "san": "Nd5",
+   "c": "Le cavalier se centralise en d5."
+  },
+  {
+   "san": "Bd2",
+   "c": "Le fou se développe.",
+   "nag": "?",
+   "detail": "26.Qf2 était plus fort. Après 26.Bd2, Shirov élimine le fou a2 et récupère des pions."
+  },
+  {
+   "san": "Nb4",
+   "c": "Le cavalier attaque la dame et le fou a2.",
+   "fleches": [
+    "r:b4c2",
+    "r:b4a2"
+   ]
+  },
+  {
+   "san": "Qxa4",
+   "c": "La dame prend le pion a4."
+  },
+  {
+   "san": "Nxa2",
+   "c": "Le cavalier prend le fou."
+  },
+  {
+   "san": "Qxa2",
+   "c": "La dame reprend."
+  },
+  {
+   "san": "Bxe5",
+   "c": "Le fou prend le pion e5."
+  },
+  {
+   "san": "fxg6",
+   "c": "Les Blancs ouvrent la colonne f."
+  },
+  {
+   "san": "hxg6",
+   "c": "Les Noirs reprennent."
+  },
+  {
+   "san": "Bg5",
+   "c": "Le fou attaque la tour d8.",
+   "fleches": [
+    "r:g5d8"
+   ]
+  },
+  {
+   "san": "Rd5",
+   "c": "La tour s’échappe en d5."
+  },
+  {
+   "san": "Re3",
+   "c": "La tour monte sur la troisième rangée."
+  },
+  {
+   "san": "Qd6",
+   "c": "La dame se replace."
+  },
+  {
+   "san": "Qe2",
+   "c": "La dame se replace."
+  },
+  {
+   "san": "Bd7",
+   "c": "Le fou se développe."
+  },
+  {
+   "san": "c4",
+   "c": "Le pion attaque la tour d5."
+  },
+  {
+   "san": "Bxd4",
+   "c": "Le fou prend le cavalier."
+  },
+  {
+   "san": "cxd5",
+   "c": "Le pion prend la tour."
+  },
+  {
+   "san": "Bxe3",
+   "c": "Le fou prend la tour e3."
+  },
+  {
+   "san": "Qxe3",
+   "c": "La dame reprend."
+  },
+  {
+   "san": "Re8",
+   "c": "La tour attaque la dame."
+  },
+  {
+   "san": "Qc3",
+   "c": "La dame recule."
+  },
+  {
+   "san": "Qxd5",
+   "c": "La dame prend d5. Les Noirs ont un pion de plus."
+  },
+  {
+   "san": "Bh6",
+   "c": "Le fou vise le roi noir."
+  },
+  {
+   "san": "Re5",
+   "c": "La tour bloque la colonne e."
+  },
+  {
+   "san": "Rf3",
+   "c": "La tour vise f7."
+  },
+  {
+   "san": "Qc5",
+   "c": "La dame se replace."
+  },
+  {
+   "san": "Qa1",
+   "c": "La dame vise la grande diagonale."
+  },
+  {
+   "san": "Bf5",
+   "c": "Le fou se développe."
+  },
+  {
+   "san": "Re3",
+   "c": "La tour propose l’échange."
+  },
+  {
+   "san": "f6",
+   "c": "Le pion défend la tour e5."
+  },
+  {
+   "san": "Rxe5",
+   "c": "Les tours s’échangent."
+  },
+  {
+   "san": "Qxe5",
+   "c": "La dame reprend."
+  },
+  {
+   "san": "Qa2+",
+   "c": "Échec."
+  },
+  {
+   "san": "Qd5",
+   "c": "La dame s’interpose."
+  },
+  {
+   "san": "Qxd5+",
+   "c": "Les dames s’échangent."
+  },
+  {
+   "san": "cxd5",
+   "c": "On arrive en finale : les Noirs ont deux pions de plus, mais avec des **fous de couleurs opposées**.",
+   "detail": "Le fou noir va sur les cases blanches, le fou blanc sur les cases noires. Ils ne pourront jamais se croiser. Souvent, le défenseur bloque les pions adverses sur les cases de la couleur de son fou, et la partie est nulle."
+  },
+  {
+   "san": "Bd2",
+   "c": "Le fou blanc se replace."
+  },
+  {
+   "san": "a4",
+   "c": "Le pion a avance : un **pion passé** éloigné.",
+   "fleches": [
+    "g:a4a1"
+   ]
+  },
+  {
+   "san": "Bc3",
+   "c": "Le fou contrôle la grande diagonale, y compris a1 et d4.",
+   "fleches": [
+    "b:c3a1",
+    "b:c3f6"
+   ]
+  },
+  {
+   "san": "Kf7",
+   "c": "Le roi noir se rapproche du centre."
+  },
+  {
+   "san": "h4",
+   "c": "Les Blancs avancent leur pion h."
+  },
+  {
+   "san": "Ke6",
+   "c": "Le roi continue."
+  },
+  {
+   "san": "Kg1",
+   "c": "Le roi blanc se rapproche du centre.",
+   "fleches": [
+    "b:g1e2"
+   ]
+  },
+  {
+   "san": "Bh3",
+   "c": "Le coup légendaire ! Shirov offre son fou.",
+   "nag": "!!",
+   "fleches": [
+    "g:e6f5",
+    "g:f5e4"
+   ],
+   "detail": "Le roi noir veut aller en f5, puis e4, pour soutenir ses pions a et d. Mais le fou est en f5, et le pion g2 blanc pourrait venir en g4 pour contrôler f5. Avec 47…Bh3 !!, le fou libère la case f5 et, si les Blancs le prennent, leur pion g quitte la colonne g : il ne pourra plus jamais contrôler f5. Le roi noir file vers e4 et d3, et le fou blanc ne pourra pas arrêter deux pions passés éloignés.",
+   "variantes": [
+    {
+     "titre": "La suite de la partie",
+     "depart": "apres",
+     "coups": [
+      "gxh3",
+      "Kf5",
+      "Kf2",
+      "Ke4"
+     ],
+     "texte": "Le roi noir arrive en e4, au centre."
+    }
+   ]
+  },
+  {
+   "san": "gxh3",
+   "c": "Topalov prend le fou.",
+   "detail": "Ne pas le prendre ne sauve pas : par exemple 48.Kf2 Kf5 et le fou noir prendra aussi g2."
+  },
+  {
+   "san": "Kf5",
+   "c": "Le roi passe par f5."
+  },
+  {
+   "san": "Kf2",
+   "c": "Le roi blanc se rapproche."
+  },
+  {
+   "san": "Ke4",
+   "c": "Le roi noir est au centre et bloque le roi blanc.",
+   "fleches": [
+    "g:e4d3"
+   ]
+  },
+  {
+   "san": "Bxf6",
+   "c": "Le fou prend un pion. Les Blancs ont maintenant… plus de matériel !",
+   "detail": "Les Blancs ont un fou et deux pions contre trois pions. Mais ce qui compte, ce sont les pions passés noirs a4 et d5, soutenus par le roi."
+  },
+  {
+   "san": "d4",
+   "c": "Le pion d avance.",
+   "fleches": [
+    "g:d4d1"
+   ]
+  },
+  {
+   "san": "Be7",
+   "c": "Le fou se replace."
+  },
+  {
+   "san": "Kd3",
+   "c": "Le roi soutient le pion d.",
+   "fleches": [
+    "g:d3d2"
+   ]
+  },
+  {
+   "san": "Bc5",
+   "c": "Le fou contrôle d4 et a3."
+  },
+  {
+   "san": "Kc4",
+   "c": "Le roi attaque le fou."
+  },
+  {
+   "san": "Be7",
+   "c": "Le fou recule."
+  },
+  {
+   "san": "Kb3",
+   "c": "Le roi va soutenir le pion a. Topalov abandonne.",
+   "detail": "Le fou blanc doit surveiller deux pions passés très éloignés l’un de l’autre (a et d), soutenus par le roi noir. Le roi blanc est trop loin pour aider. Un des pions va devenir dame."
+  }
+ ],
+ "lecons": [
+  {
+   "titre": "Les fous de couleurs opposées",
+   "texte": "Dans les finales avec un fou de chaque couleur, même deux pions de plus ne suffisent souvent pas. Il faut un plan précis."
+  },
+  {
+   "titre": "Le roi est une pièce active en finale",
+   "texte": "Shirov a tout sacrifié pour que son roi arrive au centre. En finale, le roi doit avancer et soutenir les pions."
+  },
+  {
+   "titre": "Deux pions passés éloignés",
+   "texte": "Une seule pièce peut difficilement arrêter deux pions passés éloignés. Ici, le fou blanc ne pouvait pas tout surveiller."
+  },
+  {
+   "titre": "Un sacrifice pour gagner du temps",
+   "texte": "47…Bh3 !! ne gagne rien : il libère une case et dévie un pion. Parfois, la case et le temps valent plus qu’une pièce."
+  }
+ ]
+}

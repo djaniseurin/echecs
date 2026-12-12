@@ -1,0 +1,365 @@
+{
+ "id": "rotlewi-rubinstein",
+ "surnom": "L’Immortelle de Rubinstein",
+ "blancs": "Georg Rotlewi",
+ "noirs": "Akiba Rubinstein",
+ "lieu": "Łódź",
+ "annee": 1907,
+ "ouverture": "Gambit dame refusé (défense Tarrasch)",
+ "eco": "D32",
+ "niveau": "intermediaire",
+ "resultat": "0-1",
+ "fin": "abandon",
+ "fin_texte": "Les Blancs abandonnent : le mat ne peut plus être évité.",
+ "resume": "Rubinstein sacrifie sa dame et ses deux tours : ses deux fous, alignés sur le roi blanc, font le reste.",
+ "intro": [
+  "Łódź (Pologne, alors dans l’Empire russe), fin 1907. **Akiba Rubinstein**, l’un des plus grands joueurs du début du XXe siècle, affronte le jeune **Georg Rotlewi**.",
+  "Rubinstein est célèbre pour son jeu de finale très précis. Mais cette partie montre l’autre côté de son talent : une attaque foudroyante, avec un sacrifice de dame et deux sacrifices de tour. Elle est surnommée « **l’Immortelle de Rubinstein** ».",
+  "La leçon principale : les Blancs perdent du temps en ouverture (leur dame et leur fou bougent plusieurs fois), et les deux **fous noirs**, braqués sur le roi blanc depuis b7 et b6, finissent par tout décider."
+ ],
+ "coups": [
+  {
+   "san": "d4",
+   "c": "Le pion dame prend le centre."
+  },
+  {
+   "san": "d5",
+   "c": "Les Noirs bloquent le pion d4."
+  },
+  {
+   "san": "Nf3",
+   "c": "Le cavalier se développe vers le centre."
+  },
+  {
+   "san": "e6",
+   "c": "Le pion soutient d5 et ouvre la diagonale du fou f8."
+  },
+  {
+   "san": "e3",
+   "c": "Les Blancs jouent prudemment : le pion soutient d4 et ouvre la sortie du fou f1."
+  },
+  {
+   "san": "c5",
+   "c": "Les Noirs attaquent le centre blanc tout de suite.",
+   "fleches": [
+    "r:c5d4"
+   ]
+  },
+  {
+   "san": "c4",
+   "c": "Les Blancs attaquent aussi le centre noir.",
+   "fleches": [
+    "r:c4d5"
+   ]
+  },
+  {
+   "san": "Nc6",
+   "c": "Le cavalier se développe et augmente la pression sur d4.",
+   "fleches": [
+    "r:c6d4"
+   ]
+  },
+  {
+   "san": "Nc3",
+   "c": "Le cavalier se développe et soutient la pression sur d5."
+  },
+  {
+   "san": "Nf6",
+   "c": "Le dernier cavalier sort. Les deux camps ont des positions symétriques."
+  },
+  {
+   "san": "dxc5",
+   "c": "Les Blancs échangent au centre."
+  },
+  {
+   "san": "Bxc5",
+   "c": "Le fou reprend en se développant : les Noirs gagnent un temps.",
+   "detail": "Les Blancs ont pris un pion, et les Noirs l’ont repris avec une pièce qui sort en même temps. C’est un gain de temps pour les Noirs."
+  },
+  {
+   "san": "a3",
+   "c": "Les Blancs préparent b4 pour chasser le fou."
+  },
+  {
+   "san": "a6",
+   "c": "Les Noirs font la même chose de leur côté, pour préparer …b5."
+  },
+  {
+   "san": "b4",
+   "c": "Le pion chasse le fou c5.",
+   "fleches": [
+    "r:b4c5"
+   ]
+  },
+  {
+   "san": "Bd6",
+   "c": "Le fou se replace en d6, d’où il vise le roque blanc.",
+   "fleches": [
+    "b:d6h2"
+   ]
+  },
+  {
+   "san": "Bb2",
+   "c": "Le fou se développe sur la grande diagonale.",
+   "fleches": [
+    "b:b2g7"
+   ]
+  },
+  {
+   "san": "O-O",
+   "c": "Les Noirs roquent : leur roi est à l’abri."
+  },
+  {
+   "san": "Qd2",
+   "c": "La dame sort… mais elle n’est pas très bien placée en d2, sur la colonne d où vont arriver les tours noires.",
+   "nag": "?!",
+   "detail": "Ce coup fait perdre du temps : la dame devra bouger encore. Il était plus simple d’échanger au centre (10.cxd5) ou de jouer 10.Rc1."
+  },
+  {
+   "san": "Qe7",
+   "c": "La dame noire se place en e7 et relie les tours."
+  },
+  {
+   "san": "Bd3",
+   "c": "Le fou se développe enfin, mais les Blancs n’ont toujours pas roqué.",
+   "nag": "?!"
+  },
+  {
+   "san": "dxc4",
+   "c": "Les Noirs prennent : le fou d3 doit bouger une deuxième fois."
+  },
+  {
+   "san": "Bxc4",
+   "c": "Le fou reprend. Il a joué deux coups pour arriver en c4."
+  },
+  {
+   "san": "b5",
+   "c": "Le pion chasse le fou une nouvelle fois.",
+   "fleches": [
+    "r:b5c4"
+   ]
+  },
+  {
+   "san": "Bd3",
+   "c": "Le fou revient en d3 : il a perdu deux temps.",
+   "detail": "Compte les coups du fou blanc : f1-d3, d3xc4, c4-d3. Trois coups pour revenir à la même case ! Pendant ce temps, les Noirs développent leurs pièces."
+  },
+  {
+   "san": "Rd8",
+   "c": "La tour prend la colonne d, face à la dame blanche.",
+   "fleches": [
+    "b:d8d2"
+   ]
+  },
+  {
+   "san": "Qe2",
+   "c": "La dame quitte la colonne d. Encore un coup de dame."
+  },
+  {
+   "san": "Bb7",
+   "c": "Le fou se développe sur la grande diagonale, en direction du roi blanc qui va roquer.",
+   "fleches": [
+    "b:b7g2"
+   ]
+  },
+  {
+   "san": "O-O",
+   "c": "Les Blancs roquent enfin."
+  },
+  {
+   "san": "Ne5",
+   "c": "Le cavalier saute au centre et attaque le fou d3.",
+   "fleches": [
+    "r:e5d3"
+   ]
+  },
+  {
+   "san": "Nxe5",
+   "c": "Les Blancs échangent."
+  },
+  {
+   "san": "Bxe5",
+   "c": "Le fou reprend et se place au centre, en visant h2.",
+   "fleches": [
+    "b:e5h2"
+   ]
+  },
+  {
+   "san": "f4",
+   "c": "Le pion chasse le fou, mais il affaiblit le roi blanc : la diagonale a7-g1 et la case e3 deviennent fragiles.",
+   "nag": "?!",
+   "fleches": [
+    "r:f4e5"
+   ],
+   "detail": "Avancer les pions devant son roque crée souvent des faiblesses. Le fou noir va pouvoir viser g1 depuis b6."
+  },
+  {
+   "san": "Bc7",
+   "c": "Le fou recule en gardant une bonne diagonale."
+  },
+  {
+   "san": "e4",
+   "c": "Les Blancs avancent au centre pour gagner de l’espace.",
+   "fleches": [
+    "g:e4e5"
+   ]
+  },
+  {
+   "san": "Rac8",
+   "c": "La deuxième tour noire entre en jeu sur la colonne c."
+  },
+  {
+   "san": "e5",
+   "c": "Le pion chasse le cavalier f6… mais ouvre la grande diagonale du fou b7 vers le roi blanc !",
+   "nag": "?",
+   "fleches": [
+    "r:e5f6",
+    "b:b7g2"
+   ],
+   "detail": "Avant, le pion e4 bloquait le fou b7. Maintenant, le fou b7 voit jusqu’à g2 et h1, à côté du roi blanc. Et le fou c7 va pouvoir aller en b6 pour viser g1. Les deux fous noirs vont attaquer le roi ensemble."
+  },
+  {
+   "san": "Bb6+",
+   "c": "Échec ! Le fou vise maintenant g1 et le roi blanc.",
+   "fleches": [
+    "r:b6g1"
+   ]
+  },
+  {
+   "san": "Kh1",
+   "c": "Le roi se met en h1, dans le coin."
+  },
+  {
+   "san": "Ng4",
+   "c": "Le cavalier saute vers le roi blanc. Il vise h2 et e3.",
+   "fleches": [
+    "r:g4h2",
+    "r:g4e3"
+   ]
+  },
+  {
+   "san": "Be4",
+   "c": "Les Blancs veulent échanger le dangereux fou b7. Ils attaquent aussi le cavalier g4 avec leur dame.",
+   "fleches": [
+    "r:e4b7",
+    "r:e2g4"
+   ]
+  },
+  {
+   "san": "Qh4",
+   "c": "Rubinstein offre sa dame ! Elle menace …Qxh2#.",
+   "nag": "!",
+   "fleches": [
+    "r:h4h2"
+   ],
+   "detail": "La dame h4, soutenue par le cavalier g4, menace de mater en h2. Les Blancs doivent réagir."
+  },
+  {
+   "san": "g3",
+   "c": "Le pion attaque la dame.",
+   "fleches": [
+    "r:g3h4"
+   ]
+  },
+  {
+   "san": "Rxc3",
+   "c": "Rubinstein laisse sa dame en prise et prend le cavalier c3 !",
+   "nag": "!!",
+   "fleches": [
+    "b:c3h3"
+   ],
+   "detail": "La tour enlève un défenseur et menace de venir sur la 3e rangée. Si 23.gxh4, la suite est forcée : 23…Rd2 !! et l’attaque des deux fous devient décisive. La meilleure défense était 23.Bxb7, mais les Noirs gardaient une attaque gagnante.",
+   "variantes": [
+    {
+     "titre": "Si les Blancs prennent la dame",
+     "depart": "apres",
+     "coups": [
+      "gxh4",
+      "Rd2",
+      "Qxd2",
+      "Bxe4+",
+      "Qg2",
+      "Rh3"
+     ],
+     "texte": "C’est la suite de la partie."
+    }
+   ]
+  },
+  {
+   "san": "gxh4",
+   "c": "Les Blancs prennent la dame. Mais c’est la faute qui mène au mat.",
+   "nag": "??",
+   "detail": "Les Blancs ont maintenant une dame de plus… mais il est trop tard : le mat arrive en quelques coups."
+  },
+  {
+   "san": "Rd2",
+   "c": "La deuxième tour se sacrifie ! Elle attaque la dame e2, qui défend le fou e4 et la 2e rangée.",
+   "nag": "!!",
+   "fleches": [
+    "r:d2e2",
+    "b:b7e4"
+   ],
+   "detail": "La tour d2 attaque la dame et détourne les défenseurs. Si la dame la prend, le fou b7 prend e4 avec échec. Toutes les réponses blanches perdent."
+  },
+  {
+   "san": "Qxd2",
+   "c": "La dame prend la tour."
+  },
+  {
+   "san": "Bxe4+",
+   "c": "Le fou prend le fou e4 avec échec. Les deux fous noirs visent maintenant g2, g1 et h1.",
+   "fleches": [
+    "r:e4h1",
+    "b:b6g1"
+   ]
+  },
+  {
+   "san": "Qg2",
+   "c": "La dame s’interpose."
+  },
+  {
+   "san": "Rh3",
+   "c": "Le dernier coup : la tour menace …Rxh2#, et rien ne peut l’empêcher. Les Blancs abandonnent.",
+   "nag": "!",
+   "fleches": [
+    "r:h3h2"
+   ],
+   "detail": "La dame g2 est clouée par le fou e4, et les Blancs n’ont aucun moyen de défendre h2. Par exemple 26.Rf2 Bxf2 27.Qxe4 Rxh2#. Les Noirs ont donné une dame et deux tours ; il leur reste une tour, deux fous et un cavalier, et c’est assez pour mater.",
+   "variantes": [
+    {
+     "titre": "Une suite possible",
+     "depart": "apres",
+     "coups": [
+      "Rf2",
+      "Bxf2",
+      "Qxe4",
+      "Rxh2#"
+     ],
+     "texte": "Le mat arrive en h2."
+    }
+   ]
+  }
+ ],
+ "lecons": [
+  {
+   "titre": "Ne perds pas de temps en ouverture",
+   "texte": "Le fou blanc a joué trois coups pour revenir en d3, et la dame a bougé de d1 à d2 puis e2. Pendant ce temps, Rubinstein développait ses pièces."
+  },
+  {
+   "titre": "Les deux fous sont redoutables",
+   "texte": "Braqués sur le roi depuis b7 et b6, les deux fous noirs ont contrôlé toutes les cases autour du roi blanc. Garde tes fous sur de longues diagonales ouvertes."
+  },
+  {
+   "titre": "Attention aux poussées de pions devant le roque",
+   "texte": "17.f4 et 19.e5 ont ouvert des lignes vers le roi blanc. Chaque pion qui avance laisse des cases derrière lui."
+  },
+  {
+   "titre": "Le matériel ne compte que si le roi survit",
+   "texte": "Rubinstein a donné sa dame et deux tours. Mais il menaçait un mat imparable : peu importe le matériel quand le roi est maté."
+  },
+  {
+   "titre": "Enlève les défenseurs",
+   "texte": "22…Rxc3 !! et 23…Rd2 !! ont éliminé ou détourné les pièces qui protégeaient le roi blanc. Avant d’attaquer, demande-toi : quelles pièces défendent le roi adverse ?"
+  }
+ ]
+}

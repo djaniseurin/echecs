@@ -1,0 +1,493 @@
+{
+ "id": "byrne-fischer",
+ "surnom": "La partie du siècle",
+ "blancs": "Donald Byrne",
+ "noirs": "Robert James Fischer",
+ "lieu": "New York",
+ "annee": 1956,
+ "ouverture": "Défense Grünfeld",
+ "niveau": "intermediaire",
+ "resultat": "0-1",
+ "fin": "mat",
+ "fin_texte": "Les Noirs font échec et mat avec 41…Rc2#.",
+ "resume": "À 13 ans, Bobby Fischer sacrifie sa dame et fait tourner un « moulin » d’échecs à la découverte.",
+ "intro": [
+  "New York, 1956. **Bobby Fischer** n’a que **13 ans**. Il affronte **Donald Byrne**, un des meilleurs joueurs américains. Seize ans plus tard, Fischer deviendra champion du monde.",
+  "Le journaliste Hans Kmoch a surnommé cette partie « **la partie du siècle** ». Fischer y sacrifie d’abord un cavalier (11…Na4 !!), puis sa **dame** (17…Be6 !!), pour lancer une série d’échecs à la découverte qui ramasse tout le matériel blanc.",
+  "Leçon principale : les Blancs ont laissé leur roi au centre trop longtemps. Fischer a ouvert le jeu et l’a puni."
+ ],
+ "coups": [
+  {
+   "san": "Nf3",
+   "c": "Le cavalier se développe et contrôle le centre."
+  },
+  {
+   "san": "Nf6",
+   "c": "Les Noirs répondent de la même façon."
+  },
+  {
+   "san": "c4",
+   "c": "Le pion gagne de l’espace."
+  },
+  {
+   "san": "g6",
+   "c": "Les Noirs préparent Bg7 : le fou visera le centre de loin.",
+   "fleches": [
+    "b:f8g7"
+   ]
+  },
+  {
+   "san": "Nc3",
+   "c": "Le cavalier se développe."
+  },
+  {
+   "san": "Bg7",
+   "c": "Le fou est « en fianchetto » sur la grande diagonale.",
+   "fleches": [
+    "b:g7b2"
+   ]
+  },
+  {
+   "san": "d4",
+   "c": "Les Blancs occupent le centre."
+  },
+  {
+   "san": "O-O",
+   "c": "Les Noirs mettent leur roi à l’abri dès maintenant."
+  },
+  {
+   "san": "Bf4",
+   "c": "Le fou se développe."
+  },
+  {
+   "san": "d5",
+   "c": "La **défense Grünfeld** : les Noirs attaquent le centre blanc avec un pion.",
+   "fleches": [
+    "r:d5c4"
+   ]
+  },
+  {
+   "san": "Qb3",
+   "c": "La dame attaque d5 et b7, mais elle sort tôt."
+  },
+  {
+   "san": "dxc4",
+   "c": "Les Noirs prennent le pion c4."
+  },
+  {
+   "san": "Qxc4",
+   "c": "La dame reprend."
+  },
+  {
+   "san": "c6",
+   "c": "Le pion contrôle d5 et b5 et libère c7 pour la dame."
+  },
+  {
+   "san": "e4",
+   "c": "Les Blancs ont un beau centre… mais leur roi n’a pas roqué.",
+   "fleches": [
+    "g:d4d5",
+    "g:e4e5"
+   ]
+  },
+  {
+   "san": "Nbd7",
+   "c": "Le cavalier se développe vers b6."
+  },
+  {
+   "san": "Rd1",
+   "c": "La tour soutient d4. Le roi blanc reste au centre."
+  },
+  {
+   "san": "Nb6",
+   "c": "Le cavalier attaque la dame.",
+   "fleches": [
+    "r:b6c4"
+   ]
+  },
+  {
+   "san": "Qc5",
+   "c": "La dame va en c5, une case un peu exposée."
+  },
+  {
+   "san": "Bg4",
+   "c": "Le fou cloue le cavalier f3 et vise d1.",
+   "fleches": [
+    "r:g4f3",
+    "r:g4d1"
+   ]
+  },
+  {
+   "san": "Bg5",
+   "c": "Le fou se développe… mais les Blancs ont maintenant cinq coups de pièces et pas de roque.",
+   "nag": "?",
+   "detail": "Il fallait finir le développement avec 11.Be2 puis roquer. Après 11.Bg5, le pion e4 n’est plus assez défendu, et Fischer trouve un coup magnifique."
+  },
+  {
+   "san": "Na4",
+   "c": "Un coup génial : le cavalier s’offre en a4 !",
+   "nag": "!!",
+   "fleches": [
+    "r:a4c3",
+    "r:f6e4"
+   ],
+   "detail": "Le cavalier attaque c3, le défenseur du pion e4. Si les Blancs le prennent (12.Nxa4), alors 12…Nxe4 : le cavalier f6 menace la dame c5, le fou g5 et f2, et la diagonale du fou g7 s’ouvre. Les Noirs reprennent l’avantage.",
+   "variantes": [
+    {
+     "titre": "Si 12.Nxa4 ?",
+     "depart": "apres",
+     "coups": [
+      "Nxa4",
+      "Nxe4"
+     ],
+     "texte": "Le cavalier prend e4 et attaque la dame c5. Le roi blanc, toujours au centre, souffre."
+    }
+   ]
+  },
+  {
+   "san": "Qa3",
+   "c": "La dame se met à l’abri."
+  },
+  {
+   "san": "Nxc3",
+   "c": "Le cavalier prend c3."
+  },
+  {
+   "san": "bxc3",
+   "c": "Les Blancs reprennent.",
+   "detail": "13.Qxc3 n’allait pas mieux : 13…Nxe4 attaque la dame, et les Noirs gagnent un pion avec une forte attaque."
+  },
+  {
+   "san": "Nxe4",
+   "c": "Le cavalier prend le pion e4. La grande diagonale du fou g7 s’ouvre vers c3.",
+   "nag": "!",
+   "fleches": [
+    "r:g7c3"
+   ]
+  },
+  {
+   "san": "Bxe7",
+   "c": "Les Blancs prennent e7 et attaquent la dame et la tour f8.",
+   "fleches": [
+    "r:e7d8",
+    "r:e7f8"
+   ]
+  },
+  {
+   "san": "Qb6",
+   "c": "La dame s’échappe, en visant b2 et f2.",
+   "fleches": [
+    "b:b6f2"
+   ]
+  },
+  {
+   "san": "Bc4",
+   "c": "Le fou se développe enfin."
+  },
+  {
+   "san": "Nxc3",
+   "c": "Le cavalier prend c3 et attaque la tour d1.",
+   "fleches": [
+    "r:c3d1"
+   ]
+  },
+  {
+   "san": "Bc5",
+   "c": "Le fou attaque la dame noire.",
+   "fleches": [
+    "r:c5b6"
+   ]
+  },
+  {
+   "san": "Rfe8+",
+   "c": "Échec ! La tour profite de la colonne e ouverte. Le roi blanc ne peut plus roquer.",
+   "fleches": [
+    "r:e8e1"
+   ]
+  },
+  {
+   "san": "Kf1",
+   "c": "Le roi doit bouger."
+  },
+  {
+   "san": "Be6",
+   "c": "Le coup le plus célèbre de la partie : Fischer laisse sa dame en prise !",
+   "nag": "!!",
+   "fleches": [
+    "r:c5b6",
+    "g:e6c4"
+   ],
+   "detail": "Le fou c4 des Blancs était le seul défenseur du roi. Si 18.Bxb6, les Noirs donnent une série d’échecs. Si 18.Bxe6, c’est un célèbre **mat à l’étouffée** : 18…Qb5+ 19.Kg1 Ne2+ 20.Kf1 Ng3+ 21.Kg1 Qf1+ 22.Rxf1 Ne2#. Et si 18.Qxc3, 18…Qxc5 ! gagne une pièce.",
+   "variantes": [
+    {
+     "titre": "Si 18.Bxe6 ?",
+     "depart": "apres",
+     "coups": [
+      "Bxe6",
+      "Qb5+",
+      "Kg1",
+      "Ne2+",
+      "Kf1",
+      "Ng3+",
+      "Kg1",
+      "Qf1+",
+      "Rxf1",
+      "Ne2#"
+     ],
+     "texte": "Mat à l’étouffée : le cavalier fait mat, le roi est enfermé par ses propres pièces."
+    },
+    {
+     "titre": "Si 18.Qxc3",
+     "depart": "apres",
+     "coups": [
+      "Qxc3",
+      "Qxc5",
+      "dxc5",
+      "Bxc3"
+     ],
+     "texte": "Les Noirs gagnent une pièce."
+    }
+   ]
+  },
+  {
+   "san": "Bxb6",
+   "c": "Byrne prend la dame.",
+   "nag": "?",
+   "detail": "C’était le choix le plus naturel, mais 18.Qxc3 limitait les dégâts (les Noirs gagnent quand même)."
+  },
+  {
+   "san": "Bxc4+",
+   "c": "Le fou prend c4 avec échec. Le « moulin » commence.",
+   "fleches": [
+    "r:c4f1"
+   ]
+  },
+  {
+   "san": "Kg1",
+   "c": "Le roi recule."
+  },
+  {
+   "san": "Ne2+",
+   "c": "Échec du cavalier. Le fou c4 contrôle f1.",
+   "fleches": [
+    "r:e2g1"
+   ]
+  },
+  {
+   "san": "Kf1",
+   "c": "Le roi revient en f1."
+  },
+  {
+   "san": "Nxd4+",
+   "c": "Échec à la découverte : le cavalier prend d4 et le fou c4 donne échec.",
+   "nag": "!",
+   "fleches": [
+    "r:c4f1"
+   ],
+   "detail": "C’est un **moulin** : à chaque échec, le cavalier prend quelque chose, et le roi blanc ne peut que faire des allers-retours entre f1 et g1."
+  },
+  {
+   "san": "Kg1",
+   "c": "Le roi retourne en g1."
+  },
+  {
+   "san": "Ne2+",
+   "c": "Le cavalier revient en e2 avec échec."
+  },
+  {
+   "san": "Kf1",
+   "c": "Le roi en f1."
+  },
+  {
+   "san": "Nc3+",
+   "c": "Le cavalier revient en c3 avec échec à la découverte. Il attaque la tour d1.",
+   "fleches": [
+    "r:c3d1"
+   ]
+  },
+  {
+   "san": "Kg1",
+   "c": "Le roi en g1."
+  },
+  {
+   "san": "axb6",
+   "c": "Les Noirs reprennent enfin le fou b6. Bilan : deux fous et un pion pour la dame, et la tour d1 va tomber.",
+   "detail": "Les Noirs vont avoir **une tour, deux fous et un cavalier** contre la dame blanche. C’est beaucoup trop : en plus, le roi blanc est bloqué et sa tour h1 n’a jamais joué."
+  },
+  {
+   "san": "Qb4",
+   "c": "La dame attaque b6 et c4."
+  },
+  {
+   "san": "Ra4",
+   "c": "La tour attaque la dame.",
+   "fleches": [
+    "r:a4b4"
+   ]
+  },
+  {
+   "san": "Qxb6",
+   "c": "La dame prend un pion."
+  },
+  {
+   "san": "Nxd1",
+   "c": "Le cavalier prend la tour d1."
+  },
+  {
+   "san": "h3",
+   "c": "Les Blancs donnent de l’air à leur roi et libèrent la tour h1."
+  },
+  {
+   "san": "Rxa2",
+   "c": "La tour prend a2. Les pions noirs de l’aile dame vont pouvoir avancer."
+  },
+  {
+   "san": "Kh2",
+   "c": "Le roi libère la tour h1."
+  },
+  {
+   "san": "Nxf2",
+   "c": "Le cavalier prend encore un pion."
+  },
+  {
+   "san": "Re1",
+   "c": "La tour blanche attaque la tour e8."
+  },
+  {
+   "san": "Rxe1",
+   "c": "Les Noirs échangent."
+  },
+  {
+   "san": "Qd8+",
+   "c": "Échec."
+  },
+  {
+   "san": "Bf8",
+   "c": "Le fou s’interpose."
+  },
+  {
+   "san": "Nxe1",
+   "c": "Le cavalier reprend la tour."
+  },
+  {
+   "san": "Bd5",
+   "c": "Le fou se centralise."
+  },
+  {
+   "san": "Nf3",
+   "c": "Le cavalier revient."
+  },
+  {
+   "san": "Ne4",
+   "c": "Le cavalier revient vers le centre."
+  },
+  {
+   "san": "Qb8",
+   "c": "La dame cherche à attaquer les pions noirs."
+  },
+  {
+   "san": "b5",
+   "c": "Le pion b avance vers la promotion."
+  },
+  {
+   "san": "h4",
+   "c": "Le pion h avance."
+  },
+  {
+   "san": "h5",
+   "c": "Les Noirs bloquent le pion h4."
+  },
+  {
+   "san": "Ne5",
+   "c": "Le cavalier attaque f7."
+  },
+  {
+   "san": "Kg7",
+   "c": "Le roi défend f7."
+  },
+  {
+   "san": "Kg1",
+   "c": "Le roi sort de h2."
+  },
+  {
+   "san": "Bc5+",
+   "c": "Échec : les pièces noires vont maintenant chasser le roi blanc."
+  },
+  {
+   "san": "Kf1",
+   "c": "Le roi va en f1… et un mat est forcé.",
+   "nag": "?",
+   "detail": "36.Kh2 tenait plus longtemps, mais la partie était perdue de toute façon."
+  },
+  {
+   "san": "Ng3+",
+   "c": "Échec ! Le roi blanc est chassé vers l’aile dame."
+  },
+  {
+   "san": "Ke1",
+   "c": "Le roi recule."
+  },
+  {
+   "san": "Bb4+",
+   "c": "Échec du fou."
+  },
+  {
+   "san": "Kd1",
+   "c": "Le roi recule."
+  },
+  {
+   "san": "Bb3+",
+   "c": "Échec de l’autre fou."
+  },
+  {
+   "san": "Kc1",
+   "c": "Le roi recule."
+  },
+  {
+   "san": "Ne2+",
+   "c": "Échec du cavalier."
+  },
+  {
+   "san": "Kb1",
+   "c": "Le roi va en b1."
+  },
+  {
+   "san": "Nc3+",
+   "c": "Encore un échec."
+  },
+  {
+   "san": "Kc1",
+   "c": "Seule case."
+  },
+  {
+   "san": "Rc2#",
+   "c": "Échec et mat ! La tour, les deux fous et le cavalier travaillent ensemble.",
+   "fleches": [
+    "r:c2c1"
+   ],
+   "detail": "Le roi blanc en c1 est attaqué par la tour c2 (protégée par le fou b3). La tour ne peut pas être prise : le fou b3 la protège. Les cases b1 et d1 sont contrôlées par le cavalier c3, b2 et d2 par la tour."
+  }
+ ],
+ "lecons": [
+  {
+   "titre": "Roque tôt",
+   "texte": "Byrne a joué douze coups sans roquer. Fischer a ouvert la colonne e et a attaqué le roi resté au centre."
+  },
+  {
+   "titre": "Attaque les défenseurs",
+   "texte": "11…Na4 !! attaquait le cavalier c3, qui défendait e4. Quand une pièce en protège une autre, elle devient une cible."
+  },
+  {
+   "titre": "Le sacrifice de dame peut payer",
+   "texte": "Fischer a donné sa dame pour une tour, deux fous et un cavalier. Compte la valeur totale des pièces, pas seulement la plus grosse."
+  },
+  {
+   "titre": "Le moulin",
+   "texte": "Un échec à la découverte répété permet à une pièce de tout ramasser pendant que l’autre donne échec. Cherche ces motifs quand le roi adverse n’a que deux cases."
+  },
+  {
+   "titre": "Des petites pièces coordonnées",
+   "texte": "À la fin, tour, fous et cavalier font mat ensemble alors que la dame blanche est loin. La coordination compte plus que la taille des pièces."
+  }
+ ]
+}

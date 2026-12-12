@@ -1,0 +1,425 @@
+{
+ "id": "polgar-kasparov",
+ "surnom": "Judit Polgar bat Kasparov",
+ "blancs": "Judit Polgar",
+ "noirs": "Garry Kasparov",
+ "lieu": "Moscou (Russie contre le reste du monde)",
+ "annee": 2002,
+ "ouverture": "Partie espagnole, défense berlinoise",
+ "eco": "C67",
+ "niveau": "intermediaire",
+ "resultat": "1-0",
+ "fin": "abandon",
+ "fin_texte": "Kasparov abandonne : les deux tours blanches sur la 7e rangée vont gagner les derniers pions noirs.",
+ "resume": "La meilleure joueuse de l’histoire bat le numéro un mondial dans une finale sans dames, avec une majorité de pions bien utilisée.",
+ "intro": [
+  "Moscou, 2002. Un match oppose l’équipe de Russie au « reste du monde ». Cette partie se joue en **cadence rapide** (moins de temps de réflexion qu’en partie classique).",
+  "**Judit Polgar** est considérée comme la meilleure joueuse de tous les temps : elle a joué contre les hommes toute sa carrière et a été dans le top 10 mondial. **Garry Kasparov**, numéro un mondial, avait déclaré par le passé que les femmes ne pouvaient pas rivaliser au plus haut niveau. Ce jour-là, Polgar le bat.",
+  "La partie est une finale sans dames dès le 8e coup : c’est une leçon de technique, où les Blancs utilisent leur **majorité de pions à l’aile roi** et l’activité de leurs pièces."
+ ],
+ "coups": [
+  {
+   "san": "e4",
+   "c": "Le pion roi prend le centre."
+  },
+  {
+   "san": "e5",
+   "c": "Les Noirs répondent au centre."
+  },
+  {
+   "san": "Nf3",
+   "c": "Le cavalier attaque e5."
+  },
+  {
+   "san": "Nc6",
+   "c": "Le cavalier défend e5."
+  },
+  {
+   "san": "Bb5",
+   "c": "La **partie espagnole** : le fou attaque le défenseur de e5.",
+   "fleches": [
+    "r:b5c6"
+   ]
+  },
+  {
+   "san": "Nf6",
+   "c": "La **défense berlinoise** : les Noirs contre-attaquent e4.",
+   "fleches": [
+    "r:f6e4"
+   ]
+  },
+  {
+   "san": "O-O",
+   "c": "Les Blancs roquent et laissent e4 en prise : ils récupéreront le pion."
+  },
+  {
+   "san": "Nxe4",
+   "c": "Les Noirs prennent e4."
+  },
+  {
+   "san": "d4",
+   "c": "Les Blancs ouvrent le centre."
+  },
+  {
+   "san": "Nd6",
+   "c": "Le cavalier recule et attaque le fou b5.",
+   "fleches": [
+    "r:d6b5"
+   ]
+  },
+  {
+   "san": "Bxc6",
+   "c": "Le fou prend le cavalier."
+  },
+  {
+   "san": "dxc6",
+   "c": "Les Noirs reprennent vers le centre et ouvrent la colonne d."
+  },
+  {
+   "san": "dxe5",
+   "c": "Les Blancs récupèrent leur pion."
+  },
+  {
+   "san": "Nf5",
+   "c": "Le cavalier se replace."
+  },
+  {
+   "san": "Qxd8+",
+   "c": "Les dames s’échangent : c’est le « **mur de Berlin** », une finale très solide pour les Noirs.",
+   "detail": "Le roi noir ne peut plus roquer et ses pions c sont doublés, mais il a la paire de fous. Les Blancs ont une **majorité** de pions à l’aile roi (4 contre 3, avec le pion e5) qui pourra créer un pion passé. Kramnik avait utilisé cette défense contre Kasparov en 2000 pour lui prendre son titre."
+  },
+  {
+   "san": "Kxd8",
+   "c": "Le roi reprend."
+  },
+  {
+   "san": "Nc3",
+   "c": "Le cavalier se développe."
+  },
+  {
+   "san": "h6",
+   "c": "Les Noirs empêchent Ng5 et Bg5."
+  },
+  {
+   "san": "Rd1+",
+   "c": "La tour prend la colonne d avec échec."
+  },
+  {
+   "san": "Ke8",
+   "c": "Le roi retourne en e8."
+  },
+  {
+   "san": "h3",
+   "c": "Le pion empêche …Bg4 et prépare g4."
+  },
+  {
+   "san": "Be7",
+   "c": "Le fou se développe."
+  },
+  {
+   "san": "Ne2",
+   "c": "Le cavalier va chasser le cavalier f5 avec g4 ou l’échanger."
+  },
+  {
+   "san": "Nh4",
+   "c": "Le cavalier propose l’échange."
+  },
+  {
+   "san": "Nxh4",
+   "c": "Les cavaliers s’échangent."
+  },
+  {
+   "san": "Bxh4",
+   "c": "Le fou reprend."
+  },
+  {
+   "san": "Be3",
+   "c": "Le fou se développe."
+  },
+  {
+   "san": "Bf5",
+   "c": "Le fou se développe."
+  },
+  {
+   "san": "Nd4",
+   "c": "Le cavalier attaque le fou f5 et vise c6.",
+   "fleches": [
+    "r:d4f5"
+   ]
+  },
+  {
+   "san": "Bh7",
+   "c": "Le fou recule en h7.",
+   "nag": "?!",
+   "detail": "Le fou est un peu passif en h7, gêné par les pions blancs qui vont avancer (g4, f4, e5)."
+  },
+  {
+   "san": "g4",
+   "c": "Les pions de l’aile roi avancent."
+  },
+  {
+   "san": "Be7",
+   "c": "Le fou recule."
+  },
+  {
+   "san": "Kg2",
+   "c": "Le roi blanc s’active : en finale, c’est une pièce forte."
+  },
+  {
+   "san": "h5",
+   "c": "Les Noirs veulent ouvrir la colonne h."
+  },
+  {
+   "san": "Nf5",
+   "c": "Le cavalier s’installe en f5.",
+   "fleches": [
+    "b:f5e7"
+   ]
+  },
+  {
+   "san": "Bf8",
+   "c": "Le fou recule."
+  },
+  {
+   "san": "Kf3",
+   "c": "Le roi avance encore."
+  },
+  {
+   "san": "Bg6",
+   "c": "Le fou attaque le cavalier f5.",
+   "fleches": [
+    "r:g6f5"
+   ]
+  },
+  {
+   "san": "Rd2",
+   "c": "La tour protège la deuxième rangée."
+  },
+  {
+   "san": "hxg4+",
+   "c": "Les Noirs ouvrent la colonne h avec échec."
+  },
+  {
+   "san": "hxg4",
+   "c": "Le pion reprend."
+  },
+  {
+   "san": "Rh3+",
+   "c": "La tour entre avec échec."
+  },
+  {
+   "san": "Kg2",
+   "c": "Le roi recule."
+  },
+  {
+   "san": "Rh7",
+   "c": "La tour recule."
+  },
+  {
+   "san": "Kg3",
+   "c": "Le roi se rapproche."
+  },
+  {
+   "san": "f6",
+   "c": "Les Noirs attaquent le pion e5."
+  },
+  {
+   "san": "Bf4",
+   "c": "Le fou défend e5."
+  },
+  {
+   "san": "Bxf5",
+   "c": "Le fou prend le cavalier."
+  },
+  {
+   "san": "gxf5",
+   "c": "Le pion reprend. Le pion f5 sera fort."
+  },
+  {
+   "san": "fxe5",
+   "c": "Les Noirs prennent e5."
+  },
+  {
+   "san": "Re1",
+   "c": "La tour attaque le pion e5.",
+   "fleches": [
+    "r:e1e5"
+   ]
+  },
+  {
+   "san": "Bd6",
+   "c": "Le fou défend e5."
+  },
+  {
+   "san": "Bxe5",
+   "c": "Le fou prend e5."
+  },
+  {
+   "san": "Kd7",
+   "c": "Le roi défend le fou."
+  },
+  {
+   "san": "c4",
+   "c": "Le pion prend de l’espace à l’aile dame."
+  },
+  {
+   "san": "c5",
+   "c": "Les Noirs bloquent c4."
+  },
+  {
+   "san": "Bxd6",
+   "c": "Les fous s’échangent."
+  },
+  {
+   "san": "cxd6",
+   "c": "Le pion reprend. Le pion d6 est isolé et faible.",
+   "fleches": [
+    "r:d2d6"
+   ]
+  },
+  {
+   "san": "Re6",
+   "c": "La tour attaque d6.",
+   "fleches": [
+    "r:e6d6"
+   ]
+  },
+  {
+   "san": "Rah8",
+   "c": "Les Noirs doublent leurs tours sur la colonne h.",
+   "nag": "?!",
+   "detail": "Les Noirs laissent tomber le pion d6. 30…Rf8 résistait mieux."
+  },
+  {
+   "san": "Rexd6+",
+   "c": "La tour prend d6 avec échec. Les Blancs ont un pion de plus."
+  },
+  {
+   "san": "Kc8",
+   "c": "Le roi recule."
+  },
+  {
+   "san": "R2d5",
+   "c": "La tour attaque c5.",
+   "fleches": [
+    "r:d5c5"
+   ]
+  },
+  {
+   "san": "Rh3+",
+   "c": "Échec."
+  },
+  {
+   "san": "Kg2",
+   "c": "Le roi recule."
+  },
+  {
+   "san": "Rh2+",
+   "c": "Échec."
+  },
+  {
+   "san": "Kf3",
+   "c": "Le roi avance."
+  },
+  {
+   "san": "R2h3+",
+   "c": "Échec."
+  },
+  {
+   "san": "Ke4",
+   "c": "Le roi s’échappe vers le centre, où les tours noires auront du mal à le gêner."
+  },
+  {
+   "san": "b6",
+   "c": "Les Noirs défendent c5."
+  },
+  {
+   "san": "Rc6+",
+   "c": "Échec."
+  },
+  {
+   "san": "Kb8",
+   "c": "Le roi recule."
+  },
+  {
+   "san": "Rd7",
+   "c": "La tour entre sur la 7e rangée.",
+   "fleches": [
+    "r:d7g7"
+   ]
+  },
+  {
+   "san": "Rh2",
+   "c": "La tour noire attaque f2."
+  },
+  {
+   "san": "Ke3",
+   "c": "Le roi défend f2."
+  },
+  {
+   "san": "Rf8",
+   "c": "La tour attaque f5."
+  },
+  {
+   "san": "Rcc7",
+   "c": "Les deux tours blanches sont sur la 7e rangée !",
+   "nag": "!",
+   "fleches": [
+    "r:c7a7",
+    "r:d7g7"
+   ],
+   "detail": "Deux tours sur la 7e rangée sont terribles : elles attaquent les pions et menacent le roi."
+  },
+  {
+   "san": "Rxf5",
+   "c": "Les Noirs prennent f5."
+  },
+  {
+   "san": "Rb7+",
+   "c": "Échec."
+  },
+  {
+   "san": "Kc8",
+   "c": "Le roi recule."
+  },
+  {
+   "san": "Rdc7+",
+   "c": "Échec."
+  },
+  {
+   "san": "Kd8",
+   "c": "Le roi recule."
+  },
+  {
+   "san": "Rxg7",
+   "c": "La tour prend g7."
+  },
+  {
+   "san": "Kc8",
+   "c": "Le roi revient. Kasparov abandonne.",
+   "detail": "Les tours blanches vont prendre a7 et le roi noir reste enfermé sur la dernière rangée. Les Blancs ont deux pions de plus."
+  }
+ ],
+ "lecons": [
+  {
+   "titre": "En finale, active ton roi",
+   "texte": "Polgar a amené son roi en g2, f3, g3 puis e4 et e3. Sans dames, le roi ne risque plus le mat : il devient une pièce d’attaque."
+  },
+  {
+   "titre": "Utilise ta majorité de pions",
+   "texte": "Avec plus de pions à l’aile roi, les Blancs ont avancé g4 et obtenu un pion fort en f5."
+  },
+  {
+   "titre": "Attaque les pions faibles",
+   "texte": "Le pion d6 isolé est tombé sous les coups des deux tours."
+  },
+  {
+   "titre": "Les tours sur la 7e rangée",
+   "texte": "Deux tours sur la 7e rangée (la 2e pour les Noirs) gagnent souvent tout : les pions et parfois le roi."
+  },
+  {
+   "titre": "Le classement ne joue pas",
+   "texte": "Polgar a battu le numéro un mondial. Aux échecs, seuls les coups comptent."
+  }
+ ]
+}

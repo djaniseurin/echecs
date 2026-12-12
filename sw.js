@@ -1,5 +1,5 @@
 // Met tout le site en cache pour qu'il fonctionne hors ligne.
-const VERSION='echecs-v9';
+const VERSION='echecs-v10';
 const FILES=[
   './','./index.html','./manifest.webmanifest','./fonts/fonts.css',
   "./fonts/1dad90af07.woff2",

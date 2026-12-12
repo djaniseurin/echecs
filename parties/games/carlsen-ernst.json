@@ -1,0 +1,323 @@
+{
+ "id": "carlsen-ernst",
+ "surnom": "Le premier chef-d’œuvre de Carlsen",
+ "blancs": "Magnus Carlsen",
+ "noirs": "Sipke Ernst",
+ "lieu": "Wijk aan Zee (Pays-Bas)",
+ "annee": 2004,
+ "ouverture": "Défense Caro-Kann (variante classique)",
+ "niveau": "debutant",
+ "resultat": "1-0",
+ "fin": "mat",
+ "fin_texte": "Les Blancs font échec et mat avec 29.Qd7#.",
+ "resume": "À 13 ans, le futur champion du monde sacrifie un cavalier, un fou et une tour pour mater le roi noir.",
+ "intro": [
+  "Wijk aan Zee (Pays-Bas), 2004. Le jeune Norvégien **Magnus Carlsen** n’a que **13 ans**. Il joue dans le groupe C du grand tournoi Corus et affronte le Néerlandais **Sipke Ernst**.",
+  "Carlsen sacrifie successivement un **cavalier**, un **fou** puis une **tour** pour ouvrir le roi noir, et termine par un mat avec la dame. Cette partie l’a rendu célèbre : il a gagné le tournoi et est devenu grand maître quelques mois plus tard.",
+  "Neuf ans plus tard, en 2013, Carlsen devient champion du monde. Cette partie est idéale pour apprendre comment ouvrir les colonnes devant un roi roqué."
+ ],
+ "coups": [
+  {
+   "san": "e4",
+   "c": "Le pion roi prend le centre."
+  },
+  {
+   "san": "c6",
+   "c": "La **défense Caro-Kann** : le pion c6 prépare …d5.",
+   "fleches": [
+    "g:d7d5"
+   ]
+  },
+  {
+   "san": "d4",
+   "c": "Les Blancs prennent le centre."
+  },
+  {
+   "san": "d5",
+   "c": "Les Noirs attaquent e4."
+  },
+  {
+   "san": "Nc3",
+   "c": "Le cavalier défend e4."
+  },
+  {
+   "san": "dxe4",
+   "c": "Les Noirs prennent."
+  },
+  {
+   "san": "Nxe4",
+   "c": "Le cavalier reprend."
+  },
+  {
+   "san": "Bf5",
+   "c": "La **variante classique** : le fou sort avant de fermer sa diagonale avec …e6.",
+   "fleches": [
+    "r:f5e4"
+   ]
+  },
+  {
+   "san": "Ng3",
+   "c": "Le cavalier attaque le fou."
+  },
+  {
+   "san": "Bg6",
+   "c": "Le fou recule."
+  },
+  {
+   "san": "h4",
+   "c": "Le pion h avance pour menacer h5 et enfermer le fou.",
+   "fleches": [
+    "g:h4h5"
+   ]
+  },
+  {
+   "san": "h6",
+   "c": "Les Noirs préparent une case de retraite en h7."
+  },
+  {
+   "san": "Nf3",
+   "c": "Le cavalier se développe."
+  },
+  {
+   "san": "Nd7",
+   "c": "Le cavalier se développe."
+  },
+  {
+   "san": "h5",
+   "c": "Le pion chasse le fou.",
+   "fleches": [
+    "r:h5g6"
+   ]
+  },
+  {
+   "san": "Bh7",
+   "c": "Le fou se réfugie en h7."
+  },
+  {
+   "san": "Bd3",
+   "c": "Les Blancs proposent l’échange des fous."
+  },
+  {
+   "san": "Bxd3",
+   "c": "Les fous s’échangent."
+  },
+  {
+   "san": "Qxd3",
+   "c": "La dame reprend."
+  },
+  {
+   "san": "e6",
+   "c": "Le pion ouvre la diagonale du fou f8."
+  },
+  {
+   "san": "Bf4",
+   "c": "Le fou se développe."
+  },
+  {
+   "san": "Ngf6",
+   "c": "Le cavalier se développe."
+  },
+  {
+   "san": "O-O-O",
+   "c": "Les Blancs roquent du côté dame : les rois sont de côtés opposés.",
+   "detail": "Quand les rois sont de côtés opposés, chacun attaque le roi adverse avec ses pions et ses pièces. Ici, le pion h5 blanc est déjà près du roi noir, qui va roquer à l’aile roi."
+  },
+  {
+   "san": "Be7",
+   "c": "Le fou se développe."
+  },
+  {
+   "san": "Ne4",
+   "c": "Le cavalier se centralise."
+  },
+  {
+   "san": "Qa5",
+   "c": "La dame se développe et vise a2.",
+   "fleches": [
+    "b:a5a2"
+   ]
+  },
+  {
+   "san": "Kb1",
+   "c": "Le roi se met à l’abri."
+  },
+  {
+   "san": "O-O",
+   "c": "Les Noirs roquent à l’aile roi."
+  },
+  {
+   "san": "Nxf6+",
+   "c": "Les cavaliers s’échangent."
+  },
+  {
+   "san": "Nxf6",
+   "c": "Le cavalier reprend."
+  },
+  {
+   "san": "Ne5",
+   "c": "Le cavalier s’installe en e5, une très bonne case.",
+   "fleches": [
+    "b:e5f7",
+    "b:e5g6"
+   ]
+  },
+  {
+   "san": "Rad8",
+   "c": "La tour prend la colonne d."
+  },
+  {
+   "san": "Qe2",
+   "c": "La dame se place sur la colonne e, derrière le cavalier e5. Si le cavalier bouge, elle visera e6."
+  },
+  {
+   "san": "c5",
+   "c": "Les Noirs attaquent le centre.",
+   "nag": "?!",
+   "detail": "Ce coup ouvre le jeu, mais affaiblit la défense du pion e6. Carlsen en profite tout de suite."
+  },
+  {
+   "san": "Ng6",
+   "c": "Le premier sacrifice ! Le cavalier s’offre en g6.",
+   "nag": "!",
+   "fleches": [
+    "r:g6e7",
+    "r:g6f8"
+   ],
+   "detail": "Le cavalier attaque le fou e7 et la tour f8. Si 18…fxg6, la colonne h s’ouvre après hxg6, et la dame entre en e6 avec échec."
+  },
+  {
+   "san": "fxg6",
+   "c": "Les Noirs prennent le cavalier.",
+   "nag": "?",
+   "detail": "18…Rfe8 était plus prudent. Après 18…fxg6, le pion e6 tombe et la colonne h s’ouvre."
+  },
+  {
+   "san": "Qxe6+",
+   "c": "La dame prend e6 avec échec."
+  },
+  {
+   "san": "Kh8",
+   "c": "Le roi va dans le coin."
+  },
+  {
+   "san": "hxg6",
+   "c": "Le pion prend g6 : il est maintenant tout près du roi noir et la colonne h est ouverte.",
+   "fleches": [
+    "b:h1h6"
+   ]
+  },
+  {
+   "san": "Ng8",
+   "c": "Le cavalier défend h6.",
+   "nag": "?",
+   "detail": "Ce coup protège h6, mais enferme le roi. Carlsen trouve un nouveau sacrifice."
+  },
+  {
+   "san": "Bxh6",
+   "c": "Le deuxième sacrifice ! Le fou prend h6.",
+   "nag": "!",
+   "fleches": [
+    "r:f4h6"
+   ]
+  },
+  {
+   "san": "gxh6",
+   "c": "Les Noirs prennent."
+  },
+  {
+   "san": "Rxh6+",
+   "c": "Le troisième sacrifice : la tour prend h6 avec échec.",
+   "nag": "!"
+  },
+  {
+   "san": "Nxh6",
+   "c": "Le cavalier prend la tour.",
+   "detail": "22…Kg7 aurait mené au mat encore plus vite."
+  },
+  {
+   "san": "Qxe7",
+   "c": "La dame prend le fou e7 et menace Qh7#.",
+   "fleches": [
+    "r:e7h7"
+   ]
+  },
+  {
+   "san": "Nf7",
+   "c": "Le cavalier bloque en f7."
+  },
+  {
+   "san": "gxf7",
+   "c": "Le pion g6 prend le cavalier."
+  },
+  {
+   "san": "Kg7",
+   "c": "Le roi sort."
+  },
+  {
+   "san": "Rd3",
+   "c": "La dernière pièce blanche rejoint l’attaque : la tour vise g3.",
+   "nag": "!",
+   "fleches": [
+    "g:d3g3"
+   ]
+  },
+  {
+   "san": "Rd6",
+   "c": "Les Noirs veulent bloquer la colonne g.",
+   "nag": "??",
+   "detail": "Après ce coup, il y a un mat forcé. 25…Qb6 résistait plus longtemps."
+  },
+  {
+   "san": "Rg3+",
+   "c": "Échec de la tour."
+  },
+  {
+   "san": "Rg6",
+   "c": "La tour noire s’interpose."
+  },
+  {
+   "san": "Qe5+",
+   "c": "Échec de la dame."
+  },
+  {
+   "san": "Kxf7",
+   "c": "Le roi prend f7."
+  },
+  {
+   "san": "Qf5+",
+   "c": "Échec."
+  },
+  {
+   "san": "Rf6",
+   "c": "La tour s’interpose.",
+   "nag": "?",
+   "detail": "28…Ke7 permettait de résister quelques coups de plus, mais la partie était perdue."
+  },
+  {
+   "san": "Qd7#",
+   "c": "Échec et mat !",
+   "fleches": [
+    "r:d7f7"
+   ],
+   "detail": "Le roi f7 est attaqué par la dame d7. Les cases e8 et e6 sont couvertes par la dame, g6, g7 et g8 par la tour g3, et les cases f6 et f8 sont occupées par les tours noires. Le roi est enfermé par ses propres pièces."
+  }
+ ],
+ "lecons": [
+  {
+   "titre": "Roques opposés : attaque vite",
+   "texte": "Avec les rois de côtés opposés, Carlsen avait déjà un pion en h5 près du roi noir. Le premier à attaquer gagne souvent."
+  },
+  {
+   "titre": "Ouvre les colonnes devant le roi",
+   "texte": "Les sacrifices en g6, h6 et h6 ont détruit les pions qui protégeaient le roi noir et ouvert la colonne h."
+  },
+  {
+   "titre": "Fais participer toutes tes pièces",
+   "texte": "25.Rd3 ! a amené la dernière tour dans l’attaque. Une attaque réussit quand toutes les pièces y participent."
+  },
+  {
+   "titre": "Attention aux pièces qui enferment ton roi",
+   "texte": "Au moment du mat, les tours noires en f6 et f8 bloquaient elles-mêmes leur roi."
+  }
+ ]
+}

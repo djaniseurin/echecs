@@ -1,0 +1,411 @@
+{
+ "id": "steinitz-bardeleben",
+ "surnom": "La tour qui ne pouvait pas être prise",
+ "blancs": "Wilhelm Steinitz",
+ "noirs": "Curt von Bardeleben",
+ "lieu": "Hastings",
+ "annee": 1895,
+ "ouverture": "Partie italienne (Giuoco Piano)",
+ "eco": "C54",
+ "niveau": "intermediaire",
+ "resultat": "1-0",
+ "fin": "temps",
+ "fin_texte": "Von Bardeleben quitte la salle sans abandonner et perd au temps. Steinitz montre ensuite un mat en 10 coups.",
+ "resume": "Une tour blanche donne échec sur échec en restant imprenable. Von Bardeleben quitte la salle.",
+ "intro": [
+  "Hastings (Angleterre), 1895 : l’un des plus forts tournois du XIXe siècle. **Wilhelm Steinitz**, premier champion du monde officiel, vient de perdre son titre contre Emanuel Lasker. Il affronte l’Allemand **Curt von Bardeleben**.",
+  "La partie se termine de façon étonnante : face à une tour blanche qu’il ne peut jamais prendre, von Bardeleben se lève et quitte la salle sans abandonner. Il perd au temps. Steinitz montre alors aux spectateurs un mat en 10 coups. La partie reçoit le prix de beauté du tournoi.",
+  "C’est une belle leçon sur l’**ouverture du centre**, le **roi qui ne roque pas** et les **pièces non protégées** : chez les Noirs, chaque prise de la tour perd du matériel."
+ ],
+ "coups": [
+  {
+   "san": "e4",
+   "c": "Le pion du roi prend le centre."
+  },
+  {
+   "san": "e5",
+   "c": "Réponse symétrique."
+  },
+  {
+   "san": "Nf3",
+   "c": "Le cavalier se développe et attaque e5.",
+   "fleches": [
+    "r:f3e5"
+   ]
+  },
+  {
+   "san": "Nc6",
+   "c": "Le cavalier protège e5."
+  },
+  {
+   "san": "Bc4",
+   "c": "La partie italienne : le fou vise f7.",
+   "fleches": [
+    "b:c4f7"
+   ]
+  },
+  {
+   "san": "Bc5",
+   "c": "Le fou noir vise f2.",
+   "fleches": [
+    "b:c5f2"
+   ]
+  },
+  {
+   "san": "c3",
+   "c": "Le pion prépare d4 pour construire un grand centre.",
+   "fleches": [
+    "g:d2d4"
+   ]
+  },
+  {
+   "san": "Nf6",
+   "c": "Le cavalier se développe et attaque e4.",
+   "fleches": [
+    "r:f6e4"
+   ]
+  },
+  {
+   "san": "d4",
+   "c": "Les Blancs ouvrent le centre, comme prévu.",
+   "fleches": [
+    "r:d4e5"
+   ]
+  },
+  {
+   "san": "exd4",
+   "c": "Les Noirs prennent."
+  },
+  {
+   "san": "cxd4",
+   "c": "Les Blancs reprennent : ils ont deux pions au centre.",
+   "fleches": [
+    "g:d4e5",
+    "g:e4d5"
+   ]
+  },
+  {
+   "san": "Bb4+",
+   "c": "Échec : le fou doit fuir et en profite pour attaquer le roi.",
+   "fleches": [
+    "r:b4e1"
+   ]
+  },
+  {
+   "san": "Nc3",
+   "c": "Le cavalier s’interpose et se développe en même temps."
+  },
+  {
+   "san": "d5",
+   "c": "Les Noirs attaquent le centre blanc.",
+   "nag": "?",
+   "fleches": [
+    "r:d5c4",
+    "r:d5e4"
+   ],
+   "detail": "Le coup paraît logique, mais il permet aux Blancs d’ouvrir la colonne e alors que le roi noir est encore au centre. Les ordinateurs préfèrent 7…Nxe4, qui prend un pion."
+  },
+  {
+   "san": "exd5",
+   "c": "Le pion prend. La colonne e commence à s’ouvrir."
+  },
+  {
+   "san": "Nxd5",
+   "c": "Le cavalier reprend."
+  },
+  {
+   "san": "O-O",
+   "c": "Les Blancs roquent et préparent Re1 sur la colonne e. Le roi noir, lui, est toujours au centre.",
+   "fleches": [
+    "b:f1e1"
+   ]
+  },
+  {
+   "san": "Be6",
+   "c": "Le fou se développe et protège le cavalier d5.",
+   "fleches": [
+    "g:e6d5"
+   ]
+  },
+  {
+   "san": "Bg5",
+   "c": "Le fou attaque la dame d8 et gêne le développement noir.",
+   "fleches": [
+    "r:g5d8"
+   ]
+  },
+  {
+   "san": "Be7",
+   "c": "Le fou revient défendre et propose des échanges."
+  },
+  {
+   "san": "Bxd5",
+   "c": "Les Blancs échangent leur fou contre le cavalier d5, pour ouvrir le jeu."
+  },
+  {
+   "san": "Bxd5",
+   "c": "Le fou noir reprend."
+  },
+  {
+   "san": "Nxd5",
+   "c": "Le cavalier reprend le fou."
+  },
+  {
+   "san": "Qxd5",
+   "c": "La dame noire reprend le cavalier."
+  },
+  {
+   "san": "Bxe7",
+   "c": "Les Blancs échangent le dernier fou. Le roi noir va perdre le droit de roquer."
+  },
+  {
+   "san": "Nxe7",
+   "c": "Le cavalier reprend. Il se trouve maintenant en e7, devant son roi, sur la colonne e."
+  },
+  {
+   "san": "Re1",
+   "c": "La tour prend la colonne e et cloue le cavalier e7 contre le roi.",
+   "fleches": [
+    "r:e1e8"
+   ],
+   "detail": "Le cavalier e7 ne peut plus bouger sans laisser son roi en échec. Les Noirs doivent le protéger et trouver un abri pour leur roi."
+  },
+  {
+   "san": "f6",
+   "c": "Le pion donne une case au roi (f7) pour qu’il puisse se mettre à l’abri.",
+   "fleches": [
+    "g:e8f7"
+   ]
+  },
+  {
+   "san": "Qe2",
+   "c": "La dame renforce la pression sur la colonne e : le cavalier e7 est attaqué deux fois.",
+   "fleches": [
+    "r:e2e7"
+   ]
+  },
+  {
+   "san": "Qd7",
+   "c": "La dame noire protège le cavalier e7.",
+   "fleches": [
+    "g:d7e7"
+   ]
+  },
+  {
+   "san": "Rac1",
+   "c": "La deuxième tour prend la colonne c ouverte. Toutes les pièces blanches sont actives.",
+   "fleches": [
+    "b:c1c7"
+   ]
+  },
+  {
+   "san": "c6",
+   "c": "Le pion bloque la colonne c et contrôle la case d5.",
+   "nag": "?",
+   "detail": "Ce coup permet aux Blancs d’ouvrir le jeu par d5. Il fallait mettre le roi en sécurité avec 16…Kf7, puis relier les tours.",
+   "variantes": [
+    {
+     "titre": "Mieux : 16…Kf7",
+     "depart": "avant",
+     "coups": [
+      "Kf7"
+     ],
+     "texte": "Le roi quitte la colonne e et les tours peuvent entrer en jeu."
+    }
+   ]
+  },
+  {
+   "san": "d5",
+   "c": "Un sacrifice de pion ! Les Blancs ouvrent la position pour leurs pièces.",
+   "nag": "!",
+   "fleches": [
+    "g:f3d4",
+    "g:d4e6"
+   ],
+   "detail": "Après 17…cxd5, le cavalier pourra sauter en d4 puis en e6, une case splendide près du roi noir, que plus aucun pion ne peut chasser."
+  },
+  {
+   "san": "cxd5",
+   "c": "Les Noirs prennent le pion."
+  },
+  {
+   "san": "Nd4",
+   "c": "Le cavalier se dirige vers e6.",
+   "fleches": [
+    "g:d4e6"
+   ]
+  },
+  {
+   "san": "Kf7",
+   "c": "Le roi se met enfin en f7, hors de la colonne e."
+  },
+  {
+   "san": "Ne6",
+   "c": "Le cavalier s’installe en e6 : il attaque g7 et contrôle c7, d8 et f8. Il gêne toutes les pièces noires.",
+   "fleches": [
+    "r:e6g7",
+    "r:e6c7"
+   ]
+  },
+  {
+   "san": "Rhc8",
+   "c": "La tour conteste la colonne c.",
+   "nag": "?",
+   "detail": "Les Noirs pensent que leur roi est en sécurité, mais il manque de défenseurs. 19…Nc6 ou 19…Qd6 résistaient mieux. Maintenant, Steinitz peut attaquer."
+  },
+  {
+   "san": "Qg4",
+   "c": "La dame menace Qxg7+.",
+   "fleches": [
+    "r:g4g7"
+   ]
+  },
+  {
+   "san": "g6",
+   "c": "Le pion bloque la menace."
+  },
+  {
+   "san": "Ng5+",
+   "c": "Échec ! Le cavalier quitte e6… et la dame g4 attaque maintenant la dame d7.",
+   "nag": "!",
+   "fleches": [
+    "r:g5f7",
+    "r:g4d7"
+   ],
+   "detail": "C’est une **attaque à la découverte** : en bougeant, le cavalier dégage la diagonale g4-d7. Si 21…fxg5, alors 22.Qxd7 prend la dame. Le roi doit donc bouger."
+  },
+  {
+   "san": "Ke8",
+   "c": "Le roi retourne en e8. Il protège la dame d7, mais se remet sur la colonne e."
+  },
+  {
+   "san": "Rxe7+",
+   "c": "Le coup immortel de Steinitz : la tour se jette en e7 avec échec. Et les Noirs ne peuvent pas la prendre !",
+   "nag": "!!",
+   "fleches": [
+    "r:e7e8",
+    "r:g4c8"
+   ],
+   "detail": "Si 22…Qxe7, la dame noire ne protège plus c8 : 23.Rxc8+ Rxc8 24.Qxc8+ gagne une tour. Si 22…Kxe7, alors 23.Re1+ et l’attaque continue : par exemple 23…Kd6 24.Qb4+ Rc5 25.Re6+ Qxe6 26.Nxe6, et les Blancs gagnent la dame. Les Noirs ne peuvent que fuir avec leur roi.",
+   "variantes": [
+    {
+     "titre": "Si la dame prend la tour",
+     "depart": "apres",
+     "coups": [
+      "Qxe7",
+      "Rxc8+",
+      "Rxc8",
+      "Qxc8+"
+     ],
+     "texte": "La dame g4 prend la tour c8 : les Blancs ont une tour de plus."
+    },
+    {
+     "titre": "Si le roi prend la tour",
+     "depart": "apres",
+     "coups": [
+      "Kxe7",
+      "Re1+",
+      "Kd6",
+      "Qb4+",
+      "Rc5",
+      "Re6+",
+      "Qxe6",
+      "Nxe6"
+     ],
+     "texte": "Les Blancs gagnent la dame noire."
+    }
+   ]
+  },
+  {
+   "san": "Kf8",
+   "c": "Le roi fuit en f8. Les Noirs menacent maintenant …Rxc1+ et …Qxg4 : la tour blanche e7 est toujours attaquée.",
+   "fleches": [
+    "r:c8c1",
+    "r:d7g4"
+   ]
+  },
+  {
+   "san": "Rf7+",
+   "c": "La tour donne encore échec. Si 23…Qxf7, alors 24.Qxc8+ et les Blancs gagnent une tour.",
+   "fleches": [
+    "r:f7f8"
+   ],
+   "detail": "La tour blanche se promène sur la 7e rangée en donnant échec. Les Noirs ne peuvent jamais la prendre sans perdre la tour c8 ou la dame. Pendant ce temps, ils n’ont pas le temps de jouer leurs propres menaces."
+  },
+  {
+   "san": "Kg8",
+   "c": "Le roi passe en g8."
+  },
+  {
+   "san": "Rg7+",
+   "c": "Encore échec, et encore imprenable : si 24…Qxg7, 25.Rxc8+ gagne.",
+   "fleches": [
+    "r:g7g8"
+   ]
+  },
+  {
+   "san": "Kh8",
+   "c": "Le roi va en h8."
+  },
+  {
+   "san": "Rxh7+",
+   "c": "La tour prend h7 avec échec. Ici, von Bardeleben quitte la salle et ne revient pas.",
+   "nag": "!",
+   "fleches": [
+    "r:h7h8"
+   ],
+   "detail": "Il a perdu au temps. Steinitz montre alors aux spectateurs comment il matait en 10 coups après 25…Kg8 : 26.Rg7+ Kh8 27.Qh4+ ! Kxg7 28.Qh7+ Kf8 29.Qh8+ Ke7 30.Qg7+ Ke8 31.Qg8+ Ke7 32.Qf7+ Kd8 33.Qf8+ Qe8 34.Nf7+ Kd7 35.Qd6#. Et après 25…Qxh7, 26.Rxc8+ gagne encore du matériel.",
+   "variantes": [
+    {
+     "titre": "Le mat montré par Steinitz",
+     "depart": "apres",
+     "coups": [
+      "Kg8",
+      "Rg7+",
+      "Kh8",
+      "Qh4+",
+      "Kxg7",
+      "Qh7+",
+      "Kf8",
+      "Qh8+",
+      "Ke7",
+      "Qg7+",
+      "Ke8",
+      "Qg8+",
+      "Ke7",
+      "Qf7+",
+      "Kd8",
+      "Qf8+",
+      "Qe8",
+      "Nf7+",
+      "Kd7",
+      "Qd6#"
+     ],
+     "texte": "Le roi noir est poursuivi jusqu’au mat."
+    }
+   ]
+  }
+ ],
+ "lecons": [
+  {
+   "titre": "Roque avant d’ouvrir le centre",
+   "texte": "Le roi noir est resté en e8 pendant que la colonne e s’ouvrait. Une tour sur une colonne ouverte face au roi est une arme terrible."
+  },
+  {
+   "titre": "Une pièce clouée est une cible",
+   "texte": "Le cavalier e7, cloué sur la colonne e, a dû être protégé sans cesse. Les Noirs ont perdu tout leur temps à le défendre."
+  },
+  {
+   "titre": "Le cavalier adore les avant-postes",
+   "texte": "Installé en e6, où aucun pion noir ne pouvait le chasser, le cavalier blanc a paralysé toute la position noire."
+  },
+  {
+   "titre": "Regarde les pièces mal protégées",
+   "texte": "La tour e7 était imprenable parce que la tour c8 et la dame d7 n’étaient protégées que par une seule pièce. Prendre une pièce qui défend autre chose, c’est souvent perdre la seconde."
+  },
+  {
+   "titre": "Les échecs donnent le rythme",
+   "texte": "Tant que la tour donnait échec, les Noirs n’avaient pas le temps de jouer leurs menaces. Une suite d’échecs forcés est la façon la plus sûre de mener une attaque."
+  }
+ ]
+}

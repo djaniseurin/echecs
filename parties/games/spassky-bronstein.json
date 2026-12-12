@@ -1,0 +1,299 @@
+{
+ "id": "spassky-bronstein",
+ "surnom": "La partie de James Bond",
+ "blancs": "Boris Spassky",
+ "noirs": "David Bronstein",
+ "lieu": "Léningrad (championnat d’URSS)",
+ "annee": 1960,
+ "ouverture": "Gambit du roi",
+ "niveau": "intermediaire",
+ "resultat": "1-0",
+ "fin": "abandon",
+ "fin_texte": "Les Noirs abandonnent : toutes leurs réponses à 23.Qe4+ perdent beaucoup de matériel ou mènent au mat.",
+ "resume": "Un gambit du roi romantique, un cavalier qui laisse une tour en prise, et une position finale reprise au cinéma.",
+ "intro": [
+  "Léningrad, 1960, championnat d’URSS. **Boris Spassky**, 23 ans, futur champion du monde (1969), affronte **David Bronstein**, qui avait failli devenir champion du monde en 1951.",
+  "Spassky ouvre avec le **gambit du roi** (2.f4), une ouverture de l’époque romantique où l’on donne un pion pour ouvrir le jeu. La partie est pleine de coups audacieux : un pion noir arrive en e2, un cavalier blanc ignore la menace sur sa tour…",
+  "Trois ans plus tard, le film de James Bond « **Bons baisers de Russie** » (1963) a repris une version de la position finale. Attention : certains coups ne sont pas parfaits (un ordinateur trouve mieux), mais c’est ce qui rend la partie si vivante."
+ ],
+ "coups": [
+  {
+   "san": "e4",
+   "c": "Le pion roi prend le centre."
+  },
+  {
+   "san": "e5",
+   "c": "Les Noirs répondent au centre."
+  },
+  {
+   "san": "f4",
+   "c": "Le **gambit du roi** : les Blancs offrent un pion pour ouvrir la colonne f et prendre le centre avec d4.",
+   "fleches": [
+    "r:f4e5"
+   ]
+  },
+  {
+   "san": "exf4",
+   "c": "Les Noirs acceptent le gambit."
+  },
+  {
+   "san": "Nf3",
+   "c": "Le cavalier se développe et empêche …Qh4+.",
+   "fleches": [
+    "b:f3h4"
+   ]
+  },
+  {
+   "san": "d5",
+   "c": "Les Noirs rendent un pion au centre pour libérer leurs pièces."
+  },
+  {
+   "san": "exd5",
+   "c": "Les Blancs prennent."
+  },
+  {
+   "san": "Bd6",
+   "c": "Le fou se développe et protège le pion f4.",
+   "fleches": [
+    "b:d6f4"
+   ]
+  },
+  {
+   "san": "Nc3",
+   "c": "Le cavalier se développe."
+  },
+  {
+   "san": "Ne7",
+   "c": "Le cavalier vise d5 pour reprendre le pion."
+  },
+  {
+   "san": "d4",
+   "c": "Les Blancs prennent le centre."
+  },
+  {
+   "san": "O-O",
+   "c": "Les Noirs roquent."
+  },
+  {
+   "san": "Bd3",
+   "c": "Le fou se développe et vise h7.",
+   "fleches": [
+    "b:d3h7"
+   ]
+  },
+  {
+   "san": "Nd7",
+   "c": "Le cavalier se développe."
+  },
+  {
+   "san": "O-O",
+   "c": "Les Blancs roquent, avec la tour sur la colonne f."
+  },
+  {
+   "san": "h6",
+   "c": "Les Noirs empêchent Ng5."
+  },
+  {
+   "san": "Ne4",
+   "c": "Le cavalier se centralise et laisse le pion d5 sans défense : les Blancs visent le roi."
+  },
+  {
+   "san": "Nxd5",
+   "c": "Les Noirs prennent d5."
+  },
+  {
+   "san": "c4",
+   "c": "Le pion chasse le cavalier."
+  },
+  {
+   "san": "Ne3",
+   "c": "Le cavalier va en e3, où il attaque la dame et la tour.",
+   "fleches": [
+    "r:e3d1",
+    "r:e3f1"
+   ]
+  },
+  {
+   "san": "Bxe3",
+   "c": "Les Blancs prennent le cavalier."
+  },
+  {
+   "san": "fxe3",
+   "c": "Les Noirs reprennent : un pion noir est en e3, très avancé."
+  },
+  {
+   "san": "c5",
+   "c": "Le pion chasse le fou d6.",
+   "fleches": [
+    "r:c5d6"
+   ]
+  },
+  {
+   "san": "Be7",
+   "c": "Le fou recule."
+  },
+  {
+   "san": "Bc2",
+   "c": "Le fou se replace et prépare Qd3 : dame et fou braqués sur h7.",
+   "fleches": [
+    "b:c2h7"
+   ]
+  },
+  {
+   "san": "Re8",
+   "c": "La tour soutient le pion e3."
+  },
+  {
+   "san": "Qd3",
+   "c": "La dame et le fou visent h7.",
+   "fleches": [
+    "r:d3h7"
+   ]
+  },
+  {
+   "san": "e2",
+   "c": "Le pion avance en e2 et menace de devenir dame en prenant la tour f1.",
+   "fleches": [
+    "r:e2f1"
+   ]
+  },
+  {
+   "san": "Nd6",
+   "c": "Spassky ignore la menace sur sa tour ! Le cavalier attaque e8 et f7.",
+   "nag": "!?",
+   "fleches": [
+    "r:d6e8",
+    "r:d6f7",
+    "y:d3h7"
+   ],
+   "detail": "Les Blancs menacent 16.Qh7+ Kf8 17.Qh8# ! C’est très audacieux. Un ordinateur préfère 15.Qxe2, plus simple, mais le coup de Spassky pose des problèmes difficiles."
+  },
+  {
+   "san": "Nf8",
+   "c": "Le cavalier défend h7… mais f7 tombe.",
+   "nag": "?",
+   "detail": "Il fallait prendre tout de suite : 15…exf1=Q+ 16.Rxf1 Bxd6, et les Noirs ont deux pièces de plus. La position aurait été à peu près égale après les échecs blancs."
+  },
+  {
+   "san": "Nxf7",
+   "c": "Le cavalier prend f7 et attaque la dame d8.",
+   "nag": "!",
+   "fleches": [
+    "r:f7d8",
+    "r:f7h6"
+   ]
+  },
+  {
+   "san": "exf1=Q+",
+   "c": "Le pion devient dame en prenant la tour, avec échec."
+  },
+  {
+   "san": "Rxf1",
+   "c": "La tour reprend la nouvelle dame. Les Blancs ont une tour de moins mais une attaque terrible."
+  },
+  {
+   "san": "Bf5",
+   "c": "Le fou bloque la diagonale du fou c2.",
+   "nag": "?",
+   "detail": "17…Qd5 était meilleur. Après 17…Bf5, la dame blanche prend simplement le fou."
+  },
+  {
+   "san": "Qxf5",
+   "c": "La dame prend le fou."
+  },
+  {
+   "san": "Qd7",
+   "c": "Les Noirs proposent l’échange des dames."
+  },
+  {
+   "san": "Qf4",
+   "c": "La dame évite l’échange."
+  },
+  {
+   "san": "Bf6",
+   "c": "Le fou se replace en f6."
+  },
+  {
+   "san": "N3e5",
+   "c": "Le second cavalier entre en jeu."
+  },
+  {
+   "san": "Qe7",
+   "c": "La dame se met sur la colonne e.",
+   "nag": "?"
+  },
+  {
+   "san": "Bb3",
+   "c": "Le fou vise le roi noir par la diagonale a2-g8.",
+   "fleches": [
+    "b:b3g8"
+   ]
+  },
+  {
+   "san": "Bxe5",
+   "c": "Les Noirs prennent un cavalier."
+  },
+  {
+   "san": "Nxe5+",
+   "c": "Échec à la découverte du fou b3.",
+   "fleches": [
+    "r:b3g8"
+   ]
+  },
+  {
+   "san": "Kh7",
+   "c": "Le roi s’échappe en h7."
+  },
+  {
+   "san": "Qe4+",
+   "c": "Échec, et les Noirs abandonnent !",
+   "detail": "Trois réponses possibles, toutes perdantes : 23…Kh8 24.Rxf8+ Rxf8 25.Ng6+ et mat ; 23…Ng6 24.Qxg6+ et mat bientôt ; 23…g6 24.Rxf8 ! gagne beaucoup de matériel.",
+   "variantes": [
+    {
+     "titre": "Si 23…Kh8",
+     "depart": "apres",
+     "coups": [
+      "Kh8",
+      "Rxf8+",
+      "Rxf8",
+      "Ng6+",
+      "Kh7",
+      "Nxf8+",
+      "Kh8",
+      "Qh7#"
+     ],
+     "texte": "Un mat en quelques coups."
+    },
+    {
+     "titre": "Si 23…g6",
+     "depart": "apres",
+     "coups": [
+      "g6",
+      "Rf7+",
+      "Qxf7",
+      "Bxf7"
+     ],
+     "texte": "La tour se sacrifie et le fou prend la dame."
+    }
+   ]
+  }
+ ],
+ "lecons": [
+  {
+   "titre": "Le roi doit être protégé",
+   "texte": "Un ou deux défenseurs de moins devant le roi suffisent pour que les attaques deviennent décisives. Les pièces blanches visaient toutes h7, f7 et g8."
+  },
+  {
+   "titre": "Compte les menaces de l’adversaire",
+   "texte": "15.Nd6 laissait la tour en prise, mais menaçait un mat. Avant de prendre, regarde toujours ce que l’adversaire menace."
+  },
+  {
+   "titre": "Le pion f7 est un point faible",
+   "texte": "Au début de la partie, f7 n’est défendu que par le roi. Ici, le cavalier blanc l’a pris pour attaquer la dame et ouvrir le roi."
+  },
+  {
+   "titre": "La diagonale a2-g8",
+   "texte": "Le fou b3 a donné l’échec à la découverte décisif. Une diagonale qui mène au roi adverse est souvent la clé d’une attaque."
+  }
+ ]
+}

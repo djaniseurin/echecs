@@ -1,0 +1,251 @@
+{
+ "id": "lasker-thomas",
+ "surnom": "La chasse au roi",
+ "blancs": "Edward Lasker",
+ "noirs": "George Alan Thomas",
+ "lieu": "Londres",
+ "annee": 1912,
+ "ouverture": "Défense hollandaise",
+ "niveau": "debutant",
+ "resultat": "1-0",
+ "fin": "mat",
+ "fin_texte": "Les Blancs gagnent par échec et mat au 18e coup : le roi noir est maté en g1.",
+ "resume": "Un sacrifice de dame en h7, et le roi noir est chassé de g8 jusqu’à g1, dans le camp blanc.",
+ "intro": [
+  "Londres, 1912. **Edward Lasker**, un ingénieur allemand installé en Angleterre (lointain parent du champion du monde Emanuel Lasker), joue une partie amicale contre **George Alan Thomas**, un des meilleurs joueurs anglais, également champion de badminton.",
+  "La partie est devenue célèbre pour sa **chasse au roi** : après un sacrifice de dame, le roi noir est forcé de traverser tout l’échiquier, de g8 jusqu’à g1, où il est maté.",
+  "C’est un exemple parfait de l’**échec double** et de la puissance des échecs successifs : une fois le roi sorti de son abri, il ne peut plus revenir."
+ ],
+ "coups": [
+  {
+   "san": "d4",
+   "c": "Le pion dame prend le centre."
+  },
+  {
+   "san": "e6",
+   "c": "Les Noirs préparent leur développement."
+  },
+  {
+   "san": "Nf3",
+   "c": "Le cavalier se développe."
+  },
+  {
+   "san": "f5",
+   "c": "La **défense hollandaise** : le pion f5 contrôle e4, mais il affaiblit un peu le roi noir.",
+   "fleches": [
+    "g:f5e4"
+   ],
+   "detail": "La diagonale h5-e8 et la case e6 deviennent plus fragiles. C’est une ouverture combative, mais il faut veiller à la sécurité de son roi."
+  },
+  {
+   "san": "Nc3",
+   "c": "Le cavalier se développe et prépare e4.",
+   "fleches": [
+    "g:c3e4"
+   ]
+  },
+  {
+   "san": "Nf6",
+   "c": "Le cavalier noir se développe et contrôle e4."
+  },
+  {
+   "san": "Bg5",
+   "c": "Le fou cloue le cavalier f6 contre la dame d8.",
+   "fleches": [
+    "r:g5d8"
+   ]
+  },
+  {
+   "san": "Be7",
+   "c": "Le fou s’interpose et défait le clouage."
+  },
+  {
+   "san": "Bxf6",
+   "c": "Les Blancs échangent le fou contre le cavalier, qui contrôlait e4."
+  },
+  {
+   "san": "Bxf6",
+   "c": "Le fou reprend."
+  },
+  {
+   "san": "e4",
+   "c": "Les Blancs poussent e4, comme prévu.",
+   "fleches": [
+    "r:e4f5"
+   ]
+  },
+  {
+   "san": "fxe4",
+   "c": "Les Noirs prennent."
+  },
+  {
+   "san": "Nxe4",
+   "c": "Le cavalier reprend et s’installe au centre.",
+   "fleches": [
+    "r:e4f6"
+   ]
+  },
+  {
+   "san": "b6",
+   "c": "Les Noirs préparent …Bb7 pour viser le cavalier e4."
+  },
+  {
+   "san": "Ne5",
+   "c": "Le deuxième cavalier saute en e5. Les deux cavaliers blancs sont au centre.",
+   "fleches": [
+    "b:e5d7"
+   ]
+  },
+  {
+   "san": "O-O",
+   "c": "Les Noirs roquent."
+  },
+  {
+   "san": "Bd3",
+   "c": "Le fou vise h7, le pion devant le roi noir.",
+   "fleches": [
+    "b:d3h7"
+   ]
+  },
+  {
+   "san": "Bb7",
+   "c": "Le fou attaque le cavalier e4.",
+   "nag": "?",
+   "fleches": [
+    "r:b7e4"
+   ],
+   "detail": "Il fallait éliminer le cavalier e5, la pièce la plus dangereuse, avec 9…Bxe5. Le cavalier e5 va jouer un rôle clé dans la combinaison."
+  },
+  {
+   "san": "Qh5",
+   "c": "La dame rejoint l’attaque : elle vise h7 avec le fou d3.",
+   "fleches": [
+    "r:h5h7"
+   ]
+  },
+  {
+   "san": "Qe7",
+   "c": "La dame noire sort… et ne voit pas le danger.",
+   "nag": "??",
+   "detail": "Les Noirs devaient jouer 10…Bxe5 pour éliminer un attaquant, ou 10…g6. Maintenant, Lasker a un mat forcé qui commence par un sacrifice de dame.",
+   "variantes": [
+    {
+     "titre": "La défense : prendre le cavalier",
+     "depart": "avant",
+     "coups": [
+      "Bxe5"
+     ],
+     "texte": "Sans le cavalier e5, l’attaque blanche n’a plus de force."
+    }
+   ]
+  },
+  {
+   "san": "Qxh7+",
+   "c": "Sacrifice de dame ! Elle prend h7 avec échec.",
+   "nag": "!!",
+   "fleches": [
+    "r:h7g8"
+   ],
+   "detail": "Le roi est obligé de prendre : la case f7 est contrôlée par le cavalier e5, donc Kxh7 est le seul coup légal. Une fois en h7, le roi va subir un échec double et devoir quitter son abri."
+  },
+  {
+   "san": "Kxh7",
+   "c": "Forcé : le roi prend la dame."
+  },
+  {
+   "san": "Nxf6+",
+   "c": "**Échec double** : le cavalier f6 et le fou d3 donnent échec en même temps.",
+   "fleches": [
+    "r:f6h7",
+    "r:d3h7"
+   ],
+   "detail": "Le cavalier e4 bouge en f6 avec échec, et dégage la diagonale du fou d3 vers h7. Contre un échec double, le roi doit bouger. Si 12…Kh8, alors 13.Ng6# est mat."
+  },
+  {
+   "san": "Kh6",
+   "c": "Le roi avance en h6. La chasse commence."
+  },
+  {
+   "san": "Neg4+",
+   "c": "L’autre cavalier donne échec.",
+   "fleches": [
+    "r:g4h6"
+   ]
+  },
+  {
+   "san": "Kg5",
+   "c": "Le roi avance encore."
+  },
+  {
+   "san": "h4+",
+   "c": "Le pion donne échec. Chaque coup blanc est un échec : le roi noir n’a jamais le temps de souffler.",
+   "fleches": [
+    "r:h4g5"
+   ],
+   "detail": "Il existait un mat un peu plus rapide avec 14.f4+, mais la suite de Lasker est tout aussi forcée."
+  },
+  {
+   "san": "Kf4",
+   "c": "Le roi s’enfonce dans le camp blanc."
+  },
+  {
+   "san": "g3+",
+   "c": "Encore un échec de pion.",
+   "fleches": [
+    "r:g3f4"
+   ]
+  },
+  {
+   "san": "Kf3",
+   "c": "Le roi va en f3."
+  },
+  {
+   "san": "Be2+",
+   "c": "Le fou donne échec.",
+   "fleches": [
+    "r:e2f3"
+   ]
+  },
+  {
+   "san": "Kg2",
+   "c": "Le roi va en g2."
+  },
+  {
+   "san": "Rh2+",
+   "c": "La tour donne échec.",
+   "fleches": [
+    "r:h2g2"
+   ]
+  },
+  {
+   "san": "Kg1",
+   "c": "Le roi noir arrive en g1, la case du roi blanc après un petit roque !"
+  },
+  {
+   "san": "Kd2#",
+   "c": "Échec et mat ! Le roi blanc fait un pas, et la tour a1 donne échec à la découverte.",
+   "fleches": [
+    "r:a1g1"
+   ],
+   "detail": "En bougeant, le roi blanc libère la première rangée : la tour a1 attaque g1. Le roi noir n’a aucune case. 18.O-O-O# était aussi mat, mais les sources de la partie donnent 18.Kd2#. Le roi noir a voyagé de g8 à g1."
+  }
+ ],
+ "lecons": [
+  {
+   "titre": "Élimine les attaquants dangereux",
+   "texte": "9…Bxe5 ou 10…Bxe5 aurait supprimé le cavalier e5, la pièce clé de l’attaque blanche. Quand l’adversaire attaque ton roi, échange ses meilleures pièces."
+  },
+  {
+   "titre": "Un sacrifice de dame peut ouvrir le roi",
+   "texte": "11.Qxh7+ !! a arraché le roi à son abri. Une fois sorti, un roi entouré de pièces adverses est souvent perdu."
+  },
+  {
+   "titre": "L’échec double est imparable",
+   "texte": "12.Nxf6+ a donné échec avec deux pièces à la fois. Le roi a dû avancer, et il n’a plus jamais pu revenir."
+  },
+  {
+   "titre": "Enchaîne les échecs",
+   "texte": "De 11.Qxh7+ à 18.Kd2#, chaque coup blanc a été un échec. Une suite d’échecs ne laisse aucun temps à l’adversaire pour se défendre."
+  }
+ ]
+}

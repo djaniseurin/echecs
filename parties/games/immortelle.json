@@ -1,0 +1,384 @@
+{
+ "id": "immortelle",
+ "surnom": "L’Immortelle",
+ "blancs": "Adolf Anderssen",
+ "noirs": "Lionel Kieseritzky",
+ "lieu": "Londres",
+ "annee": 1851,
+ "ouverture": "Gambit du roi (gambit du fou)",
+ "eco": "C33",
+ "niveau": "intermediaire",
+ "resultat": "1-0",
+ "fin": "mat",
+ "fin_texte": "Les Blancs gagnent par échec et mat au 23e coup, avec seulement trois pièces mineures.",
+ "resume": "Anderssen donne ses deux tours, un fou et sa dame, puis mate avec trois petites pièces.",
+ "intro": [
+  "Londres, 1851. Le premier grand tournoi international de l’histoire se joue dans la ville, et l’Allemand **Adolf Anderssen** va le gagner. Entre deux parties officielles, il joue une partie amicale contre **Lionel Kieseritzky**, un fort joueur installé à Paris.",
+  "Kieseritzky est si impressionné qu’il envoie lui-même la partie à un journal parisien. Quelques années plus tard, le maître autrichien Ernst Falkbeer la baptise « **l’Immortelle** ».",
+  "C’est l’esprit **romantique** du XIXe siècle : on ouvre le jeu, on sacrifie, on attaque le roi. Anderssen donne ses deux tours, un fou et sa dame, puis mate avec ses dernières pièces. Les ordinateurs ont depuis trouvé des défenses pour les Noirs, mais la beauté de l’attaque reste intacte."
+ ],
+ "coups": [
+  {
+   "san": "e4",
+   "c": "Le pion du roi prend le centre et libère la dame et le fou f1."
+  },
+  {
+   "san": "e5",
+   "c": "Réponse symétrique : les Noirs prennent aussi leur part du centre."
+  },
+  {
+   "san": "f4",
+   "c": "Le **gambit du roi** : les Blancs offrent un pion pour détourner le pion e5 et ouvrir la colonne f.",
+   "fleches": [
+    "r:f4e5"
+   ],
+   "detail": "Si les Noirs prennent, les Blancs espèrent jouer d4 et dominer le centre, puis utiliser la colonne f ouverte pour attaquer f7. C’était l’ouverture préférée des joueurs romantiques du XIXe siècle."
+  },
+  {
+   "san": "exf4",
+   "c": "Les Noirs acceptent le gambit : ils ont un pion de plus."
+  },
+  {
+   "san": "Bc4",
+   "c": "Le **gambit du fou** : le fou se développe et vise f7.",
+   "fleches": [
+    "b:c4f7"
+   ]
+  },
+  {
+   "san": "Qh4+",
+   "c": "Échec ! La dame profite de l’absence du pion f2 pour attaquer le roi blanc.",
+   "fleches": [
+    "r:h4e1"
+   ],
+   "detail": "Interposer le pion en g3 ne marche pas : il serait pris par le pion f4. Le roi doit donc bouger, et il perd le droit de roquer. Mais la dame noire, sortie très tôt, va devenir une cible."
+  },
+  {
+   "san": "Kf1",
+   "c": "Le roi recule en f1. Il ne pourra plus roquer, mais il n’est pas en grand danger, car les Noirs n’ont qu’une pièce sortie."
+  },
+  {
+   "san": "b5",
+   "c": "Un contre-gambit : les Noirs donnent un pion pour détourner le fou de la diagonale de f7.",
+   "nag": "?!",
+   "fleches": [
+    "r:b5c4"
+   ],
+   "detail": "L’idée est de chasser le fou de c4 où il vise f7. Mais ce coup ne développe aucune pièce. Les ordinateurs préfèrent 4…d6 ou 4…Nf6 : on sort les pièces avant de lancer des pions."
+  },
+  {
+   "san": "Bxb5",
+   "c": "Le fou prend le pion. Le matériel est de nouveau égal."
+  },
+  {
+   "san": "Nf6",
+   "c": "Le cavalier se développe et attaque le pion e4.",
+   "fleches": [
+    "r:f6e4"
+   ]
+  },
+  {
+   "san": "Nf3",
+   "c": "Le cavalier se développe en attaquant la dame h4 : les Blancs gagnent du temps.",
+   "fleches": [
+    "r:f3h4"
+   ]
+  },
+  {
+   "san": "Qh6",
+   "c": "La dame recule. Elle garde un œil sur la colonne h et protège le pion f4.",
+   "fleches": [
+    "g:h6f4"
+   ]
+  },
+  {
+   "san": "d3",
+   "c": "Le pion protège e4 et ouvre la diagonale du fou c1 vers f4.",
+   "fleches": [
+    "g:d3e4",
+    "b:c1f4"
+   ]
+  },
+  {
+   "san": "Nh5",
+   "c": "Le cavalier vise g3 : il menace …Ng3+. Si le pion h2 le prend, la colonne h s’ouvre et la dame prend la tour h1 avec échec.",
+   "fleches": [
+    "r:h5g3"
+   ],
+   "detail": "Les Noirs gagneraient une tour contre un cavalier. Il faut parer cette menace."
+  },
+  {
+   "san": "Nh4",
+   "c": "Le cavalier se place sur la colonne h et bloque la dame noire. Il menace aussi de sauter en f5.",
+   "fleches": [
+    "g:h4f5"
+   ]
+  },
+  {
+   "san": "Qg5",
+   "c": "La dame change de route et vise g2 et le cavalier h4.",
+   "fleches": [
+    "r:g5g2"
+   ]
+  },
+  {
+   "san": "Nf5",
+   "c": "Le cavalier s’installe en f5, une case magnifique d’où il attaque g7.",
+   "fleches": [
+    "r:f5g7"
+   ]
+  },
+  {
+   "san": "c6",
+   "c": "Les Noirs chassent le fou b5.",
+   "fleches": [
+    "r:c6b5"
+   ]
+  },
+  {
+   "san": "g4",
+   "c": "Au lieu de sauver le fou, Anderssen attaque le cavalier h5. Il pense à l’attaque, pas au matériel.",
+   "fleches": [
+    "r:g4h5"
+   ],
+   "detail": "Les ordinateurs préfèrent mettre le fou à l’abri (10.Ba4), mais Anderssen veut gagner du temps pour attaquer la dame noire, qui manque de cases."
+  },
+  {
+   "san": "Nf6",
+   "c": "Le cavalier recule."
+  },
+  {
+   "san": "Rg1",
+   "c": "La tour protège g4 et se prépare à pousser h4. Anderssen laisse son fou b5 en prise : c’est un vrai sacrifice.",
+   "nag": "!",
+   "fleches": [
+    "g:g1g4"
+   ],
+   "detail": "Les Blancs veulent chasser la dame avec h4 et h5. Le fou b5 ? Les Noirs peuvent le prendre, mais pendant ce temps, leur dame va être pourchassée."
+  },
+  {
+   "san": "cxb5",
+   "c": "Les Noirs prennent le fou. Ils ont une pièce de plus.",
+   "nag": "?",
+   "detail": "Gourmand ! Les ordinateurs recommandent 11…h5, qui donne de l’air à la dame et casse la poussée des pions blancs. Après la prise, la dame noire va manquer de cases.",
+   "variantes": [
+    {
+     "titre": "Mieux : 11…h5",
+     "depart": "avant",
+     "coups": [
+      "h5"
+     ],
+     "texte": "Les Noirs empêchent h4-h5 et gardent une position correcte."
+    }
+   ]
+  },
+  {
+   "san": "h4",
+   "c": "Le pion attaque la dame g5.",
+   "fleches": [
+    "r:h4g5"
+   ]
+  },
+  {
+   "san": "Qg6",
+   "c": "La dame recule en g6."
+  },
+  {
+   "san": "h5",
+   "c": "Le pion la poursuit. La dame noire n’a presque plus de cases.",
+   "fleches": [
+    "r:h5g6"
+   ]
+  },
+  {
+   "san": "Qg5",
+   "c": "Retour en g5, une des seules cases libres."
+  },
+  {
+   "san": "Qf3",
+   "c": "La dame blanche entre en jeu. Elle menace Bxf4, qui enfermerait la dame noire.",
+   "fleches": [
+    "r:c1f4"
+   ],
+   "detail": "Si le fou prend en f4 en attaquant la dame, celle-ci n’aura plus de bonne case. Les Noirs doivent donc libérer une sortie."
+  },
+  {
+   "san": "Ng8",
+   "c": "Le cavalier rentre à la maison pour libérer la case f6 pour la dame. Un aveu : les Noirs reculent.",
+   "nag": "?!"
+  },
+  {
+   "san": "Bxf4",
+   "c": "Le fou reprend le pion et chasse la dame.",
+   "fleches": [
+    "r:f4g5"
+   ]
+  },
+  {
+   "san": "Qf6",
+   "c": "La dame s’échappe en f6."
+  },
+  {
+   "san": "Nc3",
+   "c": "Les Blancs développent leur dernière pièce mineure. Ils ont une pièce de moins, mais toutes leurs pièces sont actives.",
+   "fleches": [
+    "g:c3d5"
+   ]
+  },
+  {
+   "san": "Bc5",
+   "c": "Le fou sort et attaque la tour g1.",
+   "nag": "?",
+   "fleches": [
+    "r:c5g1"
+   ],
+   "detail": "Les Noirs comptent sur le gain d’une tour. Mais ils devaient d’abord s’occuper de leur roi : 16…Qc6 ou 16…Bb7 tenaient mieux. Désormais, Anderssen va tout sacrifier."
+  },
+  {
+   "san": "Nd5",
+   "c": "Le cavalier saute en d5 et attaque la dame f6. Anderssen laisse sa tour g1 en prise !",
+   "nag": "!?",
+   "fleches": [
+    "r:d5f6",
+    "r:d5c7"
+   ],
+   "detail": "La tour g1 est attaquée par le fou c5, et Anderssen ne la défend pas. Il attaque la dame et prépare Nc7+ ou Nxg7+. Les ordinateurs préfèrent 17.d4, mais le coup d’Anderssen est bien plus spectaculaire."
+  },
+  {
+   "san": "Qxb2",
+   "c": "La dame prend le pion b2 et attaque la tour a1.",
+   "fleches": [
+    "r:b2a1"
+   ]
+  },
+  {
+   "san": "Bd6",
+   "c": "Le coup le plus célèbre de la partie : Anderssen offre ses deux tours !",
+   "nag": "!?",
+   "fleches": [
+    "r:f5g7",
+    "b:d6c7"
+   ],
+   "detail": "Le fou coupe le roi noir : il contrôle c7, e7 et f8, et attaque le fou c5. La menace est Nxg7+ Kd8 puis Bc7#. Pendant 150 ans, on a donné à ce coup deux points d’exclamation. Les ordinateurs ont montré que 18.Re1 était plus sûr, et que les Noirs pouvaient se défendre ici. Mais au-dessus de l’échiquier, c’est un coup magnifique.",
+   "variantes": [
+    {
+     "titre": "La meilleure défense",
+     "depart": "apres",
+     "coups": [
+      "Qxa1+",
+      "Ke2",
+      "Bxg1",
+      "Bxb8"
+     ],
+     "texte": "En prenant d’abord la tour a1 avec échec, les Noirs gardent de bonnes chances."
+    }
+   ]
+  },
+  {
+   "san": "Bxg1",
+   "c": "Le fou prend la tour g1.",
+   "nag": "?",
+   "detail": "Il fallait d’abord prendre l’autre tour avec échec (18…Qxa1+), pour que la dame reste active. Maintenant, Anderssen gagne un temps précieux."
+  },
+  {
+   "san": "e5",
+   "c": "Un coup calme et fort : le pion e5 coupe la grande diagonale. La dame noire ne pourra plus revenir défendre g7.",
+   "nag": "!",
+   "fleches": [
+    "b:b2g7"
+   ],
+   "detail": "Le pion e5 bloque la route de la dame vers g7. Il ferme aussi la case f6 pour l’autre cavalier noir. Les ordinateurs trouvent que 19.Re1 était plus fort, mais l’idée est superbe : un simple coup de pion au milieu de l’attaque."
+  },
+  {
+   "san": "Qxa1+",
+   "c": "La dame prend la deuxième tour avec échec. Les Noirs ont maintenant deux tours et un fou de plus."
+  },
+  {
+   "san": "Ke2",
+   "c": "Le roi s’échappe. Les Blancs n’ont plus de tour, mais ils menacent Nxg7+ Kd8 Bc7#.",
+   "fleches": [
+    "r:f5g7",
+    "r:d6c7"
+   ]
+  },
+  {
+   "san": "Na6",
+   "c": "Le cavalier protège c7 et empêche Bc7#. Mais c’est l’erreur décisive.",
+   "nag": "??",
+   "fleches": [
+    "g:a6c7"
+   ],
+   "detail": "Les Noirs parent une menace, mais pas l’autre. La défense était 20…Ba6 !, qui donne une case au roi et rend la position très compliquée, à peu près équilibrée selon les ordinateurs.",
+   "variantes": [
+    {
+     "titre": "La défense : 20…Ba6 !",
+     "depart": "avant",
+     "coups": [
+      "Ba6",
+      "Nc7+",
+      "Kd8",
+      "Qxa8",
+      "Qc3",
+      "Qxb8+",
+      "Bc8"
+     ],
+     "texte": "La position reste très confuse, et les Blancs n’ont pas de mat."
+    }
+   ]
+  },
+  {
+   "san": "Nxg7+",
+   "c": "Échec ! Le cavalier prend g7.",
+   "fleches": [
+    "r:g7e8"
+   ]
+  },
+  {
+   "san": "Kd8",
+   "c": "Seule case pour le roi."
+  },
+  {
+   "san": "Qf6+",
+   "c": "Le dernier sacrifice : la dame se donne pour attirer le cavalier g8 en f6.",
+   "nag": "!!",
+   "fleches": [
+    "r:f6d8"
+   ],
+   "detail": "Le cavalier g8 surveillait la case e7. En prenant la dame, il quitte cette case : le fou d6 pourra y aller et donner mat. Si les Noirs ne prennent pas (22…Ne7), alors 23.Qxe7# est aussi mat."
+  },
+  {
+   "san": "Nxf6",
+   "c": "Forcé : c’est le seul moyen de parer l’échec sans être maté tout de suite."
+  },
+  {
+   "san": "Be7#",
+   "c": "Échec et mat ! Le fou e7, soutenu par le cavalier d5, mate le roi.",
+   "fleches": [
+    "r:e7d8"
+   ],
+   "detail": "Les Blancs n’ont plus que deux cavaliers et un fou, contre presque toutes les pièces noires. Mais ce sont les pièces blanches qui sont actives, autour du roi noir : les cavaliers d5 et g7 contrôlent les cases de fuite, et le fou donne le mat."
+  }
+ ],
+ "lecons": [
+  {
+   "titre": "L’activité compte plus que le matériel",
+   "texte": "Anderssen a donné deux tours, un fou et la dame, et il a gagné. Ses pièces étaient actives autour du roi noir, alors que la dame noire allait chercher des pions loin de la bataille."
+  },
+  {
+   "titre": "Sortir la dame trop tôt fait perdre du temps",
+   "texte": "La dame noire a été chassée encore et encore (Nf3, h4, h5, Bxf4) : chaque fois, les Blancs développaient une pièce en gagnant du temps."
+  },
+  {
+   "titre": "Pense d’abord à ton roi",
+   "texte": "16…Bc5 ? et 18…Bxg1 ? gagnaient du matériel, mais le roi noir restait au centre sans défenseurs. Avant de prendre, vérifie les menaces contre ton roi."
+  },
+  {
+   "titre": "Un coup calme peut être le plus fort",
+   "texte": "19.e5 ! ne prend rien et ne donne pas échec : il coupe simplement la route de la dame vers la défense. Chercher le coup qui empêche l’adversaire de se défendre, c’est souvent la clé d’une attaque."
+  },
+  {
+   "titre": "Les sacrifices servent à dévier les défenseurs",
+   "texte": "22.Qf6+ !! attire le cavalier g8 loin de la case e7. Pour mater, il faut souvent éloigner la pièce qui défend la case clé."
+  }
+ ]
+}

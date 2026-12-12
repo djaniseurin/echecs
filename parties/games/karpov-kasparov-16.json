@@ -1,0 +1,433 @@
+{
+ "id": "karpov-kasparov-16",
+ "surnom": "La pieuvre en d3",
+ "blancs": "Anatoli Karpov",
+ "noirs": "Garry Kasparov",
+ "lieu": "Moscou (championnat du monde)",
+ "annee": 1985,
+ "ouverture": "Défense sicilienne (variante Taïmanov)",
+ "eco": "B44",
+ "niveau": "avance",
+ "resultat": "0-1",
+ "fin": "abandon",
+ "fin_texte": "Karpov abandonne : après 41.Nf1 (ou 41.Bf1) Rxf1+, la dame noire fait mat en f1.",
+ "resume": "Un cavalier noir planté en d3 paralyse toute l’armée blanche pendant vingt coups.",
+ "intro": [
+  "Moscou, 1985. **Garry Kasparov**, 22 ans, défie le champion du monde **Anatoli Karpov**. Ce match, le deuxième entre eux, est décisif : Kasparov va le gagner et devenir le plus jeune champion du monde de l’époque.",
+  "Dans la 16e partie, Kasparov sacrifie un pion dès l’ouverture (8…d5 !?), puis installe un **cavalier en d3**, au cœur du camp blanc. Ce cavalier, que les commentateurs ont surnommé « **la pieuvre** », touche toutes les cases importantes et paralyse les pièces blanches.",
+  "La partie montre la force d’un **avant-poste** : une case protégée, au milieu du camp adverse, d’où une pièce ne peut pas être chassée par un pion."
+ ],
+ "coups": [
+  {
+   "san": "e4",
+   "c": "Le pion roi prend le centre."
+  },
+  {
+   "san": "c5",
+   "c": "La **défense sicilienne** : les Noirs contestent d4 avec un pion de côté.",
+   "fleches": [
+    "r:c5d4"
+   ]
+  },
+  {
+   "san": "Nf3",
+   "c": "Le cavalier se développe et prépare d4."
+  },
+  {
+   "san": "e6",
+   "c": "Le pion ouvre la diagonale du fou f8."
+  },
+  {
+   "san": "d4",
+   "c": "Les Blancs ouvrent le centre."
+  },
+  {
+   "san": "cxd4",
+   "c": "Les Noirs prennent."
+  },
+  {
+   "san": "Nxd4",
+   "c": "Le cavalier reprend."
+  },
+  {
+   "san": "Nc6",
+   "c": "La variante **Taïmanov** : le cavalier attaque d4."
+  },
+  {
+   "san": "Nb5",
+   "c": "Le cavalier vise d6.",
+   "fleches": [
+    "r:b5d6"
+   ]
+  },
+  {
+   "san": "d6",
+   "c": "Les Noirs protègent d6."
+  },
+  {
+   "san": "c4",
+   "c": "Les Blancs prennent de l’espace : c’est une structure appelée « bind de Maróczy ».",
+   "fleches": [
+    "b:c4d5",
+    "b:e4d5"
+   ]
+  },
+  {
+   "san": "Nf6",
+   "c": "Le cavalier se développe et attaque e4."
+  },
+  {
+   "san": "N1c3",
+   "c": "Le cavalier défend e4."
+  },
+  {
+   "san": "a6",
+   "c": "Le pion chasse le cavalier b5."
+  },
+  {
+   "san": "Na3",
+   "c": "Le cavalier recule au bord.",
+   "detail": "Ce cavalier en a3 sera mal placé pendant toute la partie."
+  },
+  {
+   "san": "d5",
+   "c": "Le gambit de Kasparov ! Les Noirs donnent un pion pour ouvrir le jeu pendant que les cavaliers blancs sont mal placés.",
+   "nag": "!?",
+   "fleches": [
+    "r:d5c4",
+    "r:d5e4"
+   ],
+   "detail": "Objectivement, ce sacrifice est risqué, et les ordinateurs le trouvent un peu douteux. Mais il donne aux Noirs un développement rapide et des pièces très actives : en pratique, c’est très difficile pour les Blancs."
+  },
+  {
+   "san": "cxd5",
+   "c": "Les Blancs prennent."
+  },
+  {
+   "san": "exd5",
+   "c": "Les Noirs reprennent."
+  },
+  {
+   "san": "exd5",
+   "c": "Les Blancs prennent un pion d’avance."
+  },
+  {
+   "san": "Nb4",
+   "c": "Le cavalier vise d5 et c2 ou d3.",
+   "fleches": [
+    "b:b4d3"
+   ]
+  },
+  {
+   "san": "Be2",
+   "c": "Le fou se développe et contrôle d3."
+  },
+  {
+   "san": "Bc5",
+   "c": "Le fou se développe et vise f2."
+  },
+  {
+   "san": "O-O",
+   "c": "Les Blancs roquent."
+  },
+  {
+   "san": "O-O",
+   "c": "Les Noirs roquent. Ils ont un pion de moins mais toutes leurs pièces sont prêtes."
+  },
+  {
+   "san": "Bf3",
+   "c": "Le fou protège d5."
+  },
+  {
+   "san": "Bf5",
+   "c": "Le fou contrôle d3 : la case d3 devient un objectif.",
+   "fleches": [
+    "b:f5d3"
+   ]
+  },
+  {
+   "san": "Bg5",
+   "c": "Le fou cloue le cavalier f6."
+  },
+  {
+   "san": "Re8",
+   "c": "La tour prend la colonne e."
+  },
+  {
+   "san": "Qd2",
+   "c": "La dame se développe."
+  },
+  {
+   "san": "b5",
+   "c": "Le pion enlève la case c4 au cavalier a3.",
+   "fleches": [
+    "r:b5c4"
+   ]
+  },
+  {
+   "san": "Rad1",
+   "c": "La tour soutient d5."
+  },
+  {
+   "san": "Nd3",
+   "c": "**La pieuvre** : le cavalier s’installe en d3.",
+   "nag": "!",
+   "fleches": [
+    "b:d3b2",
+    "b:d3f2",
+    "b:d3e1",
+    "b:d3c1",
+    "b:d3e5",
+    "b:d3f4"
+   ],
+   "detail": "Aucun pion blanc ne peut chasser ce cavalier (il n’y a plus de pion sur les colonnes c et e). Protégé par le fou f5, il attaque b2 et f2 et gêne toutes les pièces blanches. Les Blancs vont jouer presque toute la partie autour de lui."
+  },
+  {
+   "san": "Nab1",
+   "c": "Le cavalier a3 revient vers le centre par b1… mais il perd du temps.",
+   "nag": "?",
+   "detail": "17.d6 était plus actif. Le cavalier b1 va rester inutile très longtemps."
+  },
+  {
+   "san": "h6",
+   "c": "Les Noirs chassent le fou g5."
+  },
+  {
+   "san": "Bh4",
+   "c": "Le fou recule."
+  },
+  {
+   "san": "b4",
+   "c": "Le pion chasse le cavalier c3.",
+   "fleches": [
+    "r:b4c3"
+   ]
+  },
+  {
+   "san": "Na4",
+   "c": "Le cavalier va au bord de l’échiquier."
+  },
+  {
+   "san": "Bd6",
+   "c": "Le fou se replace."
+  },
+  {
+   "san": "Bg3",
+   "c": "Les Blancs proposent l’échange des fous."
+  },
+  {
+   "san": "Rc8",
+   "c": "La tour prend la colonne c."
+  },
+  {
+   "san": "b3",
+   "c": "Le pion soutient le cavalier a4."
+  },
+  {
+   "san": "g5",
+   "c": "Le pion empêche le fou g3 d’aller en h4 et prépare …g4."
+  },
+  {
+   "san": "Bxd6",
+   "c": "Les fous s’échangent."
+  },
+  {
+   "san": "Qxd6",
+   "c": "La dame reprend et vise d5."
+  },
+  {
+   "san": "g3",
+   "c": "Les Blancs empêchent …Nf4 et …Qf4."
+  },
+  {
+   "san": "Nd7",
+   "c": "Le second cavalier vient en renfort, vers e5.",
+   "fleches": [
+    "g:d7e5"
+   ]
+  },
+  {
+   "san": "Bg2",
+   "c": "Le fou recule."
+  },
+  {
+   "san": "Qf6",
+   "c": "La dame se place sur la grande diagonale f6-a1."
+  },
+  {
+   "san": "a3",
+   "c": "Les Blancs tentent d’ouvrir l’aile dame."
+  },
+  {
+   "san": "a5",
+   "c": "Les Noirs maintiennent b4."
+  },
+  {
+   "san": "axb4",
+   "c": "Les Blancs échangent."
+  },
+  {
+   "san": "axb4",
+   "c": "Les Noirs reprennent."
+  },
+  {
+   "san": "Qa2",
+   "c": "La dame cherche à jouer à l’aile dame."
+  },
+  {
+   "san": "Bg6",
+   "c": "Le fou se replace."
+  },
+  {
+   "san": "d6",
+   "c": "Le pion d avance, mais il est très exposé."
+  },
+  {
+   "san": "g4",
+   "c": "Le pion g4 gagne de l’espace et enlève les cases f3 et h3 au fou g2."
+  },
+  {
+   "san": "Qd2",
+   "c": "La dame revient."
+  },
+  {
+   "san": "Kg7",
+   "c": "Le roi se met à l’abri."
+  },
+  {
+   "san": "f3",
+   "c": "Les Blancs veulent ouvrir le jeu, mais cela affaiblit la diagonale vers le roi.",
+   "nag": "?"
+  },
+  {
+   "san": "Qxd6",
+   "c": "La dame prend le pion d6."
+  },
+  {
+   "san": "fxg4",
+   "c": "Les Blancs prennent g4."
+  },
+  {
+   "san": "Qd4+",
+   "c": "Échec ! La dame se centralise."
+  },
+  {
+   "san": "Kh1",
+   "c": "Le roi recule."
+  },
+  {
+   "san": "Nf6",
+   "c": "Le second cavalier entre dans le jeu."
+  },
+  {
+   "san": "Rf4",
+   "c": "La tour attaque la dame."
+  },
+  {
+   "san": "Ne4",
+   "c": "Le cavalier vient en e4, à côté de son frère d3."
+  },
+  {
+   "san": "Qxd3",
+   "c": "Les Blancs prennent enfin le cavalier d3…",
+   "detail": "…mais c’est trop tard. La dame blanche s’est éloignée et les Noirs ont une combinaison."
+  },
+  {
+   "san": "Nf2+",
+   "c": "Le cavalier donne échec et fait une fourchette roi-dame.",
+   "nag": "!",
+   "fleches": [
+    "r:f2h1",
+    "r:f2d3"
+   ]
+  },
+  {
+   "san": "Rxf2",
+   "c": "La tour prend le cavalier."
+  },
+  {
+   "san": "Bxd3",
+   "c": "Le fou reprend la dame. Les Noirs ont une dame contre une tour."
+  },
+  {
+   "san": "Rfd2",
+   "c": "La tour attaque le fou."
+  },
+  {
+   "san": "Qe3",
+   "c": "La dame défend le fou d3 et entre dans le camp blanc."
+  },
+  {
+   "san": "Rxd3",
+   "c": "La tour prend le fou."
+  },
+  {
+   "san": "Rc1",
+   "c": "La tour menace la première rangée.",
+   "fleches": [
+    "r:c1d1"
+   ]
+  },
+  {
+   "san": "Nb2",
+   "c": "Le cavalier recule.",
+   "nag": "??",
+   "detail": "La partie était perdue, mais ce coup permet un mat rapide."
+  },
+  {
+   "san": "Qf2",
+   "c": "La dame entre en f2, tout près du roi blanc.",
+   "fleches": [
+    "r:f2f1"
+   ]
+  },
+  {
+   "san": "Nd2",
+   "c": "Le cavalier bloque."
+  },
+  {
+   "san": "Rxd1+",
+   "c": "La tour prend avec échec."
+  },
+  {
+   "san": "Nxd1",
+   "c": "Le cavalier reprend."
+  },
+  {
+   "san": "Re1+",
+   "c": "Échec ! Et Karpov abandonne.",
+   "detail": "Si 41.Nf1 Rxf1+ 42.Bxf1 Qxf1#. Si 41.Bf1 Rxf1+ 42.Nxf1 Qxf1#. Le mat ne peut pas être évité.",
+   "variantes": [
+    {
+     "titre": "La fin forcée",
+     "depart": "apres",
+     "coups": [
+      "Nf1",
+      "Rxf1+",
+      "Bxf1",
+      "Qxf1#"
+     ],
+     "texte": "La dame fait mat en f1."
+    }
+   ]
+  }
+ ],
+ "lecons": [
+  {
+   "titre": "Les avant-postes",
+   "texte": "Une case que les pions adverses ne peuvent plus attaquer est idéale pour un cavalier. En d3, le cavalier noir gênait toutes les pièces blanches."
+  },
+  {
+   "titre": "Le développement compte plus qu’un pion",
+   "texte": "Kasparov a donné un pion, mais ses pièces étaient actives et celles des Blancs mal placées (cavaliers en a3, puis b1 et a4)."
+  },
+  {
+   "titre": "Un cavalier au bord est faible",
+   "texte": "Les cavaliers blancs en a3, a4 et b1 n’ont presque rien fait. Un cavalier au centre contrôle huit cases, au bord souvent quatre."
+  },
+  {
+   "titre": "Attention aux fourchettes",
+   "texte": "Quand Karpov a pris le cavalier d3, l’autre cavalier a fait une fourchette roi-dame en f2. Avant de prendre, regarde les échecs de l’adversaire."
+  }
+ ]
+}

@@ -1,0 +1,162 @@
+{
+ "id": "legal",
+ "surnom": "Le mat de Légal",
+ "blancs": "Kermur de Légal",
+ "noirs": "Saint-Brie",
+ "lieu": "Paris",
+ "annee": "vers 1750",
+ "ouverture": "Défense Philidor",
+ "eco": "C41",
+ "niveau": "debutant",
+ "resultat": "1-0",
+ "fin": "mat",
+ "fin_texte": "Les Blancs gagnent par échec et mat au 7e coup.",
+ "resume": "Le plus célèbre piège des débuts : Légal donne sa dame et mate avec trois petites pièces.",
+ "intro": [
+  "Paris, vers 1750, au **café de la Régence**, le grand rendez-vous des joueurs d’échecs de l’époque. **Kermur de Légal** y est considéré comme le meilleur joueur de France. Il fut aussi le professeur de Philidor, le plus grand joueur du siècle.",
+  "On connaît cette partie par des sources écrites bien plus tard, et les détails varient : selon certains récits, Légal jouait même avec une tour en moins pour laisser une chance à son adversaire. La version présentée ici, avec toutes les pièces, est celle que l’on trouve partout.",
+  "Pourquoi est-elle célèbre ? Parce qu’en 7 coups elle montre un piège qui porte désormais le nom de Légal : les Blancs **sacrifient leur dame** et matent avec un fou et deux cavaliers. Il marche encore aujourd’hui chez les débutants… et apprend à se méfier des cadeaux."
+ ],
+ "coups": [
+  {
+   "san": "e4",
+   "c": "Le pion du roi prend le centre et ouvre la route à la dame et au fou f1.",
+   "fleches": [
+    "b:f1c4"
+   ]
+  },
+  {
+   "san": "e5",
+   "c": "Les Noirs répondent de la même façon et prennent leur part du centre."
+  },
+  {
+   "san": "Nf3",
+   "c": "Le cavalier se développe et attaque le pion e5.",
+   "fleches": [
+    "r:f3e5"
+   ]
+  },
+  {
+   "san": "d6",
+   "c": "La défense Philidor : le pion d6 protège e5. Solide, mais un peu passif.",
+   "fleches": [
+    "g:d6e5"
+   ]
+  },
+  {
+   "san": "Bc4",
+   "c": "Le fou se développe sur une belle diagonale et vise f7, le point faible du camp noir : au début, seul le roi le protège.",
+   "fleches": [
+    "b:c4f7"
+   ]
+  },
+  {
+   "san": "Bg4",
+   "c": "Le fou noir cloue le cavalier f3 : s’il bouge, la dame d1 est en prise. Mais ce clouage n’est pas absolu : le cavalier a le droit de bouger, il risque « seulement » la dame.",
+   "fleches": [
+    "r:g4d1"
+   ]
+  },
+  {
+   "san": "Nc3",
+   "c": "Les Blancs développent une nouvelle pièce. Le cavalier contrôle d5, une case qui servira bientôt.",
+   "fleches": [
+    "g:c3d5"
+   ]
+  },
+  {
+   "san": "g6",
+   "c": "Les Noirs veulent sortir leur fou en g7. Mais c’est lent : ils laissent le pion e5 et leur roi sans protection supplémentaire.",
+   "nag": "?",
+   "detail": "Le coup prépare …Bg7, mais il ne développe rien tout de suite et ne surveille ni d5 ni f7. Mieux valait sortir une pièce, par exemple 4…Nc6 ou 4…Nf6, qui protègent le centre et préparent le roque. Ce petit retard va être puni immédiatement.",
+   "variantes": [
+    {
+     "titre": "Mieux : développer",
+     "depart": "avant",
+     "coups": [
+      "Nc6"
+     ],
+     "texte": "Le cavalier protège e5 et prépare le roque."
+    }
+   ]
+  },
+  {
+   "san": "Nxe5",
+   "c": "Coup de génie ! Le cavalier prend le pion e5 et abandonne la dame d1.",
+   "nag": "!",
+   "fleches": [
+    "r:e5f7",
+    "r:c4f7",
+    "g:c3d5"
+   ],
+   "detail": "Le cavalier était cloué… mais pas de façon absolue. Légal accepte de perdre sa dame, car il a vu un mat. Et si les Noirs ne prennent pas la dame ? Après 5…dxe5 6.Qxg4, les Blancs ont simplement gagné un pion : la dame a repris le fou. Le coup est donc bon dans tous les cas.",
+   "variantes": [
+    {
+     "titre": "Si les Noirs ne prennent pas la dame",
+     "depart": "apres",
+     "coups": [
+      "dxe5",
+      "Qxg4"
+     ],
+     "texte": "Les Blancs gagnent un pion, sans aucun risque."
+    }
+   ]
+  },
+  {
+   "san": "Bxd1",
+   "c": "Les Noirs prennent la dame… et tombent dans le piège.",
+   "nag": "??",
+   "fleches": [
+    "r:c4f7",
+    "r:e5f7"
+   ],
+   "detail": "Prendre la dame semble gagner la partie : les Noirs ont maintenant une dame de plus. Mais ils n’ont pas regardé les échecs que les Blancs peuvent donner. Le roi noir n’a plus de place, et trois pièces blanches sont prêtes à l’attaquer. Avant de prendre une pièce offerte, demande-toi toujours : **pourquoi mon adversaire me la donne-t-il ?**"
+  },
+  {
+   "san": "Bxf7+",
+   "c": "Échec ! Le fou prend f7, protégé par le cavalier e5. Le roi ne peut pas le reprendre.",
+   "fleches": [
+    "r:f7e8",
+    "g:e5f7"
+   ],
+   "detail": "Le roi noir n’a qu’une seule case : e7. La case d7 est contrôlée par le cavalier e5, et le fou f7 est protégé, donc le roi ne peut pas le prendre."
+  },
+  {
+   "san": "Ke7",
+   "c": "Seul coup légal. Le roi avance en e7… où il va être maté.",
+   "fleches": [
+    "r:c3d5"
+   ]
+  },
+  {
+   "san": "Nd5#",
+   "c": "Échec et mat ! Le cavalier d5 donne échec et le roi n’a plus aucune case.",
+   "fleches": [
+    "r:d5e7"
+   ],
+   "detail": "Fais le tour du roi : d8, f8 et d6 sont occupées par ses propres pièces (dame, fou, pion) ; e8 et e6 sont contrôlées par le fou f7 ; d7 par le cavalier e5 ; f6 par le cavalier d5 ; et le fou f7 est protégé par le cavalier e5. Personne ne peut prendre le cavalier d5. Trois pièces mineures suffisent, alors que les Noirs ont une dame de plus !"
+  }
+ ],
+ "lecons": [
+  {
+   "titre": "Méfie-toi des cadeaux",
+   "texte": "Quand l’adversaire offre une pièce, cherche d’abord pourquoi. 5…Bxd1 ?? gagnait la dame mais perdait la partie."
+  },
+  {
+   "titre": "Un clouage n’est pas toujours absolu",
+   "texte": "Le cavalier f3 était cloué à la dame, pas au roi : il avait le droit de bouger. Seul un clouage contre le roi interdit vraiment de bouger."
+  },
+  {
+   "titre": "Développe tes pièces",
+   "texte": "4…g6 ? ne sortait aucune pièce. Les Blancs, eux, avaient trois pièces mineures en jeu, et ce sont elles qui ont fait le mat."
+  },
+  {
+   "titre": "Surveille la case f7",
+   "texte": "Au début de la partie, f7 (et f2 pour les Blancs) n’est protégé que par le roi. C’est la cible de nombreux pièges."
+  },
+  {
+   "titre": "Les petites pièces peuvent mater",
+   "texte": "Un fou et deux cavaliers bien coordonnés ont maté un roi entouré de ses propres pièces. Ce motif s’appelle le **mat de Légal**."
+  }
+ ]
+}

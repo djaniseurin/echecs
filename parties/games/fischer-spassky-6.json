@@ -1,0 +1,438 @@
+{
+ "id": "fischer-spassky-6",
+ "surnom": "La partie applaudie par Spassky",
+ "blancs": "Robert James Fischer",
+ "noirs": "Boris Spassky",
+ "lieu": "Reykjavik (championnat du monde)",
+ "annee": 1972,
+ "ouverture": "Gambit dame refusé",
+ "eco": "D59",
+ "niveau": "avance",
+ "resultat": "1-0",
+ "fin": "abandon",
+ "fin_texte": "Spassky abandonne : les Blancs menacent mat (par exemple 42.Rf8+) et les Noirs ne peuvent plus tout défendre.",
+ "resume": "Fischer surprend tout le monde avec 1.c4 et gagne une partie si belle que son adversaire l’applaudit.",
+ "intro": [
+  "Reykjavik (Islande), 1972 : le « match du siècle » pour le titre mondial. L’Américain **Bobby Fischer** défie le champion du monde soviétique **Boris Spassky**, en pleine guerre froide.",
+  "Fischer jouait presque toujours 1.e4. Pour cette 6e partie, il commence par **1.c4**, ce qui surprend tout le monde. La partie devient un **gambit dame refusé**, l’ouverture préférée de Spassky.",
+  "Fischer joue une partie très claire : il fixe les pions noirs, avance ses pions e et f, puis attaque le roi. À la fin, **Spassky applaudit** avec le public. Fischer gagnera le match et deviendra champion du monde."
+ ],
+ "coups": [
+  {
+   "san": "c4",
+   "c": "La surprise ! Fischer, fidèle à 1.e4 toute sa carrière, joue le pion c.",
+   "detail": "1.c4 s’appelle l’**ouverture anglaise**. Ici, elle va vite se transformer en gambit dame."
+  },
+  {
+   "san": "e6",
+   "c": "Le pion ouvre le fou f8."
+  },
+  {
+   "san": "Nf3",
+   "c": "Le cavalier se développe."
+  },
+  {
+   "san": "d5",
+   "c": "Les Noirs prennent le centre."
+  },
+  {
+   "san": "d4",
+   "c": "On arrive dans un **gambit dame refusé** : le pion c4 attaque d5, et les Noirs le soutiennent avec e6.",
+   "fleches": [
+    "r:c4d5"
+   ]
+  },
+  {
+   "san": "Nf6",
+   "c": "Le cavalier se développe."
+  },
+  {
+   "san": "Nc3",
+   "c": "Le cavalier attaque d5."
+  },
+  {
+   "san": "Be7",
+   "c": "Le fou se développe avant de roquer."
+  },
+  {
+   "san": "Bg5",
+   "c": "Le fou cloue le cavalier f6.",
+   "fleches": [
+    "r:g5f6"
+   ]
+  },
+  {
+   "san": "O-O",
+   "c": "Les Noirs roquent."
+  },
+  {
+   "san": "e3",
+   "c": "Les Blancs ouvrent la diagonale du fou f1."
+  },
+  {
+   "san": "h6",
+   "c": "Les Noirs chassent le fou."
+  },
+  {
+   "san": "Bh4",
+   "c": "Le fou garde le clouage."
+  },
+  {
+   "san": "b6",
+   "c": "La variante Tartakover : le fou c8 ira en b7 ou e6."
+  },
+  {
+   "san": "cxd5",
+   "c": "Les Blancs échangent au centre."
+  },
+  {
+   "san": "Nxd5",
+   "c": "Le cavalier reprend et propose des échanges pour libérer le jeu noir."
+  },
+  {
+   "san": "Bxe7",
+   "c": "Les fous s’échangent."
+  },
+  {
+   "san": "Qxe7",
+   "c": "La dame reprend."
+  },
+  {
+   "san": "Nxd5",
+   "c": "Les cavaliers s’échangent."
+  },
+  {
+   "san": "exd5",
+   "c": "Le pion reprend. Les Noirs ont un pion en d5."
+  },
+  {
+   "san": "Rc1",
+   "c": "La tour prend la colonne c, où le pion c7 pourra devenir une cible.",
+   "fleches": [
+    "b:c1c7"
+   ]
+  },
+  {
+   "san": "Be6",
+   "c": "Le fou défend d5."
+  },
+  {
+   "san": "Qa4",
+   "c": "La dame attaque a7 et prépare des pressions sur c6.",
+   "fleches": [
+    "r:a4a7"
+   ]
+  },
+  {
+   "san": "c5",
+   "c": "Les Noirs avancent leur pion c pour libérer leur jeu."
+  },
+  {
+   "san": "Qa3",
+   "c": "La dame cloue le pion c5 contre la dame e7.",
+   "fleches": [
+    "r:a3e7"
+   ]
+  },
+  {
+   "san": "Rc8",
+   "c": "La tour soutient c5."
+  },
+  {
+   "san": "Bb5",
+   "c": "Le fou se développe et contrôle c6 et d7, deux cases utiles au cavalier b8.",
+   "nag": "!?",
+   "fleches": [
+    "b:b5d7"
+   ]
+  },
+  {
+   "san": "a6",
+   "c": "Les Noirs chassent le fou."
+  },
+  {
+   "san": "dxc5",
+   "c": "Les Blancs prennent c5."
+  },
+  {
+   "san": "bxc5",
+   "c": "Les Noirs reprennent. Ils ont maintenant deux pions côte à côte en c5 et d5 : les « **pions pendants** ».",
+   "detail": "Les pions pendants c5 et d5 contrôlent le centre, mais ils sont difficiles à défendre s’ils sont attaqués. Tout le plan de Fischer va être de les **bloquer**, puis d’attaquer ailleurs."
+  },
+  {
+   "san": "O-O",
+   "c": "Fischer roque."
+  },
+  {
+   "san": "Ra7",
+   "c": "La tour défend la 7e rangée."
+  },
+  {
+   "san": "Be2",
+   "c": "Le fou recule."
+  },
+  {
+   "san": "Nd7",
+   "c": "Le cavalier se développe enfin."
+  },
+  {
+   "san": "Nd4",
+   "c": "Le cavalier blanc s’installe en d4, devant les pions noirs.",
+   "nag": "!",
+   "fleches": [
+    "b:d4e6"
+   ]
+  },
+  {
+   "san": "Qf8",
+   "c": "La dame se place derrière."
+  },
+  {
+   "san": "Nxe6",
+   "c": "Le cavalier prend le fou e6."
+  },
+  {
+   "san": "fxe6",
+   "c": "Le pion reprend. Les pions noirs e6 et d5 bloquent le centre."
+  },
+  {
+   "san": "e4",
+   "c": "Fischer attaque immédiatement d5.",
+   "nag": "!",
+   "fleches": [
+    "r:e4d5"
+   ]
+  },
+  {
+   "san": "d4",
+   "c": "Les Noirs avancent : ils obtiennent un pion passé en d4, mais laissent la case e5 aux Blancs.",
+   "nag": "?!",
+   "detail": "Après …d4, le pion d4 est passé, mais il est bloqué. Surtout, les pions blancs e et f vont pouvoir avancer vers le roi noir. 20…c4 était meilleur."
+  },
+  {
+   "san": "f4",
+   "c": "Les pions e et f avancent ensemble.",
+   "fleches": [
+    "g:f4f5",
+    "g:e4e5"
+   ]
+  },
+  {
+   "san": "Qe7",
+   "c": "La dame se replace."
+  },
+  {
+   "san": "e5",
+   "c": "Le pion e5 enlève la case f6 au cavalier noir."
+  },
+  {
+   "san": "Rb8",
+   "c": "La tour prend la colonne b."
+  },
+  {
+   "san": "Bc4",
+   "c": "Le fou attaque le point faible e6.",
+   "fleches": [
+    "r:c4e6"
+   ]
+  },
+  {
+   "san": "Kh8",
+   "c": "Le roi s’écarte de la diagonale."
+  },
+  {
+   "san": "Qh3",
+   "c": "La dame attaque e6 aussi.",
+   "fleches": [
+    "r:h3e6"
+   ]
+  },
+  {
+   "san": "Nf8",
+   "c": "Le cavalier défend e6.",
+   "detail": "24…Rxb2 était plus actif, mais aussi risqué."
+  },
+  {
+   "san": "b3",
+   "c": "Un petit coup qui protège le fou c4 et coupe la colonne b."
+  },
+  {
+   "san": "a5",
+   "c": "Les Noirs avancent leur pion a."
+  },
+  {
+   "san": "f5",
+   "c": "La poussée ! Les Blancs ouvrent la colonne f vers le roi noir.",
+   "nag": "!",
+   "fleches": [
+    "r:f5e6"
+   ]
+  },
+  {
+   "san": "exf5",
+   "c": "Les Noirs prennent."
+  },
+  {
+   "san": "Rxf5",
+   "c": "La tour reprend et entre dans l’attaque."
+  },
+  {
+   "san": "Nh7",
+   "c": "Le cavalier va en h7 pour défendre."
+  },
+  {
+   "san": "Rcf1",
+   "c": "Les deux tours sur la colonne f.",
+   "fleches": [
+    "b:f1f8"
+   ]
+  },
+  {
+   "san": "Qd8",
+   "c": "La dame se replace."
+  },
+  {
+   "san": "Qg3",
+   "c": "La dame rejoint l’aile roi."
+  },
+  {
+   "san": "Re7",
+   "c": "La tour bloque le pion e5."
+  },
+  {
+   "san": "h4",
+   "c": "Le pion h4 empêche …Qg5 et …Ng5."
+  },
+  {
+   "san": "Rbb7",
+   "c": "La tour défend la 7e rangée."
+  },
+  {
+   "san": "e6",
+   "c": "Le pion e avance encore et coupe les pièces noires.",
+   "nag": "!",
+   "fleches": [
+    "g:e5e6"
+   ]
+  },
+  {
+   "san": "Rbc7",
+   "c": "La tour défend c5."
+  },
+  {
+   "san": "Qe5",
+   "c": "La dame se centralise."
+  },
+  {
+   "san": "Qe8",
+   "c": "La dame défend."
+  },
+  {
+   "san": "a4",
+   "c": "Un coup d’attente utile : le pion a4 fixe le pion a5."
+  },
+  {
+   "san": "Qd8",
+   "c": "La dame revient."
+  },
+  {
+   "san": "R1f2",
+   "c": "Fischer regroupe ses tours."
+  },
+  {
+   "san": "Qe8",
+   "c": "Les Noirs n’ont pas de plan : ils attendent."
+  },
+  {
+   "san": "R2f3",
+   "c": "Encore un coup de regroupement."
+  },
+  {
+   "san": "Qd8",
+   "c": "La dame revient en d8."
+  },
+  {
+   "san": "Bd3",
+   "c": "Le fou se place sur la diagonale qui mène à h7, derrière la tour f5."
+  },
+  {
+   "san": "Qe8",
+   "c": "La dame retourne en e8."
+  },
+  {
+   "san": "Qe4",
+   "c": "La dame se place devant le fou, sur la même diagonale. Si la tour f5 bouge, dame et fou attaqueront h7 ensemble.",
+   "fleches": [
+    "y:e4h7"
+   ]
+  },
+  {
+   "san": "Nf6",
+   "c": "Le cavalier tente de bloquer la colonne f."
+  },
+  {
+   "san": "Rxf6",
+   "c": "Le sacrifice de qualité : la tour f5 prend le cavalier.",
+   "nag": "!",
+   "detail": "La tour (5 points) se donne pour le cavalier (3 points). En échange, le roi noir n’a plus aucun défenseur et ses pions sont détruits."
+  },
+  {
+   "san": "gxf6",
+   "c": "Les Noirs prennent."
+  },
+  {
+   "san": "Rxf6",
+   "c": "La tour f3 reprend en f6 et vise h6.",
+   "fleches": [
+    "r:f6h6"
+   ]
+  },
+  {
+   "san": "Kg8",
+   "c": "Le roi va en g8."
+  },
+  {
+   "san": "Bc4",
+   "c": "Le fou revient en c4 : la diagonale vers g8 et le pion e6 protégé.",
+   "fleches": [
+    "b:c4g8"
+   ]
+  },
+  {
+   "san": "Kh8",
+   "c": "Le roi revient en h8… mais c’est une erreur dans une position perdue.",
+   "nag": "?"
+  },
+  {
+   "san": "Qf4",
+   "c": "La dame menace Qxh6+ et Rf8+. Spassky abandonne.",
+   "fleches": [
+    "r:f4h6",
+    "r:f6f8"
+   ],
+   "detail": "Les Blancs menacent par exemple 42.Rf8+ Kh7 43.Bd3+ avec un mat rapide. Spassky abandonne et applaudit la partie, comme le public."
+  }
+ ],
+ "lecons": [
+  {
+   "titre": "Bloque les pions pendants",
+   "texte": "Fischer a installé son cavalier en d4, devant les pions noirs, puis les a forcés à avancer. Des pions bloqués ne sont plus une force."
+  },
+  {
+   "titre": "Pousse tes pions vers le roi",
+   "texte": "Avec e4-e5 puis f4-f5, les pions blancs ont chassé les défenseurs noirs et ouvert la colonne f."
+  },
+  {
+   "titre": "Doubler les tours sur une colonne ouverte",
+   "texte": "Avec deux tours sur la colonne f, Fischer a pu sacrifier une tour en f6 et reprendre avec l’autre."
+  },
+  {
+   "titre": "Regroupe tes pièces avant de frapper",
+   "texte": "Entre les coups 33 et 37, Fischer a déplacé ses pièces vers les meilleures cases. Rien ne pressait : les Noirs ne pouvaient rien faire."
+  },
+  {
+   "titre": "Ose varier",
+   "texte": "1.c4 a surpris Spassky. Connaître plusieurs ouvertures permet de sortir l’adversaire de sa préparation."
+  }
+ ]
+}

@@ -1,0 +1,462 @@
+{
+ "id": "botvinnik-capablanca",
+ "surnom": "Le sacrifice du fou en a3",
+ "blancs": "Mikhaïl Botvinnik",
+ "noirs": "José Raúl Capablanca",
+ "lieu": "Pays-Bas (tournoi AVRO)",
+ "annee": 1938,
+ "ouverture": "Défense nimzo-indienne",
+ "eco": "E49",
+ "niveau": "avance",
+ "resultat": "1-0",
+ "fin": "abandon",
+ "fin_texte": "Les Noirs abandonnent : ils n’ont plus d’échec utile et le pion e7 va devenir dame.",
+ "resume": "Un plan au centre mûri pendant 30 coups, puis un sacrifice de fou qui libère un pion vers la promotion.",
+ "intro": [
+  "Pays-Bas, 1938. Le tournoi **AVRO** réunit les huit meilleurs joueurs du monde. Le jeune Soviétique **Mikhaïl Botvinnik**, 27 ans et futur champion du monde, affronte l’ancien champion du monde **José Raúl Capablanca**, célèbre pour la clarté de son jeu.",
+  "La partie montre deux choses : un **plan à long terme** (les Blancs préparent patiemment la poussée de leurs pions au centre, e4-e5 puis f4-f5) et une **combinaison** finale célèbre, 30.Ba3 !!, qui fait avancer un pion jusqu’à la promotion.",
+  "C’est une partie plus difficile : on peut la regarder une première fois pour la combinaison finale, puis revenir sur le plan des Blancs au milieu de la partie."
+ ],
+ "coups": [
+  {
+   "san": "d4",
+   "c": "Le pion dame prend le centre."
+  },
+  {
+   "san": "Nf6",
+   "c": "Le cavalier contrôle e4."
+  },
+  {
+   "san": "c4",
+   "c": "Les Blancs gagnent de l’espace."
+  },
+  {
+   "san": "e6",
+   "c": "Le pion ouvre la diagonale du fou f8."
+  },
+  {
+   "san": "Nc3",
+   "c": "Le cavalier prépare e4."
+  },
+  {
+   "san": "Bb4",
+   "c": "La **défense nimzo-indienne** : le fou cloue le cavalier c3 pour l’empêcher de soutenir e4.",
+   "fleches": [
+    "r:b4e1"
+   ]
+  },
+  {
+   "san": "e3",
+   "c": "Le pion soutient d4 et ouvre la diagonale du fou f1."
+  },
+  {
+   "san": "d5",
+   "c": "Les Noirs prennent leur part du centre."
+  },
+  {
+   "san": "a3",
+   "c": "Les Blancs demandent au fou de se décider.",
+   "fleches": [
+    "r:a3b4"
+   ]
+  },
+  {
+   "san": "Bxc3+",
+   "c": "Le fou prend le cavalier : les Noirs donnent la paire de fous mais doublent les pions blancs."
+  },
+  {
+   "san": "bxc3",
+   "c": "Les Blancs ont maintenant deux pions sur la colonne c, mais une colonne b ouverte et un centre renforcé.",
+   "detail": "Les pions doublés sont souvent une faiblesse. En échange, les Blancs ont les deux fous et pourront pousser leurs pions centraux. Tout le plan blanc sera d’utiliser ce centre."
+  },
+  {
+   "san": "c5",
+   "c": "Les Noirs attaquent le centre blanc."
+  },
+  {
+   "san": "cxd5",
+   "c": "Les Blancs échangent."
+  },
+  {
+   "san": "exd5",
+   "c": "Les Noirs reprennent."
+  },
+  {
+   "san": "Bd3",
+   "c": "Le fou se développe et vise le roque noir.",
+   "fleches": [
+    "b:d3h7"
+   ]
+  },
+  {
+   "san": "O-O",
+   "c": "Les Noirs roquent."
+  },
+  {
+   "san": "Ne2",
+   "c": "Le cavalier se développe en e2 pour laisser libre le pion f, qui pourra avancer (f3, puis e4).",
+   "detail": "Le cavalier ne va pas en f3, car il gênerait la poussée du pion f. Le plan blanc est déjà en place : f3, puis e4."
+  },
+  {
+   "san": "b6",
+   "c": "Les Noirs préparent …Ba6 pour échanger le bon fou blanc."
+  },
+  {
+   "san": "O-O",
+   "c": "Les Blancs roquent."
+  },
+  {
+   "san": "Ba6",
+   "c": "Le fou propose l’échange des fous de cases blanches.",
+   "fleches": [
+    "r:a6d3"
+   ]
+  },
+  {
+   "san": "Bxa6",
+   "c": "Les Blancs échangent."
+  },
+  {
+   "san": "Nxa6",
+   "c": "Le cavalier reprend, un peu au bord de l’échiquier."
+  },
+  {
+   "san": "Bb2",
+   "c": "Le fou se développe… pour l’instant derrière ses pions, mais il attend son heure."
+  },
+  {
+   "san": "Qd7",
+   "c": "La dame se développe."
+  },
+  {
+   "san": "a4",
+   "c": "Le pion avance pour empêcher …Qa4 ou …b5 et gagner de l’espace."
+  },
+  {
+   "san": "Rfe8",
+   "c": "La tour prend la colonne e."
+  },
+  {
+   "san": "Qd3",
+   "c": "La dame se développe et vise h7 et c4."
+  },
+  {
+   "san": "c4",
+   "c": "Les Noirs ferment l’aile dame : le pion c4 chasse la dame et fige les pions blancs.",
+   "detail": "Ce coup gagne de l’espace à l’aile dame, mais il libère les Blancs de toute pression sur d4. Botvinnik va pouvoir concentrer ses forces au centre et sur l’aile roi."
+  },
+  {
+   "san": "Qc2",
+   "c": "La dame recule."
+  },
+  {
+   "san": "Nb8",
+   "c": "Le cavalier cherche une meilleure case, via c6.",
+   "fleches": [
+    "g:b8c6"
+   ]
+  },
+  {
+   "san": "Rae1",
+   "c": "La tour soutient la future poussée e4.",
+   "fleches": [
+    "b:e1e4"
+   ]
+  },
+  {
+   "san": "Nc6",
+   "c": "Le cavalier arrive en c6."
+  },
+  {
+   "san": "Ng3",
+   "c": "Le cavalier contrôle e4 et se rapproche de l’aile roi.",
+   "fleches": [
+    "g:g3e4"
+   ]
+  },
+  {
+   "san": "Na5",
+   "c": "Le cavalier part vers b3… loin du roi et du centre.",
+   "nag": "?",
+   "fleches": [
+    "b:a5b3"
+   ],
+   "detail": "Le cavalier va attaquer le pion a4, mais il quitte la défense. Il fallait jouer au centre, par exemple 17…Ne4, pour gêner la poussée e4 des Blancs."
+  },
+  {
+   "san": "f3",
+   "c": "Les Blancs préparent e4.",
+   "fleches": [
+    "g:e3e4"
+   ]
+  },
+  {
+   "san": "Nb3",
+   "c": "Le cavalier s’installe en b3."
+  },
+  {
+   "san": "e4",
+   "c": "La poussée centrale ! Les Blancs ouvrent le jeu là où ils sont les plus forts.",
+   "nag": "!",
+   "fleches": [
+    "r:e4d5"
+   ]
+  },
+  {
+   "san": "Qxa4",
+   "c": "La dame prend le pion a4. Les Noirs gagnent un pion, mais leur dame et leur cavalier sont loin du roi."
+  },
+  {
+   "san": "e5",
+   "c": "Le pion chasse le cavalier f6, le dernier défenseur du roi noir.",
+   "fleches": [
+    "r:e5f6"
+   ]
+  },
+  {
+   "san": "Nd7",
+   "c": "Le cavalier recule."
+  },
+  {
+   "san": "Qf2",
+   "c": "La dame se dirige vers l’aile roi.",
+   "fleches": [
+    "b:f2f4"
+   ]
+  },
+  {
+   "san": "g6",
+   "c": "Les Noirs préviennent Nf5 et l’arrivée de la dame en f5."
+  },
+  {
+   "san": "f4",
+   "c": "Le pion f avance : les Blancs vont ouvrir la colonne f avec f5.",
+   "fleches": [
+    "g:f4f5"
+   ]
+  },
+  {
+   "san": "f5",
+   "c": "Les Noirs bloquent le pion f4."
+  },
+  {
+   "san": "exf6",
+   "c": "Les Blancs prennent en passant ! Le pion e5 prend le pion f5 et arrive en f6.",
+   "detail": "La **prise en passant** : le pion noir a avancé de deux cases (f7-f5) et s’est arrêté à côté du pion blanc e5. Celui-ci peut le prendre comme s’il n’avait avancé que d’une case."
+  },
+  {
+   "san": "Nxf6",
+   "c": "Le cavalier reprend."
+  },
+  {
+   "san": "f5",
+   "c": "Le pion f avance encore et attaque g6.",
+   "fleches": [
+    "r:f5g6"
+   ]
+  },
+  {
+   "san": "Rxe1",
+   "c": "Les Noirs échangent une paire de tours."
+  },
+  {
+   "san": "Rxe1",
+   "c": "La tour reprend et contrôle la colonne e."
+  },
+  {
+   "san": "Re8",
+   "c": "La tour noire conteste la colonne e."
+  },
+  {
+   "san": "Re6",
+   "c": "La tour s’installe en e6, soutenue par le pion f5.",
+   "fleches": [
+    "b:e6e8"
+   ]
+  },
+  {
+   "san": "Rxe6",
+   "c": "Les Noirs échangent."
+  },
+  {
+   "san": "fxe6",
+   "c": "Le pion reprend. Les Blancs ont maintenant un **pion passé** en e6, très avancé.",
+   "detail": "Un pion passé n’a plus de pion adverse devant lui ni sur les colonnes voisines. Celui-ci est à deux cases de la promotion : les Noirs vont devoir le surveiller sans cesse."
+  },
+  {
+   "san": "Kg7",
+   "c": "Le roi se rapproche du pion e6."
+  },
+  {
+   "san": "Qf4",
+   "c": "La dame se rapproche et vise c7 et f6."
+  },
+  {
+   "san": "Qe8",
+   "c": "La dame noire revient bloquer le pion."
+  },
+  {
+   "san": "Qe5",
+   "c": "La dame se centralise et attaque le cavalier f6 et d5.",
+   "fleches": [
+    "r:e5f6"
+   ]
+  },
+  {
+   "san": "Qe7",
+   "c": "La dame bloque le pion en e7. Mais elle se place sur la diagonale a3-f8…",
+   "nag": "?",
+   "fleches": [
+    "b:b2a3"
+   ],
+   "detail": "Cette case semble parfaite pour arrêter le pion e6. Mais le fou b2 peut venir en a3 et attaquer la dame. 29…h5 ou 29…h6 tenaient plus longtemps."
+  },
+  {
+   "san": "Ba3",
+   "c": "Le coup célèbre ! Le fou attaque la dame qui bloque le pion e6.",
+   "nag": "!!",
+   "fleches": [
+    "r:a3e7"
+   ],
+   "detail": "La dame doit choisir : si elle prend le fou, elle quitte la case e7 et ne peut plus arrêter le pion. Si elle reste sur la colonne e en reculant, les Blancs ont d’autres attaques sur la diagonale (par exemple Qc7+ puis Be7). Le moins mauvais était 30…Qe8, mais après 31.Qc7+ puis Be7 les Blancs gagnent aussi. Capablanca prend le fou, et la combinaison se déclenche.",
+   "variantes": [
+    {
+     "titre": "La suite de la partie",
+     "depart": "apres",
+     "coups": [
+      "Qxa3",
+      "Nh5+",
+      "gxh5",
+      "Qg5+",
+      "Kf8",
+      "Qxf6+",
+      "Kg8",
+      "e7"
+     ],
+     "texte": "Le pion e7 va devenir dame."
+    }
+   ]
+  },
+  {
+   "san": "Qxa3",
+   "c": "La dame prend le fou. Elle n’arrête plus le pion e6.",
+   "nag": "?!"
+  },
+  {
+   "san": "Nh5+",
+   "c": "Le cavalier se sacrifie pour détourner le pion g6 et ouvrir la route vers f6.",
+   "nag": "!",
+   "fleches": [
+    "r:h5g7"
+   ],
+   "detail": "Si 31…gxh5, la dame blanche entre en g5 avec échec, puis prend le cavalier f6, le dernier défenseur."
+  },
+  {
+   "san": "gxh5",
+   "c": "Les Noirs prennent."
+  },
+  {
+   "san": "Qg5+",
+   "c": "Échec ! La dame entre."
+  },
+  {
+   "san": "Kf8",
+   "c": "Le roi va en f8."
+  },
+  {
+   "san": "Qxf6+",
+   "c": "La dame prend le cavalier f6 avec échec. Le pion e6 n’a plus d’adversaire devant lui."
+  },
+  {
+   "san": "Kg8",
+   "c": "Le roi revient en g8."
+  },
+  {
+   "san": "e7",
+   "c": "Le pion avance en e7 : il menace de devenir dame en e8.",
+   "fleches": [
+    "g:e7e8"
+   ],
+   "detail": "Les Noirs vont donner une série d’échecs avec leur dame pour essayer d’obtenir la nulle par échec perpétuel."
+  },
+  {
+   "san": "Qc1+",
+   "c": "Les Noirs commencent une série d’échecs."
+  },
+  {
+   "san": "Kf2",
+   "c": "Le roi s’échappe."
+  },
+  {
+   "san": "Qc2+",
+   "c": "Encore un échec."
+  },
+  {
+   "san": "Kg3",
+   "c": "Le roi avance vers l’aile roi, où il trouvera un abri."
+  },
+  {
+   "san": "Qd3+",
+   "c": "Encore un échec."
+  },
+  {
+   "san": "Kh4",
+   "c": "Le roi continue sa marche."
+  },
+  {
+   "san": "Qe4+",
+   "c": "Encore un échec."
+  },
+  {
+   "san": "Kxh5",
+   "c": "Le roi prend même le pion h5."
+  },
+  {
+   "san": "Qe2+",
+   "c": "Encore un échec."
+  },
+  {
+   "san": "Kh4",
+   "c": "Le roi recule."
+  },
+  {
+   "san": "Qe4+",
+   "c": "Encore un échec."
+  },
+  {
+   "san": "g4",
+   "c": "Le pion s’interpose et protège le roi."
+  },
+  {
+   "san": "Qe1+",
+   "c": "Un dernier échec."
+  },
+  {
+   "san": "Kh5",
+   "c": "Le roi s’abrite en h5. Les Noirs abandonnent.",
+   "detail": "Les seuls échecs qui restent perdent la dame : 41…Qh4+ 42.Kxh4, ou 41…Qe5+ 42.Qxe5. Et le pion e7 va devenir dame. Botvinnik a calculé toute la marche de son roi à l’avance."
+  }
+ ],
+ "lecons": [
+  {
+   "titre": "Fais un plan et tiens-t’y",
+   "texte": "Dès le 9e coup (Ne2, pour pousser f3 et e4), Botvinnik préparait la poussée de ses pions centraux. Toute la partie suit ce plan."
+  },
+  {
+   "titre": "Les pièces loin du roi ne défendent pas",
+   "texte": "Le cavalier noir est parti en b3 et la dame en a4 pour prendre un pion. Pendant ce temps, les Blancs attaquaient de l’autre côté."
+  },
+  {
+   "titre": "Un pion passé avancé vaut de l’or",
+   "texte": "Le pion e6 a obligé les Noirs à garder des pièces pour le bloquer. Une seule faiblesse dans ce blocage a suffi."
+  },
+  {
+   "titre": "Détourne le bloqueur",
+   "texte": "30.Ba3 !! a obligé la dame noire à quitter e7. Quand une pièce adverse bloque ton pion passé, cherche à l’attaquer ou à la détourner."
+  },
+  {
+   "titre": "Calcule les échecs adverses",
+   "texte": "Avant de pousser e7, Botvinnik a vérifié que son roi pouvait échapper à l’échec perpétuel. Avant de lancer un pion à dame, compte les échecs de l’adversaire."
+  }
+ ]
+}

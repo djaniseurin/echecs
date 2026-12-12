@@ -1,0 +1,250 @@
+{
+ "id": "deepblue-kasparov",
+ "surnom": "La machine bat le champion",
+ "blancs": "Deep Blue (ordinateur)",
+ "noirs": "Garry Kasparov",
+ "lieu": "New York",
+ "annee": 1997,
+ "ouverture": "Défense Caro-Kann",
+ "eco": "B17",
+ "niveau": "intermediaire",
+ "resultat": "1-0",
+ "fin": "abandon",
+ "fin_texte": "Kasparov abandonne après seulement 19 coups : son roi est coincé au centre et ses pièces ne coopèrent pas.",
+ "resume": "Pour la première fois, un ordinateur bat le champion du monde dans un match. Tout se joue sur une erreur d’ordre de coups.",
+ "intro": [
+  "New York, mai 1997. Le champion du monde **Garry Kasparov** affronte **Deep Blue**, un ordinateur construit par IBM, dans un match en six parties. Avant cette dernière partie, le score est égal.",
+  "Kasparov joue la **défense Caro-Kann**, une ouverture qu’il connaît moins bien. Au 7e coup, il inverse deux coups d’une variante connue. Deep Blue sacrifie immédiatement un cavalier en e6, et le roi noir reste bloqué au centre.",
+  "Kasparov abandonne au 19e coup. C’est la première fois qu’un ordinateur gagne un match contre un champion du monde en titre, avec le temps de réflexion des tournois. Un moment historique."
+ ],
+ "coups": [
+  {
+   "san": "e4",
+   "c": "Le pion roi prend le centre."
+  },
+  {
+   "san": "c6",
+   "c": "La **défense Caro-Kann** : le pion c6 prépare …d5.",
+   "fleches": [
+    "g:d7d5"
+   ]
+  },
+  {
+   "san": "d4",
+   "c": "Les Blancs prennent tout le centre."
+  },
+  {
+   "san": "d5",
+   "c": "Les Noirs attaquent e4."
+  },
+  {
+   "san": "Nc3",
+   "c": "Le cavalier défend e4."
+  },
+  {
+   "san": "dxe4",
+   "c": "Les Noirs prennent."
+  },
+  {
+   "san": "Nxe4",
+   "c": "Le cavalier reprend, bien centralisé."
+  },
+  {
+   "san": "Nd7",
+   "c": "Le cavalier prépare …Ngf6 sans avoir de pions doublés."
+  },
+  {
+   "san": "Ng5",
+   "c": "Le cavalier vise f7 et e6 : une idée connue dans cette variante.",
+   "fleches": [
+    "r:g5f7",
+    "r:g5e6"
+   ]
+  },
+  {
+   "san": "Ngf6",
+   "c": "Le cavalier se développe."
+  },
+  {
+   "san": "Bd3",
+   "c": "Le fou se développe et vise h7.",
+   "fleches": [
+    "b:d3h7"
+   ]
+  },
+  {
+   "san": "e6",
+   "c": "Le pion bloque la diagonale du fou c8, mais protège f7… et e6 devient une cible."
+  },
+  {
+   "san": "N1f3",
+   "c": "L’autre cavalier se développe."
+  },
+  {
+   "san": "h6",
+   "c": "Kasparov chasse le cavalier g5… mais c’est une erreur d’ordre de coups.",
+   "nag": "?",
+   "fleches": [
+    "r:h6g5"
+   ],
+   "detail": "Dans la variante connue, les Noirs jouent d’abord 7…Bd6, puis …h6. Ici, sans le fou en d6, le sacrifice en e6 est très fort. Kasparov connaissait ce sacrifice, mais pensait que l’ordinateur ne le jouerait pas."
+  },
+  {
+   "san": "Nxe6",
+   "c": "Deep Blue sacrifie le cavalier sur e6 !",
+   "nag": "!",
+   "fleches": [
+    "r:g5e6"
+   ],
+   "detail": "Après 8…fxe6 9.Bg6+, le roi noir ne peut plus roquer et doit rester au centre. Les Blancs ont un pion pour le cavalier, mais surtout une attaque durable. Les ordinateurs de l’époque jouaient rarement ce genre de sacrifice « à long terme ».",
+   "variantes": [
+    {
+     "titre": "Si 8…fxe6",
+     "depart": "apres",
+     "coups": [
+      "fxe6",
+      "Bg6+",
+      "Ke7"
+     ],
+     "texte": "Le roi noir est forcé de bouger et reste au centre."
+    }
+   ]
+  },
+  {
+   "san": "Qe7",
+   "c": "La dame cloue le cavalier e6 contre le roi blanc e1.",
+   "fleches": [
+    "r:e7e1"
+   ]
+  },
+  {
+   "san": "O-O",
+   "c": "Le roi blanc roque et sort du clouage."
+  },
+  {
+   "san": "fxe6",
+   "c": "Les Noirs prennent le cavalier."
+  },
+  {
+   "san": "Bg6+",
+   "c": "Échec : le roi noir ne peut plus roquer.",
+   "fleches": [
+    "r:g6e8"
+   ]
+  },
+  {
+   "san": "Kd8",
+   "c": "Le roi part vers l’aile dame."
+  },
+  {
+   "san": "Bf4",
+   "c": "Le fou se développe et vise c7, la case devant le roi noir.",
+   "fleches": [
+    "b:f4c7"
+   ]
+  },
+  {
+   "san": "b5",
+   "c": "Les Noirs veulent faire de la place à leur roi et développer le fou c8."
+  },
+  {
+   "san": "a4",
+   "c": "Les Blancs attaquent le pion b5 pour ouvrir des colonnes.",
+   "fleches": [
+    "r:a4b5"
+   ]
+  },
+  {
+   "san": "Bb7",
+   "c": "Le fou se développe."
+  },
+  {
+   "san": "Re1",
+   "c": "La tour vient sur la colonne e, face à la dame noire et au pion e6.",
+   "fleches": [
+    "b:e1e6"
+   ]
+  },
+  {
+   "san": "Nd5",
+   "c": "Le cavalier se centralise."
+  },
+  {
+   "san": "Bg3",
+   "c": "Le fou recule et garde la diagonale."
+  },
+  {
+   "san": "Kc8",
+   "c": "Le roi continue sa route."
+  },
+  {
+   "san": "axb5",
+   "c": "Les Blancs ouvrent la colonne a."
+  },
+  {
+   "san": "cxb5",
+   "c": "Les Noirs reprennent : le roi c8 est maintenant plus exposé."
+  },
+  {
+   "san": "Qd3",
+   "c": "La dame attaque b5 et vise f5.",
+   "fleches": [
+    "r:d3b5"
+   ]
+  },
+  {
+   "san": "Bc6",
+   "c": "Le fou défend b5."
+  },
+  {
+   "san": "Bf5",
+   "c": "Le fou se sacrifie pour ouvrir la colonne e vers la dame noire !",
+   "nag": "!",
+   "fleches": [
+    "r:f5e6"
+   ],
+   "detail": "Si 17…exf5, la tour e1 prend la dame e7. Les Blancs donnent beaucoup de matériel, mais le roi noir sera encore plus exposé."
+  },
+  {
+   "san": "exf5",
+   "c": "Les Noirs prennent le fou."
+  },
+  {
+   "san": "Rxe7",
+   "c": "La tour prend la dame."
+  },
+  {
+   "san": "Bxe7",
+   "c": "Le fou reprend la tour.",
+   "nag": "?",
+   "detail": "18…Nxe7 était un peu plus solide, mais la position noire restait difficile."
+  },
+  {
+   "san": "c4",
+   "c": "Le pion attaque b5 et le cavalier d5, et ouvre la colonne c vers le roi noir. Kasparov abandonne.",
+   "fleches": [
+    "r:c4d5",
+    "r:c4b5"
+   ],
+   "detail": "Les Noirs ont même un peu plus de matériel (deux tours, deux fous et deux cavaliers contre dame, tour, fou et cavalier). Mais leur roi est exposé en c8, leurs pièces ne se protègent pas bien, et les Blancs vont regagner du matériel en attaquant les pièces mal protégées. Kasparov, très éprouvé par le match, abandonne."
+  }
+ ],
+ "lecons": [
+  {
+   "titre": "L’ordre des coups compte",
+   "texte": "7…h6 n’est bon qu’après 7…Bd6. Inverser deux coups d’une variante connue peut tout changer."
+  },
+  {
+   "titre": "Le sacrifice pour garder le roi au centre",
+   "texte": "Le cavalier sacrifié en e6 a empêché le roi noir de roquer. Un roi bloqué au centre est une cible pour toute la partie."
+  },
+  {
+   "titre": "Ouvre des colonnes vers le roi",
+   "texte": "Avec a4, Re1, Bf5 puis c4, les Blancs ont ouvert des lignes vers le roi noir."
+  },
+  {
+   "titre": "Le matériel ne suffit pas",
+   "texte": "À la fin, les Noirs ont autant de matériel, mais des pièces mal coordonnées et un roi exposé. La position compte autant que le nombre de pièces."
+  }
+ ]
+}

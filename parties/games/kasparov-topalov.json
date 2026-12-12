@@ -1,0 +1,474 @@
+{
+ "id": "kasparov-topalov",
+ "surnom": "L’Immortelle de Kasparov",
+ "blancs": "Garry Kasparov",
+ "noirs": "Veselin Topalov",
+ "lieu": "Wijk aan Zee (Pays-Bas)",
+ "annee": 1999,
+ "ouverture": "Défense Pirc",
+ "niveau": "avance",
+ "resultat": "1-0",
+ "fin": "abandon",
+ "fin_texte": "Topalov abandonne : la dame blanche va gagner les pions noirs et le roi noir, perdu au milieu des pièces blanches, ne peut rien faire.",
+ "resume": "Un sacrifice de tour, puis une chasse au roi qui emmène le roi noir de b8 jusqu’à d1.",
+ "intro": [
+  "Wijk aan Zee (Pays-Bas), 1999. Le champion du monde **Garry Kasparov** affronte **Veselin Topalov**, un des meilleurs joueurs du monde.",
+  "Au 24e coup, Kasparov sacrifie une tour (24.Rxd4 !!), puis donne encore du matériel pour chasser le roi noir. Le roi noir traverse tout l’échiquier, de b8 jusqu’à d1, au milieu des pièces blanches. Kasparov a dû calculer cette combinaison très loin à l’avance.",
+  "Cette partie est souvent appelée « **l’Immortelle de Kasparov** », en hommage à l’Immortelle d’Anderssen (1851)."
+ ],
+ "coups": [
+  {
+   "san": "e4",
+   "c": "Le pion roi prend le centre."
+  },
+  {
+   "san": "d6",
+   "c": "La **défense Pirc** : les Noirs laissent le centre aux Blancs pour l’attaquer plus tard."
+  },
+  {
+   "san": "d4",
+   "c": "Les Blancs prennent tout le centre."
+  },
+  {
+   "san": "Nf6",
+   "c": "Le cavalier attaque e4."
+  },
+  {
+   "san": "Nc3",
+   "c": "Le cavalier défend e4."
+  },
+  {
+   "san": "g6",
+   "c": "Les Noirs préparent Bg7."
+  },
+  {
+   "san": "Be3",
+   "c": "Le fou se développe et prépare Qd2 puis Bh6.",
+   "fleches": [
+    "b:e3h6"
+   ]
+  },
+  {
+   "san": "Bg7",
+   "c": "Le fou se met en fianchetto."
+  },
+  {
+   "san": "Qd2",
+   "c": "La dame soutient Bh6 pour échanger le fou g7."
+  },
+  {
+   "san": "c6",
+   "c": "Les Noirs préparent …b5."
+  },
+  {
+   "san": "f3",
+   "c": "Le pion consolide e4."
+  },
+  {
+   "san": "b5",
+   "c": "Les Noirs gagnent de l’espace à l’aile dame."
+  },
+  {
+   "san": "Nge2",
+   "c": "Le cavalier se développe."
+  },
+  {
+   "san": "Nbd7",
+   "c": "Le cavalier se développe."
+  },
+  {
+   "san": "Bh6",
+   "c": "Les Blancs échangent le fou g7, le meilleur défenseur du roi noir.",
+   "fleches": [
+    "r:h6g7"
+   ]
+  },
+  {
+   "san": "Bxh6",
+   "c": "Les fous s’échangent."
+  },
+  {
+   "san": "Qxh6",
+   "c": "La dame reprend : le roi noir ne pourra pas roquer en sécurité à l’aile roi."
+  },
+  {
+   "san": "Bb7",
+   "c": "Le fou se développe."
+  },
+  {
+   "san": "a3",
+   "c": "Les Blancs empêchent …b4."
+  },
+  {
+   "san": "e5",
+   "c": "Les Noirs attaquent le centre."
+  },
+  {
+   "san": "O-O-O",
+   "c": "Les Blancs roquent du côté dame."
+  },
+  {
+   "san": "Qe7",
+   "c": "La dame se développe."
+  },
+  {
+   "san": "Kb1",
+   "c": "Le roi se met à l’abri."
+  },
+  {
+   "san": "a6",
+   "c": "Les Noirs préparent le grand roque."
+  },
+  {
+   "san": "Nc1",
+   "c": "Le cavalier se dirige vers b3.",
+   "fleches": [
+    "g:c1b3"
+   ]
+  },
+  {
+   "san": "O-O-O",
+   "c": "Les Noirs roquent aussi du côté dame."
+  },
+  {
+   "san": "Nb3",
+   "c": "Le cavalier vise a5 et c5.",
+   "fleches": [
+    "b:b3a5"
+   ]
+  },
+  {
+   "san": "exd4",
+   "c": "Les Noirs prennent au centre."
+  },
+  {
+   "san": "Rxd4",
+   "c": "La tour reprend."
+  },
+  {
+   "san": "c5",
+   "c": "Le pion chasse la tour."
+  },
+  {
+   "san": "Rd1",
+   "c": "La tour recule."
+  },
+  {
+   "san": "Nb6",
+   "c": "Le cavalier se replace."
+  },
+  {
+   "san": "g3",
+   "c": "Les Blancs préparent Bh3, pour viser le roi noir.",
+   "fleches": [
+    "g:f1h3"
+   ]
+  },
+  {
+   "san": "Kb8",
+   "c": "Le roi se met à l’écart."
+  },
+  {
+   "san": "Na5",
+   "c": "Le cavalier attaque le fou b7.",
+   "fleches": [
+    "r:a5b7"
+   ]
+  },
+  {
+   "san": "Ba8",
+   "c": "Le fou recule en a8."
+  },
+  {
+   "san": "Bh3",
+   "c": "Le fou vise d7 et la case c8.",
+   "fleches": [
+    "b:h3c8"
+   ]
+  },
+  {
+   "san": "d5",
+   "c": "Les Noirs contre-attaquent au centre."
+  },
+  {
+   "san": "Qf4+",
+   "c": "Échec !",
+   "fleches": [
+    "r:f4b8"
+   ]
+  },
+  {
+   "san": "Ka7",
+   "c": "Le roi va en a7."
+  },
+  {
+   "san": "Rhe1",
+   "c": "La deuxième tour prend la colonne e, derrière le pion e4."
+  },
+  {
+   "san": "d4",
+   "c": "Le pion attaque le cavalier c3."
+  },
+  {
+   "san": "Nd5",
+   "c": "Le cavalier saute en d5 !"
+  },
+  {
+   "san": "Nbxd5",
+   "c": "Les Noirs prennent."
+  },
+  {
+   "san": "exd5",
+   "c": "Le pion reprend."
+  },
+  {
+   "san": "Qd6",
+   "c": "La dame propose l’échange des dames.",
+   "fleches": [
+    "r:d6f4"
+   ]
+  },
+  {
+   "san": "Rxd4",
+   "c": "Le sacrifice ! La tour se donne pour ouvrir le roi noir.",
+   "nag": "!!",
+   "detail": "Si 24…cxd4, la tour e1 donne échec en e7 et la chasse au roi commence. Kasparov a calculé que le roi noir ne trouverait pas d’abri. Les Noirs auraient dû refuser avec 24…Kb6."
+  },
+  {
+   "san": "cxd4",
+   "c": "Topalov accepte.",
+   "nag": "?",
+   "detail": "24…Kb6 était plus sûr. Après 24…cxd4, le roi noir doit sortir au milieu des pièces blanches."
+  },
+  {
+   "san": "Re7+",
+   "c": "Échec ! La tour entre en e7.",
+   "nag": "!!",
+   "fleches": [
+    "r:e7a7"
+   ],
+   "detail": "Si 25…Qxe7, alors 26.Qxd4+ Kb8 27.Qb6+ Bb7 28.Nc6+ Ka8 29.Qa7#. Le roi noir doit avancer.",
+   "variantes": [
+    {
+     "titre": "Si 25…Qxe7 ?",
+     "depart": "apres",
+     "coups": [
+      "Qxe7",
+      "Qxd4+",
+      "Kb8",
+      "Qb6+",
+      "Bb7",
+      "Nc6+",
+      "Ka8",
+      "Qa7#"
+     ],
+     "texte": "Mat en quelques coups."
+    }
+   ]
+  },
+  {
+   "san": "Kb6",
+   "c": "Le roi avance en b6."
+  },
+  {
+   "san": "Qxd4+",
+   "c": "La dame prend d4 avec échec."
+  },
+  {
+   "san": "Kxa5",
+   "c": "Le roi prend le cavalier a5."
+  },
+  {
+   "san": "b4+",
+   "c": "Échec du pion !"
+  },
+  {
+   "san": "Ka4",
+   "c": "Le roi s’enfonce encore : il n’a pas d’autre case."
+  },
+  {
+   "san": "Qc3",
+   "c": "La dame menace Qb3#.",
+   "fleches": [
+    "r:c3b3"
+   ]
+  },
+  {
+   "san": "Qxd5",
+   "c": "La dame noire prend d5 et défend b3."
+  },
+  {
+   "san": "Ra7",
+   "c": "La tour attaque le fou a8.",
+   "fleches": [
+    "r:a7a8"
+   ]
+  },
+  {
+   "san": "Bb7",
+   "c": "Le fou s’échappe en b7."
+  },
+  {
+   "san": "Rxb7",
+   "c": "La tour prend le fou."
+  },
+  {
+   "san": "Qc4",
+   "c": "La dame noire propose l’échange des dames."
+  },
+  {
+   "san": "Qxf6",
+   "c": "La dame prend le cavalier f6."
+  },
+  {
+   "san": "Kxa3",
+   "c": "Le roi prend le pion a3.",
+   "nag": "?",
+   "detail": "31…Rd1+ résistait mieux."
+  },
+  {
+   "san": "Qxa6+",
+   "c": "Échec !"
+  },
+  {
+   "san": "Kxb4",
+   "c": "Le roi prend le pion b4."
+  },
+  {
+   "san": "c3+",
+   "c": "Encore un pion qui donne échec !",
+   "nag": "!"
+  },
+  {
+   "san": "Kxc3",
+   "c": "Le roi prend en c3."
+  },
+  {
+   "san": "Qa1+",
+   "c": "Échec."
+  },
+  {
+   "san": "Kd2",
+   "c": "Le roi continue sa marche."
+  },
+  {
+   "san": "Qb2+",
+   "c": "Échec."
+  },
+  {
+   "san": "Kd1",
+   "c": "Le roi arrive en d1 : il a traversé tout l’échiquier."
+  },
+  {
+   "san": "Bf1",
+   "c": "Un coup magnifique : le fou s’offre à la dame noire !",
+   "nag": "!!",
+   "fleches": [
+    "r:f1c4"
+   ],
+   "detail": "Le fou attaque la dame c4. Si 36…Qxf1, alors 37.Qc2+ Ke1 38.Re7+ Qe2 39.Qxe2#. La dame noire doit rester sur la diagonale, et les Blancs gagnent du matériel.",
+   "variantes": [
+    {
+     "titre": "Si 36…Qxf1 ?",
+     "depart": "apres",
+     "coups": [
+      "Qxf1",
+      "Qc2+",
+      "Ke1",
+      "Re7+",
+      "Qe2",
+      "Qxe2#"
+     ],
+     "texte": "Mat en trois coups."
+    }
+   ]
+  },
+  {
+   "san": "Rd2",
+   "c": "La tour bloque la dame blanche."
+  },
+  {
+   "san": "Rd7",
+   "c": "La tour attaque la tour d2.",
+   "nag": "!",
+   "fleches": [
+    "r:d7d2"
+   ]
+  },
+  {
+   "san": "Rxd7",
+   "c": "Les Noirs prennent."
+  },
+  {
+   "san": "Bxc4",
+   "c": "Le fou prend la dame."
+  },
+  {
+   "san": "bxc4",
+   "c": "Les Noirs reprennent."
+  },
+  {
+   "san": "Qxh8",
+   "c": "La dame prend la tour h8. Les Blancs ont une dame contre une tour."
+  },
+  {
+   "san": "Rd3",
+   "c": "La tour attaque f3."
+  },
+  {
+   "san": "Qa8",
+   "c": "La dame se replace."
+  },
+  {
+   "san": "c3",
+   "c": "Le pion c avance."
+  },
+  {
+   "san": "Qa4+",
+   "c": "Échec."
+  },
+  {
+   "san": "Ke1",
+   "c": "Le roi recule."
+  },
+  {
+   "san": "f4",
+   "c": "Le pion f avance."
+  },
+  {
+   "san": "f5",
+   "c": "Les Noirs bloquent."
+  },
+  {
+   "san": "Kc1",
+   "c": "Le roi blanc arrête le pion c."
+  },
+  {
+   "san": "Rd2",
+   "c": "La tour entre en d2."
+  },
+  {
+   "san": "Qa7",
+   "c": "La dame va prendre les pions de l’aile roi. Topalov abandonne.",
+   "detail": "Les Blancs ont une dame contre une tour et vont gagner les pions noirs un par un."
+  }
+ ],
+ "lecons": [
+  {
+   "titre": "Un roi sans abri est en danger",
+   "texte": "Après 24.Rxd4 !!, le roi noir a été obligé de sortir. Sans pions autour de lui, chaque échec le poussait plus loin."
+  },
+  {
+   "titre": "Calcule les coups forcés",
+   "texte": "Les échecs et les captures limitent les réponses de l’adversaire. C’est ce qui a permis à Kasparov de calculer si loin."
+  },
+  {
+   "titre": "Les pions donnent aussi échec",
+   "texte": "27.b4+ et 33.c3+ : de simples pions ont participé à la chasse au roi."
+  },
+  {
+   "titre": "La déviation",
+   "texte": "36.Bf1 !! a attiré la dame noire : si elle prend, il y a mat. Une pièce qui défend tout est souvent la cible d’une déviation."
+  }
+ ]
+}
