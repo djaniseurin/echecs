@@ -89,6 +89,7 @@ section{container-type:inline-size}
 .intro .coachm{color:var(--ink,#fff)}
 .msg:empty{display:none}
 .apercu{margin-top:10px;font-size:14.5px;color:var(--mute)}
+.exex{margin-top:6px}
 </style>
 </head>
 <body>
@@ -106,6 +107,19 @@ section{container-type:inline-size}
     <label class="opt"><input type="radio" name="notation" value="fr"><span><b>Française</b><small data-brut>2.Cf3 Cc6 3.Fc4</small></span><i class="ok"></i></label>
   </fieldset>
   <p class="apercu" data-brut>K Q R B N → R D T F C (roi, dame, tour, fou, cavalier)</p>
+</section>
+
+<section aria-labelledby="hExp">
+  <h2 id="hExp">Explications des mascottes</h2>
+  <p class="aide">Comment les mascottes t’expliquent les coups dans tout le site.</p>
+  <fieldset class="choix"><legend>Niveau des explications</legend>
+    <label class="opt"><input type="radio" name="expl" value="debutant"><span><b>Débutant</b><small>Mots simples, plus de conseils de stratégie, pas de chiffres.</small></span><i class="ok"></i></label>
+    <label class="opt"><input type="radio" name="expl" value="confirme"><span><b>Confirmé</b><small>Plus court, avec l’évaluation et la suite du moteur.</small></span><i class="ok"></i></label>
+  </fieldset>
+  <div class="ligne"><div class="t"><label for="explAuto"><b>Explications automatiques</b></label><small>Sinon, la bulle montre seulement la catégorie du coup et le bouton « Pourquoi ? ».</small></div>
+    <span class="sw"><input type="checkbox" id="explAuto" role="switch"><span></span></span></div>
+  <p class="apercu">Aperçu :</p>
+  <div class="exex" id="explEx"></div>
 </section>
 
 <section aria-labelledby="hTh">
@@ -178,14 +192,23 @@ function afficher(){
   document.querySelectorAll('input[name=notation]').forEach(i=>i.checked=i.value===r.notation);
   document.querySelectorAll('input[name=theme]').forEach(i=>i.checked=i.value===r.theme);
   $('son').checked=!!r.son;$('vibr').checked=!!r.vibr;
+  document.querySelectorAll('input[name=expl]').forEach(i=>i.checked=i.value===(r.expl==='confirme'?'confirme':'debutant'));
+  $('explAuto').checked=r.explAuto!==false;apercuExpl();
   const o=E.objectif();$('obj').textContent=o;$('moins').disabled=o<=1;$('plus').disabled=o>=50;
 }
+// Aperçu d'une explication avec les réglages choisis
+function apercuExpl(){if(!E.coach)return;const conf=E.explNiveau()==='confirme';
+  E.coach($('explEx'),{qui:'tour',expr:'explique',tag:{t:'✓ Bon coup',c:'#5d9b2e'},titre:'2. Nf3',cle:'apercu',
+    texte:conf?'Ton cavalier se développe et attaque le pion e5. <span class="chiffres">(évaluation +0.35)</span>':'Ton cavalier se développe : une pièce de plus prête à combattre. <span class="regle">Sors tes cavaliers et tes fous vers le centre avant d’attaquer.</span>',
+    pourquoi:conf?'Suite du moteur : 2… Nc6 3. Bb5 a6 4. Ba4.':'Un cavalier au centre contrôle jusqu’à huit cases.'})}
 const appliquerTheme=t=>{if(t&&t!=='vert')document.documentElement.setAttribute('data-theme',t);else document.documentElement.removeAttribute('data-theme')};
 if(!navigator.vibrate){$('vibr').disabled=true;$('vibrAide').textContent='Ton appareil ne gère pas les vibrations (souvent le cas sur iPhone et ordinateur).'}
 
 document.addEventListener('change',e=>{
   const i=e.target;
   if(i.name==='notation'){E.setReglage('notation',i.value);msg(i.value==='fr'?'Notation française choisie.':'Notation internationale choisie.')}
+  else if(i.name==='expl'){E.setReglage('expl',i.value);apercuExpl();msg(i.value==='confirme'?'Explications pour joueurs confirmés.':'Explications pour débutants.')}
+  else if(i.id==='explAuto'){E.setReglage('explAuto',i.checked);apercuExpl();msg(i.checked?'Les mascottes expliquent chaque coup.':'Les mascottes montrent la catégorie ; touche « Pourquoi ? » pour l’explication.')}
   else if(i.name==='theme'){E.setReglage('theme',i.value);appliquerTheme(i.value)}
   else if(i.id==='son'){E.setReglage('son',i.checked);if(i.checked)E.son('coup')}
   else if(i.id==='vibr'){E.setReglage('vibr',i.checked);if(i.checked)E.vibre(60)}

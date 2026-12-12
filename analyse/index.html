@@ -766,7 +766,7 @@ function info(){
 }
 let ROBOT_K='';
 function robot(o){const V2=$('verdict'),Ec=window.Echecs,k=JSON.stringify(o);if(k===ROBOT_K&&V2.querySelector('.coachm'))return;ROBOT_K=k;
-  if(Ec&&Ec.coach)Ec.coach(V2,Object.assign({qui:'robot'},o));
+  if(Ec&&Ec.coach)Ec.coach(V2,Object.assign({qui:'robot',auto:o.ex?undefined:true},o));
   else V2.innerHTML=`<div class="tag">${o.titre||''}</div><p>${o.texte||''}</p>`}
 const BONS=['brilliant','great','best','excellent'],FAUTES=['inacc','mistake','blunder'];
 /* Explication en langage humain d'un coup jugé (explique.js via la personnalité du robot) — mise en cache */
@@ -787,7 +787,7 @@ function verdictCoach(j){const k=CL[j.cl],m=j.m,x=explication(j),faute=FAUTES.in
   {const b0=j.rb.lines[0];if('m' in b0.sc&&(b0.sc.m>0)===(j.col==='w')&&!('m' in j.ra.lines[0].sc&&(j.ra.lines[0].sc.m>0)===(j.col==='w')))pq=(pq?pq+'<br>':'')+esc(`Il y avait un mat en ${Math.abs(b0.sc.m)} : ${lineTxt(j.fb,b0.pv,12)}.`)}
   const bt=[];if(faute)bt.push({a:'retry',t:'Réessayer',p:1},{a:'best',t:'Meilleur coup'});
   if(j.k<D.vm.length)bt.push({a:'next',t:'Suivant'});
-  return {expr:BONS.includes(j.cl)?'bravo':faute?'oups':'explique',tag:{t:esc(k.s)+' '+k.t,c:k.c},titre:esc(numOf(j.k)+' '+fr(m.san)),texte,pourquoi:pq,boutons:bt,cle:j.fb+m.san}}
+  return {ex:1,expr:BONS.includes(j.cl)?'bravo':faute?'oups':'explique',tag:{t:esc(k.s)+' '+k.t,c:k.c},titre:esc(numOf(j.k)+' '+fr(m.san)),texte,pourquoi:pq,boutons:bt,cle:j.fb+m.san}}
 /* En direct (on joue les deux camps) : le robot ne parle que si c'est utile */
 function liveCoach(j,m,fen){const X=window.Explique,t=esc(numOf(S.ply)+' '+fr(m.san));
   if(j&&['blunder','mistake','brilliant','great'].includes(j.cl))return verdictCoach(j);
@@ -804,7 +804,7 @@ function prevCoach(){const p=S.prev,Ec=window.Echecs;const bt=[];
   const mv=p.vm[p.i-1],fen=p.fens[p.i-1];let x=null;
   const pk=fen+'|'+mv.san+'|'+(Ec&&Ec.explNiveau?Ec.explNiveau():'');
   if(pk in EXPL)x=EXPL[pk];else{try{x=Ec&&Ec.expliqueCoup&&Ec.expliqueCoup({qui:'robot',fen,coup:mv.san,pov:mv.color,qualite:'bon'})}catch(e){}EXPL[pk]=x}
-  return {expr:'explique',tag:{t:`${p.auto!=null?'Meilleure suite':'Variante'} ${p.i}/${p.vm.length}`,c:'#3d7bd9'},titre:esc(fr(mv.san)),texte:x&&x.texte?x.texte:esc(p.label),pourquoi:x?x.pourquoi:'',voix:false,boutons:bt,cle:fen+mv.san}}
+  return {ex:1,expr:'explique',tag:{t:`${p.auto!=null?'Meilleure suite':'Variante'} ${p.i}/${p.vm.length}`,c:'#3d7bd9'},titre:esc(fr(mv.san)),texte:x&&x.texte?x.texte:esc(p.label),pourquoi:x?x.pourquoi:'',voix:false,boutons:bt,cle:fen+mv.san}}
 let AUTO=0;
 function stopAuto(){if(AUTO){clearTimeout(AUTO);AUTO=0}if(S.prev&&S.prev.auto)S.prev.auto=false}
 function autoStep(){AUTO=0;const p=S.prev;if(!p||!p.auto)return;

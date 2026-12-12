@@ -27,7 +27,7 @@
 // window.Echecs.erreur() : son d'erreur + courte vibration (Android).
 (function(){
   const E=window.Echecs=window.Echecs||{};
-  const RKEY='echecs-reglages-v1',DEF={notation:'int',theme:'vert',son:true,vibr:true,objectif:5};
+  const RKEY='echecs-reglages-v1',DEF={notation:'int',theme:'vert',son:true,vibr:true,objectif:5,expl:'debutant',explAuto:true};
   E.RKEY=RKEY;E.DEF=DEF;
   E.reglages=()=>{let r={};try{r=JSON.parse(localStorage.getItem(RKEY)||'{}')||{}}catch(e){}return Object.assign({},DEF,r)};
   E.setReglage=(k,v)=>{const r=E.reglages();r[k]=v;try{localStorage.setItem(RKEY,JSON.stringify(r))}catch(e){}return r};
@@ -232,7 +232,7 @@
     const bt=(o.boutons||[]).length?`<div class="cb">${o.boutons.map(b=>`<button type="button" data-coach="${b.a}" class="${b.p?'p':''}"${b.titre?` title="${b.titre}"`:''}>${b.t}</button>`).join('')}</div>`:'';
     const nom=(E.MASCOTTES[qui]||{}).nom||'';
     const old=el.querySelector(':scope>.coachm');const anim=old&&old.dataset.expr!==expr;
-    el.innerHTML=`<div class="coachm${anim?' pop':''}" data-qui="${qui}" data-expr="${expr}"><img class="masc" src="${E.mascotte(qui,expr)}" alt="" width="200" height="200" aria-hidden="true"><div class="bulle" role="group" aria-label="Explication de ${nom}">${tete}${(auto&&corps.trim())||(!auto&&vx)?`<p class="ct">${auto?corps:`<b class="voix">${vx}</b>`}</p>`:''}${o.suite||''}${pq}${bt}</div></div>`;
+    el.innerHTML=`<div class="coachm${anim?' pop':''}" data-qui="${qui}" data-expr="${expr}"><img class="masc" src="${E.mascotte(qui,expr)}" alt="" width="200" height="200" aria-hidden="true"><div class="bulle" role="group" aria-label="Explication de ${nom}">${tete}${auto&&corps.trim()?`<p class="ct">${corps}</p>`:''}${o.suite||''}${pq}${bt}</div></div>`;
     return el;
   };
 })();
