@@ -713,7 +713,9 @@ function info(){
   $('depth').textContent=E.err?E.err:r?(r.term?'Partie terminée.':`Profondeur ${r.depth}${r.live?' (calcul en cours)':''} · ${words(sc)}`):'Analyse en cours…';
   $('lines').innerHTML=r&&!r.term?r.lines.map((l,i)=>{const w=wcW(l.sc)>=0.5;return `<li><button data-l="${i}"><span class="ev ${w?'w':'b'}">${esc(fmt(l.sc))}</span><span class="ln">${esc(lineTxt(fen,l.pv,10))}</span></button></li>`}).join(''):'';
   /* verdict : le robot commente */
-  if(S.prev)robot({expr:'explique',titre:'Aperçu de variante',texte:esc(S.prev.label)+'<br><small>Utilise ‹ et › pour parcourir la variante.</small>',voix:false});
+  if(S.ill&&(S.prev||S.ill.fen!==fen))S.ill=null;
+  if(S.ill)robot({expr:'oups',tag:{t:'Coup impossible',c:'#d9412b'},texte:esc(S.ill.texte),cle:S.ill.fen+S.ill.texte});
+  else if(S.prev)robot({expr:'explique',titre:'Aperçu de variante',texte:esc(S.prev.label)+'<br><small>Utilise ‹ et › pour parcourir la variante.</small>',voix:false});
   else if(!S.ply)robot({expr:'explique',titre:'Position de départ',texte:'Joue un coup sur l’échiquier (clic ou glisser) : chaque coup sera classé et expliqué.',cle:'depart'});
   else{const j=judge(S.ply),m=D.vm[S.ply-1];
     if(!j)robot({expr:'reflechit',titre:esc(numOf(S.ply)+' '+fr(m.san)),texte:'Je classe ce coup dans un instant.',cle:'calc'+S.ply});
@@ -784,7 +786,9 @@ function doMove(uci){
 function tryMove(from,to){
   if(S.prev){flash();return false}
   const g=curGame(),ms=g.moves({verbose:true}).filter(m=>m.from===from&&m.to===to);
-  if(!ms.length)return false;
+  if(!ms.length){const p=g.get(to),Ec=window.Echecs;if(p&&p.color===g.turn())return false;
+    const r=Ec&&Ec.expliqueIllegal&&Ec.expliqueIllegal(g.fen(),from,to);if(!r)return false;
+    S.ill={fen:g.fen(),texte:r.texte};S.sel=null;SND('erreur');renderBoard();info();return true}
   if(ms.some(m=>m.promotion)){askPromo(g.turn(),p=>doMove(from+to+p));return true}
   doMove(from+to);return true;
 }

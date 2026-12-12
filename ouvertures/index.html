@@ -442,11 +442,18 @@ function attempt(from,to,promo){
   else T.msg={k:'bad',h:`${fr(m.san)} n’est pas le coup de la variante`,t:'Réessaie en pensant au plan : '+(T.mode==='w'?pl.w:pl.b)};
   draw();return true;
 }
+/* Coup impossible : le cavalier explique pourquoi (déplacement, chemin bloqué, clouage, échec…) */
+function illegal(from,to){
+  const E=window.Echecs,fen=V().fens[T.ply],c=new Chess(fen),p=c.get(to);
+  if(p&&p.color===c.turn())return false;
+  if(c.moves({verbose:true}).some(m=>m.from===from&&m.to===to))return false;
+  const r=E&&E.expliqueIllegal&&E.expliqueIllegal(fen,from,to);if(!r)return false;
+  SND('erreur');T.sel=null;T.mark={sq:from,k:'ko'};T.msg={k:'bad',h:'Coup impossible',t:r.texte};draw();return true}
 function tryMove(from,to){
   const v=V();
-  if(T.mode==='learn'){const nx=v.vm[T.ply];if(nx&&nx.from===from&&nx.to===to){T.ply++;SND('coup',nx);T.sel=null;draw();return true}return false}
+  if(T.mode==='learn'){const nx=v.vm[T.ply];if(nx&&nx.from===from&&nx.to===to){T.ply++;SND('coup',nx);T.sel=null;draw();return true}return illegal(from,to)}
   const c=new Chess(v.fens[T.ply]),ms=c.moves({verbose:true}).filter(m=>m.from===from&&m.to===to);
-  if(!ms.length)return false;
+  if(!ms.length)return illegal(from,to);
   if(ms.some(m=>m.promotion)){askPromo(c.turn(),p=>attempt(from,to,p));return true}
   return attempt(from,to);
 }

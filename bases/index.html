@@ -483,12 +483,21 @@ $('bd').addEventListener('click',e=>{
   if(SC.type==='squares'){if(!ST.target)return;const ok=sq===ST.target;ST.n++;if(ok)ST.ok++;ok?SND('son','coup'):SND('erreur');B.marks={};B.marks[ST.target]='ok';if(!ok)B.marks[sq]='ko';
     setMsg(ok?`Oui, c’est ${ST.target} !`:`Non, tu as cliqué ${sq}. La case ${ST.target} est en vert.`,ok?'good':'bad');draw();B.lock=true;const st0=ST;setTimeout(()=>{if(ST!==st0)return;B.lock=false;nextSquare()},ok?650:1300);return}
   if(SC.type==='piece'){if(B.tg.includes(sq)){const p=B.pos[ST.sq];delete B.pos[ST.sq];const cap=B.pos[sq];B.pos[sq]=p;SND('son',cap?'prise':'coup');B.last={from:ST.sq,to:sq};ST.sq=sq;B.sel=sq;B.tg=pmoves(sq);
-      setMsg(cap?`Prise en ${sq} !`:`${NAME[p.type].replace(/^./,x=>x.toUpperCase())} en ${sq}.`,cap?'good':'',`${B.tg.length} case${B.tg.length>1?'s':''} possible${B.tg.length>1?'s':''} depuis ${sq}.`+(p.type==='p'&&sq[1]==='8'?' Arrivé au bout, le pion serait promu (voir la leçon 3).':''));draw()}return}
+      setMsg(cap?`Prise en ${sq} !`:`${NAME[p.type].replace(/^./,x=>x.toUpperCase())} en ${sq}.`,cap?'good':'',`${B.tg.length} case${B.tg.length>1?'s':''} possible${B.tg.length>1?'s':''} depuis ${sq}.`+(p.type==='p'&&sq[1]==='8'?' Arrivé au bout, le pion serait promu (voir la leçon 3).':''));draw()}
+    else if(sq!==ST.sq&&window.Explique){const p=B.pos[ST.sq];if(p){SND('erreur');const d=Explique.DEPL[p.type];
+      setMsg('Coup impossible','bad',d.charAt(0).toUpperCase()+d.slice(1)+'.'+(ST.obs?' Et une pièce ne peut pas sauter par-dessus une autre (sauf le cavalier).':''))}}
+    return}
   const c=B.c;
   if(B.sel&&B.tg.includes(sq)){const ms=c.moves({square:B.sel,verbose:true}).filter(m=>m.to===sq);
     if(ms.length>1&&ms[0].promotion){B.promo={from:B.sel,to:sq};B.sel=null;B.tg=[];draw();return}
     play({from:B.sel,to:sq,promotion:ms[0]&&ms[0].promotion?'q':undefined});return}
   const p=c.get(sq);
+  /* Coup impossible : le petit prof explique la règle au lieu de simplement refuser */
+  if(B.sel&&B.sel!==sq&&!(p&&p.color===c.turn())&&window.Echecs&&Echecs.expliqueIllegal){
+    const r=Echecs.expliqueIllegal(c.fen(),B.sel,sq);
+    if(r){SND('erreur');B.marks={};(SC.marks||[]).forEach(([s,k])=>B.marks[s]=k);const from=B.sel;B.sel=null;B.tg=[];
+      B.marks[from]='ko';draw();setMsg('Coup impossible','bad',esc(r.texte));const st0=ST;
+      setTimeout(()=>{if(ST!==st0||B.marks[from]!=='ko')return;delete B.marks[from];(SC.marks||[]).forEach(([s,k])=>B.marks[s]=k);draw()},1200);return}}
   const allowed=SC.type==='free'||SC.type==='san'||SC.type==='coach'||((SC.type==='task'||SC.type==='endgame')&&c.turn()==='w');
   if(p&&p.color===c.turn()&&allowed&&!c.game_over()){B.sel=sq;B.tg=c.moves({square:sq,verbose:true}).map(m=>m.to);
     if(!B.tg.length)setMsg(`${art(p.type).replace(/^./,x=>x.toUpperCase())}${NAME[p.type]} en ${sq} n’a aucun coup légal.`,'',c.in_check()?'Ton roi est en échec : seuls les coups qui parent l’échec sont permis.':'');}
