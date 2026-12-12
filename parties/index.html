@@ -178,6 +178,29 @@ b{color:#fff}
 .lec p{grid-column:1/-1;margin:0;color:#d4d4d4;font-size:15px}
 .pn{display:flex;justify-content:space-between;gap:10px;margin-top:26px;flex-wrap:wrap}
 .err{background:#3d2220;border-radius:10px;padding:16px 18px;margin-top:18px}
+.intro.solo .tog{display:none}
+/* ===== Téléphone : mode lecture ===== */
+@media(max-width:640px){
+  /* Échiquier collé sous la barre du haut, commentaire juste dessous, boutons au-dessus de la barre d'onglets */
+  #game .bcol{position:sticky;top:calc(53px + env(safe-area-inset-top));z-index:5;background:var(--bg);padding-bottom:4px;min-width:0;
+    --bw:min(100%,calc(100svh - 384px - env(safe-area-inset-top) - env(safe-area-inset-bottom)))}
+  #game .bd,#game .who{width:var(--bw);margin-inline:auto}
+  #game .who{min-height:30px;font-size:14px}
+  #game .who .sc{font-size:13px;padding:0 8px}
+  #game .cm{margin-top:6px;min-height:0;overflow:auto;overscroll-behavior:contain;padding:10px 14px;max-height:40vh}
+  #game .cm .mv{font-size:20px}
+  #game .cm p{font-size:16px;margin-top:6px}
+  #game .vbar{margin-top:6px}
+  #game .ctl{position:fixed;left:0;right:0;bottom:calc(59px + env(safe-area-inset-bottom));z-index:25;margin:0;padding:6px 10px;background:var(--pan2);border-top:1px solid var(--line);box-shadow:0 -4px 12px #0003}
+  #game .ctl button{min-height:44px;background:var(--row)}
+  #game .ctl button.play{background:var(--gb)}
+  #game .keys{display:none}
+  body.lect{padding-bottom:calc(66px + 57px + env(safe-area-inset-bottom))!important}
+  /* « Le contexte » replié : deux lignes puis « Lire la suite » */
+  #game .intro{padding:12px 16px}
+  #game .intro:not(.open) p:first-of-type{display:-webkit-box;-webkit-line-clamp:2;line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  #game .intro.solo .tog{display:inline-block}
+}
 </style>
 </head>
 <body>
@@ -194,7 +217,7 @@ b{color:#fff}
   <div class="ghead"><a class="back" href="#">‹ Toutes les parties</a><div class="k" id="gk"></div><h1 id="gt"></h1><div class="vs" id="gvs"></div></div>
   <div class="intro" id="intro"></div>
   <div class="ggrid">
-    <div class="bcol">
+    <div class="bcol" id="bcol">
       <div class="who" id="wTop"></div>
       <div class="bd" id="bd"></div>
       <div class="who" id="wBot"></div>
@@ -209,7 +232,7 @@ b{color:#fff}
       </div>
       <div class="keys">Clavier : ← → pour avancer, Espace pour la lecture, F pour retourner</div>
     </div>
-    <div class="side">
+    <div class="side" id="side">
       <div class="cm" id="cm" aria-live="polite"></div>
       <div class="ml"><h2>Coups de la partie</h2><div class="rows" id="ml"></div></div>
     </div>
@@ -275,6 +298,20 @@ function home(){
 $('filters').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(!b)return;FILTRE=b.dataset.f;home()});
 
 /* ===== partie ===== */
+// Téléphone : le commentaire passe sous l'échiquier et sa hauteur s'ajuste à l'espace libre.
+const MOB=matchMedia('(max-width:640px)'),TOUCH=matchMedia('(hover:none) and (pointer:coarse)'),RM=matchMedia('(prefers-reduced-motion: reduce)');
+function place(){const cm=$('cm');
+  if(MOB.matches){if(cm.parentNode!==$('bcol'))$('ctl').before(cm)}
+  else if(cm.parentNode!==$('side'))$('side').prepend(cm);
+  fit()}
+function fit(){const cm=$('cm');
+  if(!MOB.matches||$('game').hidden){cm.style.maxHeight='';return}
+  const top=parseFloat(getComputedStyle($('bcol')).top)||0,ctlTop=$('ctl').getBoundingClientRect().top;
+  cm.style.maxHeight=Math.max(110,Math.floor(ctlTop-top-cm.offsetTop-8))+'px'}
+// Amène l'échiquier en haut de l'écran (il reste ensuite collé).
+function toBoard(){if(!MOB.matches)return;const b=$('bcol'),top=parseFloat(getComputedStyle(b).top)||0,y=b.getBoundingClientRect().top;
+  if(Math.abs(y-top)>1)window.scrollTo({top:scrollY+y-top,behavior:RM.matches?'auto':'smooth'})}
+MOB.addEventListener('change',place);addEventListener('resize',fit);
 let G=null,P=0,FLIP=false,V=null,TIMER=null;
 const curFen=()=>V?V.fens[V.k+1]:G.fens[P];
 const curMove=()=>V?(V.k>=0?V.mv[V.k]:null):(P>0?G.mv[P-1]:null);
@@ -284,8 +321,8 @@ function open(g){
   $('gt').textContent=g.surnom||`${g.blancs} – ${g.noirs}`;
   $('gvs').innerHTML=`<b>${esc(g.blancs)}</b> (Blancs) – <b>${esc(g.noirs)}</b> (Noirs) · ${esc(g.resultat.replace('1/2-1/2','½-½'))}`;
   const [p1,...rest]=g.intro;
-  $('intro').className='intro'+(rest.length?'':' open');
-  $('intro').innerHTML=`<h2>Le contexte</h2><p>${rich(p1)}</p>${rest.map(p=>`<p class="more">${rich(p)}</p>`).join('')}${rest.length?'<button class="tog" data-a="intro">Lire la suite ▾</button>':''}`;
+  $('intro').className='intro'+(rest.length?'':' solo');
+  $('intro').innerHTML=`<h2>Le contexte</h2><p>${rich(p1)}</p>${rest.map(p=>`<p class="more">${rich(p)}</p>`).join('')}<button class="tog" data-a="intro">Lire la suite ▾</button>`;
   $('ml').innerHTML=g.coups.map((m,i)=>{const p=g.ply0+i;let h='';
     if(i===0&&p%2)h+=`<span class="n">${Math.floor(p/2)+1}.</span><span></span>`;
     if(p%2===0)h+=`<span class="n">${p/2+1}.</span>`;
@@ -340,7 +377,7 @@ function legend(arr){if(!arr||!arr.length)return '';const used=[...new Set(arr.m
   return `<div class="legend">${used.map(k=>`<span style="--c:${ARC[k]}">${T[k]}</span>`).join('')}</div>`}
 function comment(){
   const g=G;
-  if(P===0){$('cm').innerHTML=`<div class="start"><div class="mh"><span class="mv">Position de départ</span></div><p>${esc(g.blancs)} a les Blancs, ${esc(g.noirs)} les Noirs. Appuie sur <b>▶</b> ou sur la flèche <b>→</b> du clavier pour jouer le premier coup, ou clique sur un coup dans la liste.</p></div>`;return}
+  if(P===0){$('cm').innerHTML=`<div class="start"><div class="mh"><span class="mv">Position de départ</span></div><p>${esc(g.blancs)} a les Blancs, ${esc(g.noirs)} les Noirs. ${TOUCH.matches?'Touche <b>▶</b> pour jouer le premier coup, ou touche un coup dans la liste.':'Appuie sur <b>▶</b> ou sur la flèche <b>→</b> du clavier pour jouer le premier coup, ou clique sur un coup dans la liste.'}</p></div>`;return}
   const i=P-1,m=g.coups[i],col=(g.ply0+i)%2?'Noirs':'Blancs';
   let h=`<div class="mh"><span class="mv">${label(g,i)} ${esc(fr(m.san))}${m.nag?esc(m.nag):''}</span>${nagHtml(m.nag)}${m.detail?'<span class="key">Coup clé</span>':''}<span class="who2">${col}</span></div><p>${rich(m.c)}</p>`;
   if(m.detail)h+=`<div class="det"><h3>Explication</h3><p>${rich(m.detail)}</p></div>`;
@@ -348,7 +385,7 @@ function comment(){
     h+=`<div class="var"><h3>Variante : ${esc(frTxt(v.titre))}</h3><div class="vm">${vm.labels.map((t,k)=>`<button data-v="${vi}" data-k="${k}" class="${V&&V.vi===vi&&V.k===k?'on':''}">${esc(t)}</button>`).join('')}</div>${v.texte?`<p>${rich(v.texte)}</p>`:''}</div>`});
   h+=legend(m.fleches);
   if(P===g.coups.length)h+=`<div class="endb">${esc(g.resultat.replace('1/2-1/2','½-½'))} · ${esc(frTxt(g.fin_texte||FIN[g.fin]))} <a href="#lecons" data-a="lecons">Voir les leçons à retenir ↓</a></div>`;
-  $('cm').innerHTML=h;
+  $('cm').innerHTML=h;$('cm').scrollTop=0;
 }
 function render(){
   if(V){const m=G.coups[V.i];drawBoard([]);
@@ -368,6 +405,7 @@ function render(){
   ctl.querySelector('[data-a=last]').disabled=!V&&P===G.coups.length;
   ctl.querySelector('[data-a=play]').innerHTML=TIMER?'<svg viewBox="0 0 24 24"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>':'<svg viewBox="0 0 24 24"><path d="M7 4v16l13-8z"/></svg>';
   ctl.querySelector('[data-a=play]').setAttribute('aria-label',TIMER?'Pause':'Lecture automatique');
+  fit();
 }
 function go(p){V=null;P=Math.max(0,Math.min(G.coups.length,p));render()}
 function step(d){
@@ -392,11 +430,11 @@ function showVar(vi,k){
   const i=P-1,v=G.coups[i].variantes[vi],vm=varMoves(G,i,v);stop();
   V={i,vi,k,...vm};render();
 }
-$('ctl').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;const a=b.dataset.a;
+$('ctl').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;const a=b.dataset.a;toBoard();
   if(a!=='play')stop();
   if(a==='first')go(0);else if(a==='last')go(G.coups.length);else if(a==='prev')step(-1);else if(a==='next')step(1);else if(a==='play')play();
   else if(a==='flip'){FLIP=!FLIP;render()}});
-$('ml').addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(!b)return;stop();go(+b.dataset.p)});
+$('ml').addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(!b)return;stop();go(+b.dataset.p);toBoard()});
 document.addEventListener('click',e=>{
   const v=e.target.closest('.vm [data-v]');if(v){showVar(+v.dataset.v,+v.dataset.k);return}
   const a=e.target.closest('[data-a]');if(!a)return;
@@ -418,9 +456,9 @@ document.addEventListener('keydown',e=>{
 /* ===== navigation ===== */
 function route(){
   stop();const id=decodeURIComponent(location.hash.slice(1));const g=GAMES.find(x=>x.id===id);
-  $('home').hidden=!!g;$('game').hidden=!g;
+  $('home').hidden=!!g;$('game').hidden=!g;document.body.classList.toggle('lect',!!g);
   if(!g&&id.startsWith('niveau-')&&(NIV[id.slice(7)]||id==='niveau-tous'))FILTRE=id.slice(7);
-  if(g){open(g);document.title=(g.surnom||g.blancs+' – '+g.noirs)+' · Parties célèbres';
+  if(g){place();open(g);document.title=(g.surnom||g.blancs+' – '+g.noirs)+' · Parties célèbres';
     try{localStorage.setItem('parties-derniere-v1',JSON.stringify({id:g.id,titre:g.surnom||g.blancs+' – '+g.noirs}))}catch(e){}}
   else{home();document.title='Parties célèbres'}
   window.scrollTo(0,0);
