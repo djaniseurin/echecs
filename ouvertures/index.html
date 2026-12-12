@@ -264,9 +264,10 @@ nav{background:var(--pan2);border-bottom:1px solid var(--line);position:sticky;t
 const $=id=>document.getElementById(id);
 const FL='abcdefgh';
 const GL={k:'♚',q:'♛',r:'♜',b:'♝',n:'♞',p:'♟︎'};
-const fr=s=>s.replace(/[KQRBN]/g,c=>({K:'R',Q:'D',R:'T',B:'F',N:'C'})[c]);
+// Notation internationale (K, Q, R, B, N) partout sur le site.
+const fr=s=>s;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const CATS=[['ouv','Ouvertes','1.e4 e5 : les deux camps occupent le centre avec leurs pions, jeu ouvert et tactique.'],['semi','Semi-ouvertes','1.e4 sans …e5 : les Noirs répondent de façon asymétrique et créent un déséquilibre.'],['ferm','Fermées','1.d4 d5 : structures de pions stables, manœuvres et plans à long terme.'],['ind','Indiennes','1.d4 sans …d5 : les Noirs contrôlent le centre avec leurs pièces avant de le frapper.'],['flanc','Flanc','1.c4, 1.Cf3 : les Blancs contrôlent le centre par les côtés.']];
+const CATS=[['ouv','Ouvertes','1.e4 e5 : les deux camps occupent le centre avec leurs pions, jeu ouvert et tactique.'],['semi','Semi-ouvertes','1.e4 sans …e5 : les Noirs répondent de façon asymétrique et créent un déséquilibre.'],['ferm','Fermées','1.d4 d5 : structures de pions stables, manœuvres et plans à long terme.'],['ind','Indiennes','1.d4 sans …d5 : les Noirs contrôlent le centre avec leurs pièces avant de le frapper.'],['flanc','Flanc','1.c4, 1.Nf3 : les Blancs contrôlent le centre par les côtés.']];
 const CN=Object.fromEntries(CATS.map(c=>[c[0],c[1]]));
 
 /* progrès */

@@ -256,7 +256,7 @@ const START='rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1';
 const DEMO=['e2e4','e7e5','g1f3','b8c6','f1c4','g8f6','f3g5','d7d5','e4d5','f6d5','g5f7'];
 const DEPTH=14, FL='abcdefgh', V={p:1,n:3,b:3,r:5,q:9,k:0};
 const GL={k:'♚',q:'♛',r:'♜',b:'♝',n:'♞',p:'♟︎'};
-const FRP={k:'R',q:'D',r:'T',b:'F',n:'C',p:''};
+const FRP={k:'K',q:'Q',r:'R',b:'B',n:'N',p:''}; // notation internationale
 const CL={
  brilliant:{t:'Brillant',s:'!!',c:'#1baaa6'},
  great:{t:'Très bon coup',s:'!',c:'#5b8bb0'},
@@ -271,53 +271,53 @@ const CL={
 };
 const BOOK=[
  ['e4','Ouverture du pion roi','Occupe le centre, libère le fou f1 et la dame, développe vite et roque.','Conteste le centre tout de suite : …e5, …c5, …e6 ou …c6 sont les grands choix.'],
- ['d4','Ouverture du pion dame','Jeu plus positionnel : gagne de l’espace avec c4, développe Cf3 et Cc3.','Contrôle e4 avec …d5 ou …Cf6, puis développe harmonieusement.'],
- ['c4','Partie anglaise','Contrôle d5 par le côté, fianchetto g3/Fg2, jeu à l’aile dame.','…e5 (sicilienne inversée) ou un jeu symétrique avec …c5 et …Cf6.'],
+ ['d4','Ouverture du pion dame','Jeu plus positionnel : gagne de l’espace avec c4, développe Nf3 et Nc3.','Contrôle e4 avec …d5 ou …Nf6, puis développe harmonieusement.'],
+ ['c4','Partie anglaise','Contrôle d5 par le côté, fianchetto g3/Bg2, jeu à l’aile dame.','…e5 (sicilienne inversée) ou un jeu symétrique avec …c5 et …Nf6.'],
  ['Nf3','Ouverture Réti','Reste flexible : fianchetto, puis c4 pour attaquer le centre adverse.','Occupe le centre avec …d5 et développe normalement.'],
- ['e4 e5','Partie ouverte','Attaque e5 (Cf3), développe les pièces mineures, vise d4.','Défends e5 (…Cc6), développe et roque ; surveille f7.'],
- ['e4 e5 Nf3 Nc6 Bb5','Partie espagnole','Pression sur e5 via le cavalier c6 ; plan classique c3 puis d4, roque et Te1.','…a6 et …Cf6, défense solide de e5, contre-jeu avec …b5 et …d5 au bon moment.'],
+ ['e4 e5','Partie ouverte','Attaque e5 (Nf3), développe les pièces mineures, vise d4.','Défends e5 (…Nc6), développe et roque ; surveille f7.'],
+ ['e4 e5 Nf3 Nc6 Bb5','Partie espagnole','Pression sur e5 via le cavalier c6 ; plan classique c3 puis d4, roque et Re1.','…a6 et …Nf6, défense solide de e5, contre-jeu avec …b5 et …d5 au bon moment.'],
  ['e4 e5 Nf3 Nc6 Bb5 a6','Partie espagnole, variante Morphy'],
- ['e4 e5 Nf3 Nc6 Bc4','Partie italienne','Le fou vise f7 ; c3 puis d4 pour prendre le centre, roque rapide.','…Fc5 ou …Cf6, roque, et prépare la libération …d5.'],
+ ['e4 e5 Nf3 Nc6 Bc4','Partie italienne','Le fou vise f7 ; c3 puis d4 pour prendre le centre, roque rapide.','…Bc5 ou …Nf6, roque, et prépare la libération …d5.'],
  ['e4 e5 Nf3 Nc6 Bc4 Bc5','Giuoco Piano'],
- ['e4 e5 Nf3 Nc6 Bc4 Nf6','Défense des deux cavaliers','Cg5 attaque f7 (agressif) ou d3 pour un jeu tranquille.','Contre Cg5, …d5 puis …Ca5 : rends un pion contre l’activité.'],
+ ['e4 e5 Nf3 Nc6 Bc4 Nf6','Défense des deux cavaliers','Ng5 attaque f7 (agressif) ou d3 pour un jeu tranquille.','Contre Ng5, …d5 puis …Na5 : rends un pion contre l’activité.'],
  ['e4 e5 Nf3 Nc6 Bc4 Bc5 b4','Gambit Evans','Sacrifie un pion pour gagner du temps : c3 puis d4 et attaque rapide.','Accepte, roque vite, et rends le pion au bon moment pour finir le développement.'],
- ['e4 e5 Nf3 Nc6 d4','Partie écossaise','Ouvre le centre immédiatement et développe vite.','…exd4 puis …Fc5 ou …Cf6 pour attaquer e4.'],
- ['e4 e5 Nf3 Nf6','Défense Petrov','Cherche une petite initiative : Cxe5 d6 Cf3 Cxe4 d4.','Symétrie très solide : développe calmement, vise l’égalité.'],
- ['e4 e5 Nf3 d6','Défense Philidor','d4 pour gagner de l’espace, développement harmonieux.','Structure solide …Cf6, …Fe7, …O-O, et tiens e5.'],
+ ['e4 e5 Nf3 Nc6 d4','Partie écossaise','Ouvre le centre immédiatement et développe vite.','…exd4 puis …Bc5 ou …Nf6 pour attaquer e4.'],
+ ['e4 e5 Nf3 Nf6','Défense Petrov','Cherche une petite initiative : Nxe5 d6 Nf3 Nxe4 d4.','Symétrie très solide : développe calmement, vise l’égalité.'],
+ ['e4 e5 Nf3 d6','Défense Philidor','d4 pour gagner de l’espace, développement harmonieux.','Structure solide …Nf6, …Be7, …O-O, et tiens e5.'],
  ['e4 e5 f4','Gambit du roi','Ouvre la colonne f et vise f7 ; développement rapide contre le pion donné.','…exf4 puis …d5 ou …g5 ; rends le pion si besoin pour développer.'],
- ['e4 e5 Nc3','Partie viennoise','Prépare f4 avec un centre solide.','…Cf6 et …d5 pour frapper le centre.'],
- ['e4 e5 Qh5','Attaque précoce de la dame','Une dame sortie tôt se fait chasser : ne compte pas sur un mat rapide.','Défends e5 puis f7 (…Cc6, …g6), puis chasse la dame en développant (…Cf6).'],
- ['e4 e5 Bc4 Nc6 Qh5','Tentative de coup du berger','Si les Noirs se défendent bien, ta dame perdra du temps.','Défends f7 : …g6 ou …De7, jamais …Cf6 qui perd sur Dxf7 mat.'],
+ ['e4 e5 Nc3','Partie viennoise','Prépare f4 avec un centre solide.','…Nf6 et …d5 pour frapper le centre.'],
+ ['e4 e5 Qh5','Attaque précoce de la dame','Une dame sortie tôt se fait chasser : ne compte pas sur un mat rapide.','Défends e5 puis f7 (…Nc6, …g6), puis chasse la dame en développant (…Nf6).'],
+ ['e4 e5 Bc4 Nc6 Qh5','Tentative de coup du berger','Si les Noirs se défendent bien, ta dame perdra du temps.','Défends f7 : …g6 ou …Qe7, jamais …Nf6 qui perd sur Qxf7 mat.'],
  ['e4 e5 d4 exd4 c3','Gambit danois','Deux pions pour deux fous pointés sur le roi.','Rends du matériel avec …d5 pour finir le développement.'],
- ['e4 c5','Défense sicilienne','Ouvre le centre avec Cf3 et d4, puis attaque à l’aile roi (f4, g4).','Contre-jeu à l’aile dame : colonne c semi-ouverte, …a6 et …b5.'],
- ['e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 a6','Sicilienne Najdorf','Fe3/f3/Dd2 et grand roque, ou Fg5 tranchant : attaque à l’aile roi.','…e5 ou …e6 selon la ligne, puis …b5 et pression sur c3/e4.'],
- ['e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 g6','Sicilienne Dragon','Attaque yougoslave : Fe3, Dd2, f3, grand roque puis h4-h5.','Fianchetto g7 et contre-attaque rapide sur la colonne c (sacrifice …Txc3 typique).'],
- ['e4 c5 c3','Sicilienne Alapin','Prépare d4 pour un centre de pions complet.','…d5 ou …Cf6 pour frapper le centre avant qu’il ne s’installe.'],
- ['e4 c5 Nc3','Sicilienne fermée','g3, Fg2, d3, f4 : attaque lente à l’aile roi.','Fianchetto g7 et expansion …b5 à l’aile dame.'],
+ ['e4 c5','Défense sicilienne','Ouvre le centre avec Nf3 et d4, puis attaque à l’aile roi (f4, g4).','Contre-jeu à l’aile dame : colonne c semi-ouverte, …a6 et …b5.'],
+ ['e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 a6','Sicilienne Najdorf','Be3/f3/Qd2 et grand roque, ou Bg5 tranchant : attaque à l’aile roi.','…e5 ou …e6 selon la ligne, puis …b5 et pression sur c3/e4.'],
+ ['e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 g6','Sicilienne Dragon','Attaque yougoslave : Be3, Qd2, f3, grand roque puis h4-h5.','Fianchetto g7 et contre-attaque rapide sur la colonne c (sacrifice …Rxc3 typique).'],
+ ['e4 c5 c3','Sicilienne Alapin','Prépare d4 pour un centre de pions complet.','…d5 ou …Nf6 pour frapper le centre avant qu’il ne s’installe.'],
+ ['e4 c5 Nc3','Sicilienne fermée','g3, Bg2, d3, f4 : attaque lente à l’aile roi.','Fianchetto g7 et expansion …b5 à l’aile dame.'],
  ['e4 e6','Défense française','Gagne de l’espace avec d4-e5 et attaque à l’aile roi.','Attaque la chaîne de pions avec …c5 puis …f6 ; le fou c8 est ta pièce à activer.'],
  ['e4 e6 d4 d5 e5','Française, variante d’avance'],
  ['e4 c6','Défense Caro-Kann','Espace et développement ; dans l’avance (e5), jeu à l’aile roi.','…d5 solide, sors le fou c8 avant …e6 : structure très saine.'],
- ['e4 d5','Défense scandinave','Gagne du temps en chassant la dame (Cc3).','Dame en a5 ou d6, développement simple, structure saine.'],
+ ['e4 d5','Défense scandinave','Gagne du temps en chassant la dame (Nc3).','Dame en a5 ou d6, développement simple, structure saine.'],
  ['e4 Nf6','Défense Alekhine','Chasse le cavalier pour gagner de l’espace sans trop t’étendre.','Provoque l’avance des pions blancs, puis attaque-les.'],
- ['e4 d6','Défense Pirc','Grand centre (d4, Cc3), puis f4 ou Fe3/Dd2 pour attaquer.','Fianchetto g7, roque, puis frappe le centre avec …e5 ou …c5.'],
+ ['e4 d6','Défense Pirc','Grand centre (d4, Nc3), puis f4 ou Be3/Qd2 pour attaquer.','Fianchetto g7, roque, puis frappe le centre avec …e5 ou …c5.'],
  ['e4 g6','Défense moderne','Occupe le centre largement avec d4 et c4.','Fianchetto puis attaque le centre blanc de loin.'],
- ['d4 d5 c4','Gambit dame','Pression sur d5 ; Cc3, Fg5, puis e4 ou attaque de minorité (b4-b5).','…e6 (refusé), …c6 (slave) ou …dxc4 (accepté) en rendant le pion.'],
- ['d4 d5 c4 dxc4','Gambit dame accepté','e3 ou e4 et reprends c4 avec le fou : centre et développement.','Ne garde pas le pion : …Cf6, …e6, …c5 pour libérer le jeu.'],
+ ['d4 d5 c4','Gambit dame','Pression sur d5 ; Nc3, Bg5, puis e4 ou attaque de minorité (b4-b5).','…e6 (refusé), …c6 (slave) ou …dxc4 (accepté) en rendant le pion.'],
+ ['d4 d5 c4 dxc4','Gambit dame accepté','e3 ou e4 et reprends c4 avec le fou : centre et développement.','Ne garde pas le pion : …Nf6, …e6, …c5 pour libérer le jeu.'],
  ['d4 d5 c4 e6','Gambit dame refusé'],
- ['d4 d5 c4 c6','Défense slave','Cc3, Cf3, e3 : pression patiente.','Le fou c8 sort avant …e6 ; structure robuste.'],
+ ['d4 d5 c4 c6','Défense slave','Nc3, Nf3, e3 : pression patiente.','Le fou c8 sort avant …e6 ; structure robuste.'],
  ['d4 Nf6 c4 g6 Nc3 Bg7 e4','Défense est-indienne','Grand centre, puis jeu à l’aile dame avec c5.','Laisse le centre, puis attaque à l’aile roi avec …e5 et …f5.'],
  ['d4 Nf6 c4 g6 Nc3 d5','Défense Grünfeld','Construis un grand centre (cxd5, e4) et défends-le.','Attaque le centre blanc avec …c5 et le fou g7.'],
  ['d4 Nf6 c4 e6 Nc3 Bb4','Défense nimzo-indienne','Garde la paire de fous et un centre mobile (e4).','Clouage en c3, abîme la structure blanche, contrôle e4.'],
- ['d4 Nf6 c4 e6 Nf3 b6','Défense ouest-indienne','g3 et Fg2 pour neutraliser le fou b7.','Fou en b7 sur la grande diagonale, contrôle de e4.'],
- ['d4 d5 Bf4','Système de Londres','Structure c3-d4-e3, Fd3, Cbd2 : solide, attaque possible avec Ce5.','…c5 et …Db6 pour viser b2, ou développement classique …Cf6, …e6.'],
- ['d4 Nf6 Bf4','Système de Londres','Structure c3-d4-e3, Fd3, Cbd2 : solide, attaque possible avec Ce5.','…c5 et …Db6 pour viser b2, ou un fianchetto …g6.'],
- ['d4 f5','Défense hollandaise','g3/Fg2 et la poussée e4 pour ouvrir.','Contrôle e4, attaque à l’aile roi avec …De8-h5.'],
+ ['d4 Nf6 c4 e6 Nf3 b6','Défense ouest-indienne','g3 et Bg2 pour neutraliser le fou b7.','Fou en b7 sur la grande diagonale, contrôle de e4.'],
+ ['d4 d5 Bf4','Système de Londres','Structure c3-d4-e3, Bd3, Nbd2 : solide, attaque possible avec Ne5.','…c5 et …Qb6 pour viser b2, ou développement classique …Nf6, …e6.'],
+ ['d4 Nf6 Bf4','Système de Londres','Structure c3-d4-e3, Bd3, Nbd2 : solide, attaque possible avec Ne5.','…c5 et …Qb6 pour viser b2, ou un fianchetto …g6.'],
+ ['d4 f5','Défense hollandaise','g3/Bg2 et la poussée e4 pour ouvrir.','Contrôle e4, attaque à l’aile roi avec …Qe8-h5.'],
  ['d4 Nf6 c4 c5 d5 b5','Gambit Benko','Garde le pion et consolide.','Un pion pour des colonnes a et b ouvertes et une pression durable.'],
  ['d4 Nf6 c4 c5 d5 e6','Benoni moderne','Majorité centrale : prépare e4-e5.','Majorité à l’aile dame, …b5 et fou g7 actif.']
 ];
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const fr=s=>s.replace(/[KQRBN]/g,c=>({K:'R',Q:'D',R:'T',B:'F',N:'C'})[c]);
+const fr=s=>s; // notation internationale (K, Q, R, B, N) partout sur le site
 const side=c=>c==='w'?'les Blancs':'les Noirs';
 const Side=c=>c==='w'?'Les Blancs':'Les Noirs';
 const opp=c=>c==='w'?'b':'w';
@@ -510,11 +510,11 @@ function feats(fen){
     s.queen=s.pc.find(p=>p.t==='q');
     s.qEarly=!!s.queen&&s.queen.sq!==(col==='w'?'d1':'d8')&&s.undev.length>=2;
     s.rooks=s.pc.filter(p=>p.t==='r');
-    s.rim=s.pc.filter(p=>p.t==='n'&&(p.f===0||p.f===7)).map(p=>'C'+p.sq);
+    s.rim=s.pc.filter(p=>p.t==='n'&&(p.f===0||p.f===7)).map(p=>'N'+p.sq);
     s.bish=s.pc.filter(p=>p.t==='b').map(p=>(p.f+p.r)%2);
     s.center=s.pawns.filter(p=>(p.f===3||p.f===4)&&(p.r===4||p.r===5)).length;
     s.kDist=s.k?Math.max(Math.abs(s.k.f-3.5),Math.abs(s.k.r-4.5)):0;
-    s.r7=s.rooks.filter(p=>p.r===(col==='w'?7:2)).map(p=>'T'+p.sq);
+    s.r7=s.rooks.filter(p=>p.r===(col==='w'?7:2)).map(p=>'R'+p.sq);
     s.minor=s.pc.filter(p=>p.t==='n'||p.t==='b').length;
   }
   const open=[],semi={w:[],b:[]};

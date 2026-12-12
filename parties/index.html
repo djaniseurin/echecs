@@ -225,11 +225,9 @@ b{color:#fff}
 {
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-// Notation française (R, D, T, F, C) à l'affichage, comme dans Ouvertures et Analyse.
-// Les fichiers JSON restent en notation anglaise (chess.js et verifier.js en ont besoin).
-const FRP={K:'R',Q:'D',R:'T',B:'F',N:'C'};
-const fr=s=>String(s).replace(/[KQRBN]/g,c=>FRP[c]);
-const frTxt=s=>String(s).replace(/(^|[^\w’'-])([KQRBN])([a-h]?[1-8]?x?[a-h][1-8](?:=[QRBN])?[+#]?)(?!\w)/g,(a,p,k,r)=>p+FRP[k]+r.replace(/=([QRBN])/,(x,q)=>'='+FRP[q])).replace(/([a-h][1-8])=([QRBN])(?![\w])/g,(a,sq,q)=>sq+'='+FRP[q]);
+// Notation internationale (K, Q, R, B, N), comme dans les fichiers JSON.
+const fr=s=>String(s);
+const frTxt=s=>String(s);
 const rich=s=>esc(frTxt(s)).replace(/ ([?!:;]+)(?=[\s,.)]|$)/g,'\u202f$1').replace(/\*\*(.+?)\*\*/g,'<b>$1</b>');
 const FL='abcdefgh';
 const GL={k:'♚',q:'♛',r:'♜',b:'♝',n:'♞',p:'♟︎'};

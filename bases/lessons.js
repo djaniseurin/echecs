@@ -96,7 +96,7 @@ const LESSONS=[
   {name:'Mat avec la dame',type:'task',fen:'k7/8/1K6/8/8/8/7Q/8 w - - 0 1',goal:'mate',
    msg:'Mat en 1 coup : le roi blanc contrôle déjà a7 et b7.'},
   {name:'Mat du berger',type:'task',fen:'r1bqkb1r/pppp1ppp/2n2n2/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR w KQkq - 4 4',goal:'mate',
-   msg:'Après 1.e4 e5 2.Fc4 Cc6 3.Dh5 Cf6 ?? les Blancs matent en 1 coup. Trouve-le.'}],
+   msg:'Après 1.e4 e5 2.Bc4 Nc6 3.Qh5 Nf6 ?? les Blancs matent en 1 coup. Trouve-le.'}],
  quiz:[
   {q:'Quelles sont les trois façons de parer un échec ?',o:['Bouger le roi, prendre l’attaquant, s’interposer','Roquer, bouger le roi, abandonner','Prendre n’importe quelle pièce','Bouger une autre pièce au hasard'],a:0,e:'Déplacer le roi, prendre la pièce qui donne échec ou s’interposer.'},
   {q:'Peut-on s’interposer contre l’échec d’un cavalier ?',o:['Oui','Non'],a:1,e:'Le cavalier saute : il n’y a pas de case entre lui et le roi.'},
@@ -118,7 +118,7 @@ const LESSONS=[
   {name:'Mat, pas pat',type:'task',fen:'k7/8/1K6/8/8/8/8/2Q5 w - - 0 1',goal:'mate',
    msg:'Mat en 1 coup. Attention : un des coups tentants fait pat, et la partie serait nulle.'},
   {name:'Répétition',type:'free',fen:'start',
-   msg:'Joue pour les deux camps : Cf3, Cf6, Cg1, Cg8, puis encore Cf3, Cf6, Cg1, Cg8. La position de départ revient trois fois.'},
+   msg:'Joue pour les deux camps : Nf3, Nf6, Ng1, Ng8, puis encore Nf3, Nf6, Ng1, Ng8. La position de départ revient trois fois.'},
   {name:'50 coups',type:'free',fen:'8/8/4k3/8/8/2R5/4K3/8 w - - 99 80',
    msg:'Ici, 49 coups et demi ont déjà été joués sans prise ni coup de pion. Joue un coup de tour ou de roi sans prendre : la nulle peut être réclamée.'},
   {name:'Matériel insuffisant',type:'free',fen:'8/8/4k3/8/8/2B5/4K3/8 w - - 0 1',
@@ -144,7 +144,7 @@ const LESSONS=[
    <li><b>=Q</b> pour une promotion en dame : <b>e8=Q</b> (=R, =B ou =N pour les autres pièces).</li>
    <li>Si deux pièces identiques peuvent aller sur la même case, on ajoute la colonne ou la rangée de départ : <b>Nbd2</b>, <b>R1e2</b>.</li></ul>`},
   {h:'Lire une partie',p:`<p>Les coups sont numérotés par paire : <b>1. e4 e5 2. Nf3 Nc6</b>. Un coup noir seul s’écrit avec trois points : <b>2… Nc6</b>.</p>
-   <p>Les autres parties du site utilisent la notation française (R, D, T, F, C). Seules les lettres des pièces changent : <b>Nf3</b> devient <b>Cf3</b>, <b>Qh5</b> devient <b>Dh5</b>.</p>`}],
+   <p>Tout ce site utilise la notation internationale. Dans certains livres en français, tu croiseras aussi la notation française (R, D, T, F, C), où seules les lettres des pièces changent : <b>Nf3</b> devient <b>Cf3</b>, <b>Qh5</b> devient <b>Dh5</b>.</p>`}],
  lab:[
   {name:'Lis et joue',type:'san',fen:'start',seq:['e4','e5','Nf3','Nc6','Bb5','a6','Bxc6','dxc6','O-O'],
    msg:'Joue chaque coup affiché, pour les Blancs puis pour les Noirs.'},
@@ -184,12 +184,12 @@ const LESSONS=[
  intro:'Pas besoin de connaître des variantes par cœur pour bien commencer une partie : trois principes suffisent.',
  sections:[
   {h:'1. Contrôle le centre',p:`<p>Les cases <b>d4, e4, d5 et e5</b> forment le centre. Les pièces qui y sont ou qui le visent ont plus de cases à leur disposition. Commence souvent par <b>e4</b> ou <b>d4</b>.</p>`},
-  {h:'2. Développe tes pièces',p:`<ul><li>Sors rapidement <b>cavaliers et fous</b> vers le centre (par exemple Cf3, Cc3, Fc4).</li>
+  {h:'2. Développe tes pièces',p:`<ul><li>Sors rapidement <b>cavaliers et fous</b> vers le centre (par exemple Nf3, Nc3, Bc4).</li>
    <li>Ne <b>bouge pas la même pièce deux fois</b> sans raison : chaque coup doit en sortir une nouvelle.</li>
    <li>Ne sors pas <b>la dame trop tôt</b> : elle se fera chasser par des pièces moins fortes, qui se développent en gagnant du temps.</li>
    <li>Évite les coups de pion au bord (a, h) qui n’aident ni le centre ni le développement.</li></ul>`},
   {h:'3. Roque tôt',p:`<p>Le roque met ton <b>roi à l’abri</b> derrière ses pions et <b>relie tes tours</b>, qui pourront venir au centre. En général, on roque dans les dix premiers coups.</p>`},
-  {h:'Un exemple',p:`<p><b>1.e4 e5 2.Cf3 Cc6 3.Fc4 Fc5 4.c3 Cf6 5.d3 d6 6.O-O O-O</b> : les deux camps contrôlent le centre, ont sorti leurs pièces mineures et ont roqué.</p>`}],
+  {h:'Un exemple',p:`<p><b>1.e4 e5 2.Nf3 Nc6 3.Bc4 Bc5 4.c3 Nf6 5.d3 d6 6.O-O O-O</b> : les deux camps contrôlent le centre, ont sorti leurs pièces mineures et ont roqué.</p>`}],
  lab:[
   {name:'Partie modèle',type:'san',fen:'start',seq:['e4','e5','Nf3','Nc6','Bc4','Bc5','c3','Nf6','d3','d6','O-O','O-O'],
    notes:['Contrôle le centre et libère le fou et la dame.','Même idée pour les Noirs.','Développe un cavalier en attaquant e5.','Développe en défendant e5.','Développe le fou vers f7, point faible.','Même idée : le fou vise f2.','Prépare d4 pour renforcer le centre.','Développe et attaque e4.','Défend e4 solidement.','Défend e5.','Roque : roi à l’abri, tours reliées.','Les Noirs roquent aussi : ouverture réussie des deux côtés.'],
@@ -199,6 +199,6 @@ const LESSONS=[
   {q:'Quelles cases forment le centre ?',o:['a1, h1, a8, h8','d4, e4, d5, e5','c3, f3, c6, f6','e1, e8, d1, d8'],a:1,e:'Le centre, ce sont les quatre cases d4, e4, d5 et e5.'},
   {q:'Pourquoi éviter de sortir la dame trop tôt ?',o:['Elle ne peut pas encore bouger','Elle se fait chasser et on perd du temps','Elle vaut moins en début de partie'],a:1,e:'Les pièces adverses l’attaquent en se développant, et elle doit fuir.'},
   {q:'Que permet le roque ?',o:['Gagner une pièce','Mettre le roi à l’abri et relier les tours','Contrôler le centre'],a:1,e:'Le roi est protégé et les tours peuvent communiquer.'},
-  {q:'Après 1.e4 e5, quel coup blanc respecte le mieux les principes ?',o:['2.Dh5','2.h4','2.Cf3','2.Re2'],a:2,e:'2.Cf3 développe un cavalier vers le centre et attaque e5.'},
+  {q:'Après 1.e4 e5, quel coup blanc respecte le mieux les principes ?',o:['2.Qh5','2.h4','2.Nf3','2.Ke2'],a:2,e:'2.Nf3 développe un cavalier vers le centre et attaque e5.'},
   {q:'Dans l’ouverture, bouger la même pièce plusieurs fois…',o:['est recommandé','fait perdre du temps de développement','est interdit'],a:1,e:'Chaque coup devrait si possible développer une nouvelle pièce.'}]}
 ];
