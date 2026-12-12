@@ -114,8 +114,8 @@ nav.top .gear svg{width:24px;height:24px;display:block}
   nav.top .brand img{width:28px;height:28px}
   nav.top .sub .tabs a{min-height:38px}
   nav.top .gear{width:40px;height:40px}
-  .ws .ws-opt{display:none!important}
-  .ws{--by:0px!important}
 }
+/* Écran peu haut : les éléments facultatifs des vues de travail (grand titre, noms des joueurs, aide) disparaissent. */
+@media(max-height:600px){.ws .ws-opt{display:none!important}.ws{--by:0px!important}}
 /* La vue de travail commence juste sous la barre du haut */
 .ws-vue{padding-top:0!important}

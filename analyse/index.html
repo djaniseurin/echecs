@@ -101,7 +101,7 @@ footer.band{padding-bottom:60px}
 .sq.tc::after{content:"";position:absolute;inset:4%;border-radius:50%;border:5px solid #00000024}
 .co{position:absolute;font-size:max(9px,2.3cqi);font-weight:800;line-height:1;pointer-events:none}
 .co.r{top:4%;left:5%}.co.f{bottom:4%;right:6%}
-@media(max-width:640px){.co{font-size:max(11px,2.3cqi)}}
+@media(pointer:coarse){.co{font-size:max(11px,2.3cqi)}}
 .l .co{color:var(--dk)}.d .co{color:var(--lt)}
 .pc{font-family:"Noto Sans Symbols 2","Segoe UI Symbol",sans-serif;font-size:10.8cqi;line-height:1;position:relative;z-index:1;pointer-events:none}
 .pc.w{color:#fff;text-shadow:0 0 1px #312e2b,0 0 1px #312e2b,1px 1px 0 #312e2b,-1px -1px 0 #312e2b,1px -1px 0 #312e2b,-1px 1px 0 #312e2b,0 3px 3px #0004}
@@ -126,7 +126,16 @@ footer.band{padding-bottom:60px}
 .ctl button.p{flex:1 1 200px;min-height:48px;background:var(--gb);color:#fff;font-weight:800;font-size:17px;box-shadow:0 4px 0 var(--gbd);text-shadow:0 1px 0 #0003}
 .ctl button.p:active{transform:translateY(2px);box-shadow:0 2px 0 var(--gbd)}
 #demo{margin:8px 0 0}
-@media(max-width:560px){.ctl{gap:6px;padding:8px}.ctl .ibar{gap:2px}.ctl .ibar button{font-size:10.5px;padding:6px 3px 5px}.ctl button.p{flex-basis:100%;font-size:16px}}
+/* La barre s'adapte à SA largeur (container query), pas à celle de l'écran :
+   assez de place → icône + libellé ; moins → icônes seules ; très étroit → Nouvelle, Retourner et Flèches dans « ⋯ ». */
+.ctl{container:actl/inline-size;position:relative}
+#bMore{display:none}
+@container actl (max-width:34rem){.ctl .ibar{gap:2px}.ctl .ibar button{font-size:10.5px;padding:6px 3px 5px}.ctl button.p{flex-basis:100%;font-size:16px}}
+@container actl (max-width:27rem){.ctl .ibar button span{display:none}.ctl .ibar button{min-height:46px;justify-content:center;padding:0}}
+@container actl (max-width:19rem){.ctl #bNew,.ctl #bFlip,.ctl #bArr{display:none}.ctl #bMore{display:flex}}
+.mmenu{position:absolute;right:8px;bottom:calc(100% + 6px);z-index:8;display:grid;gap:4px;background:var(--pan2);border:1px solid var(--line);border-radius:10px;padding:6px;box-shadow:0 10px 30px #0009;min-width:13rem}
+.mmenu button{text-align:start;background:transparent;box-shadow:none;min-height:44px}
+.mmenu button:hover{background:var(--row)}
 #pbar{margin-top:8px;background:#2b3d55;color:#fff;border-radius:10px;padding:10px 14px;display:none;gap:10px;align-items:center;flex-wrap:wrap}
 #pbar span{flex:1 1 200px;font-weight:700}
 #pbar button{background:#fff;color:#1d2a3a}
@@ -210,7 +219,9 @@ html{scroll-behavior:smooth}
         <button id="bLast" aria-label="Fin de la partie" title="Fin de la partie"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16 5h2v14h-2zM4 5v14l11-7z"/></svg><span>Fin</span></button>
         <button id="bFlip" aria-label="Retourner l'échiquier" title="Retourner l'échiquier"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 20V4M4 8l4-4 4 4"/><path d="M16 4v16M12 16l4 4 4-4"/></g></svg><span>Retourner</span></button>
         <button id="bArr" aria-label="Flèches sur l'échiquier" title="Flèches sur l'échiquier" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M10 5h9v9"/></g></svg><span>Flèches</span></button>
+        <button id="bMore" aria-label="Autres actions : nouvelle partie, retourner, flèches" title="Autres actions" aria-haspopup="true" aria-expanded="false" aria-controls="moreMenu"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="currentColor"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></g></svg><span>Plus</span></button>
       </div>
+      <div class="mmenu" id="moreMenu" hidden><button data-p="bNew">Nouvelle partie</button><button data-p="bFlip">Retourner l’échiquier</button><button data-p="bArr" id="mArr">Flèches : oui</button></div>
       <button id="bBest" class="p" aria-label="Jouer le meilleur coup">Jouer le meilleur coup</button>
     </div>
     <p class="sm ws-opt" id="demo" style="text-align:center;display:none">Exemple chargé : attaque Fegatello (italienne). Clique « Nouvelle » pour commencer ta propre partie.</p>
@@ -846,6 +857,13 @@ $('bFirst').onclick=()=>S.prev?(S.prev.i=0,render()):goPly(0);
 $('bLast').onclick=()=>S.prev?(S.prev.i=S.prev.fens.length-1,render()):goPly(D.vm.length);
 $('bFlip').onclick=()=>{S.flip=!S.flip;render()};
 $('bArr').onclick=()=>{S.arrows=!S.arrows;info();save()};
+// Menu « ⋯ » (barre très étroite) : relaie vers les vrais boutons
+{const mb=$('bMore'),mm=$('moreMenu');
+ const fermer=()=>{mm.hidden=true;mb.setAttribute('aria-expanded','false')};
+ mb.onclick=e=>{e.stopPropagation();const o=mm.hidden;mm.hidden=!o;mb.setAttribute('aria-expanded',String(o));if(o){$('mArr').textContent='Flèches : '+(S.arrows?'oui':'non');mm.querySelector('button').focus()}};
+ mm.onclick=e=>{const b=e.target.closest('[data-p]');if(!b)return;fermer();$(b.dataset.p).click();mb.focus()};
+ document.addEventListener('click',e=>{if(!mm.hidden&&!mm.contains(e.target))fermer()});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!mm.hidden){fermer();mb.focus()}});}
 $('bNew').onclick=()=>{S={...S,start:START,moves:[],ply:0,sel:null,prev:null};recompute();render()};
 $('bUndo').onclick=()=>{S.prev=null;if(!S.moves.length)return;S.moves=S.moves.slice(0,Math.max(0,S.ply-1));S.ply=S.moves.length;recompute();render()};
 $('bBest').onclick=()=>{if(S.prev){flash();return}const r=liveRes(curFen());if(r&&!r.term&&r.lines[0].pv[0])doMove(r.lines[0].pv[0])};

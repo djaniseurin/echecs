@@ -43,12 +43,12 @@ nav{background:var(--pan);padding-top:env(safe-area-inset-top)}
 nav .wrap{display:flex;align-items:center;gap:10px;min-height:58px}
 .logo{font-family:Montserrat,sans-serif;font-weight:800;font-size:20px;display:flex;align-items:center;gap:8px}
 .logo span{font-family:'Noto Sans Symbols 2';color:var(--g);font-size:28px;line-height:1}
-header{padding:56px 0 34px}
-h1{font-family:Montserrat,sans-serif;font-weight:800;font-size:clamp(32px,6vw,52px);line-height:1.1;letter-spacing:-.5px;max-width:16ch}
-header p{color:var(--mute);font-size:18px;max-width:58ch;margin-top:14px}
+header{padding:clamp(28px,6vw,56px) 0 clamp(22px,4vw,34px)}
+h1{font-family:Montserrat,sans-serif;font-weight:800;font-size:clamp(2rem,1.1rem + 4.2vw,3.6rem);line-height:1.08;letter-spacing:-.5px;max-width:16ch}
+header p{color:var(--mute);font-size:clamp(1rem,.9rem + .5vw,1.15rem);max-width:58ch;margin-top:14px}
 .apps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px}
 .app{display:flex;flex-direction:column;background:var(--pan);border-radius:12px;overflow:hidden;text-decoration:none;color:inherit;transition:transform .15s}
-.app:hover{transform:translateY(-3px)}
+@media(hover:hover){.app:hover{transform:translateY(-3px)}}
 .vis{height:150px;display:grid;place-items:center;font-family:'Noto Sans Symbols 2';font-size:96px;line-height:1;background:repeating-conic-gradient(var(--dk,#769656) 0 25%,var(--lt,#eeeed2) 0 50%) 0 0/50px 50px;color:#fff;text-shadow:0 3px 0 #0006,0 0 20px #0005}
 .app .in{padding:20px 22px 22px;display:flex;flex-direction:column;gap:8px;flex:1}
 .app h2{font-family:Montserrat,sans-serif;font-weight:800;font-size:22px}
@@ -76,10 +76,10 @@ section.inst details:not([open]){background:none}
 footer{color:var(--mute);font-size:14px;padding:20px 0 40px}
 /* Téléphone : cartes compactes (icône, titre, une ligne, progression) */
 .app .pg{display:none}
-@media(max-width:640px){
- .apps{gap:10px}
+/* Les cartes s'adaptent à la largeur de leur liste (container query), pas à celle de l'écran */
+.apps{container:apps/inline-size}
+@container apps (max-width:38rem){
  .app{flex-direction:row;align-items:center;gap:14px;padding:14px}
- .app:hover{transform:none}
  .vis{flex:none;width:54px;height:54px;border-radius:12px;background:var(--pan2);font-size:34px;color:var(--g);text-shadow:none}
  .app .in{padding:0;gap:2px;min-width:0}
  .app h2{font-size:18px}
@@ -107,9 +107,10 @@ footer{color:var(--mute);font-size:14px;padding:20px 0 40px}
 /* Utilisateur qui a déjà progressé : « Aujourd'hui » en haut, titre sur une ligne */
 header.court{display:flex;flex-direction:column;align-items:stretch;gap:14px;padding:20px 0 22px}
 header.court .today{order:-1;margin-top:0;max-width:none;width:100%}
-header.court h1{font-size:clamp(20px,2.6vw,26px);max-width:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:0}
+header.court h1{font-size:clamp(1.25rem,1rem + 1.2vw,1.65rem);max-width:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:0}
 header.court .ht p{display:none}
-@media(min-width:900px){header.court .today .its{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:22px}
+header.court .today{container:today/inline-size}
+@container today (min-width:50rem){header.court .today .its{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:22px}
   header.court .today .its .it{border-top:1px solid var(--line)}
   header.court .today .hab{grid-template-columns:auto minmax(0,1fr);align-items:center;column-gap:30px}}
 [hidden]{display:none!important}

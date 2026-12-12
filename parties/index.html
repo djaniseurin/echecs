@@ -61,7 +61,7 @@ b{color:#fff}
 .chip span{opacity:.75;font-weight:700;margin-left:4px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:16px;margin-top:18px}
 .card{background:var(--pan);border-radius:10px;overflow:hidden;text-decoration:none;color:inherit;display:flex;flex-direction:column;transition:transform .12s,background .12s}
-.card:hover{transform:translateY(-3px);background:var(--row)}
+@media(hover:hover){.card:hover{transform:translateY(-3px);background:var(--row)}}
 .cover{position:relative;aspect-ratio:16/7;overflow:hidden;background:linear-gradient(135deg,var(--c1),var(--c2));isolation:isolate}
 .cover::before{content:"";position:absolute;left:-30%;right:-30%;bottom:-48%;height:95%;background:repeating-conic-gradient(#ffffff26 0 25%,#0000 0 50%) 0 0/16.66% 25%;transform:perspective(260px) rotateX(58deg);transform-origin:50% 100%;-webkit-mask:linear-gradient(#0000,#000 70%);mask:linear-gradient(#0000,#000 70%);z-index:-1}
 .cover::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 28% 45%,#ffffff2e,#0000 45%);z-index:-1}

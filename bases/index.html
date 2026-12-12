@@ -59,7 +59,7 @@ button:focus-visible,a:focus-visible{outline:3px solid #5aa7ff;outline-offset:2p
 /* sommaire */
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:16px;margin-top:22px}
 .card{background:var(--pan);border-radius:10px;overflow:hidden;text-decoration:none;color:inherit;display:flex;flex-direction:column;transition:transform .12s,background .12s}
-.card:hover{transform:translateY(-3px);background:var(--row)}
+@media(hover:hover){.card:hover{transform:translateY(-3px);background:var(--row)}}
 .card .ic{height:110px;display:grid;place-items:center;background:repeating-conic-gradient(var(--dk) 0 25%,var(--lt) 0 50%) 0 0/55px 55px;position:relative}
 .card .ic span{width:72px;height:72px;border-radius:14px;background:var(--pan2);display:grid;place-items:center;font-family:"Noto Sans Symbols 2",Montserrat,sans-serif;font-weight:800;font-size:40px;color:var(--g);box-shadow:0 6px 16px #0006}
 .card .ic .num{position:absolute;top:8px;left:10px;width:auto;height:auto;background:var(--pan2);font:800 13px Montserrat,sans-serif;color:#fff;border-radius:6px;padding:3px 8px;box-shadow:none}
