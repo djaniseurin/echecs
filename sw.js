@@ -3,11 +3,7 @@ const VERSION='echecs-v18';
 const FILES=[
   './','./index.html','./manifest.webmanifest','./fonts/fonts.css',
   "./fonts/1dad90af07.woff2",
-  "./fonts/1f095367a1.woff2",
-  "./fonts/3ffbccc888.woff2",
-  "./fonts/42fa1bf46d.woff2",
   "./fonts/691b986613.woff2",
-  "./fonts/75f8ff9f39.woff2",
   "./fonts/c15953e563.woff2",
   "./fonts/ccd96bf80f.woff2",
   "./fonts/dab710cf25.woff2",
