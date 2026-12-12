@@ -65,6 +65,20 @@ section.inst{margin:40px 0 20px;background:var(--pan);border-radius:12px;padding
 #bInst{max-width:320px;margin-top:16px}
 #ok{margin-top:12px;color:var(--g);font-weight:700}
 footer{color:var(--mute);font-size:14px;padding:20px 0 40px}
+/* Téléphone : cartes compactes (icône, titre, une ligne, progression) */
+.app .pg{display:none}
+@media(max-width:640px){
+ .apps{gap:10px}
+ .app{flex-direction:row;align-items:center;gap:14px;padding:14px}
+ .app:hover{transform:none}
+ .vis{flex:none;width:54px;height:54px;border-radius:12px;background:var(--pan2);font-size:34px;color:var(--g);text-shadow:none}
+ .app .in{padding:0;gap:2px;min-width:0}
+ .app h2{font-size:18px}
+ .app p{font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .app ul,.app .btn{display:none}
+ .app .pg{display:block;font-size:13.5px;font-weight:800;color:var(--g)}
+ .app::after{content:"›";flex:none;color:var(--mute);font-size:26px;line-height:1;margin-left:auto}
+}
 /* Bloc « Aujourd'hui » */
 .today{background:var(--pan);border-radius:12px;padding:18px 18px 8px;margin-top:22px;max-width:520px}
 .today h2{font-family:Montserrat,sans-serif;font-weight:800;font-size:19px;margin-bottom:6px}
@@ -102,6 +116,7 @@ footer{color:var(--mute);font-size:14px;padding:20px 0 40px}
       <h2>Base des échecs</h2>
       <p>Les règles du jeu en huit leçons courtes, pour bien démarrer.</p>
       <ul><li>L’échiquier, les pièces et les coups spéciaux</li><li>Échec et mat, parties nulles, notation</li><li>Un échiquier pour essayer et un quiz par leçon</li></ul>
+      <span class="pg" id="pg-bases"></span>
       <span class="btn">Commencer les leçons</span>
     </div>
   </a>
@@ -111,6 +126,7 @@ footer{color:var(--mute);font-size:14px;padding:20px 0 40px}
       <h2>Ouvertures</h2>
       <p>44 ouvertures et 140 variantes, de l’italienne à la catalane, avec l’idée de chaque coup.</p>
       <ul><li>Apprendre coup par coup, puis rejouer avec les Blancs ou les Noirs</li><li>Révisions espacées, quiz des coups ratés</li><li>Recherche et classement par famille</li></ul>
+      <span class="pg" id="pg-ouv"></span>
       <span class="btn">Ouvrir les ouvertures</span>
     </div>
   </a>
@@ -120,6 +136,7 @@ footer{color:var(--mute);font-size:14px;padding:20px 0 40px}
       <h2>Parties célèbres</h2>
       <p>Les plus belles parties de l’histoire, commentées coup par coup.</p>
       <ul><li>Échiquier interactif, lecture automatique, flèches d’idées</li><li>Coups clés expliqués, variantes à essayer</li><li>Les leçons à retenir de chaque partie</li></ul>
+      <span class="pg" id="pg-parties"></span>
       <span class="btn">Voir les parties</span>
     </div>
   </a>
@@ -129,6 +146,7 @@ footer{color:var(--mute);font-size:14px;padding:20px 0 40px}
       <h2>Analyse</h2>
       <p>Joue les deux camps : le moteur Stockfish note chaque coup et t’explique le plan.</p>
       <ul><li>Coups brillants, meilleurs, imprécisions, gaffes</li><li>Jauge d’évaluation et meilleures variantes</li><li>Conseils de mat et de nulle</li></ul>
+      <span class="pg" id="pg-analyse"></span>
       <span class="btn">Ouvrir l’analyse</span>
     </div>
   </a>
@@ -179,6 +197,14 @@ if(nouveau){
                   :it('parties/#niveau-debutant','♛','Découvre une partie célèbre','Parties célèbres · niveau Débutant','Voir',1);
 }
 const el=document.getElementById('today');el.innerHTML=h;el.hidden=false;
+// Progression affichée sur les cartes compactes (téléphone)
+const pg=(k,v)=>{const e=document.getElementById('pg-'+k);if(e)e.textContent=v};
+pg('bases',`${L.filter(ok).length}/${L.length||8} leçons réussies`);
+let m=0;for(const id in OP){if(id[0]==='_')continue;const o=OP[id]||{};for(const vi in o)for(const c of ['w','b']){const x=(o[vi]||{})[c];if(x)m+=Math.min(3,x.streak||0)}}
+pg('ouv',`${Math.round(m/(140*6)*100)} % maîtrisé`); // 140 variantes × 6 étoiles, comme la page Ouvertures
+const vus=Object.keys(VU).length;pg('parties',`${vus}/20 parties étudiées`);
+fetch('parties/games/index.json').then(r=>r.json()).then(j=>pg('parties',`${vus}/${j.parties.length} parties étudiées`)).catch(()=>{});
+pg('analyse','Stockfish · hors ligne');
 }
 </script>
 <script>
