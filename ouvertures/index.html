@@ -399,7 +399,7 @@ function draw(){
   $('hName').textContent=o.name;$('hVname').textContent=v.name;if(!$('sheet').hidden)$('sheetList').innerHTML=$('vars').innerHTML;
   const N=$('note'),num=k=>Math.ceil(k/2)+(k%2?'. ':'… ');
   const CO=o=>{const E=window.Echecs;if(E&&E.coach)E.coach(N,{qui:'cavalier',...o});else N.innerHTML=`<p>${o.titre||''} ${o.texte||''}</p>`};
-  if(T.msg)CO({expr:T.msg.k==='ok'?'bravo':T.msg.k==='bad'?'oups':T.msg.k==='tip'?'astuce':'explique',tag:T.msg.k?{t:T.msg.k==='ok'?'Correct':T.msg.k==='tip'?esc(T.msg.h):'Erreur',c:T.msg.k==='ok'?'#5d9b2e':T.msg.k==='tip'?'#b9822a':'#d9412b'}:null,titre:T.msg.k==='tip'?'':esc(T.msg.h),texte:esc(T.msg.t),cle:v.fens[T.ply]+T.msg.h});
+  if(T.msg)CO({expr:T.msg.k==='ok'?'bravo':T.msg.k==='bad'?'oups':T.msg.k==='tip'?'astuce':'explique',tag:T.msg.k?{t:T.msg.k==='ok'?'Correct':T.msg.k==='tip'?esc(T.msg.h):'Erreur',c:T.msg.k==='ok'?'#5d9b2e':T.msg.k==='tip'?'#b9822a':'#d9412b'}:null,titre:T.msg.k==='tip'?'':esc(T.msg.h),texte:esc(T.msg.t),pourquoi:T.msg.pq?esc(T.msg.pq):'',boutons:T.msg.b,cle:v.fens[T.ply]+T.msg.h});
   else if(T.ply===0)CO(T.mode==='learn'?{titre:esc(v.name),texte:`${esc(v.d)} Avance avec « Suivant », ou joue toi-même le coup montré par la flèche.`,cle:v.name}:{expr:'reflechit',titre:'À toi : '+esc(v.name),texte:`Joue les coups des ${T.mode==='w'?'Blancs':'Noirs'} de mémoire, l’adversaire répond seul. « Indice » montre le coup mais compte comme une erreur.`,cle:v.name+T.mode});
   else CO({tag:{t:'Théorie',c:'#8a6d4e'},titre:esc(num(T.ply)+fr(v.vm[T.ply-1].san)),texte:esc(v.m[T.ply-1][1]),cle:v.fens[T.ply]});
   let mh='';const shown=T.mode==='learn'?v.m.length:T.ply;
@@ -431,15 +431,16 @@ function attempt(from,to,promo){
   const v=V();if(!myTurn())return false;
   const exp=v.vm[T.ply],c=new Chess(v.fens[T.ply]),m=c.move({from,to,promotion:promo||'q'});if(!m)return false;
   T.sel=null;
-  if(m.san===exp.san){SND('coup',m);T.ply++;T.hint=false;T.miss=0;T.mark={sq:to,k:'okk'};T.msg={k:'ok',h:fr(m.san),t:v.m[T.ply-1][1]};
+  if(m.san===exp.san){SND('coup',m);T.ply++;T.hint=false;T.miss=0;T.mark={sq:to,k:'okk'};T.msg={k:'ok',h:fr(m.san),t:'Pourquoi ce coup : '+v.m[T.ply-1][1]};
     if(T.quiz!=null){T.done=true;const r=rec(T.o.id,T.vi,T.mode),q=T.quiz;if(!T.err&&r.errs&&r.errs[q]){r.errs[q]--;if(!r.errs[q])delete r.errs[q]}markDay();saveP();{const E=window.Echecs;if(E&&E.revision&&E.revision().atteint)E.fete('🎯 Objectif du jour atteint !')}if(T.S)sessRes(!T.err);
       T.msg={k:T.err?'bad':'ok',h:(T.err?'Trouvé après une erreur : ':'Bien trouvé : ')+fr(m.san),t:v.m[T.ply-1][1]};draw();return true}
     draw();autoPlay();return true}
   T.err++;T.miss++;T.mark={sq:from,k:'ko'};SND('erreur');
   {const r=rec(T.o.id,T.vi,T.mode);r.errs=r.errs||{};r.errs[T.ply]=(r.errs[T.ply]||0)+1;saveP()}
   const pl=v.plan||T.o.plan;
-  if(T.miss>=2){T.hint=true;T.msg={k:'bad',h:`Le coup de la variante est ${fr(exp.san)}`,t:'Joue-le pour continuer. Pourquoi : '+v.m[T.ply][1]}}
-  else T.msg={k:'bad',h:`${fr(m.san)} n’est pas le coup de la variante`,t:'Réessaie en pensant au plan : '+(T.mode==='w'?pl.w:pl.b)};
+  if(T.miss>=3){showMove(true);return true}
+  T.msg=badMsg(v.fens[T.ply],m.san,exp.san,T.mode==='w'?pl.w:pl.b);
+  T.msg.b=[{a:'retry',t:'Réessayer',p:1},{a:'show',t:'Montrer le coup'}];
   draw();return true;
 }
 /* Coup impossible : le cavalier explique pourquoi (déplacement, chemin bloqué, clouage, échec…) */
@@ -449,6 +450,24 @@ function illegal(from,to){
   if(c.moves({verbose:true}).some(m=>m.from===from&&m.to===to))return false;
   const r=E&&E.expliqueIllegal&&E.expliqueIllegal(fen,from,to);if(!r)return false;
   SND('erreur');T.sel=null;T.mark={sq:from,k:'ko'};T.msg={k:'bad',h:'Coup impossible',t:r.texte};draw();return true}
+/* Mauvais coup : le cavalier dit ce qui cloche (pièce en prise, gain raté…) grâce à explique.js,
+   sinon « pas le coup de cette variante » et l'idée du bon coup, sans jamais le dévoiler. */
+function badMsg(fen,san,good,plan){
+  const X=window.Explique,col=fen.split(' ')[1];let r=null,g=null;
+  try{if(X){r=X.expliquer(fen,san,{pov:col});g=X.analyser(fen,good,{leger:true})}}catch(e){}
+  const idee=(()=>{try{return X?X.indice(fen,good).texte:''}catch(e){return ''}})();
+  const rate=g&&g.motifs.some(x=>['mat','gain','fourchette'].includes(x.id));
+  if(r&&r.qualite==='mauvais'&&r.phrase)return {k:'bad',h:`${fr(san)} : attention`,t:r.phrase+(rate?' Et tu laisses passer un gain.':''),pq:'Ce n’est pas non plus le coup de la variante. '+(idee||'Pense au plan : '+plan)};
+  if(rate)return {k:'bad',h:`${fr(san)} rate une occasion`,t:'Il y avait mieux à faire ici : un coup gagne du matériel. '+(idee||''),pq:'Le plan de la variante : '+plan};
+  return {k:'bad',h:'Ce n’est pas le coup de cette variante',t:(idee||'Pense au plan de l’ouverture.'),pq:'Le plan : '+plan};
+}
+function showMove(auto){const v=V(),exp=v.vm[T.ply];if(!exp||!myTurn())return;
+  if(hintLvl()<2&&!T.miss){T.err++;const rc=rec(T.o.id,T.vi,T.mode);rc.errs=rc.errs||{};rc.errs[T.ply]=(rc.errs[T.ply]||0)+1;saveP()}
+  T.IS={cle:hintKey(),niveau:3};T.hint=true;T.mark=null;T.sel=null;
+  T.msg={k:'bad',h:`Le coup de la variante est ${fr(exp.san)}`,t:(auto?'Trois essais : je te le montre. ':'')+'Suis la flèche pour le jouer.',pq:'Pourquoi ce coup : '+v.m[T.ply][1]};draw()}
+$('note').addEventListener('click',e=>{const b=e.target.closest('[data-coach]');if(!b)return;
+  if(b.dataset.coach==='retry'){const pl=V().plan||T.o.plan;T.mark=null;T.msg={k:'',h:'À toi, réessaie',t:'Pense au plan : '+(T.mode==='w'?pl.w:pl.b)};draw()}
+  if(b.dataset.coach==='show')showMove(false)});
 function tryMove(from,to){
   const v=V();
   if(T.mode==='learn'){const nx=v.vm[T.ply];if(nx&&nx.from===from&&nx.to===to){T.ply++;SND('coup',nx);T.sel=null;draw();return true}return illegal(from,to)}
