@@ -46,6 +46,10 @@ nav .wrap{display:flex;align-items:center;gap:10px;min-height:58px}
 header{padding:clamp(28px,6vw,56px) 0 clamp(22px,4vw,34px)}
 h1{font-family:Montserrat,sans-serif;font-weight:800;font-size:clamp(2rem,1.1rem + 4.2vw,3.6rem);line-height:1.08;letter-spacing:-.5px;max-width:16ch}
 header p{color:var(--mute);font-size:clamp(1rem,.9rem + .5vw,1.15rem);max-width:58ch;margin-top:14px}
+/* Première visite : gros bouton vert juste sous le titre */
+.btn.go1{display:inline-flex;align-items:center;justify-content:center;gap:10px;margin-top:clamp(18px,3vw,28px);min-height:56px;padding:0 clamp(22px,4vw,34px);font-size:clamp(1.05rem,1rem + .5vw,1.25rem);text-decoration:none;width:auto}
+.btn.go1::after{content:"›";font-size:1.4em;line-height:1}
+header.court .go1{display:none}
 .apps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px}
 .app{display:flex;flex-direction:column;background:var(--pan);border-radius:12px;overflow:hidden;text-decoration:none;color:inherit;transition:transform .15s}
 @media(hover:hover){.app:hover{transform:translateY(-3px)}}
@@ -133,6 +137,7 @@ header.court .today{container:today/inline-size}
   <div class="ht">
   <h1 id="htitre">Apprends les règles, les ouvertures, et comprends tes parties.</h1>
   <p>Quatre outils pour progresser aux échecs, dans le navigateur ou installés sur ton téléphone. Tout fonctionne hors ligne et ta progression reste sur ton appareil.</p>
+  <a class="btn go1" id="go1" href="bases/#echiquier">Commencer la leçon 1</a>
   </div>
   <aside class="today" id="today" hidden aria-label="Aujourd’hui"></aside>
 </header>
