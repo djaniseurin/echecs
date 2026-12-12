@@ -17,3 +17,26 @@ nav.top .sub .tabs a:hover{color:#fff}
 nav.top .sub .tabs a.on{color:#fff;border-color:var(--g,#81b64c)}
 @media(max-width:640px){nav.top .brand b{display:none}nav.top .nav{gap:0 8px;padding:0 10px}nav.top .site a{padding:0 7px;font-size:13.5px}}
 @media(max-width:640px){nav.top .site .lg{display:none}}
+
+/* Sous-onglets : fondu sur le bord quand il reste des onglets cachés (classes posées par site.js). */
+nav.top .sub .tabs.fd-r{-webkit-mask-image:linear-gradient(to right,#000 calc(100% - 44px),#0000);mask-image:linear-gradient(to right,#000 calc(100% - 44px),#0000)}
+nav.top .sub .tabs.fd-l{-webkit-mask-image:linear-gradient(to left,#000 calc(100% - 44px),#0000);mask-image:linear-gradient(to left,#000 calc(100% - 44px),#0000)}
+nav.top .sub .tabs.fd-l.fd-r{-webkit-mask-image:linear-gradient(to right,#0000,#000 44px,#000 calc(100% - 44px),#0000);mask-image:linear-gradient(to right,#0000,#000 44px,#000 calc(100% - 44px),#0000)}
+
+/* Téléphone : les 4 sections passent dans une barre d'onglets fixée en bas. */
+@media(max-width:640px){
+  nav.top .site{position:fixed;left:0;right:0;bottom:0;z-index:30;display:grid;grid-template-columns:repeat(4,1fr);gap:0;overflow:visible;
+    background:var(--pan2,#21201d);border-top:1px solid var(--line,#3c3a37);padding-bottom:env(safe-area-inset-bottom);box-shadow:0 -4px 16px #0004}
+  nav.top .site a{flex-direction:column;justify-content:center;gap:2px;min-height:58px;padding:4px 2px 6px;font-size:11.5px;letter-spacing:.1px;border-bottom:0;border-top:3px solid transparent;text-align:center}
+  nav.top .site a::before{font-family:'Noto Sans Symbols 2',sans-serif;font-size:22px;line-height:1;font-weight:400}
+  nav.top .site a[href$="bases/"]::before{content:"♟"}
+  nav.top .site a[href$="ouvertures/"]::before{content:"♞"}
+  nav.top .site a[href$="parties/"]::before{content:"♛"}
+  nav.top .site a[href$="analyse/"]::before{content:"♚"}
+  nav.top .site a.on{border-color:var(--g,#81b64c)}
+  nav.top .site a.on::before{color:var(--g,#81b64c)}
+  nav.top .brand b{display:inline}
+  nav.top .brand{min-height:52px}
+  /* Place pour la barre : aucun bouton ne doit passer dessous. */
+  body{padding-bottom:calc(66px + env(safe-area-inset-bottom))!important}
+}

@@ -15,7 +15,7 @@ const FILES=[
   "./fonts/f7a549263e.woff2",
   "./fonts/fb36cb3c6b.woff2",
   './icons/logo.svg','./icons/favicon.svg','./icons/favicon-32.png','./icons/favicon.ico','./icons/icon-180.png','./icons/icon-192.png','./icons/icon-512.png','./icons/maskable-512.png',
-  './site.css','./splash.js','./bases/','./bases/index.html','./bases/lessons.js','./bases/chess.js',
+  './site.css','./site.js','./splash.js','./bases/','./bases/index.html','./bases/lessons.js','./bases/chess.js',
   './ouvertures/','./ouvertures/index.html','./ouvertures/lines.js','./ouvertures/chess.js',
   './parties/','./parties/index.html','./parties/chess.js','./parties/games/index.json','./parties/games/opera.json',
   './analyse/','./analyse/index.html','./analyse/chess.js','./analyse/stockfish.js'
