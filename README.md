@@ -57,8 +57,9 @@ puis ouvrir http://localhost:8000.
 
 Après une modification, change `VERSION` dans `sw.js` pour que les appareils déjà installés récupèrent la nouvelle version.
 
-## Crédits
+## Crédits et licences
 
+- Pièces « merida » : Armando Hernandez Marroquin, licence [GPLv2 ou ultérieure](https://www.gnu.org/licenses/gpl-2.0.txt). Les 12 fichiers SVG viennent sans modification du dépôt de Lichess ([lichess-org/lila](https://github.com/lichess-org/lila/tree/master/public/piece/merida)) et se trouvent dans `pieces/merida/` avec leur fichier `LICENSE`. C'est le seul jeu de pièces du site.
 - [Stockfish](https://stockfishchess.org/) (GPL v3), version JavaScript `stockfish.js`.
 - [chess.js](https://github.com/jhlywa/chess.js) (BSD 2-Clause).
-- Polices Montserrat, Nunito Sans, Figtree et Noto Sans Symbols 2 (SIL Open Font License).
+- Polices Montserrat, Nunito Sans et Figtree (SIL Open Font License).

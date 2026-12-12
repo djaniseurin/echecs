@@ -1,5 +1,5 @@
 // Met tout le site en cache pour qu'il fonctionne hors ligne.
-const VERSION='echecs-v18';
+const VERSION='echecs-v19';
 const FILES=[
   './','./index.html','./manifest.webmanifest','./fonts/fonts.css',
   "./fonts/1dad90af07.woff2",
@@ -15,7 +15,9 @@ const FILES=[
   './ouvertures/','./ouvertures/index.html','./ouvertures/lines.js','./ouvertures/chess.js',
   './parties/','./parties/index.html','./parties/chess.js','./parties/games/index.json','./parties/games/opera.json',
   './analyse/','./analyse/index.html','./analyse/chess.js','./analyse/stockfish.js',
-  './reglages/','./reglages/index.html'
+  './reglages/','./reglages/index.html',
+  // Pièces merida (Armando Hernandez Marroquin, GPLv2+), utilisées par tout le site
+  './pieces/merida/wK.svg','./pieces/merida/wQ.svg','./pieces/merida/wR.svg','./pieces/merida/wB.svg','./pieces/merida/wN.svg','./pieces/merida/wP.svg','./pieces/merida/bK.svg','./pieces/merida/bQ.svg','./pieces/merida/bR.svg','./pieces/merida/bB.svg','./pieces/merida/bN.svg','./pieces/merida/bP.svg','./pieces/merida/LICENSE'
 ];
 // Met aussi en cache toutes les parties listées dans games/index.json,
 // pour que les Parties célèbres marchent hors ligne sans avoir à les ajouter ici une par une.
