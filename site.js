@@ -135,3 +135,46 @@
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 })();
+
+// ===== Écran de travail (.ws, voir site.css) =====
+// 1. Mesure les barres fixes (menu du haut, barre d'onglets du bas) → --nav-h et --bar-h.
+// 2. Range les blocs secondaires selon la forme de l'écran, sans recharger :
+//    data-ws="cote"  : dans la colonne de droite quand l'écran est plus large que haut, sinon juste avant l'écran de travail ;
+//    data-ws="grand" : dans la colonne de droite seulement si l'écran est large ET assez haut, sinon juste après.
+(function(){
+  const E=window.Echecs=window.Echecs||{},R=document.documentElement;
+  const LAND=matchMedia('(orientation: landscape)'),GRAND=matchMedia('(orientation: landscape) and (min-height: 600px)');
+  const reg=[];
+  function barres(){
+    const n=document.querySelector('nav.top');if(!n)return;
+    R.style.setProperty('--nav-h',n.offsetHeight+'px');
+    const s=n.querySelector('.site'),fixe=s&&getComputedStyle(s).position==='fixed';
+    R.style.setProperty('--bar-h',fixe?s.offsetHeight+'px':'0px');
+  }
+  function inscrire(){
+    document.querySelectorAll('.ws [data-ws]').forEach(el=>{
+      if(reg.some(r=>r.el===el))return;
+      const ws=el.closest('.ws'),mark=document.createComment('ws');el.before(mark);reg.push({el,ws,mark,mode:el.dataset.ws});
+    });
+  }
+  function placer(){
+    inscrire();
+    reg.filter(r=>r.mode==='cote').forEach(r=>{if(LAND.matches)r.mark.after(r.el);else r.ws.before(r.el)});
+    reg.filter(r=>r.mode==='grand').reverse().forEach(r=>{if(GRAND.matches)r.mark.after(r.el);else r.ws.after(r.el)});
+    barres();
+  }
+  E.ws=placer;
+  E.wsLarge=()=>LAND.matches;
+  // Amène l'écran de travail juste sous la barre du haut.
+  E.versWs=(ws,doux)=>{ws=ws||document.querySelector('.ws-vue:not([hidden]) .ws');if(!ws)return;
+    const y=ws.getBoundingClientRect().top+scrollY-(parseFloat(getComputedStyle(R).getPropertyValue('--nav-h'))||0);
+    if(Math.abs(y-scrollY)>2)scrollTo({top:Math.max(0,y),behavior:doux&&!matchMedia('(prefers-reduced-motion: reduce)').matches?'smooth':'auto'})};
+  [LAND,GRAND].forEach(m=>m.addEventListener?m.addEventListener('change',placer):m.addListener(placer));
+  function init(){
+    placer();
+    const n=document.querySelector('nav.top');
+    if(n&&window.ResizeObserver){const ro=new ResizeObserver(barres);ro.observe(n);const s=n.querySelector('.site');if(s)ro.observe(s)}
+    addEventListener('resize',barres);
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
+})();

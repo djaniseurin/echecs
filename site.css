@@ -18,16 +18,18 @@ nav.top .sub .tabs::-webkit-scrollbar{display:none}
 nav.top .sub .tabs a{flex:none;display:flex;align-items:center;min-height:44px;padding:0 12px;color:var(--mute,#bababa);text-decoration:none;font-weight:800;font-size:14px;border-bottom:3px solid transparent}
 nav.top .sub .tabs a:hover{color:#fff}
 nav.top .sub .tabs a.on{color:#fff;border-color:var(--g,#81b64c)}
-@media(max-width:640px){nav.top .brand b{display:none}nav.top .nav{gap:0 8px;padding:0 10px}nav.top .site a{padding:0 7px;font-size:13.5px}}
-@media(max-width:640px){nav.top .site .lg{display:none}}
+@media(max-width:640px){nav.top .nav{gap:0 8px;padding:0 10px}nav.top .site a{padding:0 7px;font-size:13.5px}}
+@media(max-width:760px){nav.top .site .lg{display:none}}
+@media(max-width:560px) and (orientation:landscape){nav.top .brand b{display:none}}
 
 /* Sous-onglets : fondu sur le bord quand il reste des onglets cachés (classes posées par site.js). */
 nav.top .sub .tabs.fd-r{-webkit-mask-image:linear-gradient(to right,#000 calc(100% - 44px),#0000);mask-image:linear-gradient(to right,#000 calc(100% - 44px),#0000)}
 nav.top .sub .tabs.fd-l{-webkit-mask-image:linear-gradient(to left,#000 calc(100% - 44px),#0000);mask-image:linear-gradient(to left,#000 calc(100% - 44px),#0000)}
 nav.top .sub .tabs.fd-l.fd-r{-webkit-mask-image:linear-gradient(to right,#0000,#000 44px,#000 calc(100% - 44px),#0000);mask-image:linear-gradient(to right,#0000,#000 44px,#000 calc(100% - 44px),#0000)}
 
-/* Téléphone : les 4 sections passent dans une barre d'onglets fixée en bas. */
-@media(max-width:640px){
+/* Écran étroit en portrait : les 4 sections passent dans une barre d'onglets fixée en bas.
+   En paysage, le menu reste en haut. */
+@media(max-width:640px) and (orientation:portrait){
   nav.top .site{position:fixed;left:0;right:0;bottom:0;z-index:30;display:grid;grid-template-columns:repeat(4,1fr);gap:0;overflow:visible;
     background:var(--pan2,#21201d);border-top:1px solid var(--line,#3c3a37);padding-bottom:env(safe-area-inset-bottom);box-shadow:0 -4px 16px #0004}
   nav.top .site a{flex-direction:column;justify-content:center;gap:2px;min-height:58px;padding:4px 2px 6px;font-size:11.5px;letter-spacing:.1px;border-bottom:0;border-top:3px solid transparent;text-align:center}
@@ -68,3 +70,47 @@ html[data-theme=gris]{--lt:#e2e2e2;--dk:#9a9a9a}
 nav.top .gear{flex:none;margin-left:auto;display:grid;place-items:center;width:44px;height:44px;border-radius:10px;color:var(--mute,#bababa)}
 nav.top .gear:hover,nav.top .gear.on{color:#fff;background:var(--row,#3a3734)}
 nav.top .gear svg{width:24px;height:24px;display:block}
+
+/* ===== Écran de travail : une vue avec échiquier qui tient exactement dans la hauteur visible =====
+   Structure : .ws > .ws-head (en-tête compact) · .ws-board (zone de l'échiquier) · .ws-exp (explication) · .ws-ctl (boutons) · .ws-more (facultatif).
+   L'échiquier (.ws-sq) prend tout l'espace restant, toujours carré, sans dépasser ni la largeur ni la hauteur de sa zone.
+   --nav-h et --bar-h (hauteur des barres fixes) sont mesurées par site.js ; les valeurs ci-dessous servent avant la mesure. */
+:root{--nav-h:57px;--bar-h:0px;--ws-gap:clamp(6px,1.6vmin,14px)}
+@media(max-width:640px) and (orientation:portrait){:root{--bar-h:calc(59px + env(safe-area-inset-bottom))}}
+.ws{--ws-dispo:calc(100vh - var(--nav-h) - var(--bar-h));--bx:0px;--by:0px;
+  container:ws/inline-size;display:grid;gap:var(--ws-gap);padding-block:var(--ws-gap);box-sizing:border-box;
+  min-height:var(--ws-dispo);
+  grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(var(--board-min,9rem),1fr) auto auto;
+  grid-template-areas:"head" "board" "exp" "ctl";scroll-margin-top:var(--nav-h)}
+@supports(height:100dvh){.ws{--ws-dispo:calc(100dvh - var(--nav-h) - var(--bar-h))}}
+.ws>*{min-width:0;min-height:0;margin:0}
+.ws-head{grid-area:head}.ws-exp{grid-area:exp}.ws-ctl{grid-area:ctl}.ws>.ws-more{grid-area:more}
+.ws-board{grid-area:board;container:wsb/size;display:grid;place-items:center}
+/* Taille de l'échiquier : le plus grand carré qui tient dans la zone (moins --bx / --by pour la jauge ou les noms des joueurs).
+   --sq est posé sur l'enfant de la zone, pour que les unités cqw/cqh se rapportent bien à la zone. */
+.ws-board>*{--sq:min(100cqw - var(--bx),100cqh - var(--by))}
+/* Zone basse : les noms des joueurs (.ws-opt) laissent la place à l'échiquier. */
+@container wsb (max-height:24rem){.ws-board>*{--by:0px}.ws-board .ws-opt{display:none!important}}
+.ws-sq{width:var(--sq)!important;max-width:none!important;height:auto;aspect-ratio:1;margin:0!important}
+.ws-exp{min-height:var(--exp-min,5em);max-height:max(var(--exp-min,5em),calc(var(--ws-dispo)*.24));overflow:auto;overscroll-behavior:contain}
+/* Écran plus large que haut : échiquier à gauche, le reste à droite. */
+@media(orientation:landscape){
+  .ws{grid-template-columns:minmax(0,calc(var(--ws-dispo) - 2*var(--ws-gap) + var(--bx) - var(--by))) minmax(min(19rem,48%),1fr);
+    grid-template-rows:auto minmax(var(--exp-min,5em),1fr) auto auto;grid-template-areas:"board head" "board exp" "board more" "board ctl";height:var(--ws-dispo)}
+  .ws-board{place-items:center end}
+  .ws-exp{max-height:none}
+  .ws>.ws-more{max-height:calc(var(--ws-dispo)*.42);overflow:auto;overscroll-behavior:contain}
+}
+/* Écran peu haut : dans les vues de travail, les sous-onglets laissent la place à l'échiquier. */
+@media(max-height:700px){body:has(.ws-vue:not([hidden])) nav.top .sub{display:none}}
+/* Hauteur faible (téléphone en paysage) : barre du haut réduite, l'accessoire disparaît dans les vues de travail. */
+@media(max-height:500px){
+  nav.top .brand,nav.top .site a{min-height:42px}
+  nav.top .brand img{width:28px;height:28px}
+  nav.top .sub .tabs a{min-height:38px}
+  nav.top .gear{width:40px;height:40px}
+  .ws .ws-opt{display:none!important}
+  .ws{--by:0px!important}
+}
+/* La vue de travail commence juste sous la barre du haut */
+.ws-vue{padding-top:0!important}

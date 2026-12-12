@@ -95,10 +95,21 @@ nav{background:var(--pan2);border-bottom:1px solid var(--line);position:sticky;t
 .ko::before{content:"";position:absolute;inset:0;background:#fa412d80}
 .ghost{position:fixed;z-index:60;transform:translate(-50%,-50%);pointer-events:none}
 .dragging .pc{opacity:.3}
-.tr{display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,420px);gap:clamp(16px,2.5vw,28px);align-items:start}
-@media(max-width:880px){.tr{grid-template-columns:minmax(0,1fr)}}
-.bcol{max-width:min(100%,calc(100vh - 344px));width:100%;margin-inline:auto}
-.who{display:flex;align-items:center;gap:10px;min-height:40px;font-weight:800}
+/* Écran de travail (disposition commune dans site.css) */
+#tws{--by:60px;--exp-min:6.2em}
+.bstack{display:grid;justify-items:center;align-content:center}
+.bstack>*{width:var(--sq)}
+.ws .who{min-height:30px}
+#coachBox .bub{min-height:0;padding:8px 12px}
+#coachBox .bub .h{font-size:16px}
+.foot{container-type:inline-size}
+@container (max-width:420px){.foot .nav2{flex:1 1 auto;flex-wrap:nowrap;gap:4px}.foot .nav2 .ibtn{flex:1 1 0;min-width:0;padding:0}.foot .gbtn{flex:0 0 auto;padding:0 14px;font-size:16px}}
+.thead{container-type:inline-size}
+@container (max-width:360px){.thead .seg .j{display:none}}
+@container ws (max-width:420px){#coachBox .coach{grid-template-columns:minmax(0,1fr)}#coachBox .av{display:none}#coachBox .bub::before{display:none}}
+.ws>.panel{background:var(--pan)}
+#trainer>.panel{margin-top:6px}
+.who{display:flex;align-items:center;gap:10px;min-height:40px;font-weight:800;white-space:nowrap;overflow:hidden}
 .who i{width:28px;height:28px;border-radius:4px;display:grid;place-items:center;font-style:normal;font-family:"Noto Sans Symbols 2",sans-serif;font-size:22px;background:var(--pan)}
 .who small{color:var(--mute);font-weight:400}
 .bw{position:relative;touch-action:none;border-radius:4px;overflow:hidden;box-shadow:0 8px 24px #0005}
@@ -142,7 +153,7 @@ nav{background:var(--pan2);border-bottom:1px solid var(--line);position:sticky;t
 .plans{display:grid;gap:10px}
 .plans div{display:grid;grid-template-columns:22px minmax(0,1fr);gap:8px;font-size:15px}
 .plans i{font-style:normal;font-family:"Noto Sans Symbols 2",sans-serif;font-size:20px;line-height:1.2}
-.foot{display:flex;gap:8px;padding:12px;flex-wrap:wrap;align-items:center;background:var(--pan);border-radius:10px;margin-top:6px}
+.foot{display:flex;gap:8px;padding:10px;flex-wrap:wrap;align-items:center;background:var(--pan);border-radius:10px}
 .foot .nav2{display:flex;gap:6px;flex-wrap:wrap}
 .foot .gbtn{flex:1 1 160px}
 #sbar{display:flex;gap:10px 14px;align-items:center;flex-wrap:wrap;background:var(--pan);border-radius:10px;padding:10px 14px;margin-bottom:14px}
@@ -204,13 +215,9 @@ nav{background:var(--pan2);border-bottom:1px solid var(--line);position:sticky;t
 }
 @media(prefers-reduced-motion:reduce){.card{transition:none}}
 .xlink{margin-left:auto;flex:none;color:var(--mute);font-weight:700;font-size:14px;text-decoration:none;padding:8px 10px;border-radius:6px}.xlink:hover{color:var(--ink);background:var(--pan2)}@media(max-width:700px){.xlink{display:none}}
-/* Téléphone : bulle d'explication déplacée sous l'échiquier (voir placeCoach) */
-.blk.under{background:var(--pan);border-radius:10px;margin-top:6px;border-bottom:0;padding:12px}
 /* Téléphone : « Suivant » sur la même ligne que les flèches quand il y a la place */
 /* Téléphone et tablette : en-tête compact au-dessus de l'échiquier + panneau des variantes qui glisse depuis le bas */
-.thead{display:none}
-@media(max-width:880px){
- .thead{display:grid;gap:8px;margin-bottom:6px}
+.thead{display:grid;gap:8px}
  .tl{display:flex;align-items:center;gap:6px;min-height:40px;font-weight:800}
  .tl .tb{flex:none;display:grid;place-items:center;width:36px;height:40px;margin-left:-6px;border-radius:6px;color:var(--mute);text-decoration:none;font-size:24px;line-height:1}
  .tl .on{flex:0 1 auto;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-family:Montserrat,sans-serif;font-size:16px}
@@ -220,8 +227,6 @@ nav{background:var(--pan2);border-bottom:1px solid var(--line);position:sticky;t
  .tl .vbtn i{flex:none;font-style:normal;color:var(--mute);font-size:12px}
  .thead .seg{margin:0;padding:3px}
  .thead .seg button{min-height:38px}
- .panel .ph,.panel .vblk{display:none}
-}
 .sheet{position:fixed;inset:0;z-index:50}
 .sheet .sbg{position:absolute;inset:0;background:#000a;opacity:0;transition:opacity .2s}
 .sheet.open .sbg{opacity:1}
@@ -258,28 +263,28 @@ nav{background:var(--pan2);border-bottom:1px solid var(--line);position:sticky;t
   <div class="box" id="rall" style="margin-top:16px"></div>
 </div>
 
-<div class="wrap" id="trainer" hidden>
-  <div id="sbar" hidden><div class="sp"><b id="stxt"></b><div class="pbar"><i id="sprog"></i></div></div><button class="sbtn" id="bQuit">Quitter la séance</button></div>
-  <div class="thead" id="thead">
+<div class="wrap ws-vue" id="trainer" hidden>
+  <div class="ws" id="tws">
+    <div class="ws-head">
+      <div id="sbar" hidden><div class="sp"><b id="stxt"></b><div class="pbar"><i id="sprog"></i></div></div><button class="sbtn" id="bQuit">Quitter la séance</button></div>
+      <div class="thead" id="thead">
     <div class="tl"><a href="#" class="tb" id="back2" aria-label="Retour aux ouvertures">‹</a><span class="on" id="hName"></span><span class="sep" aria-hidden="true">›</span><button class="vbtn" id="hVar" aria-haspopup="dialog" aria-label="Changer de variante"><span id="hVname"></span><i aria-hidden="true">▼</i></button></div>
-    <div class="seg" id="modes2"><button data-m="learn">Apprendre</button><button data-m="w">Jouer Blancs</button><button data-m="b">Jouer Noirs</button></div>
-  </div>
-  <div class="tr">
-    <div class="bcol">
-      <div class="who" id="whoTop"></div>
-      <div class="bw" id="bw"><div class="mb" id="board"></div><svg id="arr" viewBox="0 0 800 800"></svg><div id="promo"><div id="promoB"></div></div></div>
-      <div class="who" id="whoBot"></div>
-      <div class="foot">
+    <div class="seg" id="modes2"><button data-m="learn">Apprendre</button><button data-m="w"><span class="j">Jouer </span>Blancs</button><button data-m="b"><span class="j">Jouer </span>Noirs</button></div>
+      </div>
+    </div>
+    <div class="ws-board"><div class="bstack">
+      <div class="who ws-opt" id="whoTop"></div>
+      <div class="bw ws-sq" id="bw"><div class="mb" id="board"></div><svg id="arr" viewBox="0 0 800 800"></svg><div id="promo"><div id="promoB"></div></div></div>
+      <div class="who ws-opt" id="whoBot"></div>
+    </div></div>
+    <div class="ws-exp" id="coachBox"><div class="coach"><div class="av" aria-hidden="true">&#9822;</div><div class="bub" id="note" aria-live="polite"></div></div></div>
+    <div class="foot ws-ctl">
         <div class="nav2" id="navL"><button class="ibtn" id="bStart" aria-label="Début">«</button><button class="ibtn" id="bPrev" aria-label="Coup précédent">‹</button><button class="ibtn" id="bNextS" aria-label="Coup suivant">›</button><button class="ibtn" id="bEnd" aria-label="Fin">»</button><button class="ibtn" id="bFlip" aria-label="Retourner l'échiquier">⇅</button></div>
         <div class="nav2" id="navT" hidden><button class="sbtn" id="bHint">Indice</button><button class="ibtn" id="bFlip2" aria-label="Retourner l'échiquier">⇅</button></div>
         <button class="gbtn" id="bMain">Suivant</button>
       </div>
-    </div>
-    <div class="panel">
-      <div class="ph"><a href="#" id="back">‹ Retour</a><h1 id="tname"></h1><div class="sub" id="tsub"></div>
-        <div class="seg" id="modes"><button data-m="learn">Apprendre</button><button data-m="w">Jouer Blancs</button><button data-m="b">Jouer Noirs</button></div></div>
+    <div class="panel ws-more" data-ws="grand">
       <div class="blk vblk"><h3>Variantes</h3><div class="vars" id="vars"></div></div>
-      <div class="blk"><div class="coach"><div class="av">&#9822;</div><div class="bub" id="note"></div></div></div>
       <div class="blk"><div class="mtab" id="mtab"></div></div>
       <div class="blk"><h3>Plans de la variante</h3><div class="plans"><div><i>&#9817;</i><span id="pW"></span></div><div><i>&#9823;&#xFE0E;</i><span id="pB"></span></div></div></div>
     </div>
@@ -367,7 +372,7 @@ $('q').addEventListener('input',()=>{home();if(!$('secs').innerHTML)$('secs').in
 const V=()=>T.o.vars[T.vi];
 function openO(o,vi,mode,quiz){
   T.o=o;T.vi=vi||0;tabs();
-  $('tname').textContent=o.name;$('tsub').textContent=CN[o.cat]+' · '+o.vars.length+' variantes';
+  $('hName').title=CN[o.cat]+' · '+o.vars.length+' variantes';
   setMode(mode||'learn');
   if(quiz!=null){const v=V();T.quiz=quiz;T.ply=quiz;T.msg={k:'',h:'Quiz : trouve le coup',t:`${v.name}, ${sideTxt(mode)}. Tu as déjà raté le coup dans cette position : retrouve-le.`};draw()}
 }
@@ -375,7 +380,7 @@ function setMode(m){
   clearTimeout(T.busy);T.busy=0;
   Object.assign(T,{mode:m,ply:0,err:0,miss:0,hint:false,msg:null,done:false,sel:null,mark:null,quiz:null});
   T.flip=m==='b';
-  [...$('modes').children,...$('modes2').children].forEach(b=>b.classList.toggle('on',b.dataset.m===m));
+  [...$('modes2').children].forEach(b=>b.classList.toggle('on',b.dataset.m===m));
   $('navL').hidden=m!=='learn';$('navT').hidden=m==='learn';
   draw();autoPlay();
 }
@@ -490,14 +495,12 @@ function main(){
   setMode(T.mode);
 }
 const pickMode=e=>{const b=e.target.closest('button');if(b){T.S=null;setMode(b.dataset.m);showBoard()}};
-$('modes').addEventListener('click',pickMode);$('modes2').addEventListener('click',pickMode);
+$('modes2').addEventListener('click',pickMode);
 const pickVar=e=>{const b=e.target.closest('button[data-v]');if(b){T.S=null;T.vi=+b.dataset.v;setMode(T.mode);closeSheet();showBoard()}};
 $('vars').addEventListener('click',pickVar);$('sheetList').addEventListener('click',pickVar);
-/* Téléphone : remonte la page pour que l'en-tête et l'échiquier soient entièrement visibles */
-const MQ=matchMedia('(max-width:880px)'),RM=matchMedia('(prefers-reduced-motion: reduce)');
-function showBoard(){if(!MQ.matches||$('trainer').hidden)return;
-  const navB=document.querySelector('nav.top').getBoundingClientRect().bottom,y=$('thead').getBoundingClientRect().top-navB-8;
-  if(Math.abs(y)>2)window.scrollTo({top:Math.max(0,scrollY+y),behavior:RM.matches?'auto':'smooth'})}
+/* Remonte la page pour que l'écran de travail (en-tête, échiquier, explication, boutons) soit entièrement visible */
+const RM=matchMedia('(prefers-reduced-motion: reduce)');
+function showBoard(){if($('trainer').hidden)return;const E=window.Echecs;if(E&&E.versWs)E.versWs($('tws'),true)}
 /* Panneau des variantes (bottom sheet) */
 let shTimer=0,lastFocus=null;
 function openSheet(){clearTimeout(shTimer);const sh=$('sheet');$('sheetList').innerHTML=$('vars').innerHTML;$('shS').textContent=T.o.name+' · '+T.o.vars.length+' variantes';
@@ -594,12 +597,8 @@ function route(){
   else if(h==='rev'){T.S=null;T.o=null;revPage();window.scrollTo(0,0)}
   else{T.S=null;T.o=null;curTab=h.startsWith('cat-')&&CN[h.slice(4)]?h.slice(4):'all';home();window.scrollTo(0,0)}
 }
-$('back').onclick=$('back2').onclick=e=>{e.preventDefault();location.hash=T.o?'cat-'+T.o.cat:''};
-// Sur téléphone et tablette (une seule colonne), l'explication du coup passe juste sous
-// l'échiquier : plus besoin de descendre puis remonter à chaque coup.
-{const blk=$('note').closest('.blk'),home=blk.parentNode,next=blk.nextElementSibling,col=$('bw').parentNode,mq=matchMedia('(max-width:880px)');
- const placeCoach=()=>{if(mq.matches){col.appendChild(blk);blk.classList.add('under')}else{home.insertBefore(blk,next);blk.classList.remove('under')}};
- mq.addEventListener?mq.addEventListener('change',placeCoach):mq.addListener(placeCoach);placeCoach();}
+$('back2').onclick=e=>{e.preventDefault();location.hash=T.o?'cat-'+T.o.cat:''};
+
 window.addEventListener('hashchange',route);
 route();
 }
