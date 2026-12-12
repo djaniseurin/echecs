@@ -459,6 +459,7 @@ function badMsg(fen,san,good,plan){
   const rate=g&&g.motifs.some(x=>['mat','gain','fourchette'].includes(x.id));
   if(r&&r.qualite==='mauvais'&&r.phrase)return {k:'bad',h:`${fr(san)} : attention`,t:r.phrase+(rate?' Et tu laisses passer un gain.':''),pq:'Ce n’est pas non plus le coup de la variante. '+(idee||'Pense au plan : '+plan)};
   if(rate)return {k:'bad',h:`${fr(san)} rate une occasion`,t:'Il y avait mieux à faire ici : un coup gagne du matériel. '+(idee||''),pq:'Le plan de la variante : '+plan};
+  if(r&&r.qualite==='douteux'&&r.phrase)return {k:'bad',h:'Ce n’est pas le coup de cette variante',t:r.phrase+' '+(idee||''),pq:'Le plan : '+plan};
   return {k:'bad',h:'Ce n’est pas le coup de cette variante',t:(idee||'Pense au plan de l’ouverture.'),pq:'Le plan : '+plan};
 }
 function showMove(auto){const v=V(),exp=v.vm[T.ply];if(!exp||!myTurn())return;

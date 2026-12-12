@@ -159,6 +159,28 @@
     }
     return best;
   }
+  /* ---------- Prudence sans moteur : vérifier une perte un coup plus loin ----------
+     Recherche des prises seulement (quiescence, matériel), avec les mats. Valeur du point de vue du camp au trait. */
+  const matDe = (c, col) => { let v = 0; for (const row of c.board()) for (const p of row) if (p) v += (p.color === col ? 1 : -1) * VAL[p.type]; return v; };
+  function qs(c, alpha, beta, d) {
+    if (c.in_checkmate()) return -100;
+    const stand = matDe(c, c.turn());
+    if (d === 0 || stand >= beta) return stand;
+    if (stand > alpha) alpha = stand;
+    const ms = c.moves({ verbose: true }).filter(m => m.captured || m.promotion)
+      .sort((a, b) => (VAL[b.captured || 'p'] - VAL[a.captured || 'p']));
+    for (const m of ms) {
+      c.move(m); const v = -qs(c, -beta, -alpha, d - 1); c.undo();
+      if (v >= beta) return v; if (v > alpha) alpha = v;
+    }
+    return alpha;
+  }
+  // Matériel perdu par « moi » (au trait dans fen2) par rapport à m0, après la meilleure suite de prises.
+  function perteVerifiee(fen2, moi, m0) {
+    if (matsEn1(fen2).length) return 0;
+    const c = nouv(fen2); if (c.turn() !== moi) return 0;
+    return m0 - qs(c, -1e9, 1e9, 4);
+  }
   // La pièce posée en s (au trait dans c) a-t-elle une case où elle ne perd pas de matériel ?
   const caseSure = (c, B, s, att) => c.moves({ square: s, verbose: true }).some(y => seeB(jouerB(B, y), y.to, att) - valCapt(y) <= 0);
   const pionPasse = (B, s, col) => {
@@ -282,7 +304,7 @@
       if (!chasse) add('avantPoste', 1, { piece: mover });
     }
     if (m.piece === 'k' && !m.flags.includes('k') && !m.flags.includes('q') && finale(B1)) {
-      const dist = s => Math.max(Math.abs(fOf(s) - 3.5), Math.abs(rOf(s) - 4.5));
+      const dist = s => (fOf(s) - 3.5) ** 2 + (rOf(s) - 4.5) ** 2;
       if (dist(m.to) < dist(m.from)) add('roiActif', 1, { piece: mover });
     }
     // 11. Conseils d'ouverture
@@ -427,18 +449,40 @@
   //   opts.qualite : 'bon' | 'mauvais' | null (null : décidé d'après les motifs)
   //   opts.meilleur : meilleur coup (pour un mauvais coup) · opts.reponse : réponse de l'adversaire (sinon cherchée ici)
   //   opts.ligne / opts.eval : détails du moteur pour « Pourquoi ? »
+  const NEUTRES = ['Coup calme : il prépare la suite.', 'Un coup tranquille, qui garde la position en ordre.', 'Coup d’attente : rien ne se gâte, la suite se prépare.', 'Un coup simple, sans risque immédiat.'];
   function expliquer(fen, coup, opts) {
     opts = opts || {};
     const A = analyser(fen, coup); if (!A) return null;
     const niv = opts.niveau === 'confirme' ? 'confirme' : 'debutant';
     const pos = A.motifs.filter(x => x.signe > 0), neg = A.motifs.filter(x => x.signe < 0);
-    const qual = opts.qualite || (neg.some(x => x.id === 'matRate') || (neg.length && !pos.some(x => FORTS.includes(x.id) && x.id !== 'menaceMat')) ? 'mauvais' : 'bon');
+    // Sans qualité donnée (pas de moteur) : on n'affirme « mauvais » que si c'est sûr
+    // (mat en 1 raté, mat en 1 permis, perte de matériel vérifiée un coup plus loin).
+    let qual = opts.qualite, repSure = null;
+    if (!qual) {
+      const moi = A.coup.color, m0 = matDe(nouv(fen), moi);
+      let sur = neg.some(x => x.id === 'matRate');
+      if (!sur && !A.motifs.some(x => x.id === 'mat')) {
+        const R = meilleureReponse(A.fenApres);
+        if (R && R.motifs.some(x => x.id === 'mat')) { sur = true; repSure = R; }
+        else if (R && perteVerifiee(R.fenApres, moi, m0) >= 1) { sur = true; repSure = R; }
+        else {
+          for (const ep of neg.filter(x => x.id === 'enPrise' || x.id === 'piegee')) {
+            if (!ep.par || !ep.piece) continue;
+            const c2 = nouv(A.fenApres); const r = c2.move({ from: ep.par.sq, to: ep.piece.sq, promotion: 'q' });
+            if (r && perteVerifiee(c2.fen(), moi, m0) >= 1) { sur = true; break; }
+          }
+        }
+      }
+      const doux = neg.filter(x => !['enPrise', 'piegee', 'matRate'].includes(x.id));
+      qual = sur ? 'mauvais' : doux.length && !pos.some(x => FORTS.includes(x.id) && x.id !== 'menaceMat') ? 'douteux' : 'bon';
+    }
     const cle = fen + A.coup.san;
     const phrases = [], detail = [];
     let reponse = null, mieux = null, conseil = '';
+    const negSur = neg.filter(x => qual === 'mauvais' || !['enPrise', 'piegee', 'matRate'].includes(x.id));
     if (qual === 'mauvais') {
       const fenA = A.fenApres;
-      reponse = opts.reponse ? analyser(fenA, opts.reponse, { leger: true }) : (A.motifs.some(x => x.id === 'mat') ? null : meilleureReponse(fenA));
+      reponse = opts.reponse ? analyser(fenA, opts.reponse, { leger: true }) : (A.motifs.some(x => x.id === 'mat') ? null : (repSure || (opts.qualite ? meilleureReponse(fenA) : null)));
       const rx = reponse && reponse.motifs.find(x => FORTS.includes(x.id) || x.id === 'echec');
       const n0 = neg[0];
       if (n0 && n0.id === 'matRate') { phrases.push(phraseMotif(n0, A, opts, cle)); conseil = CONSEIL.matRate; }
@@ -458,7 +502,10 @@
     } else {
       const top = pos.filter(x => x.id !== 'echec')[0] || A.motifs.find(x => x.id === 'echec' || x.id === 'echange' || x.id === 'pat');
       if (top) phrases.push(phraseMotif(top, A, opts, cle));
-      if (neg[0] && top && !FORTS.includes(top.id)) phrases.push(phraseMotif(neg[0], A, opts, cle));
+      const n1 = negSur[0];
+      if (n1 && (!top || !FORTS.includes(top.id))) { phrases.push(phraseMotif(n1, A, opts, cle)); if (!conseil) conseil = CONSEIL[n1.id] || ''; }
+      // Jamais de bulle vide : une phrase neutre qui varie
+      if (!phrases.filter(Boolean).length) phrases.push(pick(NEUTRES, cle));
     }
     if (niv === 'debutant' && conseil) detail.push(conseil);
     if (opts.ligne) detail.push(`Suite du moteur : ${opts.ligne}.`);

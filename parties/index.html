@@ -451,7 +451,7 @@ function dvTry(from,to){
   DV.tries++;SND('erreur');DV.ko=from;
   const v=(G.coups[i].variantes||[]).find(v=>{if(v.depart==='apres'||!v.coups||!v.coups.length)return false;try{const r=new Chess(fen).move(v.coups[0]);return r&&r.san===m.san}catch(e){return false}});
   if(v){DV.ko=null;DV.msg={expr:'explique',tag:{t:'Variante prévue',c:'#3d7bd9'},titre:esc(frTxt(v.titre)),texte:'Bien vu, c’est une idée étudiée pour cette partie ! '+(v.texte?rich(v.texte)+' ':'')+'Mais ce n’est pas le coup qui a été joué : cherche encore.',boutons:dvBtns()};render();return}
-  let ph='';try{const X=window.Explique;if(X){const r=X.expliquer(fen,m.san,{pov:c.turn()});if(r.qualite==='mauvais')ph=r.phrase}}catch(e){}
+  let ph='';try{const X=window.Explique;if(X){const r=X.expliquer(fen,m.san,{pov:c.turn()});if(r.qualite==='mauvais'||r.qualite==='douteux')ph=r.phrase}}catch(e){}
   DV.msg={expr:'oups',tag:{t:'Pas celui-là',c:'#d9412b'},titre:esc(fr(m.san)),texte:(ph?esc(ph)+' ':'')+'Ce n’est pas le coup de la partie.'+(DV.tries>=3?' Tu peux demander à voir le coup.':' Réessaie, ou demande un indice.'),boutons:dvBtns()};
   render()}
 function dvEnd(){

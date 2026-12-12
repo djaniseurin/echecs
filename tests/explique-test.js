@@ -112,5 +112,17 @@ verifier('SEE avec rayon X (tour doublée)', X.see('3rk3/8/8/3p4/8/8/3R4/3RK3 w 
   const m3 = X.menaces('6k1/8/8/8/8/8/1r3PPP/6K1 w - - 0 1');
   verifier('Menace de mat signalée', m3.some(x => x.id === 'menaceMat'), JSON.stringify(m3));
 }
+// Prudence sans moteur et bulle jamais vide
+{
+  const c = new Chess(); ['e4', 'e5', 'Nf3', 'Nc6', 'Bc4', 'Nd4', 'Nxe5'].forEach(m => c.move(m));
+  const r = X.expliquer(c.fen(), 'Qg5', { pov: 'b' });
+  verifier('Prudence : 4…Qg5 (après 3…Nd4 4.Nxe5) n’est pas jugé mauvais', r.qualite !== 'mauvais', r.qualite + ' | ' + r.phrase);
+  const r2 = X.expliquer(c.fen(), 'Nf6', { pov: 'b' });
+  verifier('…mais 4…Nf6 (fourchette Nxf7 vérifiée) reste mauvais', r2.qualite === 'mauvais' && /fourchette/.test(r2.phrase), r2.qualite + ' | ' + r2.phrase);
+  const k = X.expliquer('8/5kp1/8/8/8/8/5PK1/8 w - - 0 1', 'Kg3', { pov: 'w' });
+  verifier('Roi actif en finale : Kg3', k.motifs.some(x => x.id === 'roiActif') && k.phrase.length > 0, JSON.stringify(k.motifs.map(x => x.id)) + ' | ' + k.phrase);
+  const q = X.expliquer(START, 'a3', { pov: 'w' });
+  verifier('Coup calme : jamais de bulle vide', q.phrase.length > 0, q.phrase);
+}
 console.log(`\n${ok} tests réussis, ${ko} en échec.`);
 process.exit(ko ? 1 : 0);
