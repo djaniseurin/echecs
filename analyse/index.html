@@ -77,10 +77,13 @@ footer.band{padding-bottom:60px}
 /* Écran de travail (disposition commune dans site.css) : la jauge (22 px + 8 px) est retirée de la largeur de l'échiquier */
 #aws{--bx:30px;--exp-min:5.5em}
 .bw{display:grid;grid-template-columns:22px var(--sq);gap:8px}
-#aws .hhead{padding:0;gap:4px 16px}
+#aws .hhead{padding:0;gap:4px 16px;flex-wrap:nowrap}
+#aws .hhead h1{flex:none}
+#aws .hhead #status{flex:0 1 auto;min-width:0}
 #aws #status{font-size:14px;padding:5px 12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
 #aws h1{font-size:clamp(20px,1rem + 1.6vw,34px)}
-#aws #demo{font-size:13px;margin:6px 0 0;line-height:1.35}
+/* Note de l'exemple : une ligne toujours réservée, pour que l'échiquier ne bouge pas quand elle disparaît. */
+#aws #demo{display:block!important;font-size:13px;margin:6px 0 0;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #verdict{background:var(--pan);border-radius:10px;padding:12px 16px}
 #aws .ctl{margin:0}
 #aws>.panel .card{background:transparent}
@@ -793,7 +796,7 @@ function info(){
   /* résumé + variantes */
   summary();graph();bilan();
   $('pbar').style.display=S.prev?'flex':'none';if(S.prev)$('ptxt').textContent=S.prev.label+` (${S.prev.i}/${S.prev.fens.length-1})`;
-  $('demo').style.display=S.moves.join()===DEMO.join()?'block':'none';
+  $('demo').style.display=S.moves.join()===DEMO.join()?'block':'none';$('demo').style.visibility=S.moves.join()===DEMO.join()?'visible':'hidden';
   $('bArr').setAttribute('aria-pressed',S.arrows?'true':'false');$('bArr').title=S.arrows?'Flèches affichées':'Flèches masquées';
 }
 let ROBOT_K='';

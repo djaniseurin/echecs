@@ -93,7 +93,9 @@ nav.top .gear svg{width:24px;height:24px;display:block}
 /* Zone basse : les noms des joueurs (.ws-opt) laissent la place à l'échiquier. */
 @container wsb (max-height:24rem){.ws-board>*{--by:0px}.ws-board .ws-opt{display:none!important}}
 .ws-sq{width:var(--sq)!important;max-width:none!important;height:auto;aspect-ratio:1;margin:0!important}
-.ws-exp{min-height:var(--exp-min,5em);max-height:max(var(--exp-min,5em),calc(var(--ws-dispo)*.24));overflow:auto;overscroll-behavior:contain}
+/* Zone d'explication : hauteur fixe (elle ne dépend que de l'écran), son texte défile si besoin.
+   Ainsi l'échiquier garde exactement la même taille et la même place à chaque coup. */
+.ws-exp{--exp-h:clamp(120px,calc(var(--ws-dispo)*.24),220px);height:var(--exp-h);min-height:0;max-height:none;overflow:auto;overscroll-behavior:contain}
 /* Écran plus large que haut : échiquier à gauche, le reste à droite. */
 @media(orientation:landscape){
   .ws{grid-template-columns:minmax(0,calc(var(--ws-dispo) - 2*var(--ws-gap) + var(--bx) - var(--by))) minmax(min(19rem,48%),1fr);
@@ -103,7 +105,7 @@ nav.top .gear svg{width:24px;height:24px;display:block}
   .ws:has(>.ws-more){grid-template-rows:auto minmax(var(--exp-min,5em),auto) minmax(0,1fr) auto}
   .ws:has(>.ws-more)>.ws-exp{max-height:calc(var(--ws-dispo)*.4)}
   .ws:has(>.ws-more)>.ws-more{max-height:none}
-  .ws-exp{max-height:none}
+  .ws-exp{max-height:none;height:auto}
   .ws>.ws-more{max-height:calc(var(--ws-dispo)*.32);overflow:auto;overscroll-behavior:contain}
   .ws>.ws-head{min-height:auto;max-height:calc(var(--ws-dispo)*.45);overflow:auto;overscroll-behavior:contain}
 }
