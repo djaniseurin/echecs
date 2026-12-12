@@ -55,7 +55,14 @@ header p{color:var(--mute);font-size:18px;max-width:58ch;margin-top:14px}
 .app ul{color:var(--mute);padding-left:18px;font-size:15px}
 .btn{margin-top:auto;display:block;text-align:center;background:var(--gb);color:#fff;font-weight:800;font-size:17px;border-radius:8px;padding:13px;box-shadow:0 4px 0 var(--gbd);border:0;font-family:inherit;cursor:pointer}
 .app:hover .btn,.btn:hover{background:var(--gbh)}
-section.inst{margin:40px 0 20px;background:var(--pan);border-radius:12px;padding:24px}
+section.inst{margin:32px 0 20px}
+section.inst details{background:var(--pan);border-radius:12px;padding:0}
+section.inst details[open]{padding:0 20px 20px}
+section.inst summary{list-style:none;display:inline-flex;align-items:center;gap:8px;width:auto;margin:0;padding:12px 18px;background:var(--row);box-shadow:0 3px 0 #0003;font-size:16px}
+section.inst summary::-webkit-details-marker{display:none}
+section.inst summary::before{content:"⤓";font-size:18px}
+section.inst details[open] summary{margin:20px 0 10px}
+section.inst details:not([open]){background:none}
 .inst h2{font-family:Montserrat,sans-serif;font-weight:800;font-size:22px;margin-bottom:6px}
 .inst>p{color:var(--mute)}
 .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px;margin-top:16px}
@@ -96,6 +103,14 @@ footer{color:var(--mute);font-size:14px;padding:20px 0 40px}
 .today ol b{color:var(--ink)}
 .today ol a{color:var(--g);font-weight:700}
 @media(min-width:900px){header{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(320px,1fr);gap:40px;align-items:center}.today{margin-top:0;justify-self:end;width:100%}}
+/* Utilisateur qui a déjà progressé : « Aujourd'hui » en haut, titre sur une ligne */
+header.court{display:flex;flex-direction:column;align-items:stretch;gap:14px;padding:20px 0 22px}
+header.court .today{order:-1;margin-top:0;max-width:none;width:100%}
+header.court h1{font-size:clamp(20px,2.6vw,26px);max-width:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:0}
+header.court .ht p{display:none}
+@media(min-width:900px){header.court .today .its{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:22px}
+  header.court .today .its .it{border-top:1px solid var(--line)}
+  header.court .today .hab{grid-template-columns:auto minmax(0,1fr);align-items:center;column-gap:30px}}
 [hidden]{display:none!important}
 .today .hab{display:grid;gap:8px;padding:4px 0 12px}
 .today .fl{font-size:15.5px}
@@ -104,20 +119,31 @@ footer{color:var(--mute);font-size:14px;padding:20px 0 40px}
 .today .obj.fait .ol b{color:var(--g)}
 .today .bar{height:8px;border-radius:4px;background:var(--line);overflow:hidden;margin-top:5px}
 .today .bar i{display:block;height:100%;background:var(--g);border-radius:4px}
-.today .hab+.it{border-top:1px solid var(--line)}
+.today .hab+.its .it:first-child{border-top:1px solid var(--line)}
+.today .its .it:first-of-type{border-top:0}
 </style>
 </head>
 <body>
 <script src="splash.js"></script>
 <nav class="top"><div class="nav"><a class="brand" href="./"><img src="icons/favicon.svg" alt="" width="34" height="34"><b>Échecs</b></a><div class="site"><a href="bases/">Base<span class="lg">&nbsp;des échecs</span></a><a href="ouvertures/">Ouvertures</a><a href="parties/">Parties<span class="lg">&nbsp;célèbres</span></a><a href="analyse/">Analyse</a></div></div></nav>
 <main class="wrap">
-<header>
-  <div>
-  <h1>Apprends les règles, les ouvertures, et comprends tes parties.</h1>
+<header id="hero">
+  <div class="ht">
+  <h1 id="htitre">Apprends les règles, les ouvertures, et comprends tes parties.</h1>
   <p>Quatre outils pour progresser aux échecs, dans le navigateur ou installés sur ton téléphone. Tout fonctionne hors ligne et ta progression reste sur ton appareil.</p>
   </div>
   <aside class="today" id="today" hidden aria-label="Aujourd’hui"></aside>
 </header>
+<script>
+/* Dès qu'il y a de la progression : titre sur une ligne et « Aujourd'hui » tout en haut (décidé avant l'affichage, sans saut). */
+(function(){
+  const rd=k=>{try{return JSON.parse(localStorage.getItem(k)||'null')}catch(e){return null}};
+  const OP=rd('ouvertures-progres-v2')||{},BA=rd('bases-progres-v1')||{},VU=rd('parties-vues-v1')||{},LAST=rd('parties-derniere-v1'),ET=rd('bases-etape-v1')||{};
+  let started=false;for(const id in OP){if(id[0]==='_')continue;const o=OP[id]||{};for(const vi in o)for(const c of ['w','b'])if(((o[vi]||{})[c]||{}).runs)started=true}
+  if(started||Object.keys(BA).length||Object.keys(VU).length||LAST||Object.values(ET).some(v=>v>0)){
+    document.getElementById('hero').classList.add('court');document.getElementById('htitre').textContent='Apprends, révise et comprends tes parties.'}
+})();
+</script>
 <div class="apps">
   <a class="app" href="bases/">
     <div class="vis">♟</div>
@@ -162,16 +188,22 @@ footer{color:var(--mute);font-size:14px;padding:20px 0 40px}
 </div>
 
 <section class="inst" id="install">
-  <h2>Installer sur ton téléphone</h2>
+  <details id="instd">
+  <summary class="btn">Installer l’appli</summary>
   <p>Une fois installée, l’application s’ouvre depuis l’écran d’accueil comme une vraie appli et marche sans connexion.</p>
-  <button class="btn" id="bInst" hidden>Installer l’application</button>
+  <button class="btn" id="bInst" hidden>Installer maintenant</button>
   <p id="ok" hidden></p>
   <div class="cols">
     <div><h3>iPhone et iPad (Safari)</h3><ol><li>Ouvre ce site dans <b>Safari</b>.</li><li>Touche le bouton <b>Partager</b> (carré avec une flèche).</li><li>Choisis <b>Sur l’écran d’accueil</b>, puis <b>Ajouter</b>.</li></ol></div>
     <div><h3>Android (Chrome)</h3><ol><li>Ouvre ce site dans <b>Chrome</b>.</li><li>Touche le menu <b>⋮</b> en haut à droite.</li><li>Choisis <b>Installer l’application</b> ou <b>Ajouter à l’écran d’accueil</b>.</li></ol></div>
     <div><h3>Ordinateur</h3><ol><li>Dans Chrome ou Edge, clique sur l’icône <b>Installer</b> dans la barre d’adresse.</li><li>L’application s’ouvre ensuite dans sa propre fenêtre.</li></ol></div>
   </div>
+  </details>
 </section>
+<script>
+/* Déjà installée (appli lancée depuis l'écran d'accueil) : pas besoin de la section. */
+if(matchMedia('(display-mode: standalone)').matches||navigator.standalone===true)document.getElementById('install').hidden=true;
+</script>
 <footer>Moteur : Stockfish (GPL). Logique des règles : chess.js (BSD). Ta progression est enregistrée uniquement dans ce navigateur.</footer>
 </main>
 <script src="bases/lessons.js"></script>
@@ -204,12 +236,14 @@ if(nouveau){
   const se=E.serie?E.serie():0,nr=E.revsJour?E.revsJour():0,ob=E.objectif?E.objectif():5,pc=Math.min(100,Math.round(nr/ob*100));
   h+=`<div class="hab"><span class="fl">${se?`🔥 <b>${se} jour${se>1?'s':''} de suite</b>`:'🔥 <b>Lance ta série aujourd’hui</b>'}</span>
     <div class="obj${nr>=ob?' fait':''}"><div class="ol"><span>Objectif du jour</span><b>${nr>=ob?'✓ ':''}${Math.min(nr,ob)}/${ob} révision${ob>1?'s':''}</b></div><div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="${ob}" aria-valuenow="${Math.min(nr,ob)}" aria-label="Objectif du jour"><i style="width:${pc}%"></i></div></div></div>`;
+  h+='<div class="its">';
   h+=due?it('ouvertures/#rev','♞',`${due} variante${due>1?'s':''} à réviser`,'Ouvertures · quelques minutes suffisent','Réviser')
         :it(started?'ouvertures/#rev':'ouvertures/','♞',started?'Aucune révision aujourd’hui':'Apprends ta première ouverture',started?'Tes ouvertures sont à jour.':'Ouvertures · commence par une facile','Ouvrir',1);
   h+=next?it(`bases/#${next.id}`,'♟',`Leçon ${ni+1} : ${esc(next.title)}`,'Base des échecs · prochaine leçon à réussir',BA[next.id]?'Reprendre':'Commencer')
          :it('bases/','♟','Toutes les leçons sont réussies ✓','Base des échecs','Revoir',1);
   h+=LAST&&LAST.id?it(`parties/#${encodeURIComponent(LAST.id)}`,'♛',esc(LAST.titre||'Ta dernière partie'),'Parties célèbres · dernière partie ouverte','Reprendre',1)
                   :it('parties/#niveau-debutant','♛','Découvre une partie célèbre','Parties célèbres · niveau Débutant','Voir',1);
+  h+='</div>';
 }
 const el=document.getElementById('today');el.innerHTML=h;el.hidden=false;
 // Progression affichée sur les cartes compactes (téléphone)
