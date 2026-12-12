@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="Le petit prof : oups !"><title>Le petit prof : oups !</title><style>
+.ln{stroke:#3b3128;stroke-width:4;stroke-linejoin:round;stroke-linecap:round}
+.arm{fill:none;stroke:#3b3128;stroke-width:14;stroke-linecap:round}
+.arm2{fill:none;stroke:#f1e7d2;stroke-width:10;stroke-linecap:round}
+.yeux{transform-box:fill-box;transform-origin:center;animation:cligne 5s infinite}
+@keyframes cligne{0%,93%,100%{transform:scaleY(1)}96%{transform:scaleY(.12)}}
+@media (prefers-reduced-motion:reduce){.yeux{animation:none}}
+</style><rect x="58" y="167" width="84" height="21" rx="9" fill="#e2d5ba" class="ln"/>
+<path d="M83 133 H117 C118 148 123 158 134 168 H66 C77 158 82 148 83 133 Z" fill="#f1e7d2" class="ln"/>
+<rect x="72" y="122" width="56" height="14" rx="7" fill="#e2d5ba" class="ln"/><path class="arm" d="M84 140 Q60 134 64 110"/><path class="arm2" d="M84 140 Q60 134 64 110"/><path class="arm" d="M116 140 Q140 134 136 110"/><path class="arm2" d="M116 140 Q140 134 136 110"/><circle cx="100" cy="88" r="40" fill="#f1e7d2" class="ln"/><ellipse cx="73" cy="101" rx="7" ry="4.5" fill="#ef9f97" opacity=".75"/><ellipse cx="127" cy="101" rx="7" ry="4.5" fill="#ef9f97" opacity=".75"/><g class="yeux"><ellipse cx="86" cy="89" rx="6" ry="8.5" fill="#2b2622"/><circle cx="88.2" cy="85.2" r="2.3" fill="#fff"/><ellipse cx="114" cy="89" rx="6" ry="8.5" fill="#2b2622"/><circle cx="116.2" cy="85.2" r="2.3" fill="#fff"/></g><path d="M78 75 L92 68" fill="none" stroke="#2b2622" stroke-width="3.8" stroke-linecap="round"/><path d="M122 75 L108 68" fill="none" stroke="#2b2622" stroke-width="3.8" stroke-linecap="round"/><ellipse cx="100" cy="110" rx="6.5" ry="8" fill="#2b2622"/><circle cx="65" cy="106" r="7.5" fill="#e2d5ba" class="ln"/><circle cx="135" cy="106" r="7.5" fill="#e2d5ba" class="ln"/><path d="M70 48 H130 V62 C112 70 88 70 70 62 Z" fill="#c8913c" class="ln"/>
+<path d="M100 20 L158 42 L100 64 L42 42 Z" fill="#e2aa50" class="ln"/>
+<path d="M100 42 L146 49 V68" fill="none" stroke="#3b3128" stroke-width="3" stroke-linecap="round"/>
+<circle cx="146" cy="71" r="5.5" fill="#e2aa50" class="ln" style="stroke-width:3"/><path d="M156 66 C150 76 149 81 156 84 C163 81 162 76 156 66 Z" fill="#7cc4f0" stroke="#3b6f93" stroke-width="2.5" stroke-linejoin="round"/></svg>

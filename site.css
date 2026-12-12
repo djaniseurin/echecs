@@ -142,3 +142,31 @@ h1,h2,h3{overflow-wrap:break-word;hyphens:auto}
   filter:drop-shadow(0 1px 1.2px rgb(0 0 0 / .28))}
 /* Pièce qui suit le doigt ou la souris pendant un glisser-déposer : sa taille est donnée par la page (width/height). */
 .pm.ghost{position:fixed;z-index:60;transform:translate(-50%,-50%);pointer-events:none;filter:drop-shadow(0 6px 8px rgb(0 0 0 / .35))}
+
+/* ===== Mascottes : bulle d'explication (Echecs.coach dans site.js) ===== */
+.coachm{--masc:64px;display:grid;grid-template-columns:var(--masc) minmax(0,1fr);gap:10px;align-items:start;text-align:left}
+.coachm .masc{width:var(--masc);height:var(--masc);display:block;flex:none}
+.coachm.pop .masc{animation:mascPop .35s cubic-bezier(.3,1.6,.5,1)}
+@keyframes mascPop{from{transform:scale(.86) translateY(4px)}to{transform:none}}
+@media(prefers-reduced-motion:reduce){.coachm.pop .masc{animation:none}}
+.coachm .bulle{position:relative;background:var(--pan2,#21201d);border-radius:12px;padding:9px 12px 10px;min-width:0;line-height:1.45}
+.coachm .bulle::before{content:"";position:absolute;left:-7px;top:18px;border:7px solid transparent;border-left:0;border-right-color:var(--pan2,#21201d)}
+.coachm .bh{font-weight:800;font-size:16px;display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:2px}
+.coachm .ctag{display:inline-flex;align-items:center;gap:4px;border-radius:6px;padding:2px 8px;color:#fff;font-size:13px;font-weight:800;line-height:1.4}
+.coachm .ct{margin:2px 0 0}
+.coachm .voix{color:var(--g,#81b64c);font-weight:800}
+.coachm[data-expr=oups] .voix{color:#ff8a65}
+.coachm[data-expr=astuce] .voix{color:#e2aa50}
+.coachm .pq{margin-top:6px;font-size:.94em;color:var(--mute,#bababa)}
+.coachm .pq summary{cursor:pointer;color:var(--g,#81b64c);font-weight:800;width:max-content;max-width:100%;padding:4px 0;list-style:none}
+.coachm .pq summary::-webkit-details-marker{display:none}
+.coachm .pq summary::after{content:" ▾"}
+.coachm .pq[open] summary::after{content:" ▴"}
+.coachm .pq>div{margin-top:4px}
+.coachm .cb{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;position:sticky;bottom:0;padding-top:4px;background:var(--pan2,#21201d)}
+.coachm .cb button{min-height:40px;padding:0 14px;border:0;border-radius:8px;background:var(--row,#3a3734);color:#fff;font:inherit;font-weight:800;font-size:14px;cursor:pointer;box-shadow:0 3px 0 #0000002e}
+.coachm .cb button.p{background:var(--gb,#5d9948);box-shadow:0 3px 0 var(--gd,#45753c)}
+.coachm .cb button:focus-visible,.coachm .pq summary:focus-visible{outline:3px solid #fff;outline-offset:2px}
+/* Dans l'écran de travail, la mascotte est plus petite quand la place manque. */
+@container ws (max-width:520px){.coachm{--masc:48px;gap:8px}.coachm .bulle{padding:8px 10px}}
+@media(max-height:600px){.coachm{--masc:44px}}

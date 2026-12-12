@@ -178,3 +178,61 @@
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 })();
+
+// ===== Mascottes et bulle d'explication (mascottes/<qui>/<expression>.svg) =====
+// Echecs.coach(el, {qui, expr, tag, titre, texte, pourquoi, boutons, cle, voix})
+//   qui   : 'prof' (Bases), 'cavalier' (Ouvertures), 'roi' (Parties), 'robot' (Analyse), 'tour' (Réglages)
+//   expr  : 'explique' | 'reflechit' | 'bravo' | 'oups' | 'astuce'
+//   tag   : {t:'Erreur', c:'#fa412d'} pastille facultative · titre, texte, pourquoi : HTML déjà échappé
+//   boutons : [{a:'retry', t:'Réessayer', p:true}] → <button data-coach="retry"> (la page écoute les clics)
+//   cle   : texte stable (position + coup) pour choisir toujours la même petite phrase de la mascotte
+//   voix  : false pour ne pas ajouter la petite phrase de la mascotte
+// Réglage « Explications automatiques » à non : la bulle garde la pastille, le titre et les boutons,
+// le texte passe dans « Pourquoi ? ».
+(function(){
+  const E=window.Echecs=window.Echecs||{};
+  const src=(document.currentScript&&document.currentScript.src)||'';
+  const BASE=src.replace(/[^/]*$/,'')+'mascottes/';
+  E.MASCOTTES={
+    prof:{nom:'le petit prof',section:'Bases'},cavalier:{nom:'le cavalier',section:'Ouvertures'},
+    roi:{nom:'le roi',section:'Parties célèbres'},robot:{nom:'le robot',section:'Analyse'},tour:{nom:'la tour',section:'Réglages'}
+  };
+  const EXPR=['explique','reflechit','bravo','oups','astuce'];
+  E.mascotte=(qui,expr)=>BASE+qui+'/'+(EXPR.includes(expr)?expr:'explique')+'.svg';
+  // Petites phrases de chaque mascotte : le ton change, le fond reste le même.
+  const VOIX={
+    prof:{explique:['Regarde bien.','Petit rappel.','Voyons ensemble.'],bravo:['Très bien !','C’est exactement ça !','Bravo, tu as compris !'],
+      oups:['Pas tout à fait.','Presque !','On reprend calmement.'],astuce:['Un indice.','Je t’aide un peu.','Pense à ceci.'],reflechit:['À toi de chercher.','Prends ton temps.','Réfléchis bien.']},
+    cavalier:{explique:['Hop !','En avant !','Regarde ça !'],bravo:['Au galop, bien joué !','Superbe, c’est la bonne route !','Génial !'],
+      oups:['Oh là, petit écart !','Ce n’est pas le bon chemin.','Hop, on recommence !'],astuce:['Psst !','Un tuyau !','Écoute ça !'],reflechit:['À toi de sauter !','Quel est ton coup ?','Je t’attends !']},
+    roi:{explique:['Écoute bien.','Voici ce qui s’est passé.','Retiens ceci.'],bravo:['Digne des plus grands !','Le maître aurait approuvé.','Magnifique, tu as trouvé !'],
+      oups:['Hélas, ce n’était pas cela.','L’histoire en a décidé autrement.','Pas ce coup-là.'],astuce:['Un conseil royal.','Laisse-moi t’aider.','Un indice.'],reflechit:['Qu’aurais-tu joué ici ?','À toi de deviner.','Le moment est venu de choisir.']},
+    robot:{explique:['Analyse terminée.','Résultat du calcul.','Voici les faits.'],bravo:['Coup validé.','Précision excellente.','Calcul confirmé : bravo.'],
+      oups:['Écart détecté.','Perte calculée.','Erreur détectée.'],astuce:['Piste détectée.','Suggestion calculée.','Indice disponible.'],reflechit:['Calcul en cours…','Je calcule…','Analyse en cours…']},
+    tour:{explique:['Pas d’inquiétude.','Tranquillement.','Voilà.'],bravo:['C’est enregistré.','Parfait, tout est en ordre.','C’est noté.'],
+      oups:['Pas de souci, on corrige.','Ce n’est pas grave.','Rien de cassé.'],astuce:['Bon à savoir.','Un conseil.','Petite astuce.'],reflechit:['Je m’en occupe…','Un instant…','Je vérifie…']}
+  };
+  // Choix stable : la même clé donne toujours le même numéro.
+  E.stable=(cle,n)=>{let h=2166136261;const s=String(cle||'');for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return (h>>>0)%n};
+  E.voix=(qui,expr,cle)=>{const v=(VOIX[qui]||{})[expr];return v?v[E.stable(qui+expr+cle,v.length)]:''};
+  // Réglages des explications : niveau (debutant | confirme) et explications automatiques.
+  E.explNiveau=()=>E.reglages&&E.reglages().expl==='confirme'?'confirme':'debutant';
+  E.explAuto=()=>!E.reglages||E.reglages().explAuto!==false;
+  const vu={};
+  function precharger(qui){if(vu[qui])return;vu[qui]=1;EXPR.forEach(x=>{const i=new Image();i.src=E.mascotte(qui,x)})}
+  E.coach=(el,o)=>{
+    if(!el)return el;o=o||{};const qui=o.qui||'prof',expr=EXPR.includes(o.expr)?o.expr:'explique';precharger(qui);
+    const auto=o.auto!=null?o.auto:E.explAuto();
+    const vx=o.voix===false?'':E.voix(qui,expr,o.cle||o.titre||o.texte||'');
+    const tag=o.tag?`<span class="ctag" style="background:${o.tag.c||'#5d5a57'}">${o.tag.t}</span>`:'';
+    const tete=(tag||o.titre)?`<div class="bh">${tag}${o.titre?`<span>${o.titre}</span>`:''}</div>`:'';
+    const corps=(vx?`<b class="voix">${vx}</b> `:'')+(o.texte||'');
+    const det=[auto?'':o.texte,o.pourquoi].filter(Boolean);
+    const pq=det.length?`<details class="pq"${o.ouvert?' open':''}><summary>Pourquoi ?</summary>${det.map(x=>`<div>${x}</div>`).join('')}</details>`:'';
+    const bt=(o.boutons||[]).length?`<div class="cb">${o.boutons.map(b=>`<button type="button" data-coach="${b.a}" class="${b.p?'p':''}"${b.titre?` title="${b.titre}"`:''}>${b.t}</button>`).join('')}</div>`:'';
+    const nom=(E.MASCOTTES[qui]||{}).nom||'';
+    const old=el.querySelector(':scope>.coachm');const anim=old&&old.dataset.expr!==expr;
+    el.innerHTML=`<div class="coachm${anim?' pop':''}" data-qui="${qui}" data-expr="${expr}"><img class="masc" src="${E.mascotte(qui,expr)}" alt="" width="200" height="200" aria-hidden="true"><div class="bulle" role="group" aria-label="Explication de ${nom}">${tete}${(auto&&corps.trim())||(!auto&&vx)?`<p class="ct">${auto?corps:`<b class="voix">${vx}</b>`}</p>`:''}${pq}${bt}</div></div>`;
+    return el;
+  };
+})();

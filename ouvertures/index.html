@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="../fonts/fonts.css">
 <link rel="stylesheet" href="../site.css">
 <script>/* Thème d'échiquier appliqué avant l'affichage (pas de flash) */try{var r=JSON.parse(localStorage.getItem('echecs-reglages-v1')||'{}');if(r&&r.theme&&r.theme!=='vert')document.documentElement.setAttribute('data-theme',r.theme)}catch(e){}</script>
-<script src="../site.js" defer></script>
+<script src="../site.js"></script>
 <link rel="manifest" href="../manifest.webmanifest">
 <meta name="theme-color" content="#262421">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -95,13 +95,10 @@ nav{background:var(--pan2);border-bottom:1px solid var(--line);position:sticky;t
 .bstack{display:grid;justify-items:center;align-content:center}
 .bstack>*{width:var(--sq)}
 .ws .who{min-height:30px}
-#coachBox .bub{min-height:0;padding:8px 12px}
-#coachBox .bub .h{font-size:16px}
 .foot{container-type:inline-size}
 @container (max-width:420px){.foot .nav2{flex:1 1 auto;flex-wrap:nowrap;gap:4px}.foot .nav2 .ibtn{flex:1 1 0;min-width:0;padding:0}.foot .gbtn{flex:0 0 auto;padding:0 14px;font-size:16px}}
 .thead{container-type:inline-size}
 @container (max-width:360px){.thead .seg .j{display:none}}
-@container ws (max-width:420px){#coachBox .coach{grid-template-columns:minmax(0,1fr)}#coachBox .av{display:none}#coachBox .bub::before{display:none}}
 .ws>.panel{background:var(--pan)}
 #trainer>.panel{margin-top:6px}
 .who{display:flex;align-items:center;gap:10px;min-height:40px;font-weight:800;white-space:nowrap;overflow:hidden}
@@ -130,12 +127,6 @@ nav{background:var(--pan2);border-bottom:1px solid var(--line);position:sticky;t
 .vars small{grid-column:1/-1;color:var(--mute);font-size:13px}
 .st{color:var(--gold);font-size:13px;letter-spacing:1px;white-space:nowrap}.st i{color:var(--line);font-style:normal}
 .vs{color:var(--mute);font-size:13px;white-space:nowrap}
-.coach{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;align-items:start}
-.av{width:44px;height:44px;border-radius:8px;background:var(--g);display:grid;place-items:center;font-size:36px;color:#fff;box-shadow:0 3px 0 var(--gd)}
-.bub{background:var(--pan2);border-radius:10px;padding:12px 14px;position:relative;min-height:84px}
-.bub::before{content:"";position:absolute;left:-7px;top:14px;border:7px solid transparent;border-left:0;border-right-color:var(--pan2)}
-.bub .h{font-weight:800;font-size:17px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-.bub p{margin:4px 0 0}
 .tag{font-size:12px;font-weight:800;border-radius:4px;padding:1px 7px;color:#fff}
 .mtab{display:grid;grid-template-columns:44px 1fr 1fr;font-size:15px;max-height:200px;overflow-y:auto}
 .mtab>*{min-height:34px;display:flex;align-items:center}
@@ -271,7 +262,7 @@ nav{background:var(--pan2);border-bottom:1px solid var(--line);position:sticky;t
       <div class="bw ws-sq" id="bw"><div class="mb" id="board"></div><svg id="arr" viewBox="0 0 800 800"></svg><div id="promo"><div id="promoB"></div></div></div>
       <div class="who ws-opt" id="whoBot"></div>
     </div></div>
-    <div class="ws-exp" id="coachBox"><div class="coach"><div class="av" aria-hidden="true"><i class="pm wn"></i></div><div class="bub" id="note" aria-live="polite"></div></div></div>
+    <div class="ws-exp" id="coachBox"><div id="note" aria-live="polite"></div></div>
     <div class="foot ws-ctl">
         <div class="nav2" id="navL"><button class="ibtn" id="bStart" aria-label="Début">«</button><button class="ibtn" id="bPrev" aria-label="Coup précédent">‹</button><button class="ibtn" id="bNextS" aria-label="Coup suivant">›</button><button class="ibtn" id="bEnd" aria-label="Fin">»</button><button class="ibtn" id="bFlip" aria-label="Retourner l'échiquier">⇅</button></div>
         <div class="nav2" id="navT" hidden><button class="sbtn" id="bHint">Indice</button><button class="ibtn" id="bFlip2" aria-label="Retourner l'échiquier">⇅</button></div>
@@ -404,9 +395,10 @@ function draw(){
   $('vars').innerHTML=o.vars.map((x,i)=>`<button data-v="${i}" class="${i===T.vi?'on':''}"><b>${esc(x.name)}</b><span class="vs">Bl. ${stars(prog(o.id,i,'w').streak)} N. ${stars(prog(o.id,i,'b').streak)}</span><small>${(()=>{const d=['w','b'].filter(c=>isDue({due:prog(o.id,i,c).runs?(prog(o.id,i,c).due??today()):null}));return d.length?`<em class="due">À réviser ${d.map(c=>c==='w'?'Blancs':'Noirs').join(' et ')} · </em>`:''})()}${esc(x.d)}</small></button>`).join('');
   $('hName').textContent=o.name;$('hVname').textContent=v.name;if(!$('sheet').hidden)$('sheetList').innerHTML=$('vars').innerHTML;
   const N=$('note'),num=k=>Math.ceil(k/2)+(k%2?'. ':'… ');
-  if(T.msg)N.innerHTML=`<div class="h">${T.msg.k?`<span class="tag" style="background:${T.msg.k==='ok'?'#81b64c':'#fa412d'}">${T.msg.k==='ok'?'Correct':'Erreur'}</span>`:''}${esc(T.msg.h)}</div><p>${esc(T.msg.t)}</p>`;
-  else if(T.ply===0)N.innerHTML=T.mode==='learn'?`<div class="h">${esc(v.name)}</div><p>${esc(v.d)} Avance avec « Suivant », ou joue toi-même le coup montré par la flèche.</p>`:`<div class="h">À toi : ${esc(v.name)}</div><p>Joue les coups des ${T.mode==='w'?'Blancs':'Noirs'} de mémoire, l’adversaire répond seul. « Indice » montre le coup mais compte comme une erreur.</p>`;
-  else N.innerHTML=`<div class="h"><span class="tag" style="background:#a88865">Théorie</span>${esc(num(T.ply)+fr(v.vm[T.ply-1].san))}</div><p>${esc(v.m[T.ply-1][1])}</p>`;
+  const CO=o=>{const E=window.Echecs;if(E&&E.coach)E.coach(N,{qui:'cavalier',...o});else N.innerHTML=`<p>${o.titre||''} ${o.texte||''}</p>`};
+  if(T.msg)CO({expr:T.msg.k==='ok'?'bravo':T.msg.k==='bad'?'oups':'explique',tag:T.msg.k?{t:T.msg.k==='ok'?'Correct':'Erreur',c:T.msg.k==='ok'?'#5d9b2e':'#d9412b'}:null,titre:esc(T.msg.h),texte:esc(T.msg.t),cle:v.fens[T.ply]+T.msg.h});
+  else if(T.ply===0)CO(T.mode==='learn'?{titre:esc(v.name),texte:`${esc(v.d)} Avance avec « Suivant », ou joue toi-même le coup montré par la flèche.`,cle:v.name}:{expr:'reflechit',titre:'À toi : '+esc(v.name),texte:`Joue les coups des ${T.mode==='w'?'Blancs':'Noirs'} de mémoire, l’adversaire répond seul. « Indice » montre le coup mais compte comme une erreur.`,cle:v.name+T.mode});
+  else CO({tag:{t:'Théorie',c:'#8a6d4e'},titre:esc(num(T.ply)+fr(v.vm[T.ply-1].san)),texte:esc(v.m[T.ply-1][1]),cle:v.fens[T.ply]});
   let mh='';const shown=T.mode==='learn'?v.m.length:T.ply;
   for(let i=0;i<v.vm.length;i+=2){const rc=(i/2)%2?' r':'';mh+=`<span class="n${rc}">${i/2+1}.</span>`;
     for(const j of [i,i+1]){if(j>=v.vm.length){mh+=`<span class="${rc}"></span>`;continue}
