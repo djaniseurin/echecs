@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Ouvertures d'échecs</title>
 <link rel="stylesheet" href="../fonts/fonts.css">
+<link rel="preload" href="../fonts/e56e84e540.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/fb36cb3c6b.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../site.css">
 <script>/* Thème d'échiquier appliqué avant l'affichage (pas de flash) */try{var r=JSON.parse(localStorage.getItem('echecs-reglages-v1')||'{}');if(r&&r.theme&&r.theme!=='vert')document.documentElement.setAttribute('data-theme',r.theme)}catch(e){}</script>
 <script src="../site.js"></script>
@@ -192,6 +194,7 @@ nav{background:var(--pan2);border-bottom:1px solid var(--line);position:sticky;t
 @container secs (max-width:40rem){
  .grid{grid-template-columns:1fr;gap:8px;margin-top:10px}
  .card{flex-direction:row;align-items:center}
+ #secs .card{contain-intrinsic-size:auto 96px}
  .card .mb{width:80px;flex:none;margin:8px 0 8px 8px;border-radius:4px;overflow:hidden}
  .card .info{flex:1;min-width:0;padding:8px 12px;gap:2px}
  .card h3{font-size:15px}
@@ -200,6 +203,8 @@ nav{background:var(--pan2);border-bottom:1px solid var(--line);position:sticky;t
  .card .pbar{height:6px;margin-top:4px}
 }
 @media(prefers-reduced-motion:reduce){.card{transition:none}}
+/* Cartes hors de l'écran : pas dessinées tant qu'on n'y arrive pas (ouverture de page plus rapide). */
+.card{content-visibility:auto;contain-intrinsic-size:auto 330px}
 .xlink{margin-left:auto;flex:none;color:var(--mute);font-weight:700;font-size:14px;text-decoration:none;padding:8px 10px;border-radius:6px}.xlink:hover{color:var(--ink);background:var(--pan2)}@media(max-width:700px){.xlink{display:none}}
 /* Téléphone : « Suivant » sur la même ligne que les flèches quand il y a la place */
 /* Téléphone et tablette : en-tête compact au-dessus de l'échiquier + panneau des variantes qui glisse depuis le bas */
@@ -280,6 +285,7 @@ nav{background:var(--pan2);border-bottom:1px solid var(--line);position:sticky;t
 <script src="chess.js"></script>
 <script src="../explique.js"></script>
 <script src="lines.js"></script>
+<script src="positions.js"></script>
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -318,9 +324,16 @@ const sideTxt=c=>c==='w'?'avec les Blancs':'avec les Noirs';
 const LV=[['Nouvelle','#5d5a57'],['Fragile','#fa412d'],['En cours','#e6912c'],['En cours','#f7c631'],['Solide','#a6c94a'],['Maîtrisée','#81b64c'],['Maîtrisée','#5d9b2e']];
 
 /* lignes */
-for(const o of OPEN)for(const v of o.vars){const c=new Chess();v.fens=[c.fen()];v.vm=[];for(const [s] of v.m){const m=c.move(s);v.vm.push(m);v.fens.push(c.fen())}}
+// Positions et coups précalculés (positions.js, généré par tools/precalcul.js) ; une variante modifiée depuis est recalculée ici.
+for(const o of OPEN)o.vars.forEach((v,i)=>{const P=typeof POSITIONS!=='undefined'&&POSITIONS[o.id]&&POSITIONS[o.id][i];
+  if(P&&P.k===v.m.map(x=>x[0]).join(' ')){v.fens=P.f;v.vm=P.m.map(([from,to,san])=>({from,to,san}));return}
+  const c=new Chess();v.fens=[c.fen()];v.vm=[];for(const [s] of v.m){const m=c.move(s);v.vm.push(m);v.fens.push(c.fen())}});
 const moveText=(v,n)=>v.vm.slice(0,n).map((m,i)=>(i%2?'':(i/2+1)+'.')+fr(m.san)).join(' ');
-function miniBoard(fen){const c=new Chess(fen);let h='';for(let r=0;r<8;r++)for(let f=0;f<8;f++){const R=8-r,p=c.get(FL[f]+R);h+=`<div class="${(f+R)%2?'d':'l'}">${p?`<span class="pc pm ${p.color}${p.type}"></span>`:''}</div>`}return h}
+// Mini-échiquier lu directement dans la FEN (sans chess.js : plus rapide pour les 44 cartes)
+function miniBoard(fen){const rows=fen.split(' ')[0].split('/');let h='';
+  for(let r=0;r<8;r++){let f=0;for(const ch of rows[r]){if(/\d/.test(ch)){for(let k=0;k<+ch;k++,f++)h+=`<div class="${(f+8-r)%2?'d':'l'}"></div>`;continue}
+    const col=ch===ch.toUpperCase()?'w':'b';h+=`<div class="${(f+8-r)%2?'d':'l'}"><span class="pc pm ${col}${ch.toLowerCase()}"></span></div>`;f++}}
+  return h}
 
 /* accueil */
 let curTab='all';

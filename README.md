@@ -69,6 +69,18 @@ node tests/explique-test.js
 node parties/verifier.js
 ```
 
+## Modifier les ouvertures (lines.js)
+
+Les variantes de la page Ouvertures sont dans `ouvertures/lines.js`. Pour que la page s'ouvre vite, leurs positions (FEN) et leurs coups (case de départ, case d'arrivée) sont précalculés dans `ouvertures/positions.js`.
+
+**Après chaque modification de `lines.js`, relance :**
+
+```
+node tools/precalcul.js
+```
+
+Si on l'oublie, rien ne casse : la page recalcule elle-même les variantes modifiées, mais elle s'ouvre plus lentement.
+
 ## Tester en local
 
 ```

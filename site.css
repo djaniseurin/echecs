@@ -188,3 +188,19 @@ svg.fleche{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;
 .ws-exp .coachm .bulle{display:flex;flex-direction:column;min-height:0;max-height:100%;overflow:hidden}
 .ws-exp .coachm .bc{flex:0 1 auto;min-height:0;overflow:auto;overscroll-behavior:contain}
 .ws-exp .coachm .cb{flex:none;position:static;box-shadow:none}
+
+/* ===== Navigation fluide =====
+   Transition entre les pages (View Transitions entre documents) : le contenu change en fondu,
+   la barre du haut et la barre d'onglets du bas restent immobiles. Sans support du navigateur, rien ne change. */
+@view-transition{navigation:auto}
+nav.top{view-transition-name:barre-haut}
+@media(max-width:640px) and (orientation:portrait){nav.top .site{view-transition-name:onglets}}
+::view-transition-group(barre-haut),::view-transition-group(onglets),
+::view-transition-old(barre-haut),::view-transition-new(barre-haut),
+::view-transition-old(onglets),::view-transition-new(onglets){animation:none}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.18s}
+@media(prefers-reduced-motion:reduce){@view-transition{navigation:none}}
+/* Réponse immédiate au toucher (pas d'attente du double-toucher) et état « appuyé » visible. */
+:where(button,a,summary,label,[role=button],.chip,.bd,.ws-sq){touch-action:manipulation}
+:where(button,a.btn,a.gbtn,a.sbtn,.chip,summary):active:not(:disabled){transform:translateY(1px) scale(.98);filter:brightness(.88)}
+:where(nav.top a):active{filter:brightness(1.25);transform:none}

@@ -333,3 +333,25 @@
     return r;
   };
 })();
+
+// ===== Préchargement des sections =====
+// Speculation Rules : la page d'une section est préchargée dès qu'on survole ou touche son lien.
+// Repli (navigateurs sans Speculation Rules) : <link rel="prefetch"> ajouté au survol ou au toucher.
+// Sur iOS, un écouteur « touchstart » est aussi nécessaire pour que l'état :active (bouton appuyé) s'affiche.
+(function(){
+  const SEL=['bases','ouvertures','parties','analyse'].map(x=>`a[href$="${x}/"],a[href*="${x}/#"]`).join(',')+',a[href$="reglages/"]';
+  if(window.HTMLScriptElement&&HTMLScriptElement.supports&&HTMLScriptElement.supports('speculationrules')){
+    const s=document.createElement('script');s.type='speculationrules';
+    s.textContent=JSON.stringify({prefetch:[{source:'document',where:{selector_matches:SEL},eagerness:'moderate'}]});
+    document.head.appendChild(s);
+  }else{
+    const faits=new Set();
+    const pre=e=>{const a=e.target.closest&&e.target.closest(SEL);if(!a)return;const u=a.href.split('#')[0];
+      if(faits.has(u)||u===location.href.split('#')[0])return;faits.add(u);
+      const l=document.createElement('link');l.rel='prefetch';l.href=u;document.head.appendChild(l)};
+    document.addEventListener('pointerover',pre,{passive:true});
+    document.addEventListener('touchstart',pre,{passive:true});
+  }
+  document.addEventListener('touchstart',()=>{},{passive:true});
+})();
+

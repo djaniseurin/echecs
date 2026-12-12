@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Parties célèbres</title>
 <link rel="stylesheet" href="../fonts/fonts.css">
+<link rel="preload" href="../fonts/e56e84e540.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/fb36cb3c6b.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../site.css">
 <script>/* Thème d'échiquier appliqué avant l'affichage (pas de flash) */try{var r=JSON.parse(localStorage.getItem('echecs-reglages-v1')||'{}');if(r&&r.theme&&r.theme!=='vert')document.documentElement.setAttribute('data-theme',r.theme)}catch(e){}</script>
 <script src="../site.js"></script>
@@ -89,11 +91,11 @@ b{color:#fff}
 .tag.vu{background:transparent;color:var(--g);padding:0 2px}
 .empty{color:var(--mute);background:var(--pan);border-radius:10px;padding:20px;margin-top:18px}
 /* ===== partie ===== */
-.ghead a.back{color:var(--mute);text-decoration:none;font-weight:700;font-size:14px;display:inline-flex;min-height:32px;align-items:center}
+.ghead a.back{gap:4px;color:var(--mute);text-decoration:none;font-weight:700;font-size:14px;display:inline-flex;min-height:32px;align-items:center}
 .ghead a.back:hover{color:#fff}
-.ghead .k{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;color:var(--mute);font-size:14px;font-weight:700;margin-top:2px}
+.ghead .k,.gctx .k{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;color:var(--mute);font-size:14px;font-weight:700;margin-top:2px}
 .ghead h1{font-size:clamp(28px,4vw,40px);margin-top:6px}
-.ghead .vs{color:#ddd;font-size:17px;margin-top:6px}
+.ghead .vs,.gctx .vs{color:#ddd;font-size:17px;margin-top:6px}
 .intro{background:var(--pan);border-radius:10px;padding:16px 20px;margin-top:16px;color:#dcdcdc}
 .intro h2{font-size:18px;margin-bottom:6px}
 .intro p{margin:8px 0 0}.intro p:first-of-type{margin-top:0}
@@ -199,10 +201,10 @@ b{color:#fff}
 .tag.dvs{background:#3a3014;color:#f3c969}
 .ws .keys{margin-top:6px}
 .ws .ghead h1{font-size:clamp(20px,1rem + 1.4vw,30px)}
-.ws .ghead .vs{font-size:15px}
+.ws .ghead .vs,.ws .gctx .vs{font-size:15px}
 .ws .intro{margin-top:8px;padding:10px 14px}
 .ws .intro h2{font-size:16px}
-.ws .ghead .k{font-size:13px}
+.ws .ghead .k,.ws .gctx .k{font-size:13px}
 .ws .ghead a.back{min-height:28px}
 #game>.ws-head{margin-top:clamp(14px,2vw,28px)}
 #game>.ml{margin-top:16px}
@@ -211,6 +213,34 @@ b{color:#fff}
 /* « Le contexte » replié : deux lignes puis « Lire la suite » */
 #game .intro:not(.open) p:first-of-type{display:-webkit-box;-webkit-line-clamp:2;line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 #game .intro.solo .tog{display:inline-block}
+/* En-tête de la partie. Écran large : retour, infos, titre, joueurs, contexte (comme avant).
+   Téléphone et tablette en portrait : une seule ligne (retour, titre, « Contexte ») ; le contexte s'ouvre par-dessus
+   l'échiquier, sans le déplacer : on arrive directement sur la vue de lecture. */
+.ctxb{display:none}
+@media(orientation:landscape){
+  #ghd{display:flex;flex-direction:column}
+  #ghd .ghead,#ghd .gctx{display:contents}
+  #ghd .back{order:0;align-self:flex-start}#ghd .k{order:1}#ghd h1{order:2}#ghd .vs{order:3}#ghd .intro{order:4}
+}
+@media(orientation:landscape) and (max-height:600px){#ghd .k,#ghd h1,#ghd .vs{display:none}}
+@media(orientation:portrait){
+  #ghd{position:relative;z-index:8}
+  #gws .ghead{display:flex;align-items:center;gap:10px;min-height:40px}
+  #gws .ghead a.back{flex:none;font-size:20px;min-width:32px;min-height:40px;justify-content:center}
+  #gws .ghead a.back .t{display:none}
+  #gws #gt{flex:1;min-width:0;margin:0;font-size:clamp(17px,.9rem + 1vw,24px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .ctxb{display:inline-flex;align-items:center;gap:6px;flex:none;min-height:40px;border:0;border-radius:8px;background:var(--row);color:#fff;font-weight:800;font-size:14.5px;padding:0 12px;cursor:pointer;touch-action:manipulation}
+  .ctxb[aria-expanded=true]{background:var(--gb)}
+  .ctxb[aria-expanded=true] span{display:inline-block;transform:rotate(180deg)}
+  #gctx{display:none;position:absolute;left:0;right:0;top:calc(100% + 6px);background:var(--pan2);border:1px solid var(--line);border-radius:12px;padding:12px 14px;
+    max-height:calc(var(--ws-dispo)*.72);overflow:auto;overscroll-behavior:contain;box-shadow:0 14px 34px #000b}
+  #ghd.ctx #gctx{display:block}
+  #gctx .vs{margin-top:6px}
+  #gctx .intro{margin:10px 0 0;padding:0;background:none}
+  #gctx .intro .more{display:block}
+  #gctx .intro p:first-of-type{display:block!important;-webkit-line-clamp:none!important;line-clamp:none!important;overflow:visible!important}
+  #gctx .intro .tog{display:none!important}
+}
 </style>
 </head>
 <body>
@@ -225,9 +255,9 @@ b{color:#fff}
 
 <div class="wrap ws-vue" id="game" hidden>
   <div class="ws" id="gws">
-    <div class="ws-head" id="ghd" data-ws="cote">
-      <div class="ghead"><a class="back" href="#">‹ Toutes les parties</a><div class="k ws-opt" id="gk"></div><h1 id="gt" class="ws-opt"></h1><div class="vs ws-opt" id="gvs"></div></div>
-      <div class="intro" id="intro"></div>
+    <div class="ws-head" id="ghd">
+      <div class="ghead"><a class="back" href="#" aria-label="Toutes les parties">‹<span class="t"> Toutes les parties</span></a><h1 id="gt"></h1><button class="ctxb" id="bCtx" type="button" aria-expanded="false" aria-controls="gctx">Contexte <span aria-hidden="true">▾</span></button></div>
+      <div class="gctx" id="gctx"><div class="k" id="gk"></div><div class="vs" id="gvs"></div><div class="intro" id="intro"></div></div>
     </div>
     <div class="ws-board"><div class="bstack" id="bcol">
       <div class="who ws-opt" id="wTop"></div>
@@ -315,12 +345,17 @@ $('filters').addEventListener('click',e=>{const b=e.target.closest('[data-f]');i
 /* ===== partie ===== */
 const TOUCH=matchMedia('(hover:none) and (pointer:coarse)'),RM=matchMedia('(prefers-reduced-motion: reduce)');
 // Amène l'écran de travail (échiquier, explication, boutons) juste sous la barre du haut.
+// Bouton « Contexte » (portrait) : ouvre et ferme le contexte par-dessus l'échiquier.
+function ctx(o){const h=$('ghd'),b=$('bCtx');o=o==null?!h.classList.contains('ctx'):o;h.classList.toggle('ctx',o);b.setAttribute('aria-expanded',o)}
+$('bCtx').addEventListener('click',()=>ctx());
+document.addEventListener('pointerdown',e=>{if($('ghd').classList.contains('ctx')&&!e.target.closest('#ghd'))ctx(false)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('ghd').classList.contains('ctx')){ctx(false);$('bCtx').focus()}});
 function toBoard(){const E=window.Echecs;if(E&&E.versWs)E.versWs($('gws'),true)}
 let G=null,P=0,FLIP=false,V=null,TIMER=null;
 const curFen=()=>V?V.fens[V.k+1]:G.fens[P];
 const curMove=()=>V?(V.k>=0?V.mv[V.k]:null):(P>0?G.mv[P-1]:null);
 function open(g){
-  G=g;P=0;V=null;FLIP=g.orientation==='noirs';stop();if(DV){if(DV.t)clearTimeout(DV.t);DV=null}setTimeout(dvBar);
+  G=g;P=0;V=null;FLIP=g.orientation==='noirs';ctx(false);stop();if(DV){if(DV.t)clearTimeout(DV.t);DV=null}setTimeout(dvBar);
   $('gk').innerHTML=`<span class="tag ${g.niveau}">${NIV[g.niveau]}</span><span>${esc(g.lieu)}, ${esc(g.annee)}</span><span>·</span><span>${esc(g.ouverture)}${g.eco?` (${esc(g.eco)})`:''}</span>`;
   $('gt').textContent=g.surnom||`${g.blancs} – ${g.noirs}`;
   $('gvs').innerHTML=`<b>${esc(g.blancs)}</b> (Blancs) – <b>${esc(g.noirs)}</b> (Noirs) · ${esc(g.resultat.replace('1/2-1/2','½-½'))}`;
