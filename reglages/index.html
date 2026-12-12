@@ -82,8 +82,11 @@ section{container-type:inline-size}
 .b.p{padding:8px 12px;min-height:40px;font-size:14px}
 .conf{margin-top:12px;background:#3a2522;border:1px solid #6b3029;border-radius:10px;padding:14px}
 .conf p{margin-bottom:10px}
-.msg{margin-top:12px;font-weight:700;color:var(--g)}
-.msg.err{color:#ff8a7a}
+.msg{margin-top:12px;font-weight:700}
+.msg .coachm{--masc:48px}
+.intro .coachm .bulle{background:var(--pan)}
+.intro .coachm .bulle::before{border-right-color:var(--pan)}
+.intro .coachm{color:var(--ink,#fff)}
 .msg:empty{display:none}
 .apercu{margin-top:10px;font-size:14.5px;color:var(--mute)}
 </style>
@@ -93,7 +96,7 @@ section{container-type:inline-size}
 <nav class="top"><div class="nav"><a class="brand" href="../"><img src="../icons/favicon.svg" alt="" width="34" height="34"><b>Échecs</b></a><div class="site"><a href="../bases/">Base<span class="lg">&nbsp;des échecs</span></a><a href="../ouvertures/">Ouvertures</a><a href="../parties/">Parties<span class="lg">&nbsp;célèbres</span></a><a href="../analyse/">Analyse</a></div><a class="gear on" aria-current="page" href="../reglages/" aria-label="Réglages" title="Réglages"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></a></div></nav>
 <main class="wrap">
 <h1>Réglages</h1>
-<p class="intro">Tes choix sont enregistrés sur cet appareil et s’appliquent à tout le site.</p>
+<div class="intro" id="intro"><p>Tes choix sont enregistrés sur cet appareil et s’appliquent à tout le site.</p></div>
 
 <section aria-labelledby="hNot">
   <h2 id="hNot">Notation des coups</h2>
@@ -160,7 +163,11 @@ const E=window.Echecs,$=id=>document.getElementById(id);
 // Clés du site dans localStorage (l'adresse github.io peut être partagée avec d'autres sites : on ne touche qu'à celles-ci)
 const PREF=['echecs-','ouvertures-','bases-','parties-'];
 const nos=()=>{const ks=[];try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(PREF.some(p=>k.startsWith(p)))ks.push(k)}}catch(e){}return ks.sort()};
-const msg=(t,err)=>{$('msg').textContent=t;$('msg').classList.toggle('err',!!err)};
+const msg=(t,err)=>{const M=$('msg'),sec=document.activeElement&&document.activeElement.closest('section');
+  if(sec&&M.parentNode!==sec&&!sec.classList.contains('cred'))sec.appendChild(M);
+  M.classList.toggle('err',!!err);if(!t){M.textContent='';return}
+  if(E.coach)E.coach(M,{qui:'tour',expr:err?'oups':'bravo',texte:E.esc(t),cle:t,voix:true,auto:true});else M.textContent=t};
+if(E.coach)E.coach($('intro'),{qui:'tour',expr:'explique',texte:'Tes choix sont enregistrés sur cet appareil et s’appliquent à tout le site. Rien ne presse : tu peux tout changer quand tu veux.',cle:'intro',voix:true,auto:true});
 
 // Thèmes
 $('themes').insertAdjacentHTML('beforeend',Object.entries(E.THEMES).map(([k,[l,d,n]])=>

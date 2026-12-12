@@ -186,7 +186,7 @@
 //   tag   : {t:'Erreur', c:'#fa412d'} pastille facultative · titre, texte, pourquoi : HTML déjà échappé
 //   boutons : [{a:'retry', t:'Réessayer', p:true}] → <button data-coach="retry"> (la page écoute les clics)
 //   cle   : texte stable (position + coup) pour choisir toujours la même petite phrase de la mascotte
-//   voix  : false pour ne pas ajouter la petite phrase de la mascotte
+//   voix  : false pour ne pas ajouter la petite phrase de la mascotte · suite : HTML toujours visible après le texte
 // Réglage « Explications automatiques » à non : la bulle garde la pastille, le titre et les boutons,
 // le texte passe dans « Pourquoi ? ».
 (function(){
@@ -232,7 +232,72 @@
     const bt=(o.boutons||[]).length?`<div class="cb">${o.boutons.map(b=>`<button type="button" data-coach="${b.a}" class="${b.p?'p':''}"${b.titre?` title="${b.titre}"`:''}>${b.t}</button>`).join('')}</div>`:'';
     const nom=(E.MASCOTTES[qui]||{}).nom||'';
     const old=el.querySelector(':scope>.coachm');const anim=old&&old.dataset.expr!==expr;
-    el.innerHTML=`<div class="coachm${anim?' pop':''}" data-qui="${qui}" data-expr="${expr}"><img class="masc" src="${E.mascotte(qui,expr)}" alt="" width="200" height="200" aria-hidden="true"><div class="bulle" role="group" aria-label="Explication de ${nom}">${tete}${(auto&&corps.trim())||(!auto&&vx)?`<p class="ct">${auto?corps:`<b class="voix">${vx}</b>`}</p>`:''}${pq}${bt}</div></div>`;
+    el.innerHTML=`<div class="coachm${anim?' pop':''}" data-qui="${qui}" data-expr="${expr}"><img class="masc" src="${E.mascotte(qui,expr)}" alt="" width="200" height="200" aria-hidden="true"><div class="bulle" role="group" aria-label="Explication de ${nom}">${tete}${(auto&&corps.trim())||(!auto&&vx)?`<p class="ct">${auto?corps:`<b class="voix">${vx}</b>`}</p>`:''}${o.suite||''}${pq}${bt}</div></div>`;
     return el;
   };
+})();
+
+// ===== Personnalité des mascottes autour du moteur d'explications (explique.js) =====
+// Echecs.expliqueCoup({qui, fen, coup, pov, qualite, meilleur, reponse, ligne, eval, precision, plan, recit})
+//   → {expr, texte, pourquoi, res}  (texte et pourquoi en HTML échappé, prêts pour Echecs.coach)
+// Le fond vient d'Explique.expliquer ; chaque mascotte ajoute sa touche :
+//   prof : rappelle la règle · cavalier : le plan de l'ouverture · roi : l'histoire de la partie
+//   robot : les chiffres (évaluation, précision) · tour : calme et rassurante.
+(function(){
+  const E=window.Echecs=window.Echecs||{};
+  const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  E.esc=esc;
+  const REGLE={
+    fourchette:'Une fourchette, c’est une seule pièce qui en attaque deux à la fois.',
+    clouage:'Une pièce clouée ne peut pas bouger sans exposer une pièce plus importante derrière elle.',
+    enfilade:'Dans une enfilade, la pièce de devant doit s’écarter, et celle de derrière tombe.',
+    enPrise:'Une pièce attaquée doit être défendue au moins autant de fois qu’elle est attaquée.',
+    mat:'Il y a mat quand le roi est en échec et qu’aucun coup ne peut l’en sortir.',
+    matRate:'Il y a mat quand le roi est en échec et qu’aucun coup ne peut l’en sortir.',
+    roque:'On roque si le roi et la tour n’ont jamais bougé, sans être en échec ni passer par une case attaquée.',
+    promotion:'Un pion qui atteint la dernière rangée devient une dame, une tour, un fou ou un cavalier.',
+    developpement:'En ouverture : contrôle le centre, développe tes pièces et mets ton roi à l’abri.',
+    centre:'En ouverture : contrôle le centre, développe tes pièces et mets ton roi à l’abri.',
+    memePiece:'En ouverture : contrôle le centre, développe tes pièces et mets ton roi à l’abri.',
+    dameTot:'En ouverture : contrôle le centre, développe tes pièces et mets ton roi à l’abri.',
+    pionRoque:'Les pions devant le roi roqué forment son abri : chacun qui avance laisse un trou.',
+    gain:'Valeur des pièces : pion 1, cavalier et fou 3, tour 5, dame 9.',
+    echange:'Valeur des pièces : pion 1, cavalier et fou 3, tour 5, dame 9.',
+    piegee:'Une pièce sans case de retraite peut être gagnée même si elle n’est pas encore prise.',
+    pat:'Pat : le joueur au trait n’a aucun coup légal et n’est pas en échec. La partie est nulle.',
+    echec:'Quand le roi est en échec, il faut parer tout de suite.',
+    doubleEchec:'Contre un double échec, seul le roi peut bouger.',
+    echecDecouverte:'Une pièce qui s’écarte peut démasquer l’attaque d’une autre pièce.',
+    attaqueDecouverte:'Une pièce qui s’écarte peut démasquer l’attaque d’une autre pièce.',
+    pionPasse:'Un pion passé n’a plus aucun pion adverse devant lui ni sur les colonnes voisines.',
+    colonne:'Les tours sont fortes sur les colonnes ouvertes, sans pion.',
+    avantPoste:'Un avant-poste est une case avancée qu’aucun pion adverse ne peut attaquer.',
+    roiActif:'En finale, le roi devient une pièce d’attaque.',
+    menaceMat:'Avant de jouer, cherche toujours les menaces de mat.'
+  };
+  E.REGLE=REGLE;
+  E.expliqueCoup=o=>{
+    const X=window.Explique;if(!X||!o.fen||!o.coup)return null;
+    const niv=E.explNiveau();
+    const res=X.expliquer(o.fen,o.coup,{pov:o.pov,qualite:o.qualite,meilleur:o.meilleur,reponse:o.reponse,niveau:niv});
+    if(!res)return null;
+    const qui=o.qui||'prof',mauvais=res.qualite==='mauvais';
+    const fort=res.motifs.some(x=>x.signe>0&&['mat','doubleEchec','echecDecouverte','attaqueDecouverte','fourchette','clouage','enfilade','gain','piegee','menaceMat','promotion'].includes(x.id));
+    const expr=o.expr||(mauvais?'oups':(o.qualite==='bon'||fort)?'bravo':'explique');
+    let texte=esc(res.phrase);const pq=[];
+    const m0=(mauvais?(res.reponse&&res.reponse.motifs.find(x=>REGLE[x.id]))||res.motifs.find(x=>x.signe<0):null)||res.motifs.find(x=>REGLE[x.id]&&x.signe>=0)||res.motifs[0];
+    if(qui==='prof'&&m0&&REGLE[m0.id]){if(niv==='debutant')texte+=` <span class="regle">${esc(REGLE[m0.id])}</span>`;else pq.push('Règle : '+esc(REGLE[m0.id]))}
+    if(qui==='cavalier'&&o.plan)pq.push('Le plan de l’ouverture : '+esc(o.plan));
+    if(qui==='roi'&&o.recit)texte+=' '+esc(o.recit);
+    if(qui==='robot'){
+      const ch=[o.eval?'évaluation '+o.eval:'',o.precision!=null?'précision '+o.precision:''].filter(Boolean).join(', ');
+      if(ch){if(niv==='confirme')texte+=` <span class="chiffres">(${esc(ch)})</span>`;else pq.push('En chiffres : '+esc(ch)+'.')}
+    }
+    if(res.detail&&!(qui==='prof'&&niv==='debutant'))pq.push(esc(res.detail));
+    else if(res.detail&&qui==='prof'&&niv==='debutant'&&res.conseil)pq.push(esc(res.conseil));
+    if(o.ligne)pq.push('Suite du moteur : '+esc(o.ligne)+'.');
+    return {expr,texte,pourquoi:pq.join('<br>'),res};
+  };
+  // Mot d'une mascotte pour un coup impossible (expression « oups »).
+  E.expliqueIllegal=(fen,de,vers)=>{const X=window.Explique;if(!X)return null;try{return X.illegal(fen,de,vers)}catch(e){return null}};
 })();

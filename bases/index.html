@@ -118,10 +118,12 @@ table.val tr:last-child td{border-bottom:0}
 #promo div{display:flex;gap:8px;background:var(--pan);padding:10px;border-radius:10px}
 #promo button{width:16cqi;height:16cqi;border:0;border-radius:8px;background:var(--lt);display:grid;place-items:center;padding:0}
 #promo .pc{font-size:12cqi}
-.msg{margin:12px 16px 0;border-radius:8px;padding:10px 12px;background:var(--pan2);min-height:46px;font-weight:700}
-.msg.good{background:#2c3a1f;box-shadow:inset 4px 0 0 var(--g)}
-.msg.bad{background:#3d2220;box-shadow:inset 4px 0 0 var(--red)}
-.msg.info{background:#22303f;box-shadow:inset 4px 0 0 #5aa7ff}
+.msg{margin:12px 16px 0;min-height:46px;font-weight:700}
+.msg .bulle{box-shadow:inset 4px 0 0 #5d5a57}
+.msg.good .bulle{background:#2c3a1f;box-shadow:inset 4px 0 0 var(--g)}.msg.good .bulle::before{border-right-color:#2c3a1f}
+.msg.bad .bulle{background:#3d2220;box-shadow:inset 4px 0 0 var(--red)}.msg.bad .bulle::before{border-right-color:#3d2220}
+.msg.info .bulle{background:#22303f;box-shadow:inset 4px 0 0 #5aa7ff}.msg.info .bulle::before{border-right-color:#22303f}
+.msg.tip .bulle{background:#3a3120;box-shadow:inset 4px 0 0 #e2aa50}.msg.tip .bulle::before{border-right-color:#3a3120}
 .msg small{display:block;font-weight:400;color:var(--mute);margin-top:2px}
 .ctl{display:flex;flex-wrap:wrap;gap:8px;padding:12px 16px 16px}
 .ctl .sbtn{flex:1 1 auto;min-height:42px;font-size:15px}
@@ -183,7 +185,7 @@ table.val tr:last-child td{border-bottom:0}
 #wsE .chips{margin:0;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;flex:none}
 #wsE .chips .chip{flex:none}
 #wsE .checks,#wsE .nota{margin:0}
-#wsE .msg{position:sticky;bottom:0;margin:0 -14px;border-radius:0;box-shadow:0 -6px 10px var(--pan);flex:none}
+#wsE .msg{position:sticky;bottom:0;margin:0 -14px;padding:6px 14px 0;background:var(--pan);box-shadow:0 -6px 10px var(--pan);flex:none}
 #wsE .msg:empty{display:none}
 #wsE::after{content:"";flex:none;height:12px}
 #wsC{display:grid;gap:6px}
@@ -287,7 +289,10 @@ function draw(){
   if(B.promo)h+=`<div id="promo"><div>${['q','r','b','n'].map(t=>`<button data-pr="${t}" title="${NAME[t]}"><span class="pc pm ${B.c.turn()}${t}"></span></button>`).join('')}</div></div>`;
   $('bd').innerHTML=h;
 }
-function setMsg(t,k='',sm=''){$('msg').className='msg '+k;$('msg').innerHTML=t+(sm?`<small>${sm}</small>`:'')}
+// Messages de l'échiquier : bulle du petit prof (bravo, oups, astuce ou explique selon la situation).
+function setMsg(t,k='',sm='',o){const M=$('msg');M.className='msg '+k;M.dataset.t=t;const E=window.Echecs,expr=(o&&o.expr)||(k==='good'?'bravo':k==='bad'?'oups':k==='tip'?'astuce':'explique');
+  if(E&&E.coach)E.coach(M,Object.assign({qui:'prof',expr,texte:t+(sm?`<small>${sm}</small>`:''),voix:k==='good'||k==='bad'||k==='tip',cle:t+sm,auto:true},o||{}));
+  else M.innerHTML=t+(sm?`<small>${sm}</small>`:'')}
 function statusTxt(c){
   if(c.in_checkmate())return ['Échec et mat ! Les '+side(c.turn()==='w'?'b':'w')+' gagnent.','good'];
   if(c.in_stalemate())return ['Pat : les '+side(c.turn())+' n’ont aucun coup légal et ne sont pas en échec. Partie nulle.','info'];
@@ -324,7 +329,7 @@ function loadSc(i){
   }
   $('ctl').innerHTML=ctl;draw();
   if($('lgrid').classList.contains('st')&&SC.msg&&!['san','squares','piece','find'].includes(SC.type)){
-    const cur=$('msg').childNodes[0]?$('msg').childNodes[0].textContent:'',k=$('msg').className.replace('msg','').trim()||'info';
+    const cur=$('msg').dataset.t||'',k=$('msg').className.replace('msg','').trim()||'info';
     const gen=['Clique sur une case.','À toi de jouer.','À toi : trait aux Blancs.','Trait aux Blancs.','Trait aux Noirs.','Joue un coup avec les Blancs.'];
     setMsg(esc(SC.msg),k,gen.includes(cur)?'':esc(cur))}
 }
@@ -424,7 +429,7 @@ function play(mv){
   if(SC.type==='free'){const st=statusTxt(c);let t=st[0],k=st[1];if(m.flags.includes('k'))t='Petit roque. '+t;if(m.flags.includes('q'))t='Grand roque. '+t;setMsg(t,k);if(SC.notation)nota()}
   else if(SC.type==='task')taskCheck(m);
   else if(SC.type==='san'){const want=SC.seq[ST.k];
-    if(m.san===want){ST.k++;const note=SC.notes?SC.notes[ST.k-1]:'';draw();if(ST.k<SC.seq.length){sanPrompt();if(note)setMsg($('msg').innerHTML.replace(/<small>.*<\/small>/,''),'info',`${esc(want)} : ${esc(note)}`)}else{sanPrompt();if(note)setMsg('Bravo, tu as joué toute la suite !','good',esc(note))}return}
+    if(m.san===want){ST.k++;const note=SC.notes?SC.notes[ST.k-1]:'';draw();if(ST.k<SC.seq.length){sanPrompt();if(note)setMsg($('msg').dataset.t||'','info',`${esc(want)} : ${esc(note)}`)}else{sanPrompt();if(note)setMsg('Bravo, tu as joué toute la suite !','good',esc(note))}return}
     c.undo();B.last=null;SND('erreur');setMsg(`Tu as joué <b>${esc(m.san)}</b>, mais le coup demandé est <b>${esc(want)}</b>.`,'bad',explainSan(want));}
   else if(SC.type==='endgame'){ST.n++;if(endCheck())return draw();B.lock=true;draw();
     const st0=ST;setTimeout(()=>{if(ST!==st0)return;const r=defend();if(r){const mm=c.move(r);B.last=mm;SND('coup',mm)}B.lock=false;if(!endCheck()){const st=statusTxt(c);setMsg(`Coup ${ST.n} : les Noirs jouent ${fr(B.last.san)}.`,'',c.moves().length?'':st[0])}draw()},450);return}

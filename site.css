@@ -170,3 +170,6 @@ h1,h2,h3{overflow-wrap:break-word;hyphens:auto}
 /* Dans l'écran de travail, la mascotte est plus petite quand la place manque. */
 @container ws (max-width:520px){.coachm{--masc:48px;gap:8px}.coachm .bulle{padding:8px 10px}}
 @media(max-height:600px){.coachm{--masc:44px}}
+.coachm .regle{display:block;margin-top:4px;color:var(--mute,#bababa);font-size:.94em}
+.coachm .regle::before{content:"Règle : ";font-weight:800;color:var(--g,#81b64c)}
+.coachm .chiffres{color:var(--mute,#bababa);white-space:nowrap}

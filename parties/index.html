@@ -176,6 +176,9 @@ b{color:#fff}
 .ws .who{min-height:32px;font-size:14.5px;white-space:nowrap;overflow:hidden}
 .ws .cm{min-height:0;padding:12px 16px}
 .ws .cm .mv{font-size:clamp(18px,1rem + 1vw,24px)}
+.cm .coachm .det,.cm .coachm .var{background:var(--pan)}
+.cm .coachm .mh{margin-bottom:2px}
+.cm .coachm .ct{font-size:16px;color:#e6e6e6}
 .ws .vbar{margin:0 0 6px}
 .ws .ctl{margin:0}
 .ws .keys{margin-top:6px}
@@ -360,16 +363,23 @@ function legend(arr){if(!arr||!arr.length)return '';const used=[...new Set(arr.m
   const T={r:'menace, attaque',g:'idée, coup utile',b:'ligne, défense',y:'à noter'};
   return `<div class="legend">${used.map(k=>`<span style="--c:${ARC[k]}">${T[k]}</span>`).join('')}</div>`}
 function comment(){
-  const g=G;
-  if(P===0){$('cm').innerHTML=`<div class="start"><div class="mh"><span class="mv">Position de départ</span></div><p>${esc(g.blancs)} a les Blancs, ${esc(g.noirs)} les Noirs. ${TOUCH.matches?'Touche <b>▶</b> pour jouer le premier coup, ou touche un coup dans la liste.':'Appuie sur <b>▶</b> ou sur la flèche <b>→</b> du clavier pour jouer le premier coup, ou clique sur un coup dans la liste.'}</p></div>`;return}
+  const g=G,E=window.Echecs;
+  if(P===0){const t=`${esc(g.blancs)} a les Blancs, ${esc(g.noirs)} les Noirs. ${TOUCH.matches?'Touche <b>▶</b> pour jouer le premier coup, ou touche un coup dans la liste.':'Appuie sur <b>▶</b> ou sur la flèche <b>→</b> du clavier pour jouer le premier coup, ou clique sur un coup dans la liste.'}`;
+    if(E&&E.coach)E.coach($('cm'),{qui:'roi',expr:'explique',titre:'Position de départ',texte:t,cle:g.id,auto:true});
+    else $('cm').innerHTML=`<div class="start"><div class="mh"><span class="mv">Position de départ</span></div><p>${t}</p></div>`;return}
   const i=P-1,m=g.coups[i],col=(g.ply0+i)%2?'Noirs':'Blancs';
-  let h=`<div class="mh"><span class="mv">${label(g,i)} ${esc(fr(m.san))}${m.nag?esc(m.nag):''}</span>${nagHtml(m.nag)}${m.detail?'<span class="key">Coup clé</span>':''}<span class="who2">${col}</span></div><p>${rich(m.c)}</p>`;
-  if(m.detail)h+=`<div class="det"><h3>Explication</h3><p>${rich(m.detail)}</p></div>`;
+  let s='';
+  if(m.detail)s+=`<div class="det"><h3>Explication</h3><p>${rich(m.detail)}</p></div>`;
   (m.variantes||[]).forEach((v,vi)=>{const vm=varMoves(g,i,v);
-    h+=`<div class="var"><h3>Variante : ${esc(frTxt(v.titre))}</h3><div class="vm">${vm.labels.map((t,k)=>`<button data-v="${vi}" data-k="${k}" class="${V&&V.vi===vi&&V.k===k?'on':''}">${esc(t)}</button>`).join('')}</div>${v.texte?`<p>${rich(v.texte)}</p>`:''}</div>`});
-  h+=legend(m.fleches);
-  if(P===g.coups.length)h+=`<div class="endb">${esc(g.resultat.replace('1/2-1/2','½-½'))} · ${esc(frTxt(g.fin_texte||FIN[g.fin]))} <a href="#lecons" data-a="lecons">Voir les leçons à retenir ↓</a></div>`;
-  $('cm').innerHTML=h;$('cm').scrollTop=0;
+    s+=`<div class="var"><h3>Variante : ${esc(frTxt(v.titre))}</h3><div class="vm">${vm.labels.map((t,k)=>`<button data-v="${vi}" data-k="${k}" class="${V&&V.vi===vi&&V.k===k?'on':''}">${esc(t)}</button>`).join('')}</div>${v.texte?`<p>${rich(v.texte)}</p>`:''}</div>`});
+  s+=legend(m.fleches);
+  if(P===g.coups.length)s+=`<div class="endb">${esc(g.resultat.replace('1/2-1/2','½-½'))} · ${esc(frTxt(g.fin_texte||FIN[g.fin]))} <a href="#lecons" data-a="lecons">Voir les leçons à retenir ↓</a></div>`;
+  const mh=`<div class="mh"><span class="mv">${label(g,i)} ${esc(fr(m.san))}${m.nag?esc(m.nag):''}</span>${nagHtml(m.nag)}${m.detail?'<span class="key">Coup clé</span>':''}<span class="who2">${col}</span></div>`;
+  if(E&&E.coach){const expr=/!/.test(m.nag||'')?'bravo':/\?/.test(m.nag||'')&&!/!/.test(m.nag||'')?'oups':'explique';
+    E.coach($('cm'),{qui:'roi',expr,texte:rich(m.c),suite:s,cle:g.id+':'+i,voix:!!(m.nag||m.detail),auto:true});
+    const b=$('cm').querySelector('.bulle');if(b)b.insertAdjacentHTML('afterbegin',mh);}
+  else $('cm').innerHTML=mh+`<p>${rich(m.c)}</p>`+s;
+  $('cm').scrollTop=0;
 }
 function render(){
   if(V){const m=G.coups[V.i];drawBoard([]);

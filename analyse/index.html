@@ -81,7 +81,7 @@ footer.band{padding-bottom:60px}
 #aws #status{font-size:14px;padding:5px 12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
 #aws h1{font-size:clamp(20px,1rem + 1.6vw,34px)}
 #aws #demo{font-size:13px;margin:6px 0 0;line-height:1.35}
-#verdict{background:var(--pan2);border-radius:10px;padding:12px 16px}
+#verdict{background:var(--pan);border-radius:10px;padding:12px 16px}
 #aws .ctl{margin:0}
 #aws>.panel .card{background:transparent}
 .band.ws-vue{padding-top:0}
@@ -141,6 +141,7 @@ footer.band{padding-bottom:60px}
 #verdict .tag{display:inline-flex;gap:10px;align-items:center;font-family:Montserrat,sans-serif;font-weight:800;font-size:20px;line-height:1.15}
 #verdict .dot{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-size:14px;color:#fff;flex:none;box-shadow:0 2px 0 #0003}
 #verdict p{margin:8px 0 0;color:var(--ink)}
+#verdict .coachm p{margin:2px 0 0}
 .sm{color:var(--mute);font-size:14px}
 #lines{list-style:none;margin:0;padding:0;display:grid;gap:4px}
 #lines button{width:100%;text-align:start;display:flex;gap:10px;align-items:center;background:var(--pan2);box-shadow:none;padding:8px 10px;font-weight:600}
@@ -711,13 +712,12 @@ function info(){
   /* meilleurs coups */
   $('depth').textContent=E.err?E.err:r?(r.term?'Partie terminée.':`Profondeur ${r.depth}${r.live?' (calcul en cours)':''} · ${words(sc)}`):'Analyse en cours…';
   $('lines').innerHTML=r&&!r.term?r.lines.map((l,i)=>{const w=wcW(l.sc)>=0.5;return `<li><button data-l="${i}"><span class="ev ${w?'w':'b'}">${esc(fmt(l.sc))}</span><span class="ln">${esc(lineTxt(fen,l.pv,10))}</span></button></li>`}).join(''):'';
-  /* verdict */
-  const V2=$('verdict');
-  if(S.prev)V2.innerHTML=`<div class="tag">Aperçu de variante</div><p>${esc(S.prev.label)}</p><p class="sm">Utilise ‹ et › pour parcourir la variante.</p>`;
-  else if(!S.ply)V2.innerHTML=`<div class="tag">Position de départ</div><p>Joue un coup sur l’échiquier (clic ou glisser) : chaque coup sera classé et expliqué.</p>`;
+  /* verdict : le robot commente */
+  if(S.prev)robot({expr:'explique',titre:'Aperçu de variante',texte:esc(S.prev.label)+'<br><small>Utilise ‹ et › pour parcourir la variante.</small>',voix:false});
+  else if(!S.ply)robot({expr:'explique',titre:'Position de départ',texte:'Joue un coup sur l’échiquier (clic ou glisser) : chaque coup sera classé et expliqué.',cle:'depart'});
   else{const j=judge(S.ply),m=D.vm[S.ply-1];
-    if(!j)V2.innerHTML=`<div class="tag">${esc(numOf(S.ply)+' '+fr(m.san))}</div><p class="sm">Le moteur analyse ce coup…</p>`;
-    else{const k=CL[j.cl];V2.innerHTML=`<div class="tag"><span class="dot" style="background:${k.c}">${esc(k.s)}</span>${esc(numOf(S.ply)+' '+fr(m.san))} — ${k.t}</div><p>${esc(explain(j))}</p>`}}
+    if(!j)robot({expr:'reflechit',titre:esc(numOf(S.ply)+' '+fr(m.san)),texte:'Je classe ce coup dans un instant.',cle:'calc'+S.ply});
+    else robot(verdictCoach(j))}
   /* liste des coups */
   let mh='';const off=S.start.split(' ')[1]==='b'?1:0,n0=+S.start.split(' ')[5];
   if(off)mh+=`<span class="n">${n0}.</span><span></span>`;
@@ -738,6 +738,13 @@ function info(){
   $('demo').style.display=S.moves.join()===DEMO.join()?'block':'none';
   $('bArr').setAttribute('aria-pressed',S.arrows?'true':'false');$('bArr').title=S.arrows?'Flèches affichées':'Flèches masquées';
 }
+let ROBOT_K='';
+function robot(o){const V2=$('verdict'),Ec=window.Echecs,k=JSON.stringify(o);if(k===ROBOT_K&&V2.querySelector('.coachm'))return;ROBOT_K=k;
+  if(Ec&&Ec.coach)Ec.coach(V2,Object.assign({qui:'robot'},o));
+  else V2.innerHTML=`<div class="tag">${o.titre||''}</div><p>${o.texte||''}</p>`}
+const BONS=['brilliant','great','best','excellent'],FAUTES=['inacc','mistake','blunder'];
+function verdictCoach(j){const k=CL[j.cl],m=j.m;
+  return {expr:BONS.includes(j.cl)?'bravo':FAUTES.includes(j.cl)?'oups':'explique',tag:{t:esc(k.s)+' '+k.t,c:k.c},titre:esc(numOf(j.k)+' '+fr(m.san)),texte:esc(explain(j)),cle:j.fb+m.san}}
 function summary(){
   const st={w:{n:0,a:0,c:{}},b:{n:0,a:0,c:{}}},cards=[];
   for(let k=1;k<=D.vm.length;k++){const j=judge(k);if(!j)continue;const s=st[j.col];s.n++;s.a+=j.acc;s.c[j.cl]=(s.c[j.cl]||0)+1;
