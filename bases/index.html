@@ -151,6 +151,47 @@ table.val tr:last-child td{border-bottom:0}
 .score .big{font:800 34px Montserrat,sans-serif}
 .score p{margin:0;flex:1 1 220px}
 .pn{display:flex;justify-content:space-between;gap:10px;margin-top:26px;flex-wrap:wrap}
+/* ===== leçon pas à pas ===== */
+.lnk{border:0;background:none;color:var(--g);font-weight:800;font-size:14.5px;padding:6px 0;min-height:36px;margin-top:6px}
+.lgrid.st{grid-template-columns:minmax(300px,500px) minmax(0,1fr)}
+.lgrid.st .lab{order:-1}
+.lgrid.st .lab .lh h2,.lgrid.st #scs{display:none}
+.lgrid.st .lab .lh{padding-top:0}
+.lgrid.st .inst{display:none}
+.lgrid.st .bwrap .bd{width:min(100%,calc(100vh - 480px));min-width:260px;margin-inline:auto}
+.stp{display:grid;gap:10px;align-content:start}
+.stp h2{margin:0;font-size:22px}
+.stp p{margin:0}.stp table.val{margin:0}
+.spro{display:grid;gap:6px;font-size:13.5px;color:var(--mute);font-weight:800}
+.spro .sbar{height:6px;border-radius:3px;background:var(--line);overflow:hidden}
+.spro .sbar i{display:block;height:100%;background:var(--g);border-radius:3px;transition:width .25s}
+.stp .sq{background:var(--pan2);border-radius:8px;padding:12px 14px;margin-top:4px}
+.stp .sq h3{font-size:15.5px;font-family:"Nunito Sans",sans-serif;font-weight:800}
+.stp .sq .opts{grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr))}
+.stp .sq .opts button{background:var(--pan);min-height:42px}
+.snav{display:flex;gap:8px;margin-top:6px}
+.snav .sbtn{flex:0 0 auto}.snav .gbtn{flex:1 1 auto}
+.snav button:disabled{opacity:.4;cursor:default}
+#qhead{margin-bottom:-8px}
+@media(max-width:900px){.lgrid.st{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:640px){
+  #lesson.st .lhead{margin-bottom:8px;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:10px}
+  #lesson.st .lhead h1{font-size:22px;margin-top:0;grid-column:1/-1}
+  #lesson.st .lhead p,#lesson.st .lhead .k{display:none}
+  #lesson.st .lhead .lnk{margin:0;font-size:13.5px;text-align:end;grid-row:1;grid-column:2}
+  .lgrid.st #sub{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-top:0}
+  .lgrid.st #sub .chip{flex:none}
+  #lesson.st #ltext{margin:10px 12px 0}
+  #lesson.st #ltext .stp{padding:12px 14px;background:var(--pan2)}
+  #lesson.st .lgrid.st .bwrap{padding-top:10px}
+  .lgrid.st{gap:10px}
+  .lgrid.st .bwrap .bd{width:min(100%,calc(100svh - 430px - env(safe-area-inset-top) - env(safe-area-inset-bottom)));min-width:0;margin-inline:auto}
+  .lgrid.st .msg{min-height:0}
+  .lgrid.st .ctl{padding-top:10px}
+  /* Retour / Continuer fixés au-dessus de la barre d'onglets */
+  #lesson.st .snav{position:fixed;left:0;right:0;bottom:calc(59px + env(safe-area-inset-bottom));z-index:25;margin:0;padding:8px 12px;background:var(--pan2);border-top:1px solid var(--line);box-shadow:0 -4px 12px #0003}
+  body.lect{padding-bottom:calc(66px + 64px + env(safe-area-inset-bottom))!important}
+}
 </style>
 </head>
 <body>
@@ -164,8 +205,8 @@ table.val tr:last-child td{border-bottom:0}
 </div>
 
 <div class="wrap" id="lesson" hidden>
-  <div class="lhead"><a href="#">‹ Toutes les leçons</a><div class="k" id="lk"></div><h1 id="lt"></h1><p id="li"></p></div>
-  <div class="lgrid">
+  <div class="lhead"><a href="#">‹ Toutes les leçons</a><div class="k" id="lk"></div><h1 id="lt"></h1><p id="li"></p><button class="lnk" id="bMode"></button></div>
+  <div class="lgrid" id="lgrid">
     <div class="text" id="ltext"></div>
     <div class="lab" id="lab">
       <div class="lh"><h2><small>À toi de jouer</small><span id="labt">Essaie sur l’échiquier</span></h2><div class="chips" id="scs"></div><div class="chips" id="sub"></div></div>
@@ -177,6 +218,7 @@ table.val tr:last-child td{border-bottom:0}
       <div class="ctl" id="ctl"></div>
     </div>
   </div>
+  <div id="qhead"></div>
   <section class="quiz" id="quiz"></section>
   <div class="pn" id="pn"></div>
 </div>
@@ -252,16 +294,18 @@ function statusTxt(c){
 /* ===== scénarios ===== */
 let L=null,SC=null,ST={},QZ={ans:{}};
 function loadSc(i){
-  SC=L.lab[i];ST={i};B.sel=null;B.tg=[];B.last=null;B.marks={};B.coords='edge';B.promo=null;B.lock=false;B.pos=null;B.onSq=null;
+  SC=typeof i==='number'?L.lab[i]:i;ST={i};B.sel=null;B.tg=[];B.last=null;B.marks={};B.coords='edge';B.promo=null;B.lock=false;B.pos=null;B.onSq=null;
   $('scs').querySelectorAll('.chip').forEach((b,j)=>b.classList.toggle('on',j===i));
   $('sub').innerHTML='';$('nota').hidden=true;$('checks').hidden=true;$('inst').innerHTML=esc(SC.msg||'');
   let ctl='';
-  if(SC.type==='view'){B.c=new Chess(SC.fen==='start'?START:SC.fen);(SC.marks||[]).forEach(([s,k])=>B.marks[s]=k);
+  if(SC.type==='view'){if(SC.fen==='empty'){B.c=null;B.pos={}}else B.c=new Chess(SC.fen==='start'?START:SC.fen);(SC.marks||[]).forEach(([s,k])=>B.marks[s]=k);
     ctl=`<button class="sbtn" data-a="coords">Afficher les noms des cases</button>`+(SC.fen2?`<button class="sbtn" data-a="other">Voir l’autre</button>`:'');
-    const st=statusTxt(B.c);setMsg(SC.fen2?st[0]:'Clique sur une case.',SC.fen2?st[1]:'');}
+    const st=B.c?statusTxt(B.c):['',''],stt=SC.fen2||SC.status;setMsg(stt?st[0]:'Clique sur une case.',stt?st[1]:'');}
+  else if(SC.type==='find'){if(SC.fen==='empty'){B.c=null;B.pos={}}else B.c=new Chess(SC.fen==='start'?START:SC.fen);ST.found=new Set();
+    setMsg(SC.msg,'info',SC.find.length>1?`0/${SC.find.length} trouvée`:'');ctl=`<button class="sbtn" data-a="reset">Recommencer</button>`}
   else if(SC.type==='squares'){B.c=new Chess(START);ST.n=0;ST.ok=0;ST.target=null;setMsg('Appuie sur « Commencer » : une case te sera demandée, clique dessus.','info');ctl=`<button class="gbtn" data-a="sqstart" style="flex:1">Commencer (10 cases)</button>`}
-  else if(SC.type==='piece'){ST.t=ST.t||'n';ST.obs=false;$('sub').innerHTML=['k','q','r','b','n','p'].map(t=>`<button class="chip ${t===ST.t?'on':''}" data-pc="${t}">${GL[t].replace('︎','')} ${NAME[t]}</button>`).join('');setupPiece();
-    ctl=`<button class="sbtn" data-a="obs">Ajouter des obstacles</button><button class="sbtn" data-a="reset">Recommencer</button>`}
+  else if(SC.type==='piece'){ST.t=SC.t||'n';ST.obs=!!SC.obs;$('sub').innerHTML=['k','q','r','b','n','p'].map(t=>`<button class="chip ${t===ST.t?'on':''}" data-pc="${t}">${GL[t].replace('︎','')} ${NAME[t]}</button>`).join('');setupPiece();
+    ctl=`<button class="sbtn" data-a="obs">${ST.obs?'Retirer':'Ajouter'} des obstacles</button><button class="sbtn" data-a="reset">Recommencer</button>`}
   else{ // jeux avec chess.js
     B.c=new Chess(SC.fen==='start'?START:SC.fen);(SC.marks||[]).forEach(([s,k])=>B.marks[s]=k);ST.k=0;ST.hist=[];
     if(SC.type==='free'){const st=statusTxt(B.c);setMsg(st[0],st[1]);if(SC.notation){$('nota').hidden=false;nota()}}
@@ -272,6 +316,10 @@ function loadSc(i){
     ctl=`<button class="sbtn" data-a="undo">Annuler</button><button class="sbtn" data-a="reset">Recommencer</button>`+(SC.type==='task'||SC.type==='san'?`<button class="sbtn" data-a="hint">Indice</button>`:'');
   }
   $('ctl').innerHTML=ctl;draw();
+  if($('lgrid').classList.contains('st')&&SC.msg&&!['san','squares','piece','find'].includes(SC.type)){
+    const cur=$('msg').childNodes[0]?$('msg').childNodes[0].textContent:'',k=$('msg').className.replace('msg','').trim()||'info';
+    const gen=['Clique sur une case.','À toi de jouer.','À toi : trait aux Blancs.','Trait aux Blancs.','Trait aux Noirs.','Joue un coup avec les Blancs.'];
+    setMsg(esc(SC.msg),k,gen.includes(cur)?'':esc(cur))}
 }
 
 /* pièce seule */
@@ -400,7 +448,11 @@ function taskCheck(m){
 $('bd').addEventListener('click',e=>{
   const pr=e.target.closest('[data-pr]');if(pr){const p=B.promo;B.promo=null;play({from:p.from,to:p.to,promotion:pr.dataset.pr});return}
   const d=e.target.closest('[data-sq]');if(!d||B.lock||B.promo)return;const sq=d.dataset.sq;
-  if(SC.type==='view'){const p=B.c.get(sq);setMsg(`Case <b>${sq}</b> (${(FL.indexOf(sq[0])+ +sq[1])%2?'foncée':'claire'})`,'',p?pname(p):'Case vide.');B.marks={};(SC.marks||[]).forEach(([s,k])=>B.marks[s]=k);B.sel=sq;draw();return}
+  if(SC.type==='find'){if(SC.find.includes(sq)){if(ST.found.has(sq))return;ST.found.add(sq);B.marks[sq]='ok';const n=ST.found.size,t=SC.find.length;
+      setMsg(n===t?(t>1?'Bravo, tout est trouvé !':`Bravo, c’est bien ${sq} !`):`Oui, ${sq} !`,'good',n===t?'Tu peux continuer.':`${n}/${t} trouvée${n>1?'s':''}`)}
+    else{const k=B.marks[sq];B.marks[sq]='ko';setMsg(`Non, ici c’est ${sq}.`,'bad','Regarde les lettres en bas et les chiffres à gauche.');const st0=ST;setTimeout(()=>{if(ST!==st0)return;if(k)B.marks[sq]=k;else delete B.marks[sq];draw()},900)}
+    draw();return}
+  if(SC.type==='view'){const p=getP(sq);setMsg(`Case <b>${sq}</b> (${(FL.indexOf(sq[0])+ +sq[1])%2?'foncée':'claire'})`,'',p?pname(p):'Case vide.');B.marks={};(SC.marks||[]).forEach(([s,k])=>B.marks[s]=k);B.sel=sq;draw();return}
   if(SC.type==='squares'){if(!ST.target)return;const ok=sq===ST.target;ST.n++;if(ok)ST.ok++;B.marks={};B.marks[ST.target]='ok';if(!ok)B.marks[sq]='ko';
     setMsg(ok?`Oui, c’est ${ST.target} !`:`Non, tu as cliqué ${sq}. La case ${ST.target} est en vert.`,ok?'good':'bad');draw();B.lock=true;const st0=ST;setTimeout(()=>{if(ST!==st0)return;B.lock=false;nextSquare()},ok?650:1300);return}
   if(SC.type==='piece'){if(B.tg.includes(sq)){const p=B.pos[ST.sq];delete B.pos[ST.sq];const cap=B.pos[sq];B.pos[sq]=p;B.last={from:ST.sq,to:sq};ST.sq=sq;B.sel=sq;B.tg=pmoves(sq);
@@ -463,19 +515,61 @@ $('quiz').addEventListener('click',e=>{
 });
 
 /* page leçon */
+/* Mode d'affichage : pas à pas (par défaut) ou toute la leçon d'un coup */
+let FULL=false;try{FULL=localStorage.getItem('bases-affichage')==='tout'}catch(e){}
+const EKEY='bases-etape-v1';let ETAPE={};try{ETAPE=JSON.parse(localStorage.getItem(EKEY)||'{}')||{}}catch(e){}
+let STEP=0;
 function lesson(id){
   const i=LESSONS.findIndex(l=>l.id===id);L=LESSONS[i];tabs(id);
   $('lk').textContent=`Leçon ${i+1} sur ${LESSONS.length}`;$('lt').textContent=L.title;$('li').textContent=L.intro;
-  $('ltext').innerHTML=L.sections.map(s=>`<div class="box"><h2>${esc(s.h)}</h2>${s.p}</div>`).join('');
-  $('scs').innerHTML=L.lab.length>1?L.lab.map((s,j)=>`<button class="chip" data-i="${j}">${esc(s.name)}</button>`).join(''):'';
-  loadSc(0);quiz();
   const pv=LESSONS[i-1],nx=LESSONS[i+1];
   $('pn').innerHTML=(pv?`<a class="sbtn" href="#${pv.id}">‹ ${esc(pv.title)}</a>`:'<span></span>')+(nx?`<a class="gbtn" href="#${nx.id}">Leçon suivante : ${esc(nx.title)} ›</a>`:`<a class="gbtn" href="../ouvertures/">Passer aux ouvertures ›</a>`);
+  quiz();
+  const step=!FULL&&L.steps&&L.steps.length;
+  $('lesson').classList.toggle('st',!!step);$('lgrid').classList.toggle('st',!!step);document.body.classList.toggle('lect',!!step);
+  $('bMode').textContent=step?'Voir toute la leçon d’un coup':'Suivre la leçon pas à pas';$('bMode').hidden=!(L.steps&&L.steps.length);
+  placeText();
+  if(step){STEP=Math.max(0,Math.min(L.steps.length,+ETAPE[L.id]||0));showStep();return}
+  $('lgrid').hidden=false;$('quiz').hidden=false;$('pn').hidden=false;$('qhead').innerHTML='';
+  $('ltext').innerHTML=L.sections.map(s=>`<div class="box"><h2>${esc(s.h)}</h2>${s.p}</div>`).join('');
+  $('scs').innerHTML=L.lab.length>1?L.lab.map((s,j)=>`<button class="chip" data-i="${j}">${esc(s.name)}</button>`).join(''):'';
+  loadSc(0);
 }
+// Téléphone : le texte de l'étape passe juste sous l'échiquier.
+const MOB=matchMedia('(max-width:640px)');
+function placeText(){const t=$('ltext'),st=$('lgrid').classList.contains('st')&&MOB.matches;
+  if(st){if(t.parentNode!==$('lab'))$('lab').querySelector('.bwrap').after(t)}
+  else if(t.parentNode!==$('lgrid'))$('lgrid').prepend(t)}
+MOB.addEventListener('change',placeText);
+function showStep(){
+  const n=L.steps.length,tot=n+1;
+  ETAPE[L.id]=STEP;try{localStorage.setItem(EKEY,JSON.stringify(ETAPE))}catch(e){}
+  const pro=`<div class="spro"><span>Étape ${STEP+1} sur ${tot}</span><div class="sbar" role="progressbar" aria-valuemin="1" aria-valuemax="${tot}" aria-valuenow="${STEP+1}"><i style="width:${(STEP+1)/tot*100}%"></i></div></div>`;
+  const quizStep=STEP>=n;
+  $('lgrid').hidden=quizStep;$('quiz').hidden=!quizStep;$('pn').hidden=!quizStep;
+  if(quizStep){
+    $('ltext').innerHTML='';$('qhead').innerHTML=`<div class="box stp">${pro}<h2>Mini-quiz</h2><p>Dernière étape : vérifie que tout est clair.</p><div class="snav"><button class="sbtn" data-s="-1">‹ Retour</button><button class="sbtn" data-s="0">Revoir la leçon depuis le début</button></div></div>`;
+    return}
+  $('qhead').innerHTML='';
+  const s=L.steps[STEP];
+  const q=s.q?`<div class="q sq"><h3>${esc(s.q.q)}</h3><div class="opts">${s.q.o.map((o,j)=>`<button data-qo="${j}">${esc(o)}</button>`).join('')}</div><p class="ex" hidden></p></div>`:'';
+  $('ltext').innerHTML=`<div class="box stp">${pro}<h2>${esc(s.h)}</h2>${s.t}${q}<div class="snav"><button class="sbtn" data-s="-1" ${STEP?'':'disabled'}>‹ Retour</button><button class="gbtn" data-s="1">${STEP===n-1?'Passer au quiz ›':'Continuer ›'}</button></div></div>`;
+  loadSc(s.sc);
+}
+function stepClick(e){
+  const nv=e.target.closest('[data-s]');
+  if(nv){const d=+nv.dataset.s;STEP=d===0?0:Math.max(0,Math.min(L.steps.length,STEP+d));showStep();window.scrollTo(0,0);return}
+  const o=e.target.closest('[data-qo]');if(!o)return;
+  const box=o.closest('.sq'),x=L.steps[STEP].q,j=+o.dataset.qo,ok=j===x.a;if(box.dataset.done)return;box.dataset.done=1;
+  box.querySelectorAll('[data-qo]').forEach(b=>{b.disabled=true;if(+b.dataset.qo===x.a)b.classList.add('right')});if(!ok)o.classList.add('wrong');
+  const ex=box.querySelector('.ex');ex.hidden=false;ex.innerHTML=`<b>${ok?'Bonne réponse.':'Pas tout à fait.'}</b> ${esc(x.e)}`;
+}
+$('ltext').addEventListener('click',stepClick);$('qhead').addEventListener('click',stepClick);
+$('bMode').onclick=()=>{FULL=!FULL;try{localStorage.setItem('bases-affichage',FULL?'tout':'pas')}catch(e){}lesson(L.id);window.scrollTo(0,0)};
 
 function route(){
   const h=decodeURIComponent(location.hash.slice(1));const l=LESSONS.find(x=>x.id===h);
-  $('home').hidden=!!l;$('lesson').hidden=!l;
+  $('home').hidden=!!l;$('lesson').hidden=!l;if(!l)document.body.classList.remove('lect');
   if(l)lesson(l.id);else home();
   scrollTo(0,0);
 }
