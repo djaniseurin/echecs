@@ -163,12 +163,12 @@ h1,h2,h3{overflow-wrap:break-word;hyphens:auto}
 .coachm .pq summary::after{content:" ▾"}
 .coachm .pq[open] summary::after{content:" ▴"}
 .coachm .pq>div{margin-top:4px}
-.coachm .cb{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;position:sticky;bottom:0;padding-top:4px;background:var(--pan2,#21201d)}
+.coachm .cb{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;position:sticky;bottom:0;padding-top:4px;background:var(--pan2,#21201d);box-shadow:0 14px 0 0 var(--pan2,#21201d);z-index:1}
 .coachm .cb button{min-height:40px;padding:0 14px;border:0;border-radius:8px;background:var(--row,#3a3734);color:#fff;font:inherit;font-weight:800;font-size:14px;cursor:pointer;box-shadow:0 3px 0 #0000002e}
 .coachm .cb button.p{background:var(--gb,#5d9948);box-shadow:0 3px 0 var(--gd,#45753c)}
 .coachm .cb button:focus-visible,.coachm .pq summary:focus-visible{outline:3px solid #fff;outline-offset:2px}
 /* Dans l'écran de travail, la mascotte est plus petite quand la place manque. */
-@container ws (max-width:520px){.coachm{--masc:48px;gap:8px}.coachm .bulle{padding:8px 10px}}
+@container ws (max-width:520px){.coachm{--masc:48px;gap:8px}.coachm .bulle{padding:8px 10px}.coachm .cb{flex-wrap:nowrap;overflow-x:auto;gap:6px;margin-top:6px;scrollbar-width:thin}.coachm .cb button{min-height:38px;padding:0 11px;font-size:13.5px;white-space:nowrap;flex:none}}
 @media(max-height:600px){.coachm{--masc:44px}}
 .coachm .regle{display:block;margin-top:4px;color:var(--mute,#bababa);font-size:.94em}
 .coachm .regle::before{content:"Règle : ";font-weight:800;color:var(--g,#81b64c)}
