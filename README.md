@@ -15,6 +15,7 @@ La page Réglages enregistre les choix dans `localStorage` (clé `echecs-reglage
 - **Notation** internationale (par défaut, `Nf3`) ou française (`Cf3`). Les fichiers de données restent en notation internationale : la conversion se fait seulement à l'affichage (`Echecs.notCoup()` pour un coup, `Echecs.notTexte()` pour un texte). La leçon sur la notation garde toujours les lettres anglaises (attribut `data-brut`).
 - **Couleurs de l'échiquier** : vert, marron, bleu ou gris (variables CSS `--lt`/`--dk`, appliquées dès le `<head>`).
 - **Sons** (coup, prise, échec, réussite, erreur) générés avec Web Audio, sans fichier audio, et **vibration** courte en cas d'erreur (Android). Les deux se coupent dans les réglages.
+- **Explications des mascottes** : niveau *Débutant* (mots simples, conseils, pas de chiffres) ou *Confirmé* (plus court, avec l'évaluation et la suite du moteur), clé `expl` ; **explications automatiques** oui/non (clé `explAuto`) : si non, la bulle montre seulement la catégorie du coup et le bouton « Pourquoi ? ».
 - **Objectif du jour** : nombre de révisions par jour (5 par défaut). L'accueil montre la série de jours actifs (`echecs-activite-v1`).
 - **Sauvegarde** : « Télécharger ma sauvegarde » crée un fichier JSON avec toutes les clés du site (`echecs-…`, `bases-…`, `ouvertures-…`, `parties-…`) ; « Restaurer une sauvegarde » le recharge (après confirmation, il remplace la progression actuelle) ; « Tout effacer » supprime ces clés après confirmation dans la page.
 
@@ -47,6 +48,27 @@ Le service worker (`sw.js`) met tous les fichiers en cache : après la première
 
 Settings → Pages → *Deploy from a branch* → branche `main`, dossier `/ (root)`.
 
+## Les mascottes coachs
+
+Chaque section a sa mascotte (`mascottes/<qui>/<expression>.svg`, 5 expressions : `explique`, `reflechit`, `bravo`, `oups`, `astuce`) :
+le petit prof (Bases), le cavalier (Ouvertures), le roi (Parties célèbres), le robot (Analyse) et la tour (Réglages).
+`Echecs.coach(element, options)` (dans `site.js`) affiche la mascotte et sa bulle, avec le lien « Pourquoi ? » et des boutons ;
+`Echecs.expliqueCoup()` ajoute le ton de chaque mascotte, `Echecs.indice()` donne les indices en 3 niveaux
+(l'idée, gratuite ; la pièce en surbrillance ; le coup avec une flèche — ces deux derniers comptent comme une erreur).
+
+- **Moteur d'explications** (`explique.js`, sans bibliothèque) : à partir d'une position et d'un coup, il calcule attaquants, défenseurs et échange statique (SEE) sur `board()` de chess.js, puis détecte les motifs (mat, mat raté, menace de mat, double échec, échec et attaque à la découverte, fourchette, clouage, enfilade, gain, échange, pièce en prise ou piégée, promotion, pion passé, développement, roque, centre, colonne ouverte, avant-poste, roi actif, conseils d'ouverture) et écrit une ou deux phrases au tutoiement. Il explique aussi les coups impossibles (`Explique.illegal`) et les menaces immédiates (`Explique.menaces`). Il écrit toujours en notation internationale : la conversion en notation française se fait à l'affichage.
+- **Ouvertures** : bravo et « Pourquoi ce coup » pour un bon coup ; pour un mauvais coup, ce qu'il permet ou ce qu'il rate, sinon l'idée du bon coup sans le dévoiler, avec « Réessayer » et « Montrer le coup ».
+- **Parties célèbres** : bouton « Devine le coup » : la lecture s'arrête aux coups clés (avec un détail, ou annotés ! ou !!), le roi demande ton coup ; les variantes du fichier sont reconnues ; le score est enregistré avec la partie (`parties-vues-v1`). En lecture normale, les coups annotés ? ou ?? reçoivent l'explication du moteur.
+- **Analyse** : le robot donne la catégorie puis le pourquoi de chaque coup (les chiffres sont dans « Pourquoi ? ») ; sur une faute : « Réessayer », « Meilleur coup » (joué lentement avec flèches et explications) et « Suivant » ; boutons des moments clés ; bilan de fin (précision, meilleur coup, plus grosse erreur, thèmes à travailler) ; en jouant, il ne parle que pour une gaffe, un coup brillant ou une menace.
+- **Bases** : indices en 3 niveaux, règle rappelée à chaque mauvaise réponse, score de l'exercice, coups illégaux expliqués.
+
+Tests du moteur d'explications (plus de 60 cas « position + coup ») :
+
+```
+node tests/explique-test.js
+node parties/verifier.js
+```
+
 ## Tester en local
 
 ```
@@ -60,6 +82,7 @@ Après une modification, change `VERSION` dans `sw.js` pour que les appareils d�
 ## Crédits et licences
 
 - Pièces « merida » : Armando Hernandez Marroquin, licence [GPLv2 ou ultérieure](https://www.gnu.org/licenses/gpl-2.0.txt). Les 12 fichiers SVG viennent sans modification du dépôt de Lichess ([lichess-org/lila](https://github.com/lichess-org/lila/tree/master/public/piece/merida)) et se trouvent dans `pieces/merida/` avec leur fichier `LICENSE`. C'est le seul jeu de pièces du site.
+- Mascottes coachs (`mascottes/`) : dessins SVG fournis pour ce site.
 - [Stockfish](https://stockfishchess.org/) (GPL v3), version JavaScript `stockfish.js`.
 - [chess.js](https://github.com/jhlywa/chess.js) (BSD 2-Clause).
 - Polices Montserrat, Nunito Sans et Figtree (SIL Open Font License).
