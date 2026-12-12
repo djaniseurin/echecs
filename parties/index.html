@@ -60,7 +60,20 @@ b{color:#fff}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:16px;margin-top:18px}
 .card{background:var(--pan);border-radius:10px;overflow:hidden;text-decoration:none;color:inherit;display:flex;flex-direction:column;transition:transform .12s,background .12s}
 .card:hover{transform:translateY(-3px);background:var(--row)}
-.card .top{display:flex;gap:14px;padding:14px 14px 0;align-items:flex-start}
+.cover{position:relative;aspect-ratio:16/7;overflow:hidden;background:linear-gradient(135deg,var(--c1),var(--c2));isolation:isolate}
+.cover::before{content:"";position:absolute;left:-30%;right:-30%;bottom:-48%;height:95%;background:repeating-conic-gradient(#ffffff26 0 25%,#0000 0 50%) 0 0/16.66% 25%;transform:perspective(260px) rotateX(58deg);transform-origin:50% 100%;-webkit-mask:linear-gradient(#0000,#000 70%);mask:linear-gradient(#0000,#000 70%);z-index:-1}
+.cover::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 28% 45%,#ffffff2e,#0000 45%);z-index:-1}
+.cover .pc{position:absolute;left:8%;bottom:4%;font-family:"Noto Sans Symbols 2","Segoe UI Symbol",sans-serif;font-size:min(30cqi,128px);line-height:1;transform:rotate(-8deg);filter:drop-shadow(0 8px 14px #0008)}
+.cover .pc.w{color:#fff;text-shadow:0 0 2px #0006}
+.cover .pc.b{color:#1d1b19;text-shadow:0 0 1px #fff9,0 0 1px #fff9,0 0 18px #fff4}
+.cover .yr{position:absolute;right:5%;top:8%;font:900 min(15cqi,62px)/1 Montserrat,sans-serif;color:#fff;opacity:.92;letter-spacing:-1px;text-shadow:0 3px 12px #0006}
+.cover .pl2{position:absolute;right:5%;top:calc(8% + min(15cqi,62px) + 4px);font:700 12px Montserrat,sans-serif;color:#ffffffb8;text-transform:uppercase;letter-spacing:.8px;text-align:right;max-width:55%}
+.cover .yr small{font-size:.4em;font-weight:700;letter-spacing:0}
+.cover .km{position:absolute;right:5%;bottom:9%;background:#000a;color:#fff;font:800 15px Montserrat,sans-serif;padding:5px 10px;border-radius:6px;backdrop-filter:blur(4px)}
+.cover .km em{font-style:normal;color:#f7c631}
+.cover .nb{position:absolute;left:12px;top:10px;font:800 11px Montserrat,sans-serif;color:#fff;background:#0006;padding:3px 8px;border-radius:20px;text-transform:uppercase;letter-spacing:.6px}
+.card .top{display:block;container-type:inline-size}
+.card .txt{padding:12px 14px 0}
 .mini{width:104px;flex:none;aspect-ratio:1;display:grid;grid-template-columns:repeat(8,1fr);border-radius:4px;overflow:hidden;box-shadow:0 4px 12px #0005;container-type:inline-size}
 .mini i{display:grid;place-items:center;font-style:normal;font-family:"Noto Sans Symbols 2","Segoe UI Symbol",sans-serif;font-size:10.5cqi;line-height:1}
 .card .num{font:800 12px Montserrat,sans-serif;color:var(--dim);text-transform:uppercase;letter-spacing:.5px}
@@ -240,13 +253,18 @@ let FILTRE='tous';
 function mini(fen){const rows=fen.split(' ')[0].split('/');let h='';
   rows.forEach((row,r)=>{let f=0;for(const ch of row){if(/\d/.test(ch)){for(let k=0;k<+ch;k++){h+=`<i class="${(f+8-r)%2?'d':'l'}"></i>`;f++}}else{const col=ch===ch.toUpperCase()?'w':'b';h+=`<i class="${(f+8-r)%2?'d':'l'}"><span class="${col}">${GL[ch.toLowerCase()]}</span></i>`;f++}}});
   return `<div class="mini" aria-hidden="true">${h}</div>`}
+function era(y){return y<1800?['#a0712f','#3b2410']:y<1900?['#8c4a2f','#2c1810']:y<1940?['#2f5b8c','#101d30']:y<1990?['#8c2f3e','#2a1016']:['#2f7c78','#0f2427']}
+function cle(g){let i=g.coups.findIndex(m=>m.nag==='!!');if(i<0)i=g.coups.findIndex(m=>m.nag==='!');if(i<0)i=g.coups.length-1;return i}
+function cover(g){const i=g.couverture?.coup??cle(g),m=g.coups[i],c=g.mv[i],[c1,c2]=era(+String(g.annee).replace(/\D/g,''));
+  const num=Math.floor(i/2)+1,san=`${num}${i%2?'…':'.'}${m.san}`;
+  return `<div class="cover" style="--c1:${c1};--c2:${c2}" aria-hidden="true"><span class="nb">Partie ${ORDER.indexOf(g.id)+1}</span><span class="pc ${c.color}">${GL[c.piece]}</span><span class="yr">${String(g.annee).replace(/^vers\s*/,'<small>vers </small>')}</span><span class="pl2">${esc(g.lieu.replace(/\s*\(.*\)/,''))}</span><span class="km">${esc(san)}${m.nag?`<em>${esc(m.nag)}</em>`:''}</span></div>`}
 function home(){
   const n=k=>GAMES.filter(g=>k==='tous'||g.niveau===k).length;
   $('filters').innerHTML=[['tous','Toutes'],...Object.entries(NIV)].map(([k,t])=>`<button class="chip ${FILTRE===k?'on':''}" data-f="${k}">${t}<span>${n(k)}</span></button>`).join('');
   const vus=GAMES.filter(g=>VU[g.id]).length;
   $('stat').hidden=!GAMES.length;$('stat').innerHTML=`<b>${vus}/${GAMES.length}</b><span>parties étudiées</span>`;
   const list=GAMES.filter(g=>FILTRE==='tous'||g.niveau===FILTRE);
-  $('grid').innerHTML=list.length?list.map(g=>`<a class="card" href="#${g.id}"><div class="top">${mini(g.fens[g.fens.length-1])}<div><div class="num">Partie ${ORDER.indexOf(g.id)+1}</div><h3>${esc(g.surnom||g.blancs+' – '+g.noirs)}</h3><div class="pl">${esc(g.blancs)} – ${esc(g.noirs)}</div></div></div>
+  $('grid').innerHTML=list.length?list.map(g=>`<a class="card" href="#${g.id}"><div class="top">${cover(g)}<div class="txt"><h3>${esc(g.surnom||g.blancs+' – '+g.noirs)}</h3><div class="pl">${esc(g.blancs)} – ${esc(g.noirs)}</div></div></div>
     <div class="info"><div class="where">${esc(g.lieu)}, ${esc(g.annee)} · ${esc(g.ouverture)}</div><div class="meta"><span class="tag ${g.niveau}">${NIV[g.niveau]}</span><span class="tag">${esc(g.resultat.replace('1/2-1/2','½-½'))} · ${FIN[g.fin]}</span><span class="tag">${Math.ceil(g.coups.length/2)} coups</span>${VU[g.id]?'<span class="tag vu">✓ Étudiée</span>':''}</div></div></a>`).join(''):'<div class="empty">Aucune partie de ce niveau pour l’instant.</div>';
 }
 $('filters').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(!b)return;FILTRE=b.dataset.f;home()});
