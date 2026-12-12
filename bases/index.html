@@ -6,6 +6,7 @@
 <title>Base des échecs</title>
 <link rel="stylesheet" href="../fonts/fonts.css">
 <link rel="stylesheet" href="../site.css">
+<script>/* Thème d'échiquier appliqué avant l'affichage (pas de flash) */try{var r=JSON.parse(localStorage.getItem('echecs-reglages-v1')||'{}');if(r&&r.theme&&r.theme!=='vert')document.documentElement.setAttribute('data-theme',r.theme)}catch(e){}</script>
 <script src="../site.js" defer></script>
 <link rel="manifest" href="../manifest.webmanifest">
 <meta name="theme-color" content="#262421">
@@ -196,7 +197,7 @@ table.val tr:last-child td{border-bottom:0}
 </head>
 <body>
 <script src="../splash.js"></script>
-<nav class="top"><div class="nav"><a class="brand" href="../"><img src="../icons/favicon.svg" alt="" width="34" height="34"><b>Échecs</b></a><div class="site"><a class="on" href="../bases/">Base<span class="lg">&nbsp;des échecs</span></a><a href="../ouvertures/">Ouvertures</a><a href="../parties/">Parties<span class="lg">&nbsp;célèbres</span></a><a href="../analyse/">Analyse</a></div></div>
+<nav class="top"><div class="nav"><a class="brand" href="../"><img src="../icons/favicon.svg" alt="" width="34" height="34"><b>Échecs</b></a><div class="site"><a class="on" href="../bases/">Base<span class="lg">&nbsp;des échecs</span></a><a href="../ouvertures/">Ouvertures</a><a href="../parties/">Parties<span class="lg">&nbsp;célèbres</span></a><a href="../analyse/">Analyse</a></div><a class="gear" href="../reglages/" aria-label="Réglages" title="Réglages"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></a></div>
 <div class="nav sub"><div class="tabs" id="tabs"></div></div></nav>
 
 <div class="wrap" id="home">
@@ -362,8 +363,10 @@ function sanPrompt(){
 function explainSan(s){
   if(s==='O-O')return 'O-O = petit roque.';if(s==='O-O-O')return 'O-O-O = grand roque.';
   const t=[];const m=s.match(/^([KQRBN])?([a-h])?([1-8])?(x)?([a-h][1-8])(=([QRBN]))?([+#])?$/);if(!m)return '';
-  t.push(m[1]?{K:'K = roi',Q:'Q = dame',R:'R = tour',B:'B = fou',N:'N = cavalier'}[m[1]]:'pas de lettre = pion');
-  if(m[4])t.push('x = prise');t.push(m[5]+' = case d’arrivée');if(m[7])t.push('='+m[7]+' = promotion en '+{Q:'dame',R:'tour',B:'fou',N:'cavalier'}[m[7]]);
+  // Lettres françaises si c'est le réglage choisi (sauf dans la leçon sur la notation, qui reste en lettres anglaises)
+  const lt=p=>L&&L.id!=='notation'&&window.Echecs&&Echecs.lettre?Echecs.lettre(p):p,NOM={K:'roi',Q:'dame',R:'tour',B:'fou',N:'cavalier'};
+  t.push(m[1]?lt(m[1])+' = '+NOM[m[1]]:'pas de lettre = pion');
+  if(m[4])t.push('x = prise');t.push(m[5]+' = case d’arrivée');if(m[7])t.push('='+lt(m[7])+' = promotion en '+NOM[m[7]]);
   if(m[8])t.push(m[8]==='+'?'+ = échec':'# = mat');return t.join(' · ');
 }
 
@@ -523,6 +526,7 @@ const EKEY='bases-etape-v1';let ETAPE={};try{ETAPE=JSON.parse(localStorage.getIt
 let STEP=0;
 function lesson(id){
   const i=LESSONS.findIndex(l=>l.id===id);L=LESSONS[i];tabs(id);
+  $('lesson').toggleAttribute('data-brut',id==='notation');// la leçon sur la notation garde toujours les lettres anglaises
   $('lk').textContent=`Leçon ${i+1} sur ${LESSONS.length}`;$('lt').textContent=L.title;$('li').textContent=L.intro;
   const pv=LESSONS[i-1],nx=LESSONS[i+1];
   $('pn').innerHTML=(pv?`<a class="sbtn" href="#${pv.id}">‹ ${esc(pv.title)}</a>`:'<span></span>')+(nx?`<a class="gbtn" href="#${nx.id}">Leçon suivante : ${esc(nx.title)} ›</a>`:`<a class="gbtn" href="../ouvertures/">Passer aux ouvertures ›</a>`);

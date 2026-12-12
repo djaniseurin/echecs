@@ -7,6 +7,7 @@
 <meta name="description" content="Apprends les ouvertures d'échecs coup par coup avec la répétition espacée, et analyse tes parties avec Stockfish. Fonctionne hors ligne sur téléphone.">
 <link rel="stylesheet" href="fonts/fonts.css">
 <link rel="stylesheet" href="site.css">
+<script>/* Thème d'échiquier appliqué avant l'affichage (pas de flash) */try{var r=JSON.parse(localStorage.getItem('echecs-reglages-v1')||'{}');if(r&&r.theme&&r.theme!=='vert')document.documentElement.setAttribute('data-theme',r.theme)}catch(e){}</script>
 <script src="site.js" defer></script>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#262421">
@@ -48,7 +49,7 @@ header p{color:var(--mute);font-size:18px;max-width:58ch;margin-top:14px}
 .apps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px}
 .app{display:flex;flex-direction:column;background:var(--pan);border-radius:12px;overflow:hidden;text-decoration:none;color:inherit;transition:transform .15s}
 .app:hover{transform:translateY(-3px)}
-.vis{height:150px;display:grid;place-items:center;font-family:'Noto Sans Symbols 2';font-size:96px;line-height:1;background:repeating-conic-gradient(#769656 0 25%,#eeeed2 0 50%) 0 0/50px 50px;color:#fff;text-shadow:0 3px 0 #0006,0 0 20px #0005}
+.vis{height:150px;display:grid;place-items:center;font-family:'Noto Sans Symbols 2';font-size:96px;line-height:1;background:repeating-conic-gradient(var(--dk,#769656) 0 25%,var(--lt,#eeeed2) 0 50%) 0 0/50px 50px;color:#fff;text-shadow:0 3px 0 #0006,0 0 20px #0005}
 .app .in{padding:20px 22px 22px;display:flex;flex-direction:column;gap:8px;flex:1}
 .app h2{font-family:Montserrat,sans-serif;font-weight:800;font-size:22px}
 .app p{color:var(--mute)}
@@ -125,7 +126,7 @@ header.court .ht p{display:none}
 </head>
 <body>
 <script src="splash.js"></script>
-<nav class="top"><div class="nav"><a class="brand" href="./"><img src="icons/favicon.svg" alt="" width="34" height="34"><b>Échecs</b></a><div class="site"><a href="bases/">Base<span class="lg">&nbsp;des échecs</span></a><a href="ouvertures/">Ouvertures</a><a href="parties/">Parties<span class="lg">&nbsp;célèbres</span></a><a href="analyse/">Analyse</a></div></div></nav>
+<nav class="top"><div class="nav"><a class="brand" href="./"><img src="icons/favicon.svg" alt="" width="34" height="34"><b>Échecs</b></a><div class="site"><a href="bases/">Base<span class="lg">&nbsp;des échecs</span></a><a href="ouvertures/">Ouvertures</a><a href="parties/">Parties<span class="lg">&nbsp;célèbres</span></a><a href="analyse/">Analyse</a></div><a class="gear" href="reglages/" aria-label="Réglages" title="Réglages"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></a></div></nav>
 <main class="wrap">
 <header id="hero">
   <div class="ht">

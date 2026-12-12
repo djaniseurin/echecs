@@ -98,3 +98,40 @@
     if(rm){d.classList.add('fixe');setTimeout(()=>d.remove(),1600)}else d.addEventListener('animationend',()=>d.remove());
   };
 })();
+
+// ===== Notation et thème d'échiquier =====
+// Les données restent en notation internationale (K Q R B N) ; la conversion en française
+// (R D T F C) se fait seulement à l'affichage, si le réglage « notation » vaut « fr ».
+// Echecs.notCoup('Nf3') → 'Cf3' ; Echecs.notTexte('1.e4 e5 2.Nf3 Nc6') → '1.e4 e5 2.Cf3 Cc6'.
+// Un élément marqué data-brut (la leçon sur la notation) n'est jamais converti.
+(function(){
+  const E=window.Echecs=window.Echecs||{};
+  const FR={K:'R',Q:'D',R:'T',B:'F',N:'C'};
+  E.THEMES={vert:['#ebecd0','#739552','Vert'],marron:['#f0d9b5','#b58863','Marron'],bleu:['#dee3e6','#8ca2ad','Bleu'],gris:['#e2e2e2','#9a9a9a','Gris']};
+  E.francaise=()=>E.reglages().notation==='fr';
+  const L='0-9A-Za-zÀ-ÖØ-öø-ÿ';
+  const RX=new RegExp('(^|[^'+L+'])([KQRBN]?)([a-h]?[1-8]?x?[a-h][1-8])(?:=([QRBN]))?(?=[+#!?]|[^'+L+']|$)','g');
+  const conv=t=>t.replace(RX,(m,a,p,c,pr)=>a+(p?FR[p]:'')+c+(pr?'='+FR[pr]:''));
+  E.notCoup=s=>s&&E.francaise()?conv(String(s)):s;
+  E.notTexte=t=>t&&E.francaise()?conv(String(t)):t;
+  E.lettre=p=>E.francaise()&&FR[p]||p;
+
+  // Conversion automatique de tous les textes affichés (y compris ceux ajoutés ensuite par les pages).
+  const vu=new WeakMap();
+  const SAUTE={SCRIPT:1,STYLE:1,TEXTAREA:1,INPUT:1,NOSCRIPT:1};
+  function texte(n){
+    if(vu.get(n)===n.data)return;
+    const p=n.parentElement;if(!p||SAUTE[p.tagName]||p.closest('[data-brut]'))return;
+    if(!/[KQRBN]/.test(n.data))return;
+    const t=conv(n.data);vu.set(n,t);if(t!==n.data)n.data=t;
+  }
+  function tout(r){if(r.nodeType===3){texte(r);return}if(r.nodeType!==1)return;
+    const w=document.createTreeWalker(r,NodeFilter.SHOW_TEXT);let n;while((n=w.nextNode()))texte(n)}
+  function init(){
+    if(!E.francaise())return;
+    tout(document.body);
+    new MutationObserver(ms=>{for(const m of ms){if(m.type==='characterData')texte(m.target);else m.addedNodes.forEach(tout)}})
+      .observe(document.body,{childList:true,subtree:true,characterData:true});
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
+})();

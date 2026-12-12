@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Réglages</title>
+<link rel="stylesheet" href="../fonts/fonts.css">
+<link rel="stylesheet" href="../site.css">
+<script>/* Thème d'échiquier appliqué avant l'affichage (pas de flash) */try{var r=JSON.parse(localStorage.getItem('echecs-reglages-v1')||'{}');if(r&&r.theme&&r.theme!=='vert')document.documentElement.setAttribute('data-theme',r.theme)}catch(e){}</script>
+<script src="../site.js" defer></script>
+<link rel="manifest" href="../manifest.webmanifest">
+<meta name="theme-color" content="#262421">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Échecs">
+<link rel="apple-touch-icon" href="../icons/icon-180.png">
+<link rel="icon" href="../icons/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../icons/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="shortcut icon" href="../icons/favicon.ico">
+<script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('../sw.js',{scope:'../'}).catch(()=>{}))</script>
+<style>
+:root{color-scheme:dark;--bg:#312e2b;--pan:#262421;--pan2:#21201d;--row:#3a3734;--ink:#fff;--mute:#bababa;--dim:#8b8987;--line:#3c3a37;--g:#81b64c;--gd:#45753c;--lt:#ebecd0;--dk:#739552;--red:#fa412d}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--ink);font-family:'Nunito Sans',system-ui,sans-serif;font-size:16px;line-height:1.55;min-height:100vh;padding-bottom:calc(24px + env(safe-area-inset-bottom))}
+.wrap{max-width:760px;margin:auto;padding:0 max(16px,4vw)}
+h1,h2{font-family:Montserrat,"Nunito Sans",sans-serif;font-weight:800;line-height:1.15}
+h1{font-size:clamp(26px,5vw,36px);margin:28px 0 6px}
+.intro{color:var(--mute);margin-bottom:18px}
+section{background:var(--pan);border-radius:12px;padding:18px;margin-bottom:16px}
+h2{font-size:18px;margin-bottom:4px}
+.aide{color:var(--mute);font-size:14.5px;margin-bottom:12px}
+fieldset{border:0;padding:0;min-width:0}
+legend{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.choix{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}
+.opt{position:relative;display:flex;gap:12px;align-items:center;background:var(--row);border:2px solid transparent;border-radius:10px;padding:12px 14px;cursor:pointer;min-height:56px}
+.opt input{position:absolute;opacity:0;pointer-events:none}
+.opt:has(input:checked){border-color:var(--g);background:#34402a}
+.opt:has(input:focus-visible){outline:2px solid var(--g);outline-offset:2px}
+.opt b{display:block;font-weight:800}
+.opt small{display:block;color:var(--mute);font-size:14px;font-family:ui-monospace,Menlo,Consolas,monospace}
+.opt .ok{margin-left:auto;width:22px;height:22px;border-radius:50%;border:2px solid var(--dim);flex:none;display:grid;place-items:center}
+.opt:has(input:checked) .ok{border-color:var(--g);background:var(--g)}
+.opt:has(input:checked) .ok::after{content:"";width:8px;height:8px;border-radius:50%;background:#fff}
+.themes{grid-template-columns:repeat(4,1fr)}
+@media(max-width:520px){.themes{gap:8px}.themes .opt{padding:6px 6px 8px;font-size:14px}.themes .mini{font-size:28px}.themes .opt .ok{width:18px;height:18px;top:4px;right:4px}}
+.themes .opt{flex-direction:column;align-items:stretch;gap:8px;padding:10px;text-align:center}
+.themes .opt .ok{position:absolute;top:8px;right:8px;background:#0006}
+.mini{aspect-ratio:1;border-radius:6px;background:repeating-conic-gradient(var(--d) 0 25%,var(--l) 0 50%) 0 0/50% 50%;display:grid;place-items:center;font:48px/1 'Noto Sans Symbols 2',sans-serif;color:#fff;text-shadow:0 2px 0 #0007}
+.ligne{display:flex;align-items:center;gap:14px;padding:10px 0;border-top:1px solid var(--line)}
+.ligne:first-of-type{border-top:0}
+.ligne .t{flex:1;min-width:0}
+.ligne .t small{display:block;color:var(--mute);font-size:14px}
+.sw{position:relative;width:52px;height:30px;flex:none}
+.sw input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer;z-index:1}
+.sw span{position:absolute;inset:0;border-radius:15px;background:#55524e;transition:background .15s}
+.sw span::after{content:"";position:absolute;left:3px;top:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:transform .15s}
+.sw input:checked+span{background:var(--g)}
+.sw input:checked+span::after{transform:translateX(22px)}
+.sw input:focus-visible+span{outline:2px solid var(--g);outline-offset:2px}
+.sw input:disabled+span{opacity:.4}
+.pas{display:flex;align-items:center;gap:6px;flex:none}
+.pas button{width:44px;height:44px;border-radius:10px;border:0;background:var(--row);color:#fff;font:800 22px/1 Montserrat,sans-serif;cursor:pointer}
+.pas button:disabled{opacity:.35;cursor:default}
+.pas output{min-width:42px;text-align:center;font:800 22px Montserrat,sans-serif}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+.b{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:10px 16px;border-radius:8px;border:0;font:800 15px 'Nunito Sans',system-ui,sans-serif;cursor:pointer;background:var(--row);color:#fff;text-decoration:none}
+.b.v{background:var(--gb);box-shadow:0 3px 0 var(--gbd)}
+.b.v:hover{background:var(--gbh)}
+.b.r{background:#5a2620;color:#ffd9d4}
+.b.r.fort{background:#b8352a;color:#fff}
+.b.p{padding:8px 12px;min-height:40px;font-size:14px}
+.conf{margin-top:12px;background:#3a2522;border:1px solid #6b3029;border-radius:10px;padding:14px}
+.conf p{margin-bottom:10px}
+.msg{margin-top:12px;font-weight:700;color:var(--g)}
+.msg.err{color:#ff8a7a}
+.msg:empty{display:none}
+.apercu{margin-top:10px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:14px;color:var(--mute)}
+</style>
+</head>
+<body>
+<script src="../splash.js"></script>
+<nav class="top"><div class="nav"><a class="brand" href="../"><img src="../icons/favicon.svg" alt="" width="34" height="34"><b>Échecs</b></a><div class="site"><a href="../bases/">Base<span class="lg">&nbsp;des échecs</span></a><a href="../ouvertures/">Ouvertures</a><a href="../parties/">Parties<span class="lg">&nbsp;célèbres</span></a><a href="../analyse/">Analyse</a></div><a class="gear on" aria-current="page" href="../reglages/" aria-label="Réglages" title="Réglages"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></a></div></nav>
+<main class="wrap">
+<h1>Réglages</h1>
+<p class="intro">Tes choix sont enregistrés sur cet appareil et s’appliquent à tout le site.</p>
+
+<section aria-labelledby="hNot">
+  <h2 id="hNot">Notation des coups</h2>
+  <p class="aide">Comment écrire les pièces dans les coups, les commentaires et les plans. La leçon sur la notation garde les lettres anglaises.</p>
+  <fieldset class="choix"><legend>Notation des coups</legend>
+    <label class="opt"><input type="radio" name="notation" value="int"><span><b>Internationale</b><small data-brut>2.Nf3 Nc6 3.Bc4</small></span><i class="ok"></i></label>
+    <label class="opt"><input type="radio" name="notation" value="fr"><span><b>Française</b><small data-brut>2.Cf3 Cc6 3.Fc4</small></span><i class="ok"></i></label>
+  </fieldset>
+  <p class="apercu" data-brut>K Q R B N → R D T F C (roi, dame, tour, fou, cavalier)</p>
+</section>
+
+<section aria-labelledby="hTh">
+  <h2 id="hTh">Couleurs de l’échiquier</h2>
+  <p class="aide">Pour tous les échiquiers du site.</p>
+  <fieldset class="choix themes" id="themes"><legend>Couleurs de l’échiquier</legend></fieldset>
+</section>
+
+<section aria-labelledby="hSon">
+  <h2 id="hSon">Sons et vibrations</h2>
+  <div class="ligne"><div class="t"><label for="son"><b>Sons</b></label><small>Coup, prise, échec, réussite et erreur.</small></div>
+    <button class="b p" id="tester" type="button">Écouter</button>
+    <span class="sw"><input type="checkbox" id="son" role="switch"><span></span></span></div>
+  <div class="ligne"><div class="t"><label for="vibr"><b>Vibrations</b></label><small id="vibrAide">Une courte vibration quand un coup est faux.</small></div>
+    <span class="sw"><input type="checkbox" id="vibr" role="switch"><span></span></span></div>
+</section>
+
+<section aria-labelledby="hObj">
+  <h2 id="hObj">Objectif du jour</h2>
+  <div class="ligne"><div class="t"><b>Révisions par jour</b><small>Variantes jouées jusqu’au bout avec les Blancs ou les Noirs, ou questions du quiz des coups ratés.</small></div>
+    <div class="pas"><button type="button" id="moins" aria-label="Une révision de moins">−</button><output id="obj" aria-live="polite">5</output><button type="button" id="plus" aria-label="Une révision de plus">+</button></div></div>
+</section>
+
+<section aria-labelledby="hSav">
+  <h2 id="hSav">Sauvegarde</h2>
+  <p class="aide">Ta progression reste sur cet appareil. Télécharge une sauvegarde pour la garder ou la passer sur un autre appareil.</p>
+  <div class="btns">
+    <button class="b v" type="button" id="dl">⤓ Télécharger ma sauvegarde</button>
+    <button class="b" type="button" id="rest">⤒ Restaurer une sauvegarde</button>
+    <input type="file" id="fic" accept="application/json,.json" hidden>
+    <button class="b r" type="button" id="eff">Tout effacer</button>
+  </div>
+  <div class="conf" id="confR" hidden>
+    <p id="confRt"></p>
+    <div class="btns"><button class="b v" type="button" id="okR">Oui, restaurer</button><button class="b" type="button" id="noR">Annuler</button></div>
+  </div>
+  <div class="conf" id="confE" hidden>
+    <p><b>Tout effacer ?</b> Ta progression, tes séries, tes parties lues et tes réglages seront supprimés de cet appareil. Pense à télécharger une sauvegarde avant.</p>
+    <div class="btns"><button class="b r fort" type="button" id="okE">Oui, tout effacer</button><button class="b" type="button" id="noE">Annuler</button></div>
+  </div>
+  <p class="msg" id="msg" role="status"></p>
+</section>
+</main>
+<script>
+addEventListener('DOMContentLoaded',()=>{
+const E=window.Echecs,$=id=>document.getElementById(id);
+// Clés du site dans localStorage (l'adresse github.io peut être partagée avec d'autres sites : on ne touche qu'à celles-ci)
+const PREF=['echecs-','ouvertures-','bases-','parties-'];
+const nos=()=>{const ks=[];try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(PREF.some(p=>k.startsWith(p)))ks.push(k)}}catch(e){}return ks.sort()};
+const msg=(t,err)=>{$('msg').textContent=t;$('msg').classList.toggle('err',!!err)};
+
+// Thèmes
+$('themes').insertAdjacentHTML('beforeend',Object.entries(E.THEMES).map(([k,[l,d,n]])=>
+  `<label class="opt"><input type="radio" name="theme" value="${k}"><span class="mini" style="--l:${l};--d:${d}">♞</span><b>${n}</b><i class="ok"></i></label>`).join(''));
+
+function afficher(){
+  const r=E.reglages();
+  document.querySelectorAll('input[name=notation]').forEach(i=>i.checked=i.value===r.notation);
+  document.querySelectorAll('input[name=theme]').forEach(i=>i.checked=i.value===r.theme);
+  $('son').checked=!!r.son;$('vibr').checked=!!r.vibr;
+  const o=E.objectif();$('obj').textContent=o;$('moins').disabled=o<=1;$('plus').disabled=o>=50;
+}
+const appliquerTheme=t=>{if(t&&t!=='vert')document.documentElement.setAttribute('data-theme',t);else document.documentElement.removeAttribute('data-theme')};
+if(!navigator.vibrate){$('vibr').disabled=true;$('vibrAide').textContent='Ton appareil ne gère pas les vibrations (souvent le cas sur iPhone et ordinateur).'}
+
+document.addEventListener('change',e=>{
+  const i=e.target;
+  if(i.name==='notation'){E.setReglage('notation',i.value);msg(i.value==='fr'?'Notation française choisie.':'Notation internationale choisie.')}
+  else if(i.name==='theme'){E.setReglage('theme',i.value);appliquerTheme(i.value)}
+  else if(i.id==='son'){E.setReglage('son',i.checked);if(i.checked)E.son('coup')}
+  else if(i.id==='vibr'){E.setReglage('vibr',i.checked);if(i.checked)E.vibre(60)}
+});
+$('tester').onclick=()=>{if(!E.reglages().son){msg('Active d’abord les sons.',true);return}E.son('coup');setTimeout(()=>E.son('prise'),350);setTimeout(()=>E.son('reussite'),750)};
+const pas=d=>{const o=Math.max(1,Math.min(50,E.objectif()+d));E.setReglage('objectif',o);afficher()};
+$('moins').onclick=()=>pas(-1);$('plus').onclick=()=>pas(1);
+
+// Télécharger : toutes les clés du site, telles qu'elles sont enregistrées
+$('dl').onclick=()=>{
+  const d={};nos().forEach(k=>{try{d[k]=localStorage.getItem(k)}catch(e){}});
+  const n=Object.keys(d).length;
+  const blob=new Blob([JSON.stringify({site:'echecs',version:1,date:new Date().toISOString(),donnees:d},null,1)],{type:'application/json'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='echecs-sauvegarde-'+E.jour()+'.json';
+  document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000);
+  msg(n?'Sauvegarde téléchargée ('+n+' élément'+(n>1?'s':'')+').':'Sauvegarde téléchargée (pas encore de progression).');
+};
+
+// Restaurer : on lit le fichier, on vérifie, puis on demande confirmation dans la page
+let attente=null;
+$('rest').onclick=()=>{$('fic').value='';$('fic').click()};
+$('fic').onchange=()=>{
+  const f=$('fic').files[0];if(!f)return;
+  const lr=new FileReader();
+  lr.onload=()=>{
+    let j=null;try{j=JSON.parse(lr.result)}catch(e){}
+    const d=j&&j.site==='echecs'&&j.donnees&&typeof j.donnees==='object'?j.donnees:null;
+    const ks=d?Object.keys(d).filter(k=>PREF.some(p=>k.startsWith(p))&&typeof d[k]==='string'):[];
+    if(!d){msg('Ce fichier n’est pas une sauvegarde du site.',true);return}
+    attente=ks.map(k=>[k,d[k]]);
+    const dt=j.date&&!isNaN(new Date(j.date))?new Date(j.date).toLocaleDateString('fr-FR',{day:'numeric',month:'long',year:'numeric'}):'';
+    $('confRt').innerHTML='<b>Restaurer cette sauvegarde'+(dt?' du '+dt:'')+' ?</b> Elle remplacera ta progression et tes réglages actuels sur cet appareil.';
+    $('confE').hidden=true;$('confR').hidden=false;msg('');$('okR').focus();
+  };
+  lr.onerror=()=>msg('Impossible de lire ce fichier.',true);
+  lr.readAsText(f);
+};
+$('noR').onclick=()=>{attente=null;$('confR').hidden=true;$('rest').focus()};
+$('okR').onclick=()=>{
+  if(!attente)return;let ok=true;
+  try{nos().forEach(k=>localStorage.removeItem(k));attente.forEach(([k,v])=>localStorage.setItem(k,v))}catch(e){ok=false}
+  attente=null;$('confR').hidden=true;afficher();appliquerTheme(E.reglages().theme);
+  msg(ok?'Sauvegarde restaurée.':'La restauration n’a pas pu se faire (stockage plein ou bloqué).',!ok);
+};
+
+// Tout effacer, avec confirmation dans la page
+$('eff').onclick=()=>{$('confR').hidden=true;$('confE').hidden=false;msg('');$('noE').focus()};
+$('noE').onclick=()=>{$('confE').hidden=true;$('eff').focus()};
+$('okE').onclick=()=>{
+  try{nos().forEach(k=>localStorage.removeItem(k))}catch(e){}
+  $('confE').hidden=true;afficher();appliquerTheme('vert');msg('Tout a été effacé.');
+};
+afficher();
+});
+</script>
+</body>
+</html>
