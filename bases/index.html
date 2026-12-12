@@ -369,7 +369,7 @@ function nota(){const h=B.c.history();let s='';for(let i=0;i<h.length;i++)s+=(i%
 
 /* suite de coups imposée */
 function sanPrompt(){
-  if(ST.k>=SC.seq.length){setMsg('Bravo, tu as joué toute la suite !','good',SC.seq.map((s,i)=>(i%2===0&&SC.fen==='start'?(i/2+1)+'. ':'')+s).join(' '));return}
+  if(ST.k>=SC.seq.length){setMsg('Bravo, tu as joué toute la suite !','good',SC.seq.map((s,i)=>(i%2===0&&SC.fen==='start'?(i/2+1)+'. ':'')+s).join(' ')+' '+score());return}
   const s=SC.seq[ST.k],col=B.c.turn();
   setMsg(`Joue <b>${esc(s)}</b> avec les ${side(col)}.`,'info',s.length>2||s.includes('O')?explainSan(s):'');
 }
@@ -397,6 +397,16 @@ function defend(){
   return best;
 }
 
+/* Règle rappelée par le petit prof après une mauvaise réponse */
+const REGLES={
+  castle:'Le roi va de deux cases vers la tour, et la tour passe de l’autre côté du roi. Ni l’un ni l’autre ne doit avoir déjà bougé, et le roi ne peut pas roquer s’il est en échec ou s’il traverse une case attaquée.',
+  ep:'Juste après qu’un pion adverse a avancé de deux cases pour arriver à côté du tien, tu peux le prendre comme s’il n’avait avancé que d’une case. C’est possible seulement au coup suivant.',
+  promo:'Un pion qui atteint la dernière rangée devient une dame, une tour, un fou ou un cavalier, au choix.',
+  mate:'Il y a échec et mat quand le roi est attaqué et qu’il n’a aucun moyen d’y échapper : ni fuir, ni prendre l’attaquant, ni s’interposer.',
+  san:'On écrit la lettre de la pièce (rien pour un pion), un x s’il y a une prise, puis la case d’arrivée.'
+};
+/* Score de l'exercice : erreurs et indices de niveau 2 ou 3 */
+const score=()=>{const e=ST.err||0;return e?`<i>Réussi avec ${e} erreur${e>1?'s':''} ou indice${e>1?'s':''}.</i>`:'<i>Réussi du premier coup, sans indice !</i>'};
 /* Idée de l'indice de niveau 1 pour chaque exercice (la règle, sans donner le coup) */
 const IDEE={
   castle:'Le roque déplace le roi de deux cases vers une tour, puis la tour saute par-dessus le roi.',
@@ -442,8 +452,8 @@ function play(mv){
   if(SC.type==='free'){const st=statusTxt(c);let t=st[0],k=st[1];if(m.flags.includes('k'))t='Petit roque. '+t;if(m.flags.includes('q'))t='Grand roque. '+t;setMsg(t,k);if(SC.notation)nota()}
   else if(SC.type==='task')taskCheck(m);
   else if(SC.type==='san'){const want=SC.seq[ST.k];
-    if(m.san===want){ST.k++;const note=SC.notes?SC.notes[ST.k-1]:'';draw();if(ST.k<SC.seq.length){sanPrompt();if(note)setMsg($('msg').dataset.t||'','info',`${esc(want)} : ${esc(note)}`)}else{sanPrompt();if(note)setMsg('Bravo, tu as joué toute la suite !','good',esc(note))}return}
-    c.undo();B.last=null;SND('erreur');setMsg(`Tu as joué <b>${esc(m.san)}</b>, mais le coup demandé est <b>${esc(want)}</b>.`,'bad',explainSan(want));}
+    if(m.san===want){ST.k++;const note=SC.notes?SC.notes[ST.k-1]:'';draw();if(ST.k<SC.seq.length){sanPrompt();if(note)setMsg($('msg').dataset.t||'','info',`${esc(want)} : ${esc(note)}`)}else{sanPrompt();if(note)setMsg('Bravo, tu as joué toute la suite !','good',esc(note)+' '+score())}return}
+    c.undo();B.last=null;SND('erreur');ST.err=(ST.err||0)+1;setMsg(`Tu as joué <b>${esc(m.san)}</b>, mais le coup demandé est <b>${esc(want)}</b>.`,'bad',explainSan(want)+` <span class="regle">${REGLES.san}</span>`);}
   else if(SC.type==='endgame'){ST.n++;if(endCheck())return draw();B.lock=true;draw();
     const st0=ST;setTimeout(()=>{if(ST!==st0)return;const r=defend();if(r){const mm=c.move(r);B.last=mm;SND('coup',mm)}B.lock=false;if(!endCheck()){const st=statusTxt(c);setMsg(`Coup ${ST.n} : les Noirs jouent ${fr(B.last.san)}.`,'',c.moves().length?'':st[0])}draw()},450);return}
   else if(SC.type==='coach')coach(m);
@@ -467,6 +477,9 @@ function taskCheck(m){
     else{t=`${fr(m.san)} n’est pas un échec.`;sm='Un mat commence toujours par un échec.'}}
   if(g==='parry'){ok=true;const how=m.piece==='k'?'en déplaçant le roi':m.captured?'en prenant la pièce qui donne échec':'en s’interposant';ST.ways=ST.ways||new Set();ST.ways.add(how);
     t=`${fr(m.san)} : échec paré ${how}.`;sm=ST.ways.size<3?`Méthodes trouvées : ${ST.ways.size}/3. Clique sur « Annuler » pour essayer une autre façon.`:'Tu as trouvé les trois façons de parer un échec !'}
+  if(!ok&&g!=='promo')ST.err=(ST.err||0)+1;
+  if(!ok&&REGLES[g])sm+=` <span class="regle">${REGLES[g]}</span>`;
+  if(ok&&g!=='parry')sm+=' '+score();
   setMsg(t,ok?'good':'bad',sm);setTimeout(()=>ok?SND('son','reussite'):SND('erreur'),120);
   if(!ok&&g!=='promo'){B.lock=true;const st0=ST;setTimeout(()=>{if(ST!==st0)return;c.undo();B.last=null;B.lock=false;draw()},1400)}
 }
