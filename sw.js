@@ -1,5 +1,5 @@
 // Met tout le site en cache pour qu'il fonctionne hors ligne.
-const VERSION='echecs-v8';
+const VERSION='echecs-v9';
 const FILES=[
   './','./index.html','./manifest.webmanifest','./fonts/fonts.css',
   "./fonts/1dad90af07.woff2",
@@ -17,6 +17,7 @@ const FILES=[
   './icons/logo.svg','./icons/favicon.svg','./icons/favicon-32.png','./icons/favicon.ico','./icons/icon-180.png','./icons/icon-192.png','./icons/icon-512.png','./icons/maskable-512.png',
   './site.css','./splash.js','./bases/','./bases/index.html','./bases/lessons.js','./bases/chess.js',
   './ouvertures/','./ouvertures/index.html','./ouvertures/lines.js','./ouvertures/chess.js',
+  './parties/','./parties/index.html','./parties/chess.js','./parties/games/index.json','./parties/games/opera.json',
   './analyse/','./analyse/index.html','./analyse/chess.js','./analyse/stockfish.js'
 ];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(VERSION).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting()))});
@@ -24,6 +25,7 @@ self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.a
 // Réseau d'abord pour les pages (mises à jour), cache d'abord pour le reste.
 self.addEventListener('fetch',e=>{
   const r=e.request;if(r.method!=='GET'||new URL(r.url).origin!==location.origin)return;
-  if(r.mode==='navigate'){e.respondWith(fetch(r).then(res=>{const cp=res.clone();caches.open(VERSION).then(c=>c.put(r,cp));return res}).catch(()=>caches.match(r,{ignoreSearch:true}).then(x=>x||caches.match('./index.html'))));return}
+  // Les parties (JSON) : réseau d'abord, pour voir tout de suite les nouvelles parties ajoutées.
+  if(r.mode==='navigate'||new URL(r.url).pathname.endsWith('.json')){e.respondWith(fetch(r).then(res=>{const cp=res.clone();caches.open(VERSION).then(c=>c.put(r,cp));return res}).catch(()=>caches.match(r,{ignoreSearch:true}).then(x=>x||caches.match('./index.html'))));return}
   e.respondWith(caches.match(r).then(x=>x||fetch(r).then(res=>{if(res.ok){const cp=res.clone();caches.open(VERSION).then(c=>c.put(r,cp))}return res})));
 });

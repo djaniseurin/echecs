@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Parties célèbres</title>
+<link rel="stylesheet" href="../fonts/fonts.css">
+<link rel="stylesheet" href="../site.css">
+<link rel="manifest" href="../manifest.webmanifest">
+<meta name="theme-color" content="#262421">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Échecs">
+<link rel="apple-touch-icon" href="../icons/icon-180.png">
+<link rel="apple-touch-startup-image" media="(device-width: 430px) and (device-height: 932px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="../icons/launch/1290x2796.png">
+<link rel="apple-touch-startup-image" media="(device-width: 393px) and (device-height: 852px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="../icons/launch/1179x2556.png">
+<link rel="apple-touch-startup-image" media="(device-width: 440px) and (device-height: 956px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="../icons/launch/1320x2868.png">
+<link rel="apple-touch-startup-image" media="(device-width: 402px) and (device-height: 874px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="../icons/launch/1206x2622.png">
+<link rel="apple-touch-startup-image" media="(device-width: 428px) and (device-height: 926px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="../icons/launch/1284x2778.png">
+<link rel="apple-touch-startup-image" media="(device-width: 390px) and (device-height: 844px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="../icons/launch/1170x2532.png">
+<link rel="apple-touch-startup-image" media="(device-width: 375px) and (device-height: 812px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="../icons/launch/1125x2436.png">
+<link rel="apple-touch-startup-image" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="../icons/launch/1242x2688.png">
+<link rel="apple-touch-startup-image" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="../icons/launch/828x1792.png">
+<link rel="apple-touch-startup-image" media="(device-width: 414px) and (device-height: 736px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="../icons/launch/1242x2208.png">
+<link rel="apple-touch-startup-image" media="(device-width: 375px) and (device-height: 667px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="../icons/launch/750x1334.png">
+<link rel="apple-touch-startup-image" media="(device-width: 820px) and (device-height: 1180px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="../icons/launch/1640x2360.png">
+<link rel="apple-touch-startup-image" media="(device-width: 834px) and (device-height: 1194px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="../icons/launch/1668x2388.png">
+<link rel="apple-touch-startup-image" media="(device-width: 1024px) and (device-height: 1366px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="../icons/launch/2048x2732.png">
+<link rel="apple-touch-startup-image" media="(device-width: 768px) and (device-height: 1024px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="../icons/launch/1536x2048.png">
+<link rel="icon" href="../icons/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../icons/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="shortcut icon" href="../icons/favicon.ico">
+<script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('../sw.js',{scope:'../'}).catch(()=>{}))</script>
+<style>
+:root{color-scheme:dark;--bg:#312e2b;--pan:#262421;--pan2:#21201d;--row:#3a3734;--ink:#fff;--mute:#bababa;--dim:#8b8987;--line:#3c3a37;--g:#81b64c;--gd:#45753c;--lt:#ebecd0;--dk:#739552;--gold:#f7c631;--red:#fa412d;--blue:#5aa7ff}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Nunito Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Montserrat,"Nunito Sans",sans-serif;font-weight:800;line-height:1.15;margin:0}
+button{font:inherit;cursor:pointer;color:inherit}
+button:focus-visible,a:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.sbtn{min-height:44px;border:0;border-radius:8px;background:var(--row);font-weight:700;padding:0 16px;box-shadow:0 3px 0 #0000002e;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:6px;color:#fff}
+.sbtn:hover{filter:brightness(1.15)}
+.wrap{max-width:1240px;margin:auto;padding:clamp(14px,2vw,28px) max(16px,3vw) 60px}
+b{color:#fff}
+/* ===== liste ===== */
+.hhead{display:flex;flex-wrap:wrap;gap:16px;align-items:end;justify-content:space-between}
+.hhead h1{font-size:clamp(28px,4vw,40px)}
+.hhead p{color:var(--mute);margin:6px 0 0;max-width:660px}
+.stat{background:var(--pan);border-radius:8px;padding:10px 16px;min-width:110px}
+.stat b{display:block;font-size:24px;font-family:Montserrat,sans-serif}
+.stat span{color:var(--mute);font-size:13px}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 0}
+.chip{min-height:40px;border:0;border-radius:20px;background:var(--pan);padding:0 16px;font-weight:800;color:var(--mute);font-size:14.5px}
+.chip:hover{color:#fff}
+.chip.on{background:var(--g);color:#fff}
+.chip span{opacity:.75;font-weight:700;margin-left:4px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:16px;margin-top:18px}
+.card{background:var(--pan);border-radius:10px;overflow:hidden;text-decoration:none;color:inherit;display:flex;flex-direction:column;transition:transform .12s,background .12s}
+.card:hover{transform:translateY(-3px);background:var(--row)}
+.card .top{display:flex;gap:14px;padding:14px 14px 0;align-items:flex-start}
+.mini{width:104px;flex:none;aspect-ratio:1;display:grid;grid-template-columns:repeat(8,1fr);border-radius:4px;overflow:hidden;box-shadow:0 4px 12px #0005;container-type:inline-size}
+.mini i{display:grid;place-items:center;font-style:normal;font-family:"Noto Sans Symbols 2","Segoe UI Symbol",sans-serif;font-size:10.5cqi;line-height:1}
+.card .num{font:800 12px Montserrat,sans-serif;color:var(--dim);text-transform:uppercase;letter-spacing:.5px}
+.card h3{font-size:18px;margin-top:2px}
+.card .pl{font-size:14px;color:#ddd;margin-top:6px;line-height:1.35}
+.card .info{padding:10px 14px 14px;display:grid;gap:8px;margin-top:auto}
+.card .where{color:var(--mute);font-size:14px}
+.card .meta{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.tag{display:inline-flex;align-items:center;min-height:24px;border-radius:12px;padding:0 10px;font-size:12.5px;font-weight:800;background:var(--pan2);color:var(--mute)}
+.tag.debutant{background:#2c3a1f;color:#a7d672}
+.tag.intermediaire{background:#3a331b;color:#f2cf5b}
+.tag.avance{background:#3d2220;color:#ff8f7d}
+.tag.vu{background:transparent;color:var(--g);padding:0 2px}
+.empty{color:var(--mute);background:var(--pan);border-radius:10px;padding:20px;margin-top:18px}
+/* ===== partie ===== */
+.ghead a.back{color:var(--mute);text-decoration:none;font-weight:700;font-size:14px;display:inline-flex;min-height:32px;align-items:center}
+.ghead a.back:hover{color:#fff}
+.ghead .k{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;color:var(--mute);font-size:14px;font-weight:700;margin-top:2px}
+.ghead h1{font-size:clamp(28px,4vw,40px);margin-top:6px}
+.ghead .vs{color:#ddd;font-size:17px;margin-top:6px}
+.intro{background:var(--pan);border-radius:10px;padding:16px 20px;margin-top:16px;color:#dcdcdc}
+.intro h2{font-size:18px;margin-bottom:6px}
+.intro p{margin:8px 0 0}.intro p:first-of-type{margin-top:0}
+.intro .more{display:none}
+.intro.open .more{display:block}
+.intro .tog{margin-top:8px;border:0;background:none;color:var(--g);font-weight:800;padding:4px 0;min-height:36px}
+.ggrid{display:grid;grid-template-columns:minmax(0,min(600px,calc(100vh - 250px))) minmax(320px,1fr);gap:clamp(16px,2vw,24px);align-items:start;margin-top:18px}
+@media(max-width:900px){.ggrid{grid-template-columns:minmax(0,1fr)}}
+.bcol{min-width:280px}
+@media(min-width:901px){.bcol{position:sticky;top:64px}}
+.who{display:flex;align-items:center;gap:10px;min-height:40px;font-weight:800;font-size:15px}
+.who i{width:20px;height:20px;border-radius:4px;flex:none;box-shadow:inset 0 0 0 1px #0006}
+.who i.w{background:#f4f4f4}.who i.b{background:#1d1c1a;box-shadow:inset 0 0 0 1px #666}
+.who em{font-style:normal;color:var(--mute);font-weight:700;font-size:13px}
+.who .sc{margin-left:auto;font:800 15px Montserrat,sans-serif;background:var(--pan);border-radius:6px;padding:2px 10px}
+.bd{position:relative;aspect-ratio:1;display:grid;grid-template-columns:repeat(8,1fr);grid-template-rows:repeat(8,1fr);container-type:inline-size;user-select:none;-webkit-user-select:none;border-radius:4px;overflow:hidden;box-shadow:0 8px 24px #0005}
+.bd>div{position:relative;display:grid;place-items:center}
+.l{background:var(--lt)}.d{background:var(--dk)}
+.pc{font-family:"Noto Sans Symbols 2","Segoe UI Symbol",sans-serif;font-size:10.8cqi;line-height:1;position:relative;z-index:1;pointer-events:none}
+.pc.w{color:#fff;text-shadow:0 0 1px #312e2b,0 0 1px #312e2b,1px 1px 0 #312e2b,-1px -1px 0 #312e2b,1px -1px 0 #312e2b,-1px 1px 0 #312e2b,0 3px 3px #0004}
+.pc.b{color:#3a3734;text-shadow:0 0 1px #fff5,0 3px 3px #0004}
+.mini .w{color:#fff;text-shadow:0 0 1px #312e2b,0 0 1px #312e2b,0 0 1px #312e2b}
+.mini .b{color:#3a3734}
+.co{position:absolute;font-size:max(9px,2.4cqi);font-weight:800;line-height:1;pointer-events:none}
+.co.r{top:4%;left:5%}.co.f{bottom:4%;right:6%}
+.l .co{color:var(--dk)}.d .co{color:var(--lt)}
+.lm::before{content:"";position:absolute;inset:0;background:#ffff3373}
+.chk{background:radial-gradient(circle,#ff3b30 0,#ff3b30aa 35%,transparent 72%)!important}
+.bd svg{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none}
+.vbar{margin-top:10px;background:#22303f;box-shadow:inset 4px 0 0 var(--blue);border-radius:8px;padding:8px 10px 8px 14px;display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;font-size:14.5px}
+.vbar b{font-size:13px;text-transform:uppercase;letter-spacing:.4px;color:#9cc8ff}
+.vbar .sbtn{min-height:36px;margin-left:auto;font-size:14px;padding:0 12px}
+.ctl{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin-top:10px}
+.ctl button{min-height:48px;border:0;border-radius:8px;background:var(--pan);font-size:20px;font-weight:800;display:grid;place-items:center;box-shadow:0 3px 0 #0000002e}
+.ctl button:hover:not(:disabled){background:var(--row)}
+.ctl button:disabled{opacity:.35;cursor:default}
+.ctl button.play{background:var(--g);box-shadow:0 3px 0 var(--gd)}
+.ctl svg{width:22px;height:22px;fill:currentColor}
+.keys{color:var(--dim);font-size:13px;margin-top:8px;text-align:center}
+.side{display:grid;gap:12px}
+.cm{background:var(--pan);border-radius:10px;padding:16px 18px;min-height:150px}
+.cm .mh{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px}
+.cm .mv{font:800 24px Montserrat,sans-serif}
+.nag{display:inline-flex;align-items:center;gap:5px;border-radius:14px;padding:2px 10px 2px 8px;font-weight:800;font-size:13px;background:var(--pan2)}
+.nag b{font:800 15px Montserrat,sans-serif;color:inherit}
+.key{font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.5px;color:var(--gold);background:#3a331b;border-radius:12px;padding:3px 9px}
+.cm .who2{color:var(--dim);font-size:13px;font-weight:700;margin-left:auto}
+.cm p{margin:10px 0 0;font-size:16.5px;color:#e6e6e6}
+.cm .det{margin-top:12px;background:var(--pan2);border-radius:8px;padding:12px 14px;box-shadow:inset 4px 0 0 var(--gold)}
+.cm .det h3,.cm .var h3{font-size:13px;text-transform:uppercase;letter-spacing:.5px;color:var(--gold);font-family:"Nunito Sans",sans-serif;font-weight:800}
+.cm .det p{margin:6px 0 0;font-size:15.5px;color:#dcdcdc}
+.cm .var{margin-top:10px;background:var(--pan2);border-radius:8px;padding:12px 14px;box-shadow:inset 4px 0 0 var(--blue)}
+.cm .var h3{color:#9cc8ff}
+.cm .var p{margin:6px 0 0;font-size:15px;color:var(--mute)}
+.vm{display:flex;flex-wrap:wrap;gap:4px;margin-top:8px}
+.vm button,.vbar .vm button{border:0;border-radius:6px;background:var(--row);padding:4px 8px;font-weight:800;font-size:14.5px;min-height:32px}
+.vm button:hover{background:#4a4744}
+.vm button.on{background:var(--blue);color:#0d1b2a}
+.legend{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:12px;color:var(--dim);font-size:13px}
+.legend span::before{content:"";display:inline-block;width:14px;height:4px;border-radius:2px;margin-right:6px;vertical-align:middle;background:var(--c)}
+.endb{margin-top:12px;border-radius:8px;padding:12px 14px;background:#2c3a1f;box-shadow:inset 4px 0 0 var(--g);font-weight:700}
+.endb a{color:var(--g);font-weight:800}
+.start p{color:var(--mute)}
+.ml{background:var(--pan);border-radius:10px;overflow:hidden}
+.ml h2{font-size:14px;text-transform:uppercase;letter-spacing:.5px;color:var(--mute);font-family:"Nunito Sans",sans-serif;font-weight:800;padding:12px 16px 8px}
+.ml .rows{position:relative;max-height:290px;overflow:auto;padding:0 8px 10px;display:grid;grid-template-columns:44px 1fr 1fr;align-content:start}
+.ml .n{color:var(--dim);font-weight:700;font-size:14.5px;display:flex;align-items:center;padding-left:8px;min-height:34px}
+.ml .rows button{border:0;background:none;text-align:start;padding:0 8px;min-height:34px;border-radius:6px;font-weight:800;font-size:15px}
+.ml .rows button:hover{background:var(--row)}
+.ml .rows button.on{background:#4a4744;box-shadow:inset 0 -3px 0 var(--g)}
+.ml .rows button.k::after{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--gold);margin-left:6px;vertical-align:middle;opacity:.8}
+.ml .res{grid-column:1/-1;text-align:center;font:800 15px Montserrat,sans-serif;color:var(--mute);padding:8px}
+.lecons{margin-top:28px}
+.lecons>h2{font-size:24px}
+.lecons>p{color:var(--mute);margin:4px 0 14px}
+.lgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:12px}
+.lec{background:var(--pan);border-radius:10px;padding:16px 18px;display:grid;grid-template-columns:auto 1fr;gap:10px 12px;align-items:center;align-content:start}
+.lec .i{width:34px;height:34px;border-radius:50%;background:var(--g);display:grid;place-items:center;font:800 16px Montserrat,sans-serif}
+.lec h3{font-size:16.5px}
+.lec p{grid-column:1/-1;margin:0;color:#d4d4d4;font-size:15px}
+.pn{display:flex;justify-content:space-between;gap:10px;margin-top:26px;flex-wrap:wrap}
+.err{background:#3d2220;border-radius:10px;padding:16px 18px;margin-top:18px}
+</style>
+</head>
+<body>
+<script src="../splash.js"></script>
+<nav class="top"><div class="nav"><a class="brand" href="../"><img src="../icons/favicon.svg" alt="" width="34" height="34"><b>Échecs</b></a><div class="site"><a href="../bases/">Base<span class="lg"> des échecs</span></a><a href="../ouvertures/">Ouvertures</a><a class="on" href="../parties/">Parties<span class="lg"> célèbres</span></a><a href="../analyse/">Analyse</a></div></div></nav>
+
+<div class="wrap" id="home">
+  <div class="hhead"><div><h1>Parties célèbres</h1><p>Les plus belles parties de l’histoire, commentées coup par coup pour apprendre en regardant jouer les grands joueurs.</p></div><div class="stat" id="stat" hidden></div></div>
+  <div class="filters" id="filters"></div>
+  <div class="grid" id="grid"></div>
+</div>
+
+<div class="wrap" id="game" hidden>
+  <div class="ghead"><a class="back" href="#">‹ Toutes les parties</a><div class="k" id="gk"></div><h1 id="gt"></h1><div class="vs" id="gvs"></div></div>
+  <div class="intro" id="intro"></div>
+  <div class="ggrid">
+    <div class="bcol">
+      <div class="who" id="wTop"></div>
+      <div class="bd" id="bd"></div>
+      <div class="who" id="wBot"></div>
+      <div class="vbar" id="vbar" hidden></div>
+      <div class="ctl" id="ctl">
+        <button data-a="first" title="Début (Origine)" aria-label="Début"><svg viewBox="0 0 24 24"><path d="M6 5h2v14H6zM20 5v14L9 12z"/></svg></button>
+        <button data-a="prev" title="Coup précédent (←)" aria-label="Coup précédent"><svg viewBox="0 0 24 24"><path d="M17 5v14L6 12z"/></svg></button>
+        <button data-a="play" class="play" title="Lecture automatique (Espace)" aria-label="Lecture automatique"><svg viewBox="0 0 24 24"><path d="M7 4v16l13-8z"/></svg></button>
+        <button data-a="next" title="Coup suivant (→)" aria-label="Coup suivant"><svg viewBox="0 0 24 24"><path d="M7 5v14l11-7z"/></svg></button>
+        <button data-a="last" title="Fin (Fin)" aria-label="Fin"><svg viewBox="0 0 24 24"><path d="M16 5h2v14h-2zM4 5v14l11-7z"/></svg></button>
+        <button data-a="flip" title="Retourner l’échiquier (F)" aria-label="Retourner l’échiquier"><svg viewBox="0 0 24 24"><path d="M7 3 3 7h3v9h2V7h3zm10 18 4-4h-3V8h-2v9h-3z"/></svg></button>
+      </div>
+      <div class="keys">Clavier : ← → pour avancer, Espace pour la lecture, F pour retourner</div>
+    </div>
+    <div class="side">
+      <div class="cm" id="cm" aria-live="polite"></div>
+      <div class="ml"><h2>Coups de la partie</h2><div class="rows" id="ml"></div></div>
+    </div>
+  </div>
+  <section class="lecons" id="lecons"></section>
+  <div class="pn" id="pn"></div>
+</div>
+
+<div class="wrap" id="oops" hidden><div class="err" id="errt"></div></div>
+
+<script src="chess.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const rich=s=>esc(s).replace(/ ([?!:;]+)(?=[\s,.)]|$)/g,'\u202f$1').replace(/\*\*(.+?)\*\*/g,'<b>$1</b>');
+const FL='abcdefgh';
+const GL={k:'♚',q:'♛',r:'♜',b:'♝',n:'♞',p:'♟︎'};
+const NIV={debutant:'Débutant',intermediaire:'Intermédiaire',avance:'Avancé'};
+const NAG={'!!':['Coup brillant','#26c2a3'],'!':['Très bon coup','#7fb0e6'],'!?':['Coup intéressant','#a7c7e7'],'?!':['Coup douteux','#f7c631'],'?':['Erreur','#ffa459'],'??':['Gaffe','#fa412d']};
+const ARC={g:'#81b64c',r:'#f05a3c',b:'#4aa3df',y:'#f7c631'};
+const FIN={mat:'échec et mat',abandon:'abandon',nulle:'partie nulle',temps:'temps dépassé'};
+
+/* ===== données ===== */
+let GAMES=[],ORDER=[];
+const VKEY='parties-vues-v1';let VU={};try{VU=JSON.parse(localStorage.getItem(VKEY)||'{}')||{}}catch(e){}
+const saveVu=()=>{try{localStorage.setItem(VKEY,JSON.stringify(VU))}catch(e){}};
+function prep(g){
+  const c=new Chess(g.fen||undefined);g.fens=[c.fen()];g.mv=[];
+  for(const m of g.coups){const r=c.move(m.san);if(!r)throw new Error(`Coup illégal ${m.san} dans ${g.id}`);g.mv.push(r);g.fens.push(c.fen())}
+  g.ply0=g.fen?(new Chess(g.fen).turn()==='b'?1:0)+(+g.fen.split(' ')[5]-1)*2:0;
+  return g;
+}
+const label=(g,i)=>{const p=g.ply0+i;return Math.floor(p/2)+1+(p%2?'…':'.')};
+async function load(){
+  const idx=await fetch('games/index.json',{cache:'no-cache'}).then(r=>r.json());
+  ORDER=idx.parties;
+  GAMES=(await Promise.all(ORDER.map(id=>fetch(`games/${id}.json`,{cache:'no-cache'}).then(r=>r.json()).catch(()=>null)))).filter(Boolean).map(prep);
+}
+
+/* ===== liste ===== */
+let FILTRE='tous';
+function mini(fen){const rows=fen.split(' ')[0].split('/');let h='';
+  rows.forEach((row,r)=>{let f=0;for(const ch of row){if(/\d/.test(ch)){for(let k=0;k<+ch;k++){h+=`<i class="${(f+8-r)%2?'d':'l'}"></i>`;f++}}else{const col=ch===ch.toUpperCase()?'w':'b';h+=`<i class="${(f+8-r)%2?'d':'l'}"><span class="${col}">${GL[ch.toLowerCase()]}</span></i>`;f++}}});
+  return `<div class="mini" aria-hidden="true">${h}</div>`}
+function home(){
+  const n=k=>GAMES.filter(g=>k==='tous'||g.niveau===k).length;
+  $('filters').innerHTML=[['tous','Toutes'],...Object.entries(NIV)].map(([k,t])=>`<button class="chip ${FILTRE===k?'on':''}" data-f="${k}">${t}<span>${n(k)}</span></button>`).join('');
+  const vus=GAMES.filter(g=>VU[g.id]).length;
+  $('stat').hidden=!GAMES.length;$('stat').innerHTML=`<b>${vus}/${GAMES.length}</b><span>parties étudiées</span>`;
+  const list=GAMES.filter(g=>FILTRE==='tous'||g.niveau===FILTRE);
+  $('grid').innerHTML=list.length?list.map(g=>`<a class="card" href="#${g.id}"><div class="top">${mini(g.fens[g.fens.length-1])}<div><div class="num">Partie ${ORDER.indexOf(g.id)+1}</div><h3>${esc(g.surnom||g.blancs+' – '+g.noirs)}</h3><div class="pl">${esc(g.blancs)} – ${esc(g.noirs)}</div></div></div>
+    <div class="info"><div class="where">${esc(g.lieu)}, ${esc(g.annee)} · ${esc(g.ouverture)}</div><div class="meta"><span class="tag ${g.niveau}">${NIV[g.niveau]}</span><span class="tag">${esc(g.resultat.replace('1/2-1/2','½-½'))} · ${FIN[g.fin]}</span><span class="tag">${Math.ceil(g.coups.length/2)} coups</span>${VU[g.id]?'<span class="tag vu">✓ Étudiée</span>':''}</div></div></a>`).join(''):'<div class="empty">Aucune partie de ce niveau pour l’instant.</div>';
+}
+$('filters').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(!b)return;FILTRE=b.dataset.f;home()});
+
+/* ===== partie ===== */
+let G=null,P=0,FLIP=false,V=null,TIMER=null;
+const curFen=()=>V?V.fens[V.k+1]:G.fens[P];
+const curMove=()=>V?(V.k>=0?V.mv[V.k]:null):(P>0?G.mv[P-1]:null);
+function open(g){
+  G=g;P=0;V=null;FLIP=g.orientation==='noirs';stop();
+  $('gk').innerHTML=`<span class="tag ${g.niveau}">${NIV[g.niveau]}</span><span>${esc(g.lieu)}, ${esc(g.annee)}</span><span>·</span><span>${esc(g.ouverture)}${g.eco?` (${esc(g.eco)})`:''}</span>`;
+  $('gt').textContent=g.surnom||`${g.blancs} – ${g.noirs}`;
+  $('gvs').innerHTML=`<b>${esc(g.blancs)}</b> (Blancs) – <b>${esc(g.noirs)}</b> (Noirs) · ${esc(g.resultat.replace('1/2-1/2','½-½'))}`;
+  const [p1,...rest]=g.intro;
+  $('intro').className='intro'+(rest.length?'':' open');
+  $('intro').innerHTML=`<h2>Le contexte</h2><p>${rich(p1)}</p>${rest.map(p=>`<p class="more">${rich(p)}</p>`).join('')}${rest.length?'<button class="tog" data-a="intro">Lire la suite ▾</button>':''}`;
+  $('ml').innerHTML=g.coups.map((m,i)=>{const p=g.ply0+i;let h='';
+    if(i===0&&p%2)h+=`<span class="n">${Math.floor(p/2)+1}.</span><span></span>`;
+    if(p%2===0)h+=`<span class="n">${p/2+1}.</span>`;
+    h+=`<button data-p="${i+1}" class="${m.detail?'k':''}">${esc(m.san)}${m.nag?`<span style="color:${NAG[m.nag][1]}">${esc(m.nag)}</span>`:''}</button>`;return h}).join('')+`<div class="res">${esc(g.resultat.replace('1/2-1/2','½-½'))} · ${FIN[g.fin]}</div>`;
+  $('lecons').innerHTML=`<h2>Ce qu’il faut retenir</h2><p>Les leçons de cette partie, à appliquer dans les tiennes.</p><div class="lgrid">${g.lecons.map((l,i)=>`<div class="lec"><span class="i">${i+1}</span><h3>${esc(l.titre)}</h3><p>${rich(l.texte)}</p></div>`).join('')}</div>`;
+  const k=ORDER.indexOf(g.id),prev=GAMES.find(x=>x.id===ORDER[k-1]),next=GAMES.find(x=>x.id===ORDER[k+1]);
+  $('pn').innerHTML=(prev?`<a class="sbtn" href="#${prev.id}">‹ ${esc(prev.surnom||prev.blancs)}</a>`:'<span></span>')+(next?`<a class="sbtn" href="#${next.id}">${esc(next.surnom||next.blancs)} ›</a>`:'');
+  render();
+}
+function who(col){const g=G,name=col==='w'?g.blancs:g.noirs;let sc='';
+  if(!V&&P===g.coups.length){sc=g.resultat==='1/2-1/2'?'½':(g.resultat==='1-0')===(col==='w')?'1':'0'}
+  return `<i class="${col}"></i><span>${esc(name)} <em>${col==='w'?'Blancs':'Noirs'}</em></span>${sc?`<span class="sc">${sc}</span>`:''}`}
+function sqXY(sq){const f=FL.indexOf(sq[0]),r=+sq[1]-1;return FLIP?[(7-f)*100+50,r*100+50]:[f*100+50,(7-r)*100+50]}
+function arrow(spec){
+  let col='g',s=spec;if(s[1]===':'){col=s[0];s=s.slice(2)}
+  const a=s.slice(0,2),b=s.slice(2,4);let [x1,y1]=sqXY(a),[x2,y2]=sqXY(b);
+  const df=Math.abs(FL.indexOf(a[0])-FL.indexOf(b[0])),dr=Math.abs(a[1]-b[1]);
+  const pts=[[x1,y1]];
+  if((df===1&&dr===2)||(df===2&&dr===1)){ // cavalier : flèche en L
+    if(dr===2)pts.push([x1,y2]);else pts.push([x2,y1]);
+  }
+  pts.push([x2,y2]);
+  const [px,py]=pts[pts.length-2],dx=x2-px,dy=y2-py,L=Math.hypot(dx,dy),ux=dx/L,uy=dy/L,H=38,W=24;
+  const ex=x2-ux*H,ey=y2-uy*H;pts[pts.length-1]=[ex,ey];
+  const st=pts.length===2?[x1+ux*14,y1+uy*14]:pts[0];pts[0]=st;
+  const head=`${x2},${y2} ${ex-uy*W},${ey+ux*W} ${ex+uy*W},${ey-ux*W}`;
+  return `<g fill="${ARC[col]}" stroke="${ARC[col]}" opacity=".82"><polyline points="${pts.map(p=>p.join(',')).join(' ')}" fill="none" stroke-width="17" stroke-linejoin="round"/><polygon points="${head}" stroke="none"/></g>`;
+}
+function kingSq(c,col){for(const f of FL)for(let r=1;r<=8;r++){const p=c.get(f+r);if(p&&p.type==='k'&&p.color===col)return f+r}}
+function drawBoard(arrows){
+  const c=new Chess(curFen()),last=curMove(),chk=c.in_check()?kingSq(c,c.turn()):null;let h='';
+  for(let i=0;i<8;i++)for(let j=0;j<8;j++){
+    const f=FLIP?7-j:j,R=FLIP?i+1:8-i,sq=FL[f]+R,p=c.get(sq);
+    const cl=[(f+R)%2?'d':'l'];
+    if(last&&(last.from===sq||last.to===sq))cl.push('lm');
+    if(chk===sq)cl.push('chk');
+    let co='';if(j===0)co+=`<span class="co r">${R}</span>`;if(i===7)co+=`<span class="co f">${FL[f]}</span>`;
+    h+=`<div class="${cl.join(' ')}">${co}${p?`<span class="pc ${p.color}">${GL[p.type]}</span>`:''}</div>`}
+  h+=`<svg viewBox="0 0 800 800" aria-hidden="true">${(arrows||[]).map(arrow).join('')}</svg>`;
+  $('bd').innerHTML=h;
+  $('wTop').innerHTML=who(FLIP?'w':'b');$('wBot').innerHTML=who(FLIP?'b':'w');
+}
+function nagHtml(n){if(!n||!NAG[n])return '';const [t,c]=NAG[n];return `<span class="nag" style="color:${c}"><b>${esc(n)}</b>${t}</span>`}
+function varMoves(g,i,v){ // libellés + positions d'une variante
+  const base=v.depart==='apres'?i+1:i,c=new Chess(g.fens[base]),fens=[c.fen()],mv=[];
+  for(const s of v.coups){const r=c.move(s);if(!r)break;mv.push(r);fens.push(c.fen())}
+  const labels=mv.map((m,k)=>{const p=g.ply0+base+k;return (k===0||p%2===0)?(Math.floor(p/2)+1)+(p%2?'…':'.')+m.san:m.san});
+  return {base,fens,mv,labels};
+}
+function legend(arr){if(!arr||!arr.length)return '';const used=[...new Set(arr.map(a=>a[1]===':'?a[0]:'g'))];
+  const T={r:'menace, attaque',g:'idée, coup utile',b:'ligne, défense',y:'à noter'};
+  return `<div class="legend">${used.map(k=>`<span style="--c:${ARC[k]}">${T[k]}</span>`).join('')}</div>`}
+function comment(){
+  const g=G;
+  if(P===0){$('cm').innerHTML=`<div class="start"><div class="mh"><span class="mv">Position de départ</span></div><p>${esc(g.blancs)} a les Blancs, ${esc(g.noirs)} les Noirs. Appuie sur <b>▶</b> ou sur la flèche <b>→</b> du clavier pour jouer le premier coup, ou clique sur un coup dans la liste.</p></div>`;return}
+  const i=P-1,m=g.coups[i],col=(g.ply0+i)%2?'Noirs':'Blancs';
+  let h=`<div class="mh"><span class="mv">${label(g,i)} ${esc(m.san)}${m.nag?esc(m.nag):''}</span>${nagHtml(m.nag)}${m.detail?'<span class="key">Coup clé</span>':''}<span class="who2">${col}</span></div><p>${rich(m.c)}</p>`;
+  if(m.detail)h+=`<div class="det"><h3>Explication</h3><p>${rich(m.detail)}</p></div>`;
+  (m.variantes||[]).forEach((v,vi)=>{const vm=varMoves(g,i,v);
+    h+=`<div class="var"><h3>Variante : ${esc(v.titre)}</h3><div class="vm">${vm.labels.map((t,k)=>`<button data-v="${vi}" data-k="${k}" class="${V&&V.vi===vi&&V.k===k?'on':''}">${esc(t)}</button>`).join('')}</div>${v.texte?`<p>${rich(v.texte)}</p>`:''}</div>`});
+  h+=legend(m.fleches);
+  if(P===g.coups.length)h+=`<div class="endb">${esc(g.resultat.replace('1/2-1/2','½-½'))} · ${esc(g.fin_texte||FIN[g.fin])} <a href="#lecons" data-a="lecons">Voir les leçons à retenir ↓</a></div>`;
+  $('cm').innerHTML=h;
+}
+function render(){
+  if(V){const m=G.coups[V.i];drawBoard([]);
+    $('vbar').hidden=false;
+    $('vbar').innerHTML=`<b>Variante</b><div class="vm">${V.labels.map((t,k)=>`<button data-v="${V.vi}" data-k="${k}" class="${V.k===k?'on':''}">${esc(t)}</button>`).join('')}</div><button class="sbtn" data-a="exit">✕ Revenir à la partie</button>`;
+    $('cm').querySelectorAll('.vm button').forEach(b=>b.classList.toggle('on',+b.dataset.v===V.vi&&+b.dataset.k===V.k));
+  }else{
+    $('vbar').hidden=true;const m=P?G.coups[P-1]:null;drawBoard(m?m.fleches:[]);comment();
+    if(P===G.coups.length&&!VU[G.id]){VU[G.id]=1;saveVu()}
+  }
+  $('ml').querySelectorAll('button').forEach(b=>{const on=+b.dataset.p===P&&!V;b.classList.toggle('on',on);if(on){const box=$('ml');const t=b.offsetTop-box.clientHeight/2;box.scrollTop=t}});
+  if(!P&&!V)$('ml').scrollTop=0;
+  const ctl=$('ctl');
+  ctl.querySelector('[data-a=first]').disabled=!V&&P===0;
+  ctl.querySelector('[data-a=prev]').disabled=V?V.k<0:P===0;
+  ctl.querySelector('[data-a=next]').disabled=V?V.k>=V.mv.length-1:P===G.coups.length;
+  ctl.querySelector('[data-a=last]').disabled=!V&&P===G.coups.length;
+  ctl.querySelector('[data-a=play]').innerHTML=TIMER?'<svg viewBox="0 0 24 24"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>':'<svg viewBox="0 0 24 24"><path d="M7 4v16l13-8z"/></svg>';
+  ctl.querySelector('[data-a=play]').setAttribute('aria-label',TIMER?'Pause':'Lecture automatique');
+}
+function go(p){V=null;P=Math.max(0,Math.min(G.coups.length,p));render()}
+function step(d){
+  if(V){V.k=Math.max(-1,Math.min(V.mv.length-1,V.k+d));render();return}
+  go(P+d);
+}
+function stop(){if(TIMER){clearTimeout(TIMER);TIMER=null}}
+function tick(){
+  if(!G||P>=G.coups.length){stop();render();return}
+  go(P+1);
+  if(P>=G.coups.length){stop();render();return}
+  const m=G.coups[P-1],len=(m.c||'').length+(m.detail?120:0);
+  TIMER=setTimeout(tick,Math.max(2200,Math.min(7000,1200+len*28)));
+}
+function play(){
+  if(TIMER){stop();render();return}
+  if(V)V=null;
+  if(P>=G.coups.length)P=0;
+  TIMER=setTimeout(tick,300);render();
+}
+function showVar(vi,k){
+  const i=P-1,v=G.coups[i].variantes[vi],vm=varMoves(G,i,v);stop();
+  V={i,vi,k,...vm};render();
+}
+$('ctl').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;const a=b.dataset.a;
+  if(a!=='play')stop();
+  if(a==='first')go(0);else if(a==='last')go(G.coups.length);else if(a==='prev')step(-1);else if(a==='next')step(1);else if(a==='play')play();
+  else if(a==='flip'){FLIP=!FLIP;render()}});
+$('ml').addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(!b)return;stop();go(+b.dataset.p)});
+document.addEventListener('click',e=>{
+  const v=e.target.closest('.vm [data-v]');if(v){showVar(+v.dataset.v,+v.dataset.k);return}
+  const a=e.target.closest('[data-a]');if(!a)return;
+  if(a.dataset.a==='exit'){V=null;render()}
+  else if(a.dataset.a==='intro'){const o=$('intro').classList.toggle('open');a.textContent=o?'Réduire ▴':'Lire la suite ▾'}
+  else if(a.dataset.a==='lecons'){e.preventDefault();$('lecons').scrollIntoView({behavior:'smooth',block:'start'})}
+});
+document.addEventListener('keydown',e=>{
+  if($('game').hidden||e.altKey||e.ctrlKey||e.metaKey||/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return;
+  const k=e.key;
+  if(k==='ArrowRight'){stop();step(1)}else if(k==='ArrowLeft'){stop();step(-1)}
+  else if(k==='Home'){stop();go(0)}else if(k==='End'){stop();go(G.coups.length)}
+  else if(k===' '){play()}else if(k==='f'||k==='F'){FLIP=!FLIP;render()}
+  else if(k==='Escape'&&V){V=null;render()}
+  else return;
+  e.preventDefault();
+});
+
+/* ===== navigation ===== */
+function route(){
+  stop();const id=decodeURIComponent(location.hash.slice(1));const g=GAMES.find(x=>x.id===id);
+  $('home').hidden=!!g;$('game').hidden=!g;
+  if(g){open(g);document.title=(g.surnom||g.blancs+' – '+g.noirs)+' · Parties célèbres'}
+  else{home();document.title='Parties célèbres'}
+  window.scrollTo(0,0);
+}
+addEventListener('hashchange',route);
+load().then(route).catch(err=>{$('home').hidden=true;$('oops').hidden=false;$('errt').innerHTML='<b>Les parties n’ont pas pu être chargées.</b><br>Vérifie ta connexion puis recharge la page.';console.error(err)});
+}
+</script>
+</body>
+</html>

@@ -16,3 +16,4 @@ nav.top .sub .tabs a{flex:none;display:flex;align-items:center;min-height:44px;p
 nav.top .sub .tabs a:hover{color:#fff}
 nav.top .sub .tabs a.on{color:#fff;border-color:var(--g,#81b64c)}
 @media(max-width:640px){nav.top .brand b{display:none}nav.top .nav{gap:0 8px;padding:0 10px}nav.top .site a{padding:0 7px;font-size:13.5px}}
+@media(max-width:640px){nav.top .site .lg{display:none}}
