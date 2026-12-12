@@ -1,5 +1,5 @@
 // Met tout le site en cache pour qu'il fonctionne hors ligne.
-const VERSION='echecs-v16';
+const VERSION='echecs-v17';
 const FILES=[
   './','./index.html','./manifest.webmanifest','./fonts/fonts.css',
   "./fonts/1dad90af07.woff2",
@@ -18,7 +18,8 @@ const FILES=[
   './site.css','./site.js','./splash.js','./bases/','./bases/index.html','./bases/lessons.js','./bases/chess.js',
   './ouvertures/','./ouvertures/index.html','./ouvertures/lines.js','./ouvertures/chess.js',
   './parties/','./parties/index.html','./parties/chess.js','./parties/games/index.json','./parties/games/opera.json',
-  './analyse/','./analyse/index.html','./analyse/chess.js','./analyse/stockfish.js'
+  './analyse/','./analyse/index.html','./analyse/chess.js','./analyse/stockfish.js',
+  './reglages/','./reglages/index.html'
 ];
 // Met aussi en cache toutes les parties listées dans games/index.json,
 // pour que les Parties célèbres marchent hors ligne sans avoir à les ajouter ici une par une.

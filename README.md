@@ -2,10 +2,21 @@
 
 Un site d'entraînement aux échecs en quatre parties, installables sur téléphone et utilisables hors ligne.
 
-- **Base des échecs** (`bases/`) : les règles en huit leçons (échiquier, pièces, coups spéciaux, échec et mat, parties nulles, notation, mats de base, principes d'ouverture), chacune avec un échiquier interactif et un mini-quiz.
+- **Base des échecs** (`bases/`) : les règles en huit leçons (échiquier, pièces, coups spéciaux, échec et mat, parties nulles, notation, mats de base, principes d'ouverture), chacune découpée en courtes étapes (une idée, un échiquier, un mini-exercice) puis un quiz. Le lien « Voir toute la leçon d'un coup » affiche la leçon en entier ; l'étape en cours est retenue.
 - **Ouvertures** (`ouvertures/`) : 44 ouvertures et 140 variantes, l'idée de chaque coup, mode apprentissage, rejouer avec les Blancs ou les Noirs, révisions espacées et quiz des coups ratés.
 - **Parties célèbres** (`parties/`) : des parties historiques commentées coup par coup, avec échiquier interactif, flèches, variantes et leçons à retenir.
+- **Réglages** (`reglages/`, icône d'engrenage en haut à droite) : voir ci-dessous.
 - **Analyse** (`analyse/`) : on joue les deux camps, Stockfish note chaque coup (brillant, meilleur, imprécision, erreur…), jauge d'évaluation, plans, conseils de mat et de nulle, meilleures variantes.
+
+## Réglages, sons et sauvegarde
+
+La page Réglages enregistre les choix dans `localStorage` (clé `echecs-reglages-v1`), lus par `site.js` sur toutes les pages :
+
+- **Notation** internationale (par défaut, `Nf3`) ou française (`Cf3`). Les fichiers de données restent en notation internationale : la conversion se fait seulement à l'affichage (`Echecs.notCoup()` pour un coup, `Echecs.notTexte()` pour un texte). La leçon sur la notation garde toujours les lettres anglaises (attribut `data-brut`).
+- **Couleurs de l'échiquier** : vert, marron, bleu ou gris (variables CSS `--lt`/`--dk`, appliquées dès le `<head>`).
+- **Sons** (coup, prise, échec, réussite, erreur) générés avec Web Audio, sans fichier audio, et **vibration** courte en cas d'erreur (Android). Les deux se coupent dans les réglages.
+- **Objectif du jour** : nombre de révisions par jour (5 par défaut). L'accueil montre la série de jours actifs (`echecs-activite-v1`).
+- **Sauvegarde** : « Télécharger ma sauvegarde » crée un fichier JSON avec toutes les clés du site (`echecs-…`, `bases-…`, `ouvertures-…`, `parties-…`) ; « Restaurer une sauvegarde » le recharge (après confirmation, il remplace la progression actuelle) ; « Tout effacer » supprime ces clés après confirmation dans la page.
 
 ## Ajouter une partie célèbre
 
