@@ -154,12 +154,6 @@ table.val tr:last-child td{border-bottom:0}
 .pn{display:flex;justify-content:space-between;gap:10px;margin-top:26px;flex-wrap:wrap}
 /* ===== leçon pas à pas ===== */
 .lnk{border:0;background:none;color:var(--g);font-weight:800;font-size:14.5px;padding:6px 0;min-height:36px;margin-top:6px}
-.lgrid.st{grid-template-columns:minmax(300px,500px) minmax(0,1fr)}
-.lgrid.st .lab{order:-1}
-.lgrid.st .lab .lh h2,.lgrid.st #scs{display:none}
-.lgrid.st .lab .lh{padding-top:0}
-.lgrid.st .inst{display:none}
-.lgrid.st .bwrap .bd{width:min(100%,calc(100vh - 480px));min-width:260px;margin-inline:auto}
 .stp{display:grid;gap:10px;align-content:start}
 .stp h2{margin:0;font-size:22px}
 .stp p{margin:0}.stp table.val{margin:0}
@@ -174,25 +168,31 @@ table.val tr:last-child td{border-bottom:0}
 .snav .sbtn{flex:0 0 auto}.snav .gbtn{flex:1 1 auto}
 .snav button:disabled{opacity:.4;cursor:default}
 #qhead{margin-bottom:-8px}
-@media(max-width:900px){.lgrid.st{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:640px){
-  #lesson.st .lhead{margin-bottom:8px;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:10px}
-  #lesson.st .lhead h1{font-size:22px;margin-top:0;grid-column:1/-1}
-  #lesson.st .lhead p,#lesson.st .lhead .k{display:none}
-  #lesson.st .lhead .lnk{margin:0;font-size:13.5px;text-align:end;grid-row:1;grid-column:2}
-  .lgrid.st #sub{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-top:0}
-  .lgrid.st #sub .chip{flex:none}
-  #lesson.st #ltext{margin:10px 12px 0}
-  #lesson.st #ltext .stp{padding:12px 14px;background:var(--pan2)}
-  #lesson.st .lgrid.st .bwrap{padding-top:10px}
-  .lgrid.st{gap:10px}
-  .lgrid.st .bwrap .bd{width:min(100%,calc(100svh - 430px - env(safe-area-inset-top) - env(safe-area-inset-bottom)));min-width:0;margin-inline:auto}
-  .lgrid.st .msg{min-height:0}
-  .lgrid.st .ctl{padding-top:10px}
-  /* Retour / Continuer fixés au-dessus de la barre d'onglets */
-  #lesson.st .snav{position:fixed;left:0;right:0;bottom:calc(59px + env(safe-area-inset-bottom));z-index:25;margin:0;padding:8px 12px;background:var(--pan2);border-top:1px solid var(--line);box-shadow:0 -4px 12px #0003}
-  body.lect{padding-bottom:calc(66px + 64px + env(safe-area-inset-bottom))!important}
-}
+/* Leçon pas à pas : écran de travail (disposition commune dans site.css) */
+#lws{--exp-min:6.5em}
+#lws .lhead{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;column-gap:12px}
+#lws .lhead a{min-height:28px;gap:4px}
+#lws .lhead .k,#lws .lhead p{display:none}
+#lws .lhead h1{font-size:clamp(18px,.9rem + 1.2vw,28px);margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#lws .lhead .lnk{margin:0;font-size:13.5px;text-align:end}
+#lws .lhead{container-type:inline-size}
+.sh2{display:none}
+@container (max-width:30rem){#lws .lhead a .t,#lws .lhead .lg2{display:none}#lws .lhead .sh2{display:inline}}
+#lws .bwrap{padding:0}
+#wsE{background:var(--pan);border-radius:10px;padding:12px 14px 0;display:flex;flex-direction:column;gap:8px}
+#wsE .stp{background:none;padding:0}
+#wsE .stp h2{font-size:clamp(18px,1rem + .6vw,22px)}
+#wsE .chips{margin:0;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;flex:none}
+#wsE .chips .chip{flex:none}
+#wsE .checks,#wsE .nota{margin:0}
+#wsE .msg{position:sticky;bottom:0;margin:0 -14px;border-radius:0;box-shadow:0 -6px 10px var(--pan);flex:none}
+#wsE .msg:empty{display:none}
+#wsE::after{content:"";flex:none;height:12px}
+#wsC{display:grid;gap:6px}
+#wsC .ctl{padding:0;flex-wrap:nowrap;gap:6px}
+#wsC .ctl .sbtn{min-height:40px;font-size:14px;line-height:1.15;padding:4px 10px}
+#wsC .ctl:empty{display:none}
+#wsC .snav{margin:0}
 </style>
 </head>
 <body>
@@ -206,7 +206,7 @@ table.val tr:last-child td{border-bottom:0}
 </div>
 
 <div class="wrap" id="lesson" hidden>
-  <div class="lhead"><a href="#">‹ Toutes les leçons</a><div class="k" id="lk"></div><h1 id="lt"></h1><p id="li"></p><button class="lnk" id="bMode"></button></div>
+  <div class="lhead"><a href="#" aria-label="Toutes les leçons">‹<span class="t"> Toutes les leçons</span></a><div class="k" id="lk"></div><h1 id="lt"></h1><p id="li"></p><button class="lnk" id="bMode"></button></div>
   <div class="lgrid" id="lgrid">
     <div class="text" id="ltext"></div>
     <div class="lab" id="lab">
@@ -218,6 +218,12 @@ table.val tr:last-child td{border-bottom:0}
       <div class="msg" id="msg"></div>
       <div class="ctl" id="ctl"></div>
     </div>
+  </div>
+  <div class="ws" id="lws" hidden>
+    <div class="ws-head" id="wsH"></div>
+    <div class="ws-board" id="wsB"></div>
+    <div class="ws-exp" id="wsE"></div>
+    <div class="ws-ctl" id="wsC"><div class="snav" id="snav"></div></div>
   </div>
   <div id="qhead"></div>
   <section class="quiz" id="quiz"></section>
@@ -478,7 +484,7 @@ function nextSquare(){
   let s;do{s=FL[Math.floor(Math.random()*8)]+(1+Math.floor(Math.random()*8))}while(s===ST.target);ST.target=s;B.marks={};
   setMsg(`Clique sur la case <b style="font-size:22px">${s}</b>`,'info',`Question ${ST.n+1}/10 · ${ST.ok} bonne${ST.ok>1?'s':''} réponse${ST.ok>1?'s':''}`);draw();
 }
-$('lab').addEventListener('click',e=>{
+$('lesson').addEventListener('click',e=>{
   const sc=e.target.closest('#scs .chip');if(sc){loadSc(+sc.dataset.i);return}
   const pc=e.target.closest('[data-pc]');if(pc){ST.t=pc.dataset.pc;ST.obs=false;$('sub').querySelectorAll('.chip').forEach(b=>b.classList.toggle('on',b===pc));const ob=$('ctl').querySelector('[data-a=obs]');if(ob)ob.textContent='Ajouter des obstacles';setupPiece();draw();return}
   const a=e.target.closest('[data-a]');if(!a)return;const act=a.dataset.a;
@@ -532,34 +538,41 @@ function lesson(id){
   $('pn').innerHTML=(pv?`<a class="sbtn" href="#${pv.id}">‹ ${esc(pv.title)}</a>`:'<span></span>')+(nx?`<a class="gbtn" href="#${nx.id}">Leçon suivante : ${esc(nx.title)} ›</a>`:`<a class="gbtn" href="../ouvertures/">Passer aux ouvertures ›</a>`);
   quiz();
   const step=!FULL&&L.steps&&L.steps.length;
-  $('lesson').classList.toggle('st',!!step);$('lgrid').classList.toggle('st',!!step);document.body.classList.toggle('lect',!!step);
-  $('bMode').textContent=step?'Voir toute la leçon d’un coup':'Suivre la leçon pas à pas';$('bMode').hidden=!(L.steps&&L.steps.length);
-  placeText();
+  $('lesson').classList.toggle('st',!!step);$('lgrid').classList.toggle('st',!!step);
+  $('bMode').innerHTML=step?'<span class="lg2">Voir toute la leçon d’un coup</span><span class="sh2">Tout voir</span>':'Suivre la leçon pas à pas';$('bMode').setAttribute('aria-label',step?'Voir toute la leçon d’un coup':'Suivre la leçon pas à pas');$('bMode').hidden=!(L.steps&&L.steps.length);
+  wsMode(false);
   if(step){STEP=Math.max(0,Math.min(L.steps.length,+ETAPE[L.id]||0));showStep();return}
   $('lgrid').hidden=false;$('quiz').hidden=false;$('pn').hidden=false;$('qhead').innerHTML='';
   $('ltext').innerHTML=L.sections.map(s=>`<div class="box"><h2>${esc(s.h)}</h2>${s.p}</div>`).join('');
   $('scs').innerHTML=L.lab.length>1?L.lab.map((s,j)=>`<button class="chip" data-i="${j}">${esc(s.name)}</button>`).join(''):'';
   loadSc(0);
 }
-// Téléphone : le texte de l'étape passe juste sous l'échiquier.
-const MOB=matchMedia('(max-width:640px)');
-function placeText(){const t=$('ltext'),st=$('lgrid').classList.contains('st')&&MOB.matches;
-  if(st){if(t.parentNode!==$('lab'))$('lab').querySelector('.bwrap').after(t)}
-  else if(t.parentNode!==$('lgrid'))$('lgrid').prepend(t)}
-MOB.addEventListener('change',placeText);
+// Mode pas à pas : l'en-tête, l'échiquier, le texte et les boutons vont dans l'écran de travail (#lws) ;
+// en mode « toute la leçon » ou au quiz, ils reprennent leur place.
+const WSP=[];
+function wsMode(on){
+  if(!WSP.length)[['lhd','wsH'],['bwrap','wsB'],['ltext','wsE'],['sub','wsE'],['checks','wsE'],['nota','wsE'],['msg','wsE'],['ctl','wsC']].forEach(([id,to])=>{
+    const el=id==='lhd'?document.querySelector('#lesson .lhead'):id==='bwrap'?document.querySelector('#lab .bwrap'):$(id);
+    const m=document.createComment(id);el.before(m);WSP.push({el,m,to})});
+  WSP.forEach(p=>{if(on){if(p.el.parentNode!==$(p.to))$(p.to).insertBefore(p.el,p.to==='wsC'?$('snav'):null)}else if(p.el.parentNode!==p.m.parentNode)p.m.after(p.el)});
+  $('bd').classList.toggle('ws-sq',on);$('lws').hidden=!on;$('lesson').classList.toggle('ws-vue',on);
+  const E=window.Echecs;if(E&&E.ws)E.ws();
+}
+
 function showStep(){
   const n=L.steps.length,tot=n+1;
   ETAPE[L.id]=STEP;try{localStorage.setItem(EKEY,JSON.stringify(ETAPE))}catch(e){}
   const pro=`<div class="spro"><span>Étape ${STEP+1} sur ${tot}</span><div class="sbar" role="progressbar" aria-valuemin="1" aria-valuemax="${tot}" aria-valuenow="${STEP+1}"><i style="width:${(STEP+1)/tot*100}%"></i></div></div>`;
   const quizStep=STEP>=n;
-  $('lgrid').hidden=quizStep;$('quiz').hidden=!quizStep;$('pn').hidden=!quizStep;
+  $('lgrid').hidden=true;$('quiz').hidden=!quizStep;$('pn').hidden=!quizStep;wsMode(!quizStep);$('snav').innerHTML='';
   if(quizStep){
     $('ltext').innerHTML='';$('qhead').innerHTML=`<div class="box stp">${pro}<h2>Mini-quiz</h2><p>Dernière étape : vérifie que tout est clair.</p><div class="snav"><button class="sbtn" data-s="-1">‹ Retour</button><button class="sbtn" data-s="0">Revoir la leçon depuis le début</button></div></div>`;
     return}
   $('qhead').innerHTML='';
   const s=L.steps[STEP];
   const q=s.q?`<div class="q sq"><h3>${esc(s.q.q)}</h3><div class="opts">${s.q.o.map((o,j)=>`<button data-qo="${j}">${esc(o)}</button>`).join('')}</div><p class="ex" hidden></p></div>`:'';
-  $('ltext').innerHTML=`<div class="box stp">${pro}<h2>${esc(s.h)}</h2>${s.t}${q}<div class="snav"><button class="sbtn" data-s="-1" ${STEP?'':'disabled'}>‹ Retour</button><button class="gbtn" data-s="1">${STEP===n-1?'Passer au quiz ›':'Continuer ›'}</button></div></div>`;
+  $('ltext').innerHTML=`<div class="box stp">${pro}<h2>${esc(s.h)}</h2>${s.t}${q}</div>`;
+  $('snav').innerHTML=`<button class="sbtn" data-s="-1" ${STEP?'':'disabled'}>‹ Retour</button><button class="gbtn" data-s="1">${STEP===n-1?'Passer au quiz ›':'Continuer ›'}</button>`;
   loadSc(s.sc);
 }
 function stepClick(e){
@@ -570,12 +583,12 @@ function stepClick(e){
   box.querySelectorAll('[data-qo]').forEach(b=>{b.disabled=true;if(+b.dataset.qo===x.a)b.classList.add('right')});if(!ok)o.classList.add('wrong');
   const ex=box.querySelector('.ex');ex.hidden=false;ex.innerHTML=`<b>${ok?'Bonne réponse.':'Pas tout à fait.'}</b> ${esc(x.e)}`;
 }
-$('ltext').addEventListener('click',stepClick);$('qhead').addEventListener('click',stepClick);
+$('ltext').addEventListener('click',stepClick);$('qhead').addEventListener('click',stepClick);$('snav').addEventListener('click',stepClick);
 $('bMode').onclick=()=>{FULL=!FULL;try{localStorage.setItem('bases-affichage',FULL?'tout':'pas')}catch(e){}lesson(L.id);window.scrollTo(0,0)};
 
 function route(){
   const h=decodeURIComponent(location.hash.slice(1));const l=LESSONS.find(x=>x.id===h);
-  $('home').hidden=!!l;$('lesson').hidden=!l;if(!l)document.body.classList.remove('lect');
+  $('home').hidden=!!l;$('lesson').hidden=!l;
   if(l)lesson(l.id);else home();
   scrollTo(0,0);
 }
