@@ -98,8 +98,13 @@ nav.top .gear svg{width:24px;height:24px;display:block}
   .ws{grid-template-columns:minmax(0,calc(var(--ws-dispo) - 2*var(--ws-gap) + var(--bx) - var(--by))) minmax(min(19rem,48%),1fr);
     grid-template-rows:auto minmax(var(--exp-min,5em),1fr) auto auto;grid-template-areas:"board head" "board exp" "board more" "board ctl";height:var(--ws-dispo)}
   .ws-board{place-items:center end}
+  /* Avec un bloc secondaire à droite : l'explication garde sa taille naturelle (plafonnée), le bloc prend le reste. */
+  .ws:has(>.ws-more){grid-template-rows:auto minmax(var(--exp-min,5em),auto) minmax(0,1fr) auto}
+  .ws:has(>.ws-more)>.ws-exp{max-height:calc(var(--ws-dispo)*.4)}
+  .ws:has(>.ws-more)>.ws-more{max-height:none}
   .ws-exp{max-height:none}
-  .ws>.ws-more{max-height:calc(var(--ws-dispo)*.42);overflow:auto;overscroll-behavior:contain}
+  .ws>.ws-more{max-height:calc(var(--ws-dispo)*.32);overflow:auto;overscroll-behavior:contain}
+  .ws>.ws-head{min-height:auto;max-height:calc(var(--ws-dispo)*.45);overflow:auto;overscroll-behavior:contain}
 }
 /* Écran peu haut : dans les vues de travail, les sous-onglets laissent la place à l'échiquier. */
 @media(max-height:700px){body:has(.ws-vue:not([hidden])) nav.top .sub{display:none}}

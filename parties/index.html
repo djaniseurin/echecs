@@ -102,10 +102,6 @@ b{color:#fff}
 .intro .more{display:none}
 .intro.open .more{display:block}
 .intro .tog{margin-top:8px;border:0;background:none;color:var(--g);font-weight:800;padding:4px 0;min-height:36px}
-.ggrid{display:grid;grid-template-columns:minmax(0,min(600px,calc(100vh - 250px))) minmax(320px,1fr);gap:clamp(16px,2vw,24px);align-items:start;margin-top:18px}
-@media(max-width:900px){.ggrid{grid-template-columns:minmax(0,1fr)}}
-.bcol{min-width:280px}
-@media(min-width:901px){.bcol{position:sticky;top:64px}}
 .who{display:flex;align-items:center;gap:10px;min-height:40px;font-weight:800;font-size:15px}
 .who i{width:20px;height:20px;border-radius:4px;flex:none;box-shadow:inset 0 0 0 1px #0006}
 .who i.w{background:#f4f4f4}.who i.b{background:#1d1c1a;box-shadow:inset 0 0 0 1px #666}
@@ -135,7 +131,7 @@ b{color:#fff}
 .ctl button.play{background:var(--gb);box-shadow:0 3px 0 var(--gbd)}
 .ctl svg{width:22px;height:22px;fill:currentColor}
 .keys{color:var(--dim);font-size:13px;margin-top:8px;text-align:center}
-@media(hover:none) and (pointer:coarse){.keys{display:none}}
+@media not (hover:hover){.keys{display:none!important}}
 .side{display:grid;gap:12px}
 .cm{background:var(--pan);border-radius:10px;padding:16px 18px;min-height:150px}
 .cm .mh{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px}
@@ -180,28 +176,29 @@ b{color:#fff}
 .pn{display:flex;justify-content:space-between;gap:10px;margin-top:26px;flex-wrap:wrap}
 .err{background:#3d2220;border-radius:10px;padding:16px 18px;margin-top:18px}
 .intro.solo .tog{display:none}
-/* ===== Téléphone : mode lecture ===== */
-@media(max-width:640px){
-  /* Échiquier collé sous la barre du haut, commentaire juste dessous, boutons au-dessus de la barre d'onglets */
-  #game .bcol{position:sticky;top:calc(53px + env(safe-area-inset-top));z-index:5;background:var(--bg);padding-bottom:4px;min-width:0;
-    --bw:min(100%,calc(100svh - 384px - env(safe-area-inset-top) - env(safe-area-inset-bottom)))}
-  #game .bd,#game .who{width:var(--bw);margin-inline:auto}
-  #game .who{min-height:30px;font-size:14px}
-  #game .who .sc{font-size:13px;padding:0 8px}
-  #game .cm{margin-top:6px;min-height:0;overflow:auto;overscroll-behavior:contain;padding:10px 14px;max-height:40vh}
-  #game .cm .mv{font-size:20px}
-  #game .cm p{font-size:16px;margin-top:6px}
-  #game .vbar{margin-top:6px}
-  #game .ctl{position:fixed;left:0;right:0;bottom:calc(59px + env(safe-area-inset-bottom));z-index:25;margin:0;padding:6px 10px;background:var(--pan2);border-top:1px solid var(--line);box-shadow:0 -4px 12px #0003}
-  #game .ctl button{min-height:44px;background:var(--row)}
-  #game .ctl button.play{background:var(--gb)}
-  #game .keys{display:none}
-  body.lect{padding-bottom:calc(66px + 57px + env(safe-area-inset-bottom))!important}
-  /* « Le contexte » replié : deux lignes puis « Lire la suite » */
-  #game .intro{padding:12px 16px}
-  #game .intro:not(.open) p:first-of-type{display:-webkit-box;-webkit-line-clamp:2;line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-  #game .intro.solo .tog{display:inline-block}
-}
+/* ===== Écran de travail (disposition commune dans site.css) ===== */
+#gws{--by:64px;--exp-min:6.5em}
+.bstack{display:grid;justify-items:center;align-content:center}
+.bstack>*{width:var(--sq)}
+.ws .who{min-height:32px;font-size:14.5px;white-space:nowrap;overflow:hidden}
+.ws .cm{min-height:0;padding:12px 16px}
+.ws .cm .mv{font-size:clamp(18px,1rem + 1vw,24px)}
+.ws .vbar{margin:0 0 6px}
+.ws .ctl{margin:0}
+.ws .keys{margin-top:6px}
+.ws .ghead h1{font-size:clamp(20px,1rem + 1.4vw,30px)}
+.ws .ghead .vs{font-size:15px}
+.ws .intro{margin-top:8px;padding:10px 14px}
+.ws .intro h2{font-size:16px}
+.ws .ghead .k{font-size:13px}
+.ws .ghead a.back{min-height:28px}
+#game>.ws-head{margin-top:clamp(14px,2vw,28px)}
+#game>.ml{margin-top:16px}
+.ws>.ml{display:flex;flex-direction:column}
+.ws>.ml .rows{flex:1 1 auto;min-height:0;max-height:none}
+/* « Le contexte » replié : deux lignes puis « Lire la suite » */
+#game .intro:not(.open) p:first-of-type{display:-webkit-box;-webkit-line-clamp:2;line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+#game .intro.solo .tog{display:inline-block}
 </style>
 </head>
 <body>
@@ -214,14 +211,19 @@ b{color:#fff}
   <div class="grid" id="grid"></div>
 </div>
 
-<div class="wrap" id="game" hidden>
-  <div class="ghead"><a class="back" href="#">‹ Toutes les parties</a><div class="k" id="gk"></div><h1 id="gt"></h1><div class="vs" id="gvs"></div></div>
-  <div class="intro" id="intro"></div>
-  <div class="ggrid">
-    <div class="bcol" id="bcol">
-      <div class="who" id="wTop"></div>
-      <div class="bd" id="bd"></div>
-      <div class="who" id="wBot"></div>
+<div class="wrap ws-vue" id="game" hidden>
+  <div class="ws" id="gws">
+    <div class="ws-head" id="ghd" data-ws="cote">
+      <div class="ghead"><a class="back" href="#">‹ Toutes les parties</a><div class="k ws-opt" id="gk"></div><h1 id="gt" class="ws-opt"></h1><div class="vs ws-opt" id="gvs"></div></div>
+      <div class="intro" id="intro"></div>
+    </div>
+    <div class="ws-board"><div class="bstack" id="bcol">
+      <div class="who ws-opt" id="wTop"></div>
+      <div class="bd ws-sq" id="bd"></div>
+      <div class="who ws-opt" id="wBot"></div>
+    </div></div>
+    <div class="cm ws-exp" id="cm" aria-live="polite"></div>
+    <div class="ws-ctl" id="ctlz">
       <div class="vbar" id="vbar" hidden></div>
       <div class="ctl" id="ctl">
         <button data-a="first" title="Début (Origine)" aria-label="Début"><svg viewBox="0 0 24 24"><path d="M6 5h2v14H6zM20 5v14L9 12z"/></svg></button>
@@ -231,12 +233,9 @@ b{color:#fff}
         <button data-a="last" title="Fin (Fin)" aria-label="Fin"><svg viewBox="0 0 24 24"><path d="M16 5h2v14h-2zM4 5v14l11-7z"/></svg></button>
         <button data-a="flip" title="Retourner l’échiquier (F)" aria-label="Retourner l’échiquier"><svg viewBox="0 0 24 24"><path d="M7 3 3 7h3v9h2V7h3zm10 18 4-4h-3V8h-2v9h-3z"/></svg></button>
       </div>
-      <div class="keys">Clavier : ← → pour avancer, Espace pour la lecture, F pour retourner</div>
+      <div class="keys ws-opt">Clavier : ← → pour avancer, Espace pour la lecture, F pour retourner</div>
     </div>
-    <div class="side" id="side">
-      <div class="cm" id="cm" aria-live="polite"></div>
-      <div class="ml"><h2>Coups de la partie</h2><div class="rows" id="ml"></div></div>
-    </div>
+    <div class="ml ws-more" data-ws="grand"><h2>Coups de la partie</h2><div class="rows" id="ml"></div></div>
   </div>
   <section class="lecons" id="lecons"></section>
   <div class="pn" id="pn"></div>
@@ -301,20 +300,9 @@ function home(){
 $('filters').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(!b)return;FILTRE=b.dataset.f;home()});
 
 /* ===== partie ===== */
-// Téléphone : le commentaire passe sous l'échiquier et sa hauteur s'ajuste à l'espace libre.
-const MOB=matchMedia('(max-width:640px)'),TOUCH=matchMedia('(hover:none) and (pointer:coarse)'),RM=matchMedia('(prefers-reduced-motion: reduce)');
-function place(){const cm=$('cm');
-  if(MOB.matches){if(cm.parentNode!==$('bcol'))$('ctl').before(cm)}
-  else if(cm.parentNode!==$('side'))$('side').prepend(cm);
-  fit()}
-function fit(){const cm=$('cm');
-  if(!MOB.matches||$('game').hidden){cm.style.maxHeight='';return}
-  const top=parseFloat(getComputedStyle($('bcol')).top)||0,ctlTop=$('ctl').getBoundingClientRect().top;
-  cm.style.maxHeight=Math.max(110,Math.floor(ctlTop-top-cm.offsetTop-8))+'px'}
-// Amène l'échiquier en haut de l'écran (il reste ensuite collé).
-function toBoard(){if(!MOB.matches)return;const b=$('bcol'),top=parseFloat(getComputedStyle(b).top)||0,y=b.getBoundingClientRect().top;
-  if(Math.abs(y-top)>1)window.scrollTo({top:scrollY+y-top,behavior:RM.matches?'auto':'smooth'})}
-MOB.addEventListener('change',place);addEventListener('resize',fit);
+const TOUCH=matchMedia('(hover:none) and (pointer:coarse)'),RM=matchMedia('(prefers-reduced-motion: reduce)');
+// Amène l'écran de travail (échiquier, explication, boutons) juste sous la barre du haut.
+function toBoard(){const E=window.Echecs;if(E&&E.versWs)E.versWs($('gws'),true)}
 let G=null,P=0,FLIP=false,V=null,TIMER=null;
 const curFen=()=>V?V.fens[V.k+1]:G.fens[P];
 const curMove=()=>V?(V.k>=0?V.mv[V.k]:null):(P>0?G.mv[P-1]:null);
@@ -408,7 +396,6 @@ function render(){
   ctl.querySelector('[data-a=last]').disabled=!V&&P===G.coups.length;
   ctl.querySelector('[data-a=play]').innerHTML=TIMER?'<svg viewBox="0 0 24 24"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>':'<svg viewBox="0 0 24 24"><path d="M7 4v16l13-8z"/></svg>';
   ctl.querySelector('[data-a=play]').setAttribute('aria-label',TIMER?'Pause':'Lecture automatique');
-  fit();
 }
 function go(p){V=null;const p0=P;P=Math.max(0,Math.min(G.coups.length,p));if(P===p0+1)SND('coup',G.mv[P-1]);render()}
 function step(d){
@@ -459,9 +446,9 @@ document.addEventListener('keydown',e=>{
 /* ===== navigation ===== */
 function route(){
   stop();const id=decodeURIComponent(location.hash.slice(1));const g=GAMES.find(x=>x.id===id);
-  $('home').hidden=!!g;$('game').hidden=!g;document.body.classList.toggle('lect',!!g);
+  $('home').hidden=!!g;$('game').hidden=!g;
   if(!g&&id.startsWith('niveau-')&&(NIV[id.slice(7)]||id==='niveau-tous'))FILTRE=id.slice(7);
-  if(g){place();open(g);document.title=(g.surnom||g.blancs+' – '+g.noirs)+' · Parties célèbres';
+  if(g){open(g);document.title=(g.surnom||g.blancs+' – '+g.noirs)+' · Parties célèbres';
     try{localStorage.setItem('parties-derniere-v1',JSON.stringify({id:g.id,titre:g.surnom||g.blancs+' – '+g.noirs}))}catch(e){}}
   else{home();document.title='Parties célèbres'}
   window.scrollTo(0,0);
