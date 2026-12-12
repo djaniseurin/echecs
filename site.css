@@ -51,3 +51,8 @@ button,a,nav,[role=button],.sq,.chips,.tabs,label{-webkit-user-select:none;user-
 input,textarea{-webkit-user-select:text;user-select:text}
 /* Animations réduites si le système le demande */
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+/* Petite fête : objectif du jour atteint, variante maîtrisée (moins d'une seconde) */
+.fete{position:fixed;left:50%;top:38%;z-index:90;transform:translate(-50%,-50%);background:#2c3a1f;color:#fff;border:2px solid #81b64c;border-radius:14px;padding:14px 22px;
+  font:800 18px Montserrat,"Nunito Sans",sans-serif;box-shadow:0 12px 40px #000a;pointer-events:none;white-space:nowrap;animation:fete .95s ease-out forwards}
+@keyframes fete{0%{opacity:0;transform:translate(-50%,-50%) scale(.6)}18%{opacity:1;transform:translate(-50%,-50%) scale(1.08)}30%{transform:translate(-50%,-50%) scale(1)}78%{opacity:1;transform:translate(-50%,-50%) scale(1)}100%{opacity:0;transform:translate(-50%,-62%) scale(.98)}}
+.fete.fixe{animation:none}

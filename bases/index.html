@@ -511,7 +511,7 @@ $('quiz').addEventListener('click',e=>{
     const ex=qd.querySelector('.ex');ex.hidden=false;ex.innerHTML=`<b>${ok?'Bonne réponse.':'Pas tout à fait.'}</b> ${esc(x.e)}`;
     const n=Object.keys(QZ.ans).length;if(n===L.quiz.length){const s=Object.values(QZ.ans).filter(Boolean).length,tot=L.quiz.length;
       const p=PR[L.id]||{best:0,tries:0};p.tries++;p.best=Math.max(p.best,s);PR[L.id]=p;saveP();tabs(L.id);
-      if(s===tot)setTimeout(()=>SND('son','reussite'),150);const sc=$('score');sc.hidden=false;sc.innerHTML=`<div class="big">${s}/${tot}</div><p>${s===tot?'Parfait ! Leçon réussie.':s>=tot-1?'Presque parfait. Relis l’explication de ta réponse fausse.':'Relis la leçon puis recommence le quiz.'}</p><button class="sbtn" data-a="retry">Recommencer le quiz</button>`}
+      if(s===tot){setTimeout(()=>SND('son','reussite'),150);SND('actif')}const sc=$('score');sc.hidden=false;sc.innerHTML=`<div class="big">${s}/${tot}</div><p>${s===tot?'Parfait ! Leçon réussie.':s>=tot-1?'Presque parfait. Relis l’explication de ta réponse fausse.':'Relis la leçon puis recommence le quiz.'}</p><button class="sbtn" data-a="retry">Recommencer le quiz</button>`}
     return}
   if(e.target.closest('[data-a=retry]')){quiz();$('quiz').scrollIntoView({block:'start'})}
 });

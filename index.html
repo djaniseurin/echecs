@@ -97,6 +97,14 @@ footer{color:var(--mute);font-size:14px;padding:20px 0 40px}
 .today ol a{color:var(--g);font-weight:700}
 @media(min-width:900px){header{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(320px,1fr);gap:40px;align-items:center}.today{margin-top:0;justify-self:end;width:100%}}
 [hidden]{display:none!important}
+.today .hab{display:grid;gap:8px;padding:4px 0 12px}
+.today .fl{font-size:15.5px}
+.today .obj .ol{display:flex;justify-content:space-between;gap:10px;font-size:14px;color:var(--mute)}
+.today .obj .ol b{color:var(--ink)}
+.today .obj.fait .ol b{color:var(--g)}
+.today .bar{height:8px;border-radius:4px;background:var(--line);overflow:hidden;margin-top:5px}
+.today .bar i{display:block;height:100%;background:var(--g);border-radius:4px}
+.today .hab+.it{border-top:1px solid var(--line)}
 </style>
 </head>
 <body>
@@ -168,8 +176,10 @@ footer{color:var(--mute);font-size:14px;padding:20px 0 40px}
 </main>
 <script src="bases/lessons.js"></script>
 <script>
-/* Bloc « Aujourd'hui » : lit la progression enregistrée par chaque partie du site. */
-{
+/* Bloc « Aujourd'hui » : lit la progression enregistrée par chaque partie du site.
+   Lancé à DOMContentLoaded, une fois site.js (defer) chargé. */
+addEventListener('DOMContentLoaded',()=>{
+const E=window.Echecs||{};
 const rd=k=>{try{return JSON.parse(localStorage.getItem(k)||'null')}catch(e){return null}};
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const OP=rd('ouvertures-progres-v2')||{},BA=rd('bases-progres-v1')||{},VU=rd('parties-vues-v1')||{},LAST=rd('parties-derniere-v1');
@@ -190,6 +200,10 @@ if(nouveau){
   <li>Une ouverture facile : <a href="ouvertures/#londres">Système de Londres</a>, <a href="ouvertures/#scandinave">Défense scandinave</a> ou <a href="ouvertures/#quatrecavaliers">Partie des quatre cavaliers</a>.</li></ol>`;
 }else{
   h='<h2>Aujourd’hui</h2>';
+  // Série de jours d'affilée et objectif du jour (révisions)
+  const se=E.serie?E.serie():0,nr=E.revsJour?E.revsJour():0,ob=E.objectif?E.objectif():5,pc=Math.min(100,Math.round(nr/ob*100));
+  h+=`<div class="hab"><span class="fl">${se?`🔥 <b>${se} jour${se>1?'s':''} de suite</b>`:'🔥 <b>Lance ta série aujourd’hui</b>'}</span>
+    <div class="obj${nr>=ob?' fait':''}"><div class="ol"><span>Objectif du jour</span><b>${nr>=ob?'✓ ':''}${Math.min(nr,ob)}/${ob} révision${ob>1?'s':''}</b></div><div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="${ob}" aria-valuenow="${Math.min(nr,ob)}" aria-label="Objectif du jour"><i style="width:${pc}%"></i></div></div></div>`;
   h+=due?it('ouvertures/#rev','♞',`${due} variante${due>1?'s':''} à réviser`,'Ouvertures · quelques minutes suffisent','Réviser')
         :it(started?'ouvertures/#rev':'ouvertures/','♞',started?'Aucune révision aujourd’hui':'Apprends ta première ouverture',started?'Tes ouvertures sont à jour.':'Ouvertures · commence par une facile','Ouvrir',1);
   h+=next?it(`bases/#${next.id}`,'♟',`Leçon ${ni+1} : ${esc(next.title)}`,'Base des échecs · prochaine leçon à réussir',BA[next.id]?'Reprendre':'Commencer')
@@ -206,7 +220,7 @@ pg('ouv',`${Math.round(m/(140*6)*100)} % maîtrisé`); // 140 variantes × 6 ét
 const vus=Object.keys(VU).length;pg('parties',`${vus}/20 parties étudiées`);
 fetch('parties/games/index.json').then(r=>r.json()).then(j=>pg('parties',`${vus}/${j.parties.length} parties étudiées`)).catch(()=>{});
 pg('analyse','Stockfish · hors ligne');
-}
+});
 </script>
 <script>
 if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').then(r=>{

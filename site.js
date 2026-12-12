@@ -70,3 +70,31 @@
   E.vibre=(ms)=>{if(E.reglages().vibr&&navigator.vibrate)try{navigator.vibrate(ms||60)}catch(e){}};
   E.erreur=()=>{E.son('erreur');E.vibre(70)};
 })();
+
+// ===== Activité : jours actifs, série, objectif du jour, petite fête =====
+// echecs-activite-v1 = {jours:['2026-12-12',…], rev:{'2026-12-12':3}} en date LOCALE.
+(function(){
+  const E=window.Echecs=window.Echecs||{};
+  const AKEY='echecs-activite-v1';E.AKEY=AKEY;
+  const p2=n=>String(n).padStart(2,'0');
+  const fmt=d=>d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate());
+  E.jour=(dec)=>{const d=new Date();d.setHours(12,0,0,0);if(dec)d.setDate(d.getDate()-dec);return fmt(d)};
+  const lire=()=>{let a=null;try{a=JSON.parse(localStorage.getItem(AKEY)||'null')}catch(e){}a=a&&typeof a==='object'?a:{};a.jours=Array.isArray(a.jours)?a.jours:[];a.rev=a.rev&&typeof a.rev==='object'?a.rev:{};return a};
+  const ecrire=a=>{a.jours=a.jours.slice(-400);const ks=Object.keys(a.rev).sort();ks.slice(0,Math.max(0,ks.length-60)).forEach(k=>delete a.rev[k]);try{localStorage.setItem(AKEY,JSON.stringify(a))}catch(e){}};
+  E.activite=lire;
+  // Une action terminée : leçon réussie, variante jouée jusqu'au bout, révision, partie lue jusqu'au bout.
+  E.actif=()=>{const a=lire(),t=E.jour();if(!a.jours.includes(t)){a.jours.push(t);ecrire(a)}return a};
+  // Série : jours actifs d'affilée, jusqu'à aujourd'hui (ou hier si rien encore aujourd'hui).
+  E.serie=()=>{const s=new Set(lire().jours);let i=s.has(E.jour())?0:1,n=0;while(s.has(E.jour(i))){n++;i++}return n};
+  E.objectif=()=>{const o=+E.reglages().objectif;return o>0?Math.round(o):5};
+  E.revsJour=()=>+(lire().rev[E.jour()]||0);
+  // Une révision de plus aujourd'hui ; renvoie {n, obj, atteint} (atteint = objectif atteint à l'instant).
+  E.revision=()=>{const a=lire(),t=E.jour();if(!a.jours.includes(t))a.jours.push(t);a.rev[t]=(+a.rev[t]||0)+1;ecrire(a);const n=a.rev[t],obj=E.objectif();return {n,obj,atteint:n===obj}};
+  // Petite animation de réussite (moins d'une seconde) + son « réussite ».
+  E.fete=txt=>{
+    E.son&&E.son('reussite');E.derniereFete=Date.now();
+    const d=document.createElement('div');d.className='fete';d.setAttribute('role','status');d.textContent=txt;document.body.appendChild(d);
+    const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if(rm){d.classList.add('fixe');setTimeout(()=>d.remove(),1600)}else d.addEventListener('animationend',()=>d.remove());
+  };
+})();

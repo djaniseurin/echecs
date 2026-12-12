@@ -314,7 +314,11 @@ const IV=[0,1,3,7,14,30,60];
 function rec(id,vi,c){P[id]=P[id]||{};P[id][vi]=P[id][vi]||{};const s=P[id][vi][c]=P[id][vi][c]||{streak:0,runs:0};if(s.runs&&s.box==null){s.box=Math.min(3,s.streak);s.due=today()}return s}
 function cards(f){f=f||{};const out=[];for(const o of OPEN){if(f.cat&&f.cat!=='all'&&o.cat!==f.cat)continue;o.vars.forEach((v,vi)=>{for(const c of ['w','b']){if(f.col&&f.col!=='both'&&f.col!==c)continue;const s=prog(o.id,vi,c);out.push({o,vi,c,s,box:s.runs?(s.box??Math.min(3,s.streak)):-1,due:s.runs?(s.due??today()):null})}})}return out}
 const isDue=x=>x.due!=null&&x.due<=today();
-function srsDone(id,vi,c,ok){const s=rec(id,vi,c),t=today();s.runs++;s.streak=ok?s.streak+1:0;if(ok){s.box=Math.min(6,(s.box||0)+1);s.due=t+IV[s.box]}else{s.box=1;s.due=t+1}s.last=t;markDay();saveP();return s}
+function srsDone(id,vi,c,ok){const s=rec(id,vi,c),t=today(),b0=s.box||0;s.runs++;s.streak=ok?s.streak+1:0;if(ok){s.box=Math.min(6,(s.box||0)+1);s.due=t+IV[s.box]}else{s.box=1;s.due=t+1}s.last=t;markDay();saveP();
+  // Variante jouée jusqu'au bout : jour actif + une révision de plus pour l'objectif du jour.
+  const E=window.Echecs;if(E&&E.revision){const g=E.revision(),m=ok&&b0<5&&s.box>=5;
+    if(m&&g.atteint)E.fete('Objectif atteint et variante maîtrisée !');else if(m)E.fete('★ Variante maîtrisée !');else if(g.atteint)E.fete('🎯 Objectif du jour atteint !')}
+  return s}
 function markDay(){const t=today(),D=P._days=P._days||[];if(D[D.length-1]!==t)D.push(t);if(D.length>400)D.splice(0,D.length-400)}
 function dayStreak(){const D=P._days||[],t=today();let n=0,d=D.includes(t)?t:t-1;while(D.includes(d)){n++;d--}return n}
 function weak(f){const out=[];for(const x of cards(f)){const e=x.s.errs||{};for(const k in e)if(e[k]>0&&x.o.vars[x.vi].m[+k])out.push({...x,ply:+k,n:e[k]})}return out.sort((a,b)=>b.n-a.n)}
@@ -424,7 +428,7 @@ function autoPlay(){
     T.ply++;SND('coup',v.vm[T.ply-1]);T.mark=null;T.msg={k:'',h:'L’adversaire joue '+fr(v.vm[T.ply-1].san),t:v.m[T.ply-1][1]};draw();autoPlay()},600)}
 }
 function finish(){
-  T.done=true;const o=T.o,c=T.mode,s=srsDone(o.id,T.vi,c,!T.err);if(!T.err)setTimeout(()=>SND('son','reussite'),250);
+  T.done=true;const o=T.o,c=T.mode,s=srsDone(o.id,T.vi,c,!T.err);if(!T.err)setTimeout(()=>{const E=window.Echecs;if(!E||!E.derniereFete||Date.now()-E.derniereFete>800)SND('son','reussite')},250);
   if(T.S)sessRes(!T.err);
   T.msg=T.err?{k:'bad',h:`Variante terminée avec ${T.err} erreur${T.err>1?'s':''}`,t:`Elle reviendra ${T.S?'en fin de séance, puis ':''}demain. Il faut trois parcours parfaits d’affilée pour trois étoiles.`}:{k:'ok',h:'Parfait, aucune erreur !',t:`Prochaine révision ${inDays(s.due-today())}.`+(s.streak>=3?' Trois étoiles : tu la connais par cœur.':` Encore ${3-s.streak} parcours parfait${3-s.streak>1?'s':''} pour trois étoiles.`)};
   draw();
@@ -434,7 +438,7 @@ function attempt(from,to,promo){
   const exp=v.vm[T.ply],c=new Chess(v.fens[T.ply]),m=c.move({from,to,promotion:promo||'q'});if(!m)return false;
   T.sel=null;
   if(m.san===exp.san){SND('coup',m);T.ply++;T.hint=false;T.miss=0;T.mark={sq:to,k:'okk'};T.msg={k:'ok',h:fr(m.san),t:v.m[T.ply-1][1]};
-    if(T.quiz!=null){T.done=true;const r=rec(T.o.id,T.vi,T.mode),q=T.quiz;if(!T.err&&r.errs&&r.errs[q]){r.errs[q]--;if(!r.errs[q])delete r.errs[q]}markDay();saveP();if(T.S)sessRes(!T.err);
+    if(T.quiz!=null){T.done=true;const r=rec(T.o.id,T.vi,T.mode),q=T.quiz;if(!T.err&&r.errs&&r.errs[q]){r.errs[q]--;if(!r.errs[q])delete r.errs[q]}markDay();saveP();{const E=window.Echecs;if(E&&E.revision&&E.revision().atteint)E.fete('🎯 Objectif du jour atteint !')}if(T.S)sessRes(!T.err);
       T.msg={k:T.err?'bad':'ok',h:(T.err?'Trouvé après une erreur : ':'Bien trouvé : ')+fr(m.san),t:v.m[T.ply-1][1]};draw();return true}
     draw();autoPlay();return true}
   T.err++;T.miss++;T.mark={sq:from,k:'ko'};SND('erreur');

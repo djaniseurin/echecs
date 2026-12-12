@@ -396,7 +396,7 @@ function render(){
     $('cm').querySelectorAll('.vm button').forEach(b=>b.classList.toggle('on',+b.dataset.v===V.vi&&+b.dataset.k===V.k));
   }else{
     $('vbar').hidden=true;const m=P?G.coups[P-1]:null;drawBoard(m?m.fleches:[]);comment();
-    if(P===G.coups.length&&!VU[G.id]){VU[G.id]=1;saveVu()}
+    if(P===G.coups.length){if(!VU[G.id]){VU[G.id]=1;saveVu()}SND('actif')}
   }
   $('ml').querySelectorAll('button').forEach(b=>{const on=+b.dataset.p===P&&!V;b.classList.toggle('on',on);if(on){const box=$('ml');const t=b.offsetTop-box.clientHeight/2;box.scrollTop=t}});
   if(!P&&!V)$('ml').scrollTop=0;
