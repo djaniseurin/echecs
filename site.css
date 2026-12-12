@@ -121,7 +121,7 @@ nav.top .gear svg{width:24px;height:24px;display:block}
 /* La vue de travail commence juste sous la barre du haut */
 .ws-vue{padding-top:0!important}
 /* Très étroit (ou texte zoomé) : un mot long peut passer à la ligne plutôt que de déborder */
-h1,h2,h3{overflow-wrap:break-word;hyphens:auto}
+h1,h2,h3{overflow-wrap:break-word;hyphens:manual}
 
 /* ===== Pièces « merida » (pieces/merida, Armando Hernandez Marroquin, GPLv2+) : le seul jeu de pièces du site =====
    <span class="pm wn"></span> = cavalier blanc ; classes w|b + k q r b n p. Taille 1em par défaut (pièces décoratives). */
