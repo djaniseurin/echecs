@@ -91,6 +91,7 @@ footer.band{padding-bottom:60px}
 .sq.tc::after{content:"";position:absolute;inset:4%;border-radius:50%;border:5px solid #00000024}
 .co{position:absolute;font-size:max(9px,2.3cqi);font-weight:800;line-height:1;pointer-events:none}
 .co.r{top:4%;left:5%}.co.f{bottom:4%;right:6%}
+@media(max-width:640px){.co{font-size:max(11px,2.3cqi)}}
 .l .co{color:var(--dk)}.d .co{color:var(--lt)}
 .pc{font-family:"Noto Sans Symbols 2","Segoe UI Symbol",sans-serif;font-size:10.8cqi;line-height:1;position:relative;z-index:1;pointer-events:none}
 .pc.w{color:#fff;text-shadow:0 0 1px #312e2b,0 0 1px #312e2b,1px 1px 0 #312e2b,-1px -1px 0 #312e2b,1px -1px 0 #312e2b,-1px 1px 0 #312e2b,0 3px 3px #0004}
@@ -106,8 +107,8 @@ footer.band{padding-bottom:60px}
 /* commandes sous l'échiquier, comme la barre de Ouvertures */
 .ctl{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px;padding:12px;background:var(--pan);border-radius:10px;align-items:center}
 .ctl #bFirst,.ctl #bPrev,.ctl #bNext,.ctl #bLast{min-width:48px;padding:0;font-size:18px;font-weight:800}
-.ctl button.p{flex:1 1 200px;min-height:48px;background:var(--g);color:#fff;font-weight:800;font-size:17px;box-shadow:0 4px 0 var(--gd);text-shadow:0 1px 0 #0003}
-.ctl button.p:active{transform:translateY(2px);box-shadow:0 2px 0 var(--gd)}
+.ctl button.p{flex:1 1 200px;min-height:48px;background:var(--gb);color:#fff;font-weight:800;font-size:17px;box-shadow:0 4px 0 var(--gbd);text-shadow:0 1px 0 #0003}
+.ctl button.p:active{transform:translateY(2px);box-shadow:0 2px 0 var(--gbd)}
 #demo{margin:8px 0 0}
 @media(max-width:560px){.ctl{gap:6px;padding:8px}.ctl button{padding:0 10px;font-size:14px}.ctl #bFirst,.ctl #bPrev,.ctl #bNext,.ctl #bLast{min-width:40px;flex:1}.ctl button.p{flex-basis:100%;font-size:16px}}
 #pbar{margin-top:8px;background:#2b3d55;color:#fff;border-radius:10px;padding:10px 14px;display:none;gap:10px;align-items:center;flex-wrap:wrap}

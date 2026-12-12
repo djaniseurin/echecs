@@ -1,3 +1,6 @@
+/* Boutons verts : fond plus foncé pour que le texte blanc soit lisible (4,9:1).
+   #81b64c (--g) reste réservé aux accents : onglet actif, barres de progression… */
+:root{--gb:#4c7d2b;--gbd:#2f5219;--gbh:#437026}
 /* Menu commun aux trois parties du site */
 nav.top{background:var(--pan2,#21201d);border-bottom:1px solid var(--line,#3c3a37);position:sticky;top:0;z-index:20;padding-top:env(safe-area-inset-top)}
 nav.top .nav{max-width:1240px;margin:auto;display:flex;align-items:center;gap:0 14px;padding:0 max(16px,3vw)}

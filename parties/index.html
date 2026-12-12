@@ -56,7 +56,7 @@ b{color:#fff}
 .filters{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 0}
 .chip{min-height:40px;border:0;border-radius:20px;background:var(--pan);padding:0 16px;font-weight:800;color:var(--mute);font-size:14.5px}
 .chip:hover{color:#fff}
-.chip.on{background:var(--g);color:#fff}
+.chip.on{background:var(--gb);color:#fff}
 .chip span{opacity:.75;font-weight:700;margin-left:4px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:16px;margin-top:18px}
 .card{background:var(--pan);border-radius:10px;overflow:hidden;text-decoration:none;color:inherit;display:flex;flex-direction:column;transition:transform .12s,background .12s}
@@ -131,9 +131,10 @@ b{color:#fff}
 .ctl button{min-height:48px;border:0;border-radius:8px;background:var(--pan);font-size:20px;font-weight:800;display:grid;place-items:center;box-shadow:0 3px 0 #0000002e}
 .ctl button:hover:not(:disabled){background:var(--row)}
 .ctl button:disabled{opacity:.35;cursor:default}
-.ctl button.play{background:var(--g);box-shadow:0 3px 0 var(--gd)}
+.ctl button.play{background:var(--gb);box-shadow:0 3px 0 var(--gbd)}
 .ctl svg{width:22px;height:22px;fill:currentColor}
 .keys{color:var(--dim);font-size:13px;margin-top:8px;text-align:center}
+@media(hover:none) and (pointer:coarse){.keys{display:none}}
 .side{display:grid;gap:12px}
 .cm{background:var(--pan);border-radius:10px;padding:16px 18px;min-height:150px}
 .cm .mh{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px}
