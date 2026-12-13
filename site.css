@@ -331,3 +331,22 @@ button.pq-lien{display:inline;min-height:0;height:auto;border:0;border-radius:0;
 .pq-c .vm button{min-height:40px;padding:0 12px;border:0;border-radius:8px;background:var(--row,#3a3734);color:#fff;font:inherit;font-weight:800;cursor:pointer}
 .pq-c .vm button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 @media(prefers-reduced-motion:reduce){.pq-pan,.pq-fond{transition:none}}
+
+/* ===== Citation en haut d'une page (Accueil, Bases, Ouvertures, Parties, Analyse) =====
+   <figure class="citation"><img mascotte><div><blockquote>…</blockquote><figcaption>— Auteur <small>(attribuée)</small></figcaption></div></figure>
+   Une ou deux lignes sur ordinateur, trois au plus sur téléphone ; .longue pour une citation plus longue (mascotte et police plus petites). */
+.citation{display:flex;align-items:center;gap:14px;width:fit-content;max-width:100%;box-sizing:border-box;margin:0 0 18px;padding:12px 20px 12px 14px;
+  background:var(--pan,#262421);border-radius:12px;border-left:3px solid #e2aa50;text-align:left}
+.citation img{flex:none;width:64px;height:64px;display:block}
+.citation>div{min-width:0}
+.citation blockquote{display:block;margin:0;font:italic 400 clamp(17px,1rem + .5vw,22px)/1.32 Georgia,"Times New Roman",serif;color:var(--ink,#fff);text-wrap:pretty}
+.citation figcaption{margin-top:4px;color:#e2aa50;font-weight:800;font-size:14px;line-height:1.3}
+.citation figcaption small{font-size:.86em;font-weight:400;color:#c9a46a}
+.citation.longue blockquote{font-size:clamp(16px,.9rem + .4vw,20px)}
+@media(max-width:480px){
+  .citation{gap:10px;padding:10px 14px 10px 10px}
+  .citation img{width:56px;height:56px}
+  .citation.longue{gap:8px;padding:9px 12px 9px 8px}
+  .citation.longue img{width:48px;height:48px}
+  .citation.longue blockquote{font-size:16px;line-height:1.3}
+}

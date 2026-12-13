@@ -100,7 +100,11 @@ Après une modification, change `VERSION` dans `sw.js` pour que les appareils d�
 
 - Pièces « merida » : Armando Hernandez Marroquin, licence [GPLv2 ou ultérieure](https://www.gnu.org/licenses/gpl-2.0.txt). Les 12 fichiers SVG viennent sans modification du dépôt de Lichess ([lichess-org/lila](https://github.com/lichess-org/lila/tree/master/public/piece/merida)) et se trouvent dans `pieces/merida/` avec leur fichier `LICENSE`. C'est le seul jeu de pièces du site.
 - Mascottes : dessins originaux créés pour PawnFish (`mascottes/`).
-- Citation : Philidor, *L'Analyse des échecs* (1749), domaine public.
+- Citations :
+  - Philidor, *L'Analyse des échecs* (1749), domaine public ;
+  - Garry Kasparov, *How Life Imitates Chess* (2007) ;
+  - Bobby Fischer, cité par *Rolling Stone* (1972) ;
+  - Mikhaïl Tal et Paul Morphy : citations attribuées, source d'origine inconnue.
 - Le nom PawnFish est un clin d'œil à [Stockfish](https://stockfishchess.org/), le moteur d'analyse libre utilisé par le site.
 - [Stockfish](https://stockfishchess.org/) (GPL v3), version JavaScript `stockfish.js`.
 - [chess.js](https://github.com/jhlywa/chess.js) (BSD 2-Clause).
