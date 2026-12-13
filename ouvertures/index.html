@@ -94,6 +94,17 @@ nav{background:var(--pan2);border-bottom:1px solid var(--line);position:sticky;t
 .dragging .pc{opacity:.3}
 /* Écran de travail (disposition commune dans site.css) */
 #tws{--by:60px;--exp-min:6.2em}
+/* Téléphone en portrait : le cavalier et sa bulle en haut, l'échiquier bord à bord au milieu, la barre d'actions en bas. */
+@media(max-width:640px) and (orientation:portrait){
+  #tws{grid-template-areas:"head" "exp" "board" "ctl";grid-template-rows:auto auto minmax(var(--board-min,9rem),1fr) auto}
+  #tws .ws-board{margin-inline:calc(50% - 50vw)}
+  #tws .bw{border-radius:0;box-shadow:none}
+  #tws{--by:0px}
+  #tws .who{display:none}
+  #tws .coachm{--masc:60px}
+  #tws .coachm .bulle{font-size:16.5px;padding:10px 14px 12px;border-radius:16px}
+  #tws .coachm .bh{font-size:17px}
+}
 .bstack{display:grid;justify-items:center;align-content:center}
 .bstack>*{width:var(--sq)}
 .ws .who{min-height:30px}
@@ -264,11 +275,11 @@ nav{background:var(--pan2);border-bottom:1px solid var(--line);position:sticky;t
       <div class="who ws-opt" id="whoBot"></div>
     </div></div>
     <div class="ws-exp" id="coachBox"><div id="note" aria-live="polite"></div></div>
-    <div class="foot ws-ctl lect" id="lectO">
+    <div class="foot ws-ctl lect plat" id="lectO">
       <div class="lect-h"><span class="lect-n" id="oN"></span><div class="lect-pr"><i></i></div></div>
       <div class="lect-r">
-        <div class="lect-g" id="navL"><button class="o2" id="bStart" aria-label="Début" title="Début"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5v14M18 6l-7 6 7 6"/></svg></button><button id="bPrev" aria-label="Coup précédent" title="Coup précédent (←)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button><button id="bNextS" aria-label="Coup suivant" title="Coup suivant (→)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button><button class="o1" id="bEnd" aria-label="Fin" title="Fin"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 5v14M6 6l7 6-7 6"/></svg></button><button id="bFlip" aria-label="Retourner l'échiquier" title="Retourner l'échiquier"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 20V4M4 8l4-4 4 4"/><path d="M16 4v16M12 16l4 4 4-4"/></svg></button></div>
-        <div class="lect-g" id="navT" hidden><button class="txt" id="bHint"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.7.5 1.1 1.3 1.1 2.2h5c0-.9.4-1.7 1.1-2.2A6 6 0 0 0 12 3Z"/></svg><span>Indice</span></button><button id="bFlip2" aria-label="Retourner l'échiquier" title="Retourner l'échiquier"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 20V4M4 8l4-4 4 4"/><path d="M16 4v16M12 16l4 4 4-4"/></svg></button></div>
+        <div class="lect-g" id="navL"><button class="o2" id="bStart" aria-label="Début" title="Début"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5v14M18 6l-7 6 7 6"/></svg><span class="lb">Début</span></button><button id="bPrev" aria-label="Coup précédent" title="Coup précédent (←)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg><span class="lb">Précédent</span></button><button class="pl-non" id="bNextS" aria-label="Coup suivant" title="Coup suivant (→)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg><span class="lb">Suivant</span></button><button class="o1 pl-non" id="bEnd" aria-label="Fin" title="Fin"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 5v14M6 6l7 6-7 6"/></svg><span class="lb">Fin</span></button><button id="bFlip" aria-label="Retourner l'échiquier" title="Retourner l'échiquier"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 20V4M4 8l4-4 4 4"/><path d="M16 4v16M12 16l4 4 4-4"/></svg><span class="lb">Retourner</span></button></div>
+        <div class="lect-g" id="navT" hidden><button class="txt" id="bHint"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.7.5 1.1 1.3 1.1 2.2h5c0-.9.4-1.7 1.1-2.2A6 6 0 0 0 12 3Z"/></svg><span class="lb">Indice</span></button><button id="bFlip2" aria-label="Retourner l'échiquier" title="Retourner l'échiquier"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 20V4M4 8l4-4 4 4"/><path d="M16 4v16M12 16l4 4 4-4"/></svg><span class="lb">Retourner</span></button></div>
         <button class="lect-m" id="bMain"><span>Suivant</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6.5l5.5 5.5-5.5 5.5"/></svg></button>
       </div>
     </div>

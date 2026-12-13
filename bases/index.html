@@ -216,6 +216,32 @@ table.val tr:last-child td{border-bottom:0}
   #lws{--exp-min:0px;grid-template-rows:auto minmax(0,1fr) calc(var(--ws-dispo)*.35) auto}
   #lws .ws-exp{max-height:none;height:auto}
 }
+/* Petit prof en haut de l'écran de travail : visible seulement sur téléphone en portrait (sinon, la mascotte est dans la bulle). */
+#wsM{display:none}
+#wsT{display:flex;flex-direction:column;gap:8px;min-width:0}
+#wsM.pop{animation:mascPop .35s cubic-bezier(.3,1.6,.5,1)}
+@media(prefers-reduced-motion:reduce){#wsM.pop{animation:none}}
+/* Téléphone en portrait (comme un écran de problèmes) : le prof et sa bulle en haut, l'échiquier bord à bord,
+   puis la progression et une barre d'actions plate (site.css, .lect.plat). */
+@media(max-width:640px) and (orientation:portrait){
+  #lws{grid-template-areas:"head" "exp" "board" "ctl";grid-template-rows:auto calc(var(--ws-dispo)*.27) minmax(var(--board-min,9rem),1fr) auto;--by:0px}
+  #lws .ws-board{margin-inline:calc(50% - 50vw)}
+  #lws .bd{border-radius:0}
+  #wsE{position:relative;display:grid;grid-template-columns:60px minmax(0,1fr);gap:10px;align-items:start;background:none;border-radius:0;padding:4px 0 0;overflow:hidden}
+  #wsE::after{display:none}
+  #wsE::before{content:"";position:absolute;left:63px;top:24px;border:7px solid transparent;border-left:0;border-right-color:var(--pan)}
+  #wsM{display:block;width:60px;height:60px}
+  #wsT{background:var(--pan);border-radius:16px;padding:10px 14px 12px;max-height:100%;overflow:auto;overscroll-behavior:contain;font-size:16px}
+  #wsT .coachm{display:block}
+  #wsT .coachm .masc{display:none}
+  #wsT .coachm .bulle{background:var(--row);padding:8px 12px;min-height:0}
+  #wsT .coachm .bulle::before{display:none}
+  #wsG .sbtn.ib .lb,#wsG .sbtn.ib[data-a=hint] .lb{position:static;width:auto;height:auto;clip-path:none;font-size:13px}
+  #wsG .sbtn.ib[data-a=hint]{padding:6px 2px;gap:4px}
+  #wsG .gbtn,#wsG .sbtn:not(.ib){flex-direction:row;align-self:center;min-height:46px;margin:0 6px;border-radius:12px;color:#fff;font-weight:800;white-space:normal;line-height:1.2}
+  #wsG .gbtn{box-shadow:0 3px 0 var(--gbd)}
+  #wsG .sbtn:not(.ib){background:var(--row)}
+}
 /* Mascotte plus petite, le texte de la bulle prend toute la largeur (la mascotte est logée dans le coin). */
 @container ws (max-width:520px){
   #wsE .coachm{display:block;--masc:38px}
@@ -254,10 +280,10 @@ table.val tr:last-child td{border-bottom:0}
   <div class="ws" id="lws" hidden>
     <div class="ws-head" id="wsH"></div>
     <div class="ws-board" id="wsB"></div>
-    <div class="ws-exp" id="wsE"><div id="wsP"></div></div>
-    <div class="ws-ctl lect" id="wsC">
+    <div class="ws-exp" id="wsE"><img id="wsM" class="masc" alt="" width="200" height="200" aria-hidden="true"><div id="wsT"><div id="wsP"></div></div></div>
+    <div class="ws-ctl lect plat" id="wsC">
       <div class="lect-h"><span class="lect-n" id="bN"></span><div class="lect-pr"><i></i></div></div>
-      <div class="lect-r"><div class="lect-g" id="wsG"><button id="bRet" data-s="-1" aria-label="Retour à l’étape précédente" title="Retour"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button></div><div class="snav" id="snav"></div></div>
+      <div class="lect-r"><div class="lect-g" id="wsG"><button id="bRet" data-s="-1" aria-label="Retour à l’étape précédente" title="Retour"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg><span class="lb">Retour</span></button></div><div class="snav" id="snav"></div></div>
     </div>
   </div>
   <div id="qhead"></div>
@@ -311,7 +337,9 @@ const ICO={
   obs:'<rect x="3" y="5" width="8" height="6" rx="1"/><rect x="13" y="5" width="8" height="6" rx="1"/><rect x="8" y="13" width="8" height="6" rx="1"/>',
   coords:'<path d="M4 20V4M4 20h16"/><path d="M8 8h3M8 12h3M13 16v-3M17 16v-3"/>',
   hint:'<path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.7.5 1.1 1.3 1.1 2.2h5c0-.9.4-1.7 1.1-2.2A6 6 0 0 0 12 3Z"/>'};
-const ib=(a,t,extra='')=>`<button class="sbtn ib" data-a="${a}" aria-label="${t}" title="${t}"${extra}><svg viewBox="0 0 24 24" aria-hidden="true">${ICO[a]}</svg><span class="lb">${t}</span></button>`;
+// Libellé court affiché sous l'icône (barre plate du téléphone) ; le libellé complet reste pour l'accessibilité.
+const LBC={coords:'Cases',reset:'Refaire',obs:'Obstacles',undo:'Annuler',hint:'Indice'};
+const ib=(a,t,extra='')=>`<button class="sbtn ib" data-a="${a}" aria-label="${t}" title="${t}"${extra}><svg viewBox="0 0 24 24" aria-hidden="true">${ICO[a]}</svg><span class="lb">${LBC[a]||t}</span></button>`;
 const setLb=(b,t)=>{if(!b)return;b.setAttribute('aria-label',t);b.title=t;const l=b.querySelector('.lb');if(l)l.textContent=t;else b.textContent=t};
 
 /* ===== échiquier ===== */
@@ -342,8 +370,9 @@ function draw(){
 function setMsg(t,k='',sm='',o){const M=$('msg');M.className='msg '+k;M.dataset.t=t;const E=window.Echecs,expr=(o&&o.expr)||(k==='good'?'bravo':k==='bad'?'oups':k==='tip'?'astuce':'explique');
   if(E&&E.coach)E.coach(M,Object.assign({qui:'prof',expr,texte:t+(sm?`<small>${sm}</small>`:''),voix:k==='good'||k==='bad'||k==='tip',cle:t+sm,auto:true},o||{}));
   else M.innerHTML=t+(sm?`<small>${sm}</small>`:'');
-  // Dans l'écran de travail : la bulle reste visible quand elle change.
-  const z=$('wsE');if(!$('lws').hidden&&M.parentNode===z){const b=M.offsetTop+M.offsetHeight-z.clientHeight+8;if(b>z.scrollTop)z.scrollTop=b}}
+  // Dans l'écran de travail : le petit prof du haut prend l'expression du message, et la bulle reste visible quand elle change.
+  const W=$('wsM');if(W&&E&&E.mascotte){const u=E.mascotte('prof',expr);if(W.getAttribute('src')!==u){const p=W.hasAttribute('src');W.src=u;if(p){W.classList.remove('pop');void W.offsetWidth;W.classList.add('pop')}}}
+  if(!$('lws').hidden&&$('wsT').contains(M)){const T=$('wsT'),z=getComputedStyle(T).overflowY==='auto'?T:$('wsE');const b=M.getBoundingClientRect().bottom-z.getBoundingClientRect().bottom+8;if(b>0)z.scrollTop+=b}}
 function statusTxt(c){
   if(c.in_checkmate())return ['Échec et mat ! Les '+side(c.turn()==='w'?'b':'w')+' gagnent.','good'];
   if(c.in_stalemate())return ['Pat : les '+side(c.turn())+' n’ont aucun coup légal et ne sont pas en échec. Partie nulle.','info'];
@@ -640,7 +669,7 @@ function lesson(id){
 // en mode « toute la leçon » ou au quiz, ils reprennent leur place.
 const WSP=[];
 function wsMode(on){
-  if(!WSP.length)[['lhd','wsH'],['bwrap','wsB'],['ltext','wsE'],['sub','wsE'],['checks','wsE'],['nota','wsE'],['msg','wsE'],['ctl','wsC']].forEach(([id,to])=>{
+  if(!WSP.length)[['lhd','wsH'],['bwrap','wsB'],['ltext','wsT'],['sub','wsT'],['checks','wsT'],['nota','wsT'],['msg','wsT'],['ctl','wsC']].forEach(([id,to])=>{
     const el=id==='lhd'?document.querySelector('#lesson .lhead'):id==='bwrap'?document.querySelector('#lab .bwrap'):$(id);
     const m=document.createComment(id);el.before(m);WSP.push({el,m,to})});
   WSP.forEach(p=>{if(on){if(p.el.parentNode!==$(p.to))(p.to==='wsC'?$('wsG'):$(p.to)).appendChild(p.el)}else if(p.el.parentNode!==p.m.parentNode)p.m.after(p.el)});
@@ -661,10 +690,10 @@ function showStep(){
   const s=L.steps[STEP];
   const q=s.q?`<div class="q sq"><h3>${esc(s.q.q)}</h3><div class="opts">${s.q.o.map((o,j)=>`<button data-qo="${j}">${esc(o)}</button>`).join('')}</div><p class="ex" hidden></p></div>`:'';
   $('wsP').innerHTML='';{const E=window.Echecs;if(E&&E.lectProg)E.lectProg($('wsC'),STEP+1,tot,'Étape')}
-  $('ltext').innerHTML=`<div class="box stp"><h2>${esc(s.h)}</h2>${s.t}${q}</div>`;$('wsE').scrollTop=0;
+  $('ltext').innerHTML=`<div class="box stp"><h2>${esc(s.h)}</h2>${s.t}${q}</div>`;$('wsE').scrollTop=$('wsT').scrollTop=0;
   $('bRet').disabled=!STEP;
-  $('snav').innerHTML=`<button class="lect-m" data-s="1"><span>${STEP===n-1?'Passer au quiz':'Continuer'}</span>${window.Echecs&&Echecs.ico?Echecs.ico('fleche'):''}</button>`;
-  loadSc(s.sc);$('wsE').scrollTop=0;
+  $('snav').innerHTML=`<button class="lect-m" data-s="1">${STEP===n-1?'<span class="pl-non">Passer au quiz</span><span class="pl-oui">Quiz</span>':'<span>Continuer</span>'}${window.Echecs&&Echecs.ico?Echecs.ico('fleche'):''}</button>`;
+  loadSc(s.sc);$('wsE').scrollTop=$('wsT').scrollTop=0;
 }
 function stepClick(e){
   const nv=e.target.closest('[data-s]');
