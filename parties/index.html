@@ -57,6 +57,10 @@ b{color:#fff}
 .hhead{display:flex;flex-wrap:wrap;gap:16px;align-items:end;justify-content:space-between}
 .hhead h1{font-size:clamp(28px,4vw,40px)}
 .hhead p{color:var(--mute);margin:6px 0 0;max-width:660px}
+.hhead .jbtn{margin-top:12px}
+/* Noms des joueurs : liens vers leur fiche (joueurs.html) */
+a.jl{color:inherit;text-decoration:underline;text-decoration-style:dotted;text-decoration-color:#ffffff80;text-underline-offset:3px}
+a.jl:hover{text-decoration-style:solid;text-decoration-color:currentColor}
 .stat{background:var(--pan);border-radius:8px;padding:10px 16px;min-width:110px}
 .stat b{display:block;font-size:24px;font-family:Montserrat,sans-serif}
 .stat span{color:var(--mute);font-size:13px}
@@ -266,7 +270,7 @@ b{color:#fff}
 
 <div class="wrap" id="home">
   <figure class="citation"><img src="../mascottes/alfil/explique.svg" alt="" width="200" height="200" aria-hidden="true"><div><blockquote>«&nbsp;Tout ce que je veux faire, c’est jouer aux échecs.&nbsp;»</blockquote><figcaption>— Bobby Fischer</figcaption></div></figure>
-  <div class="hhead"><div><h1>Parties célèbres</h1><p>Les plus belles parties de l’histoire, commentées coup par coup pour apprendre en regardant jouer les grands joueurs.</p></div><div class="stat" id="stat" hidden></div></div>
+  <div class="hhead"><div><h1>Parties célèbres</h1><p>Les plus belles parties de l’histoire, commentées coup par coup pour apprendre en regardant jouer les grands joueurs.</p><a class="sbtn jbtn" href="joueurs.html"><span aria-hidden="true">👤</span> Les joueurs</a></div><div class="stat" id="stat" hidden></div></div>
   <div class="filters" id="filters"></div>
   <div class="grid" id="grid"></div>
 </div>
@@ -332,6 +336,14 @@ function prep(g){
   return g;
 }
 const label=(g,i)=>{const p=g.ply0+i;return Math.floor(p/2)+1+(p%2?'…':'.')};
+// Fiches des joueurs (joueurs.json) : les noms deviennent des liens. Facultatif : sans elles, les noms restent du texte.
+let JOU=null;
+const jouP=fetch('joueurs.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(d=>{if(d)JOU={par:d.par_partie||{},nom:Object.fromEntries(d.joueurs.map(j=>[j.id,j.nom]))}}).catch(()=>{});
+// Nom d'un camp en HTML : un lien par joueur (deux pour la partie de l'Opéra), ou le texte de la partie.
+function noms(g,col){const txt=col==='w'?g.blancs:g.noirs,ids=JOU&&JOU.par[g.id]&&JOU.par[g.id][col==='w'?'blancs':'noirs'];
+  if(!ids||!ids.length||!ids.every(i=>JOU.nom[i]))return esc(txt);
+  const l=i=>`<a class="jl" href="joueurs.html?id=${encodeURIComponent(i)}&amp;partie=${encodeURIComponent(g.id)}">${esc(ids.length===1?txt:JOU.nom[i])}</a>`;
+  return ids.map(l).join(' et ')}
 async function load(){
   const idx=await fetch('games/index.json',{cache:'no-cache'}).then(r=>r.json());
   ORDER=idx.parties;
@@ -375,7 +387,7 @@ function open(g){
   G=g;P=0;V=null;FLIP=g.orientation==='noirs';ctx(false);stop();if(DV){if(DV.t)clearTimeout(DV.t);DV=null}setTimeout(dvBar);
   $('gk').innerHTML=`<span class="tag ${g.niveau}">${NIV[g.niveau]}</span><span>${esc(g.lieu)}, ${esc(g.annee)}</span><span>·</span><span>${esc(g.ouverture)}${g.eco?` (${esc(g.eco)})`:''}</span>`;
   $('gt').textContent=g.surnom||`${g.blancs} – ${g.noirs}`;
-  $('gvs').innerHTML=`<b>${esc(g.blancs)}</b> (Blancs) – <b>${esc(g.noirs)}</b> (Noirs) · ${esc(g.resultat.replace('1/2-1/2','½-½'))}`;
+  $('gvs').innerHTML=`<b>${noms(g,'w')}</b> (Blancs) – <b>${noms(g,'b')}</b> (Noirs) · ${esc(g.resultat.replace('1/2-1/2','½-½'))}`;
   const [p1,...rest]=g.intro;
   $('intro').className='intro'+(rest.length?'':' solo');
   $('intro').innerHTML=`<h2>Le contexte</h2><p>${rich(p1)}</p>${rest.map(p=>`<p class="more">${rich(p)}</p>`).join('')}<button class="tog" data-a="intro">Lire la suite ▾</button>`;
@@ -388,9 +400,9 @@ function open(g){
   $('pn').innerHTML=(prev?`<a class="sbtn" href="#${prev.id}">‹ ${esc(prev.surnom||prev.blancs)}</a>`:'<span></span>')+(next?`<a class="sbtn" href="#${next.id}">${esc(next.surnom||next.blancs)} ›</a>`:'');
   render();
 }
-function who(col){const g=G,name=col==='w'?g.blancs:g.noirs;let sc='';
+function who(col){const g=G;let sc='';
   if(!V&&P===g.coups.length){sc=g.resultat==='1/2-1/2'?'½':(g.resultat==='1-0')===(col==='w')?'1':'0'}
-  return `<i class="${col}"></i><span>${esc(name)} <em>${col==='w'?'Blancs':'Noirs'}</em></span>${sc?`<span class="sc">${sc}</span>`:''}`}
+  return `<i class="${col}"></i><span>${noms(g,col)} <em>${col==='w'?'Blancs':'Noirs'}</em></span>${sc?`<span class="sc">${sc}</span>`:''}`}
 function sqXY(sq){const f=FL.indexOf(sq[0]),r=+sq[1]-1;return FLIP?[(7-f)*100+50,r*100+50]:[f*100+50,(7-r)*100+50]}
 function arrow(spec){
   let col='g',s=spec;if(s[1]===':'){col=s[0];s=s.slice(2)}
@@ -623,7 +635,7 @@ function route(){
   window.scrollTo(0,0);
 }
 addEventListener('hashchange',route);
-load().then(route).catch(err=>{$('home').hidden=true;$('oops').hidden=false;$('errt').innerHTML='<b>Les parties n’ont pas pu être chargées.</b><br>Vérifie ta connexion puis recharge la page.';console.error(err)});
+load().then(()=>jouP).then(route).catch(err=>{$('home').hidden=true;$('oops').hidden=false;$('errt').innerHTML='<b>Les parties n’ont pas pu être chargées.</b><br>Vérifie ta connexion puis recharge la page.';console.error(err)});
 }
 </script>
 </body>

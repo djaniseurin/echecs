@@ -1,0 +1,1711 @@
+{
+  "version": 1,
+  "maj": "2026-12-13",
+  "note": "Textes originaux écrits pour PawnFish. Faits vérifiés sur les sources indiquées pour chaque joueur. Joueurs vivants : uniquement des faits de carrière.",
+  "epoques": [
+    {
+      "id": "pionniers",
+      "nom": "Les pionniers",
+      "periode": "XVIIIe siècle"
+    },
+    {
+      "id": "romantique",
+      "nom": "L’époque romantique",
+      "periode": "1840 – 1880"
+    },
+    {
+      "id": "classiques",
+      "nom": "Les grands classiques",
+      "periode": "1880 – 1940"
+    },
+    {
+      "id": "sovietique",
+      "nom": "L’âge d’or soviétique",
+      "periode": "1940 – 1985"
+    },
+    {
+      "id": "moderne",
+      "nom": "L’ère des ordinateurs",
+      "periode": "1985 – aujourd’hui"
+    }
+  ],
+  "par_partie": {
+    "legal": {
+      "blancs": [
+        "legal"
+      ],
+      "noirs": [
+        "saint-brie"
+      ]
+    },
+    "opera": {
+      "blancs": [
+        "morphy"
+      ],
+      "noirs": [
+        "brunswick",
+        "isouard"
+      ]
+    },
+    "immortelle": {
+      "blancs": [
+        "anderssen"
+      ],
+      "noirs": [
+        "kieseritzky"
+      ]
+    },
+    "toujours-jeune": {
+      "blancs": [
+        "anderssen"
+      ],
+      "noirs": [
+        "dufresne"
+      ]
+    },
+    "steinitz-bardeleben": {
+      "blancs": [
+        "steinitz"
+      ],
+      "noirs": [
+        "bardeleben"
+      ]
+    },
+    "rotlewi-rubinstein": {
+      "blancs": [
+        "rotlewi"
+      ],
+      "noirs": [
+        "rubinstein"
+      ]
+    },
+    "reti-tartakower": {
+      "blancs": [
+        "reti"
+      ],
+      "noirs": [
+        "tartakower"
+      ]
+    },
+    "levitsky-marshall": {
+      "blancs": [
+        "levitsky"
+      ],
+      "noirs": [
+        "marshall"
+      ]
+    },
+    "lasker-thomas": {
+      "blancs": [
+        "edward-lasker"
+      ],
+      "noirs": [
+        "thomas"
+      ]
+    },
+    "samisch-nimzowitsch": {
+      "blancs": [
+        "samisch"
+      ],
+      "noirs": [
+        "nimzowitsch"
+      ]
+    },
+    "botvinnik-capablanca": {
+      "blancs": [
+        "botvinnik"
+      ],
+      "noirs": [
+        "capablanca"
+      ]
+    },
+    "byrne-fischer": {
+      "blancs": [
+        "byrne"
+      ],
+      "noirs": [
+        "fischer"
+      ]
+    },
+    "spassky-bronstein": {
+      "blancs": [
+        "spassky"
+      ],
+      "noirs": [
+        "bronstein"
+      ]
+    },
+    "fischer-spassky-6": {
+      "blancs": [
+        "fischer"
+      ],
+      "noirs": [
+        "spassky"
+      ]
+    },
+    "karpov-kasparov-16": {
+      "blancs": [
+        "karpov"
+      ],
+      "noirs": [
+        "kasparov"
+      ]
+    },
+    "deepblue-kasparov": {
+      "blancs": [
+        "deep-blue"
+      ],
+      "noirs": [
+        "kasparov"
+      ]
+    },
+    "topalov-shirov": {
+      "blancs": [
+        "topalov"
+      ],
+      "noirs": [
+        "shirov"
+      ]
+    },
+    "kasparov-topalov": {
+      "blancs": [
+        "kasparov"
+      ],
+      "noirs": [
+        "topalov"
+      ]
+    },
+    "polgar-kasparov": {
+      "blancs": [
+        "polgar"
+      ],
+      "noirs": [
+        "kasparov"
+      ]
+    },
+    "carlsen-ernst": {
+      "blancs": [
+        "carlsen"
+      ],
+      "noirs": [
+        "ernst"
+      ]
+    }
+  },
+  "joueurs": [
+    {
+      "id": "legal",
+      "nom": "Kermur de Légal",
+      "nom_complet": "François Antoine de Legall, sire de Kermeur",
+      "type": "joueur",
+      "epoque": "pionniers",
+      "vie": "1702 – 1792",
+      "naissance": {
+        "annee": 1702,
+        "lieu": "Versailles"
+      },
+      "deces": {
+        "annee": 1792,
+        "lieu": "Paris"
+      },
+      "vivant": false,
+      "pays": "France",
+      "titre": "Le maître du Café de la Régence",
+      "style": "Un joueur rusé et pratique, qui punissait sans pitié les erreurs de développement.",
+      "portrait": "Au XVIIIe siècle, les meilleurs joueurs de Paris se retrouvent au Café de la Régence, près du Palais-Royal. Pendant des années, Légal y est le plus fort de tous, et peut-être même le plus fort du monde entre 1730 et 1755 environ.",
+      "moments": [
+        "Vers 1730 : il domine le Café de la Régence, le grand rendez-vous des joueurs parisiens.",
+        "Il enseigne les échecs au jeune François-André Philidor, qui deviendra le meilleur joueur de son siècle.",
+        "Son élève finit par le dépasser et le battre : la preuve que le maître avait bien travaillé !"
+      ],
+      "anecdote": "Son nom vit encore grâce au « mat de Légal », un piège où l’on abandonne sa dame pour mater avec trois petites pièces. Et Philidor, son élève, c’est l’auteur de la phrase en haut de la page des Bases.",
+      "lecon": "Avant de prendre une pièce qui a l’air offerte, demande-toi toujours : « Pourquoi me la donne-t-il ? »",
+      "parties": [
+        "legal"
+      ],
+      "photo": null,
+      "credit": {
+        "auteur": "",
+        "licence": "",
+        "lien": ""
+      },
+      "sources": [
+        {
+          "titre": "Wikipédia (en) – Legall de Kermeur",
+          "url": "https://en.wikipedia.org/wiki/Legall_de_Kermeur"
+        }
+      ]
+    },
+    {
+      "id": "saint-brie",
+      "nom": "Saint-Brie",
+      "nom_complet": null,
+      "type": "joueur",
+      "epoque": "pionniers",
+      "vie": "XVIIIe siècle",
+      "naissance": null,
+      "deces": null,
+      "vivant": false,
+      "pays": "France",
+      "titre": "L’adversaire mystère",
+      "style": "On ne connaît de lui qu’une seule partie… celle qu’il a perdue.",
+      "portrait": "On ne sait presque rien de Saint-Brie : ni son prénom, ni ses dates de naissance et de mort. Il fréquentait sans doute le Café de la Régence, où il a joué contre Légal la partie la plus courte et la plus célèbre de ce siècle.",
+      "moments": [
+        "Il joue à Paris, au milieu du XVIIIe siècle, à l’époque où les échecs se pratiquent dans les cafés.",
+        "La date de la partie elle-même est incertaine : les livres donnent souvent 1750, parfois plus tard.",
+        "Sa défaite est montrée aux débutants du monde entier depuis plus de 250 ans."
+      ],
+      "anecdote": null,
+      "lecon": "Quand l’adversaire laisse une pièce « en prise », regarde ce qui se passe juste après ta prise. Saint-Brie a vu la dame, mais pas le mat.",
+      "parties": [
+        "legal"
+      ],
+      "photo": null,
+      "credit": {
+        "auteur": "",
+        "licence": "",
+        "lien": ""
+      },
+      "sources": [
+        {
+          "titre": "Wikipédia (en) – Legall de Kermeur",
+          "url": "https://en.wikipedia.org/wiki/Legall_de_Kermeur"
+        }
+      ]
+    },
+    {
+      "id": "brunswick",
+      "nom": "Duc de Brunswick",
+      "nom_complet": "Charles II, duc de Brunswick",
+      "type": "joueur",
+      "epoque": "romantique",
+      "vie": "1804 – 1873",
+      "naissance": {
+        "annee": 1804,
+        "lieu": "Brunswick (Allemagne)"
+      },
+      "deces": {
+        "annee": 1873,
+        "lieu": "Genève (Suisse)"
+      },
+      "vivant": false,
+      "pays": "Allemagne",
+      "titre": "Duc allemand et amateur d’échecs",
+      "style": "Un amateur passionné, qui aimait jouer… même pendant l’opéra.",
+      "portrait": "Charles II hérite enfant du duché de Brunswick, en Allemagne, mais il est chassé de son trône par une révolte en 1830. Il vit ensuite surtout à Paris, où il fréquente l’opéra et joue aux échecs dans sa loge.",
+      "moments": [
+        "1815 : encore enfant, il hérite du duché de Brunswick.",
+        "1830 : une révolte l’oblige à quitter son duché ; il s’installe plus tard à Paris.",
+        "1858 : il invite Paul Morphy dans sa loge de l’opéra et perd, avec le comte Isouard, la partie la plus célèbre du XIXe siècle."
+      ],
+      "anecdote": "Il meurt à Genève en 1873 et lègue sa fortune à la ville, qui lui élève un grand monument au bord du lac.",
+      "lecon": "Jouer à deux n’aide pas si personne ne développe : le duc et le comte ont pris des pions pendant que Morphy sortait toute son armée.",
+      "parties": [
+        "opera"
+      ],
+      "photo": null,
+      "credit": {
+        "auteur": "",
+        "licence": "",
+        "lien": ""
+      },
+      "sources": [
+        {
+          "titre": "Wikipédia (en) – Charles II, Duke of Brunswick",
+          "url": "https://en.wikipedia.org/wiki/Charles_II,_Duke_of_Brunswick"
+        },
+        {
+          "titre": "Wikipédia (en) – Opera Game",
+          "url": "https://en.wikipedia.org/wiki/Opera_Game"
+        }
+      ]
+    },
+    {
+      "id": "isouard",
+      "nom": "Comte Isouard",
+      "nom_complet": "Comte Isouard de Vauvenargues",
+      "type": "joueur",
+      "epoque": "romantique",
+      "vie": "XIXe siècle",
+      "naissance": null,
+      "deces": null,
+      "vivant": false,
+      "pays": "France",
+      "titre": "Aristocrate, partenaire du duc",
+      "style": "Un amateur dont on ne connaît qu’une partie, jouée en équipe.",
+      "portrait": "On sait très peu de choses sur ce noble français, sinon qu’il était un proche du duc de Brunswick et qu’il l’accompagnait à l’opéra. C’est grâce à une seule défaite que son nom est encore connu aujourd’hui.",
+      "moments": [
+        "Il appartient à l’aristocratie française du XIXe siècle.",
+        "1858 : il joue en équipe avec le duc de Brunswick contre Paul Morphy, pendant une représentation à l’opéra.",
+        "La partie, perdue en 17 coups, devient un modèle étudié par tous les débutants."
+      ],
+      "anecdote": null,
+      "lecon": "À deux contre un, il faut un plan commun. Sans plan, deux têtes ne jouent pas mieux qu’une seule.",
+      "parties": [
+        "opera"
+      ],
+      "photo": null,
+      "credit": {
+        "auteur": "",
+        "licence": "",
+        "lien": ""
+      },
+      "sources": [
+        {
+          "titre": "Wikipédia (en) – Opera Game",
+          "url": "https://en.wikipedia.org/wiki/Opera_Game"
+        }
+      ]
+    },
+    {
+      "id": "kieseritzky",
+      "nom": "Lionel Kieseritzky",
+      "nom_complet": null,
+      "type": "joueur",
+      "epoque": "romantique",
+      "vie": "1806 – 1853",
+      "naissance": {
+        "annee": 1806,
+        "lieu": "Dorpat (aujourd’hui Tartu, Estonie)"
+      },
+      "deces": {
+        "annee": 1853,
+        "lieu": "Paris"
+      },
+      "vivant": false,
+      "pays": "Empire russe, puis France",
+      "titre": "Professeur au Café de la Régence",
+      "style": "Un attaquant inventif, spécialiste des gambits.",
+      "portrait": "Né dans l’actuelle Estonie, Kieseritzky enseigne d’abord les mathématiques, puis s’installe à Paris vers 1839. Au Café de la Régence, il donne des leçons et joue contre de l’argent ; il devient l’un des joueurs les plus forts de la ville.",
+      "moments": [
+        "Vers 1839 : il arrive à Paris et devient un pilier du Café de la Régence.",
+        "Il donne son nom à une variante du gambit du roi : le gambit Kieseritzky.",
+        "1851 : à Londres, il perd contre Adolf Anderssen la partie qu’on appellera « l’Immortelle »."
+      ],
+      "anecdote": "C’est lui-même qui a fait connaître l’Immortelle en la publiant dans sa revue d’échecs, alors qu’il l’avait perdue ! Il meurt pauvre à Paris, deux ans plus tard.",
+      "lecon": "Perdre une belle partie n’a rien de honteux. Rejoue tes défaites pour trouver le coup où tout a basculé : c’est comme ça qu’on progresse.",
+      "parties": [
+        "immortelle"
+      ],
+      "photo": null,
+      "credit": {
+        "auteur": "",
+        "licence": "",
+        "lien": ""
+      },
+      "sources": [
+        {
+          "titre": "Wikipédia (en) – Lionel Kieseritzky",
+          "url": "https://en.wikipedia.org/wiki/Lionel_Kieseritzky"
+        },
+        {
+          "titre": "Wikipédia (en) – Immortal Game",
+          "url": "https://en.wikipedia.org/wiki/Immortal_Game"
+        }
+      ]
+    },
+    {
+      "id": "anderssen",
+      "nom": "Adolf Anderssen",
+      "nom_complet": null,
+      "type": "joueur",
+      "epoque": "romantique",
+      "vie": "1818 – 1879",
+      "naissance": {
+        "annee": 1818,
+        "lieu": "Breslau (aujourd’hui Wrocław, Pologne)"
+      },
+      "deces": {
+        "annee": 1879,
+        "lieu": "Breslau"
+      },
+      "vivant": false,
+      "pays": "Prusse (Allemagne)",
+      "titre": "Vainqueur du premier grand tournoi international (1851)",
+      "style": "Le roi des sacrifices romantiques : il donne volontiers ses pièces pour attaquer le roi.",
+      "portrait": "Professeur de mathématiques à Breslau toute sa vie, Anderssen joue aux échecs pendant son temps libre… et devient le meilleur joueur de son époque. Il est célèbre pour deux chefs-d’œuvre d’attaque : l’Immortelle et la Toujours Jeune.",
+      "moments": [
+        "1851 : il gagne à Londres le premier grand tournoi international de l’histoire.",
+        "1858 : il perd un match contre Paul Morphy, puis en 1866 contre Wilhelm Steinitz.",
+        "1870 : à plus de 50 ans, il remporte le très fort tournoi de Baden-Baden."
+      ],
+      "anecdote": "Il n’a jamais été champion du monde officiel… parce que le titre n’existait pas encore ! Le premier championnat du monde n’a eu lieu qu’en 1886.",
+      "lecon": "Un sacrifice se juge à ce qu’il rapporte. Avant de donner une pièce, compte combien de pièces adverses peuvent encore venir défendre le roi.",
+      "parties": [
+        "immortelle",
+        "toujours-jeune"
+      ],
+      "photo": null,
+      "credit": {
+        "auteur": "",
+        "licence": "",
+        "lien": ""
+      },
+      "sources": [
+        {
+          "titre": "Wikipédia (en) – Adolf Anderssen",
+          "url": "https://en.wikipedia.org/wiki/Adolf_Anderssen"
+        },
+        {
+          "titre": "Wikipédia (en) – Evergreen Game",
+          "url": "https://en.wikipedia.org/wiki/Evergreen_Game"
+        }
+      ]
+    },
+    {
+      "id": "dufresne",
+      "nom": "Jean Dufresne",
+      "nom_complet": null,
+      "type": "joueur",
+      "epoque": "romantique",
+      "vie": "1829 – 1893",
+      "naissance": {
+        "annee": 1829,
+        "lieu": "Berlin"
+      },
+      "deces": {
+        "annee": 1893,
+        "lieu": "Berlin"
+      },
+      "vivant": false,
+      "pays": "Prusse (Allemagne)",
+      "titre": "Joueur berlinois et auteur d’échecs",
+      "style": "Un attaquant de l’école romantique, adversaire régulier d’Anderssen.",
+      "portrait": "Étudiant en droit passionné d’échecs, Jean Dufresne joue souvent contre Anderssen à Berlin. Il est surtout connu comme auteur : son petit manuel d’échecs a servi à des générations de joueurs allemands.",
+      "moments": [
+        "1852 : il perd contre Anderssen « la Toujours Jeune », une partie admirée depuis plus de 170 ans.",
+        "Il écrit plusieurs livres d’échecs, dont un recueil consacré aux parties de Paul Morphy.",
+        "1881 : il publie un petit manuel d’échecs, réédité et mis à jour pendant des décennies."
+      ],
+      "anecdote": "Le surnom de la partie (« Evergreen » en anglais, « Toujours Jeune » en français) a été donné par Wilhelm Steinitz, le futur premier champion du monde.",
+      "lecon": "Avant de lancer ta propre attaque, vérifie tous les échecs que ton adversaire peut donner. Dufresne avait une menace de mat… mais Anderssen a frappé le premier.",
+      "parties": [
+        "toujours-jeune"
+      ],
+      "photo": null,
+      "credit": {
+        "auteur": "",
+        "licence": "",
+        "lien": ""
+      },
+      "sources": [
+        {
+          "titre": "Wikipédia (en) – Jean Dufresne",
+          "url": "https://en.wikipedia.org/wiki/Jean_Dufresne"
+        },
+        {
+          "titre": "Wikipédia (en) – Evergreen Game",
+          "url": "https://en.wikipedia.org/wiki/Evergreen_Game"
+        }
+      ]
+    },
+    {
+      "id": "morphy",
+      "nom": "Paul Morphy",
+      "nom_complet": "Paul Charles Morphy",
+      "type": "joueur",
+      "epoque": "romantique",
+      "vie": "1837 – 1884",
+      "naissance": {
+        "annee": 1837,
+        "lieu": "La Nouvelle-Orléans (États-Unis)"
+      },
+      "deces": {
+        "annee": 1884,
+        "lieu": "La Nouvelle-Orléans"
+      },
+      "vivant": false,
+      "pays": "États-Unis",
+      "titre": "Meilleur joueur du monde en 1858–1859 (titre non officiel)",
+      "style": "Développer vite, ouvrir le jeu, attaquer : Morphy a montré le premier pourquoi le développement compte plus qu’un pion.",
+      "portrait": "Enfant prodige de La Nouvelle-Orléans, Morphy bat les meilleurs joueurs américains, puis traverse l’Atlantique en 1858 pour défier l’Europe. En quelques mois, il bat tout le monde… puis arrête la compétition alors qu’il n’a qu’une vingtaine d’années.",
+      "moments": [
+        "1850 : à 12 ans, il bat le maître hongrois Johann Löwenthal, de passage dans sa ville.",
+        "1857 : il remporte à New York le premier grand tournoi américain.",
+        "1858 : à Paris, il bat Adolf Anderssen en match et joue des parties à l’aveugle contre plusieurs adversaires à la fois."
+      ],
+      "anecdote": "On l’a surnommé « la fierté et la tristesse des échecs » : la fierté pour son génie, la tristesse parce qu’il a quitté le jeu au sommet.",
+      "lecon": "Dans l’ouverture, chaque coup doit amener une nouvelle pièce au combat. Si tu as deux pièces développées de plus que ton adversaire, cherche à ouvrir le jeu.",
+      "parties": [
+        "opera"
+      ],
+      "photo": null,
+      "credit": {
+        "auteur": "",
+        "licence": "",
+        "lien": ""
+      },
+      "sources": [
+        {
+          "titre": "Wikipédia (en) – Paul Morphy",
+          "url": "https://en.wikipedia.org/wiki/Paul_Morphy"
+        },
+        {
+          "titre": "Wikipédia (en) – Opera Game",
+          "url": "https://en.wikipedia.org/wiki/Opera_Game"
+        }
+      ]
+    },
+    {
+      "id": "steinitz",
+      "nom": "Wilhelm Steinitz",
+      "nom_complet": null,
+      "type": "joueur",
+      "epoque": "classiques",
+      "vie": "1836 – 1900",
+      "naissance": {
+        "annee": 1836,
+        "lieu": "Prague (aujourd’hui Tchéquie)"
+      },
+      "deces": {
+        "annee": 1900,
+        "lieu": "New York"
+      },
+      "vivant": false,
+      "pays": "Autriche, puis États-Unis",
+      "titre": "1er champion du monde officiel (1886 – 1894)",
+      "style": "Le père du jeu positionnel : accumuler de petits avantages avant d’attaquer.",
+      "portrait": "D’abord attaquant romantique comme ses rivaux, Steinitz comprend que les attaques ne réussissent que si la position les justifie. Il construit une vraie théorie des échecs : structure de pions, cases faibles, avantages qui durent.",
+      "moments": [
+        "1866 : il bat Adolf Anderssen en match et devient, dans les faits, le meilleur joueur du monde.",
+        "1886 : il bat Johannes Zukertort et devient le premier champion du monde officiel.",
+        "1894 : il perd son titre contre le jeune Emanuel Lasker."
+      ],
+      "anecdote": "À Hastings, en 1895, son adversaire von Bardeleben a quitté la salle sans abandonner. Steinitz a alors montré aux spectateurs le mat en 10 coups qu’il avait prévu.",
+      "lecon": "N’attaque pas parce que tu en as envie, mais parce que tu as un avantage (pièces plus actives, roi adverse mal protégé). Sinon, améliore ta position pièce par pièce.",
+      "parties": [
+        "steinitz-bardeleben"
+      ],
+      "photo": null,
+      "credit": {
+        "auteur": "",
+        "licence": "",
+        "lien": ""
+      },
+      "sources": [
+        {
+          "titre": "Wikipédia (en) – Wilhelm Steinitz",
+          "url": "https://en.wikipedia.org/wiki/Wilhelm_Steinitz"
+        }
+      ]
+    },
+    {
+      "id": "marshall",
+      "nom": "Frank Marshall",
+      "nom_complet": "Frank James Marshall",
+      "type": "joueur",
+      "epoque": "classiques",
+      "vie": "1877 – 1944",
+      "naissance": {
+        "annee": 1877,
+        "lieu": "New York"
+      },
+      "deces": {
+        "annee": 1944,
+        "lieu": "New Jersey (États-Unis)"
+      },
+      "vivant": false,
+      "pays": "États-Unis",
+      "titre": "Champion des États-Unis pendant 27 ans (1909 – 1936)",
+      "style": "Un attaquant redoutable, roi des pièges et des sauvetages incroyables.",
+      "portrait": "Marshall est l’un des joueurs américains les plus populaires du XXe siècle. Il adore les positions compliquées où son imagination fait la différence, et il est connu pour sauver des parties qui semblaient perdues.",
+      "moments": [
+        "1909 : il devient champion des États-Unis et garde le titre jusqu’en 1936.",
+        "1915 : il fonde à New York le Marshall Chess Club, qui existe toujours.",
+        "1918 : contre Capablanca, il lance dans l’ouverture espagnole « l’attaque Marshall », encore jouée par les meilleurs."
+      ],
+      "anecdote": "Selon la légende qu’il racontait lui-même, après 23…Qg3 !! contre Levitsky, les spectateurs ont jeté des pièces d’or sur l’échiquier.",
+      "lecon": "Une pièce « en prise » n’est pas forcément perdue : regarde ce que l’adversaire perd s’il la prend. Les coups les plus forts sont parfois ceux qui semblent impossibles.",
+      "parties": [
+        "levitsky-marshall"
+      ],
+      "photo": null,
+      "credit": {
+        "auteur": "",
+        "licence": "",
+        "lien": ""
+      },
+      "sources": [
+        {
+          "titre": "Wikipédia (en) – Frank Marshall",
+          "url": "https://en.wikipedia.org/wiki/Frank_Marshall_(chess_player)"
+        }
+      ]
+    },
+    {
+      "id": "levitsky",
+      "nom": "Stepan Levitsky",
+      "nom_complet": null,
+      "type": "joueur",
+      "epoque": "classiques",
+      "vie": "1876 – 1924",
+      "naissance": {
+        "annee": 1876,
+        "lieu": "Russie"
+      },
+      "deces": {
+        "annee": 1924,
+        "lieu": "Russie"
+      },
+      "vivant": false,
+      "pays": "Russie",
+      "titre": "Vainqueur du tournoi panrusse de 1911",
+      "style": "Un joueur combatif, parmi les meilleurs de Russie au début du XXe siècle.",
+      "portrait": "Levitsky fait partie de la première génération de maîtres russes, à l’époque de Mikhaïl Tchigorine. Il joue les grands tournois de Russie pendant plus de quinze ans.",
+      "moments": [
+        "1899 : il termine 3e du premier championnat de Russie, gagné par Tchigorine.",
+        "1911 : il remporte le tournoi panrusse de Saint-Pétersbourg et obtient le titre de maître.",
+        "1913 : il perd un match contre le jeune Alexandre Alekhine, futur champion du monde."
+      ],
+      "anecdote": null,
+      "lecon": "Avant de prendre une pièce, regarde toutes les réponses de l’adversaire. Contre Marshall, chaque prise de la dame perdait !",
+      "parties": [
+        "levitsky-marshall"
+      ],
+      "photo": null,
+      "credit": {
+        "auteur": "",
+        "licence": "",
+        "lien": ""
+      },
+      "sources": [
+        {
+          "titre": "Wikipédia (en) – Stepan Levitsky",
+          "url": "https://en.wikipedia.org/wiki/Stepan_Levitsky"
+        },
+        {
+          "titre": "Chess.com – Levitsky",
+          "url": "https://www.chess.com/article/view/levitsky"
+        }
+      ]
+    },
+    {
+      "id": "rubinstein",
+      "nom": "Akiba Rubinstein",
+      "nom_complet": null,
+      "type": "joueur",
+      "epoque": "classiques",
+      "vie": "1880 – 1961",
+      "naissance": {
+        "annee": 1880,
+        "lieu": "Stawiski (Pologne)"
+      },
+      "deces": {
+        "annee": 1961,
+        "lieu": "Anvers (Belgique)"
+      },
+      "vivant": false,
+      "pays": "Pologne",
+      "titre": "Grand maître, maître des finales de tours",
+      "style": "Un jeu pur et logique ; ses finales de tours sont encore étudiées comme des modèles.",
+      "portrait": "Né dans une famille modeste de Pologne, Rubinstein se destinait à des études religieuses, mais il choisit les échecs. Vers 1912, il est l’un des deux ou trois meilleurs joueurs du monde ; la Première Guerre mondiale empêche son match contre le champion Emanuel Lasker.",
+      "moments": [
+        "1907 : il bat Rotlewi avec une combinaison célèbre et gagne le tournoi de Karlsbad.",
+        "1912 : il gagne cinq grands tournois dans la même année, un exploit très rare.",
+        "1950 : la FIDE lui donne le titre de grand maître, parmi les tout premiers."
+      ],
+      "anecdote": "Une variante très jouée de la défense nimzo-indienne porte son nom (avec 4.e3).",
+      "lecon": "En finale, active ta tour : derrière un pion passé ou sur la 7e rangée, elle vaut bien plus qu’une tour qui attend.",
+      "parties": [
+        "rotlewi-rubinstein"
+      ],
+      "photo": null,
+      "credit": {
+        "auteur": "",
+        "licence": "",
+        "lien": ""
+      },
+      "sources": [
+        {
+          "titre": "Wikipédia (en) – Akiba Rubinstein",
+          "url": "https://en.wikipedia.org/wiki/Akiba_Rubinstein"
+        }
+      ]
+    },
+    {
+      "id": "thomas",
+      "nom": "Sir George Thomas",
+      "nom_complet": "Sir George Alan Thomas, 7e baronnet",
+      "type": "joueur",
+      "epoque": "classiques",
+      "vie": "1881 – 1972",
+      "naissance": {
+        "annee": 1881,
+        "lieu": "Tarabya, près d’Istanbul (Turquie)"
+      },
+      "deces": {
+        "annee": 1972,
+        "lieu": "Londres"
+      },
+      "vivant": false,
+      "pays": "Royaume-Uni",
+      "titre": "Champion de Grande-Bretagne… d’échecs et de badminton",
+      "style": "Un joueur solide et un sportif complet, à l’aise sur tous les terrains.",
+      "portrait": "Sir George Thomas est un cas unique : il est à la fois l’un des meilleurs joueurs d’échecs britanniques et l’un des plus grands champions de badminton de l’histoire. Il joue même au tennis à Wimbledon.",
+      "moments": [
+        "1912 : il perd contre Edward Lasker une partie où son roi est chassé jusqu’en g1.",
+        "1923 et 1934 : il devient champion de Grande-Bretagne d’échecs.",
+        "1934–1935 : au tournoi de Hastings, il partage la 1re place et bat au passage Capablanca et Botvinnik."
+      ],
+      "anecdote": "Au badminton, il gagne 21 titres aux championnats d’Angleterre. La grande compétition mondiale par équipes masculines porte son nom : la Thomas Cup.",
+      "lecon": "Une défaite spectaculaire n’empêche pas de devenir champion : Thomas a perdu une partie célèbre en 1912… et a gagné le championnat de Grande-Bretagne onze ans plus tard.",
+      "parties": [
+        "lasker-thomas"
+      ],
+      "photo": null,
+      "credit": {
+        "auteur": "",
+        "licence": "",
+        "lien": ""
+      },
+      "sources": [
+        {
+          "titre": "Wikipédia (en) – Sir George Thomas, 7th Baronet",
+          "url": "https://en.wikipedia.org/wiki/Sir_George_Thomas,_7th_Baronet"
+        }
+      ]
+    },
+    {
+      "id": "edward-lasker",
+      "nom": "Edward Lasker",
+      "nom_complet": null,
+      "type": "joueur",
+      "epoque": "classiques",
+      "vie": "1885 – 1981",
+      "naissance": {
+        "annee": 1885,
+        "lieu": "Kempen (aujourd’hui Kępno, Pologne)"
+      },
+      "deces": {
+        "annee": 1981,
+        "lieu": "New York"
+      },
+      "vivant": false,
+      "pays": "Allemagne, puis États-Unis",
+      "titre": "Maître international, ingénieur et écrivain",
+      "style": "Un joueur précis et un excellent pédagogue.",
+      "portrait": "Ingénieur de formation, Edward Lasker vit en Allemagne puis à Londres, avant de s’installer aux États-Unis en 1914. Il compte parmi les meilleurs joueurs américains de son temps et écrit des livres d’échecs très lus.",
+      "moments": [
+        "1912 : à Londres, il chasse le roi de George Thomas jusqu’à l’autre bout de l’échiquier.",
+        "1914 : il s’installe aux États-Unis, où il travaille comme ingénieur.",
+        "1963 : la FIDE lui accorde le titre de maître international."
+      ],
+      "anecdote": "Attention à la confusion : Edward Lasker n’est pas Emanuel Lasker, le champion du monde ! Ils n’étaient que de lointains parents. Edward a aussi aidé à faire connaître le jeu de go en Occident.",
+      "lecon": "Quand le roi adverse sort de son abri, donne des échecs qui font entrer de nouvelles pièces dans l’attaque. Un roi pourchassé finit souvent par tomber.",
+      "parties": [
+        "lasker-thomas"
+      ],
+      "photo": null,
+      "credit": {
+        "auteur": "",
+        "licence": "",
+        "lien": ""
+      },
+      "sources": [
+        {
+          "titre": "Wikipédia (en) – Edward Lasker",
+          "url": "https://en.wikipedia.org/wiki/Edward_Lasker"
+        }
+      ]
+    },
+    {
+      "id": "nimzowitsch",
+      "nom": "Aron Nimzowitsch",
+      "nom_complet": null,
+      "type": "joueur",
+      "epoque": "classiques",
+      "vie": "1886 – 1935",
+      "naissance": {
+        "annee": 1886,
+        "lieu": "Riga (Lettonie)"
+      },
+      "deces": {
+        "annee": 1935,
+        "lieu": "Copenhague (Danemark)"
+      },
+      "vivant": false,
+      "pays": "Lettonie, puis Danemark",
+      "titre": "Penseur des échecs, auteur de « Mon système »",
+      "style": "Bloquer, prévenir, surprotéger : il a mis des mots sur des idées que personne n’avait expliquées.",
+      "portrait": "Nimzowitsch est l’un des chefs de l’école « hypermoderne ». Son livre Mon système explique des idées devenues classiques : la prophylaxie (empêcher les plans adverses), le blocage des pions passés et la surprotection des points importants.",
+      "moments": [
+        "1922 : il s’installe à Copenhague, au Danemark.",
+        "1923 : il bat Sämisch dans la partie dite du « zugzwang immortel ».",
+        "1929 : il gagne le grand tournoi de Karlsbad, devant Capablanca."
+      ],
+      "anecdote": "Il a donné son nom à l’une des défenses les plus jouées au plus haut niveau : la nimzo-indienne. Et il est né à Riga, comme Mikhaïl Tal et Alexeï Shirov.",
+      "lecon": "Avant de jouer ton plan, demande-toi : « Que veut faire mon adversaire ? » Empêcher son meilleur coup est souvent plus fort que jouer le tien.",
+      "parties": [
+        "samisch-nimzowitsch"
+      ],
+      "photo": null,
+      "credit": {
+        "auteur": "",
+        "licence": "",
+        "lien": ""
+      },
+      "sources": [
+        {
+          "titre": "Wikipédia (en) – Aron Nimzowitsch",
+          "url": "https://en.wikipedia.org/wiki/Aron_Nimzowitsch"
+        }
+      ]
+    },
+    {
+      "id": "tartakower",
+      "nom": "Savielly Tartakower",
+      "nom_complet": null,
+      "type": "joueur",
+      "epoque": "classiques",
+      "vie": "1887 – 1956",
+      "naissance": {
+        "annee": 1887,
+        "lieu": "Rostov-sur-le-Don (Russie)"
+      },
+      "deces": {
+        "annee": 1956,
+        "lieu": "Paris"
+      },
+      "vivant": false,
+      "pays": "Pologne, puis France",
+      "titre": "Grand maître, écrivain, champion de France 1953",
+      "style": "Un joueur original, amateur d’ouvertures inattendues… et de bons mots.",
+      "portrait": "Docteur en droit, Tartakower est l’un des personnages les plus attachants de l’histoire des échecs. Il joue pour la Pologne, puis vit en France, où il devient champion national. Ses formules pleines d’humour sont encore citées partout.",
+      "moments": [
+        "1910 : à Vienne, il perd contre Richard Réti une partie de seulement 11 coups.",
+        "Pendant la Seconde Guerre mondiale, il rejoint la Résistance française sous le nom de « lieutenant Cartier ».",
+        "1953 : il devient champion de France."
+      ],
+      "anecdote": "Son livre Bréviaire des échecs a appris le jeu à des générations de joueurs francophones.",
+      "lecon": "Ne laisse pas ton roi au centre quand les lignes s’ouvrent : roque tôt, surtout tant que les dames sont encore sur l’échiquier.",
+      "parties": [
+        "reti-tartakower"
+      ],
+      "photo": null,
+      "credit": {
+        "auteur": "",
+        "licence": "",
+        "lien": ""
+      },
+      "sources": [
+        {
+          "titre": "Wikipédia (en) – Savielly Tartakower",
+          "url": "https://en.wikipedia.org/wiki/Savielly_Tartakower"
+        }
+      ]
+    },
+    {
+      "id": "capablanca",
+      "nom": "José Raúl Capablanca",
+      "nom_complet": null,
+      "type": "joueur",
+      "epoque": "classiques",
+      "vie": "1888 – 1942",
+      "naissance": {
+        "annee": 1888,
+        "lieu": "La Havane (Cuba)"
+      },
+      "deces": {
+        "annee": 1942,
+        "lieu": "New York"
+      },
+      "vivant": false,
+      "pays": "Cuba",
+      "titre": "3e champion du monde (1921 – 1927)",
+      "style": "Simplicité, rapidité et finales parfaites : il faisait paraître les échecs faciles.",
+      "portrait": "Enfant prodige cubain, Capablanca est l’un des joueurs les plus naturels de l’histoire. Il joue vite, simplifie les positions et gagne les finales avec une précision qui inspirera plus tard Fischer et Karpov.",
+      "moments": [
+        "1901 : à 12 ans, il bat en match le champion de Cuba, Juan Corzo.",
+        "1921 : à La Havane, il bat Emanuel Lasker et devient champion du monde.",
+        "1927 : il perd son titre contre Alexandre Alekhine, à Buenos Aires."
+      ],
+      "anecdote": "Il travaillait aussi comme diplomate pour Cuba. Son livre Principes fondamentaux des échecs (1921) reste un classique pour progresser.",
+      "lecon": "Quand tu as l’avantage, simplifie : échange des pièces et va vers la finale. Moins il reste de pièces, plus un petit avantage compte.",
+      "parties": [
+        "botvinnik-capablanca"
+      ],
+      "photo": null,
+      "credit": {
+        "auteur": "",
+        "licence": "",
+        "lien": ""
+      },
+      "sources": [
+        {
+          "titre": "Wikipédia (en) – José Raúl Capablanca",
+          "url": "https://en.wikipedia.org/wiki/Jos%C3%A9_Ra%C3%BAl_Capablanca"
+        },
+        {
+          "titre": "Chess.com – Jose Raul Capablanca",
+          "url": "https://www.chess.com/players/jose-raul-capablanca"
+        }
+      ]
+    },
+    {
+      "id": "reti",
+      "nom": "Richard Réti",
+      "nom_complet": null,
+      "type": "joueur",
+      "epoque": "classiques",
+      "vie": "1889 – 1929",
+      "naissance": {
+        "annee": 1889,
+        "lieu": "Pezinok (aujourd’hui Slovaquie)"
+      },
+      "deces": {
+        "annee": 1929,
+        "lieu": "Prague"
+      },
+      "vivant": false,
+      "pays": "Autriche-Hongrie, puis Tchécoslovaquie",
+      "titre": "Pionnier de l’école hypermoderne",
+      "style": "Contrôler le centre à distance, avec les fous et les pions de côté, au lieu de l’occuper tout de suite.",
+      "portrait": "Réti fait partie des « hypermodernes », des joueurs des années 1920 qui remettent en cause les règles classiques. Il donne son nom à une ouverture (1.Nf3 puis c4), invente des études de finale étonnantes et écrit des livres très lus.",
+      "moments": [
+        "1910 : à Vienne, il bat Tartakower en seulement 11 coups.",
+        "1921 : il publie une étude célèbre où un roi rattrape un pion qui semblait hors d’atteinte.",
+        "1924 : à New York, il bat Capablanca, qui n’avait plus perdu une partie de tournoi depuis 8 ans."
+      ],
+      "anecdote": "Il meurt très jeune, à 40 ans, d’une scarlatine.",
+      "lecon": "Dans l’étude de Réti, le roi avance en diagonale pour viser deux buts à la fois. Retiens l’idée : un coup qui sert deux objectifs vaut double.",
+      "parties": [
+        "reti-tartakower"
+      ],
+      "photo": null,
+      "credit": {
+        "auteur": "",
+        "licence": "",
+        "lien": ""
+      },
+      "sources": [
+        {
+          "titre": "Wikipédia (en) – Richard Réti",
+          "url": "https://en.wikipedia.org/wiki/Richard_R%C3%A9ti"
+        }
+      ]
+    },
+    {
+      "id": "rotlewi",
+      "nom": "Georg Rotlewi",
+      "nom_complet": "Gersz (Georg) Rotlewi",
+      "type": "joueur",
+      "epoque": "classiques",
+      "vie": "1889 – 1920",
+      "naissance": {
+        "annee": 1889,
+        "lieu": "Pologne (alors dans l’Empire russe)"
+      },
+      "deces": {
+        "annee": 1920,
+        "lieu": "Łódź (Pologne)"
+      },
+      "vivant": false,
+      "pays": "Pologne",
+      "titre": "Grand espoir polonais",
+      "style": "Un jeune talent ambitieux, capable de battre les meilleurs.",
+      "portrait": "Rotlewi est l’un des grands talents de sa génération. Il obtient de très bons résultats au début des années 1910, mais des problèmes de santé l’obligent à arrêter les échecs très jeune.",
+      "moments": [
+        "1907 : à Łódź, il perd contre Akiba Rubinstein une partie surnommée « l’Immortelle de Rubinstein ».",
+        "1910 : il gagne un tournoi à Hambourg qui lui donne le titre de maître.",
+        "1911 : il termine 4e du très fort tournoi de Karlsbad, devant Marshall et Nimzowitsch."
+      ],
+      "anecdote": "Sa carrière n’a duré que quelques années : il meurt en 1920, à 31 ans.",
+      "lecon": "Deux fous alignés vers ton roi, c’est un danger mortel. Si l’adversaire peut ouvrir la diagonale, réagis tout de suite.",
+      "parties": [
+        "rotlewi-rubinstein"
+      ],
+      "photo": null,
+      "credit": {
+        "auteur": "",
+        "licence": "",
+        "lien": ""
+      },
+      "sources": [
+        {
+          "titre": "Wikipédia (en) – Gersz Rotlewi",
+          "url": "https://en.wikipedia.org/wiki/Gersz_Rotlewi"
+        },
+        {
+          "titre": "Wikipédia (en) – Rotlewi versus Rubinstein",
+          "url": "https://en.wikipedia.org/wiki/Rotlewi_versus_Rubinstein"
+        }
+      ]
+    },
+    {
+      "id": "samisch",
+      "nom": "Friedrich Sämisch",
+      "nom_complet": null,
+      "type": "joueur",
+      "epoque": "classiques",
+      "vie": "1896 – 1975",
+      "naissance": {
+        "annee": 1896,
+        "lieu": "Charlottenburg (Berlin)"
+      },
+      "deces": {
+        "annee": 1975,
+        "lieu": "Berlin"
+      },
+      "vivant": false,
+      "pays": "Allemagne",
+      "titre": "Grand maître allemand",
+      "style": "Un joueur d’ouverture inventif, dont les idées sont toujours jouées un siècle plus tard.",
+      "portrait": "Sämisch fait partie des meilleurs joueurs allemands des années 1920. Plusieurs systèmes d’ouverture portent son nom, notamment contre la défense est-indienne et la nimzo-indienne.",
+      "moments": [
+        "1923 : à Copenhague, il perd contre Nimzowitsch la partie du « zugzwang immortel ».",
+        "Il donne son nom à la variante Sämisch, contre l’est-indienne (avec f3) et contre la nimzo-indienne (avec a3).",
+        "1950 : il fait partie des premiers joueurs à recevoir le titre de grand maître de la FIDE."
+      ],
+      "anecdote": "Il était célèbre pour ses problèmes de pendule : en 1969, dans deux tournois, il a perdu toutes ses parties au temps ! Pourtant, il était très fort en blitz.",
+      "lecon": "Gère ton temps : réfléchis longtemps aux moments critiques, mais joue vite les coups évidents.",
+      "parties": [
+        "samisch-nimzowitsch"
+      ],
+      "photo": null,
+      "credit": {
+        "auteur": "",
+        "licence": "",
+        "lien": ""
+      },
+      "sources": [
+        {
+          "titre": "Wikipédia (en) – Friedrich Sämisch",
+          "url": "https://en.wikipedia.org/wiki/Friedrich_S%C3%A4misch"
+        }
+      ]
+    },
+    {
+      "id": "bardeleben",
+      "nom": "Curt von Bardeleben",
+      "nom_complet": null,
+      "type": "joueur",
+      "epoque": "classiques",
+      "vie": "1861 – 1924",
+      "naissance": {
+        "annee": 1861,
+        "lieu": "Berlin"
+      },
+      "deces": {
+        "annee": 1924,
+        "lieu": "Berlin"
+      },
+      "vivant": false,
+      "pays": "Allemagne",
+      "titre": "Maître allemand de la fin du XIXe siècle",
+      "style": "Un joueur classique et solide, présent dans les grands tournois de son époque.",
+      "portrait": "Issu d’une famille noble allemande, von Bardeleben étudie le droit avant de faire des échecs son métier. Dans les années 1880 et 1890, il compte parmi les bons joueurs allemands et participe aux grands tournois européens.",
+      "moments": [
+        "Il étudie le droit à Berlin, puis choisit les échecs comme métier.",
+        "Années 1880–1890 : il dispute de nombreux tournois internationaux en Europe.",
+        "1895 : à Hastings, Steinitz le bat dans une partie restée célèbre ; il quitte la salle sans abandonner."
+      ],
+      "anecdote": null,
+      "lecon": "Une tour qui donne échec sur échec peut être imprenable : avant de la prendre, vérifie si ta prise ouvre un échec encore plus dangereux.",
+      "parties": [
+        "steinitz-bardeleben"
+      ],
+      "photo": null,
+      "credit": {
+        "auteur": "",
+        "licence": "",
+        "lien": ""
+      },
+      "sources": [
+        {
+          "titre": "Wikipédia (en) – Curt von Bardeleben",
+          "url": "https://en.wikipedia.org/wiki/Curt_von_Bardeleben"
+        }
+      ]
+    },
+    {
+      "id": "botvinnik",
+      "nom": "Mikhaïl Botvinnik",
+      "nom_complet": null,
+      "type": "joueur",
+      "epoque": "sovietique",
+      "vie": "1911 – 1995",
+      "naissance": {
+        "annee": 1911,
+        "lieu": "Kuokkala, près de Saint-Pétersbourg (Russie)"
+      },
+      "deces": {
+        "annee": 1995,
+        "lieu": "Moscou"
+      },
+      "vivant": false,
+      "pays": "URSS",
+      "titre": "6e champion du monde (1948 – 1963, avec deux interruptions)",
+      "style": "Préparation scientifique et plans profonds : il a fait des échecs un vrai travail.",
+      "portrait": "Ingénieur électricien, Botvinnik mène deux carrières à la fois : il devient champion du monde et obtient un doctorat. On l’appelle le « patriarche » de l’école soviétique : son école a formé Karpov, Kasparov et Kramnik.",
+      "moments": [
+        "1938 : au tournoi AVRO, il bat l’ancien champion du monde Capablanca avec un sacrifice de fou célèbre.",
+        "1948 : il gagne le tournoi organisé pour désigner le champion du monde, après la mort d’Alekhine.",
+        "1957 et 1960 : il perd son titre contre Smyslov puis contre Tal… et le reprend à chaque fois l’année suivante."
+      ],
+      "anecdote": "Après sa carrière, il travaille sur des programmes d’échecs pour ordinateur : un pionnier, bien avant Deep Blue.",
+      "lecon": "Après chaque partie, note tes erreurs et cherche pourquoi tu les as faites. Botvinnik analysait ses propres parties sans pitié.",
+      "parties": [
+        "botvinnik-capablanca"
+      ],
+      "photo": null,
+      "credit": {
+        "auteur": "",
+        "licence": "",
+        "lien": ""
+      },
+      "sources": [
+        {
+          "titre": "Wikipédia (en) – Mikhail Botvinnik",
+          "url": "https://en.wikipedia.org/wiki/Mikhail_Botvinnik"
+        },
+        {
+          "titre": "FIDE – Musée des champions : Botvinnik",
+          "url": "https://museum.fide.com/champions/michael-botvinnik"
+        }
+      ]
+    },
+    {
+      "id": "bronstein",
+      "nom": "David Bronstein",
+      "nom_complet": null,
+      "type": "joueur",
+      "epoque": "sovietique",
+      "vie": "1924 – 2006",
+      "naissance": {
+        "annee": 1924,
+        "lieu": "Bila Tserkva (Ukraine)"
+      },
+      "deces": {
+        "annee": 2006,
+        "lieu": "Minsk (Biélorussie)"
+      },
+      "vivant": false,
+      "pays": "URSS",
+      "titre": "À un cheveu du titre mondial (1951)",
+      "style": "Créatif et imprévisible : pour lui, les échecs étaient d’abord un art.",
+      "portrait": "Bronstein apprend les échecs à 6 ans avec son grand-père. En 1951, il affronte Botvinnik pour le titre mondial : le match se termine à égalité, et le champion garde sa couronne. Il reste l’un des plus grands joueurs à n’avoir jamais été champion du monde.",
+      "moments": [
+        "1950 : il gagne le tournoi des candidats (après un match de départage) et obtient le droit de défier Botvinnik.",
+        "1951 : il mène le match d’un point à deux parties de la fin, mais termine à égalité, 12 à 12.",
+        "Il écrit un livre sur le tournoi de Zurich 1953, considéré comme l’un des meilleurs livres d’échecs jamais écrits."
+      ],
+      "anecdote": "Une manière de régler les pendules d’échecs porte son nom : le « délai Bronstein ».",
+      "lecon": "N’aie pas peur des positions originales : quand tu sors des sentiers battus, c’est ton adversaire qui doit réfléchir seul.",
+      "parties": [
+        "spassky-bronstein"
+      ],
+      "photo": null,
+      "credit": {
+        "auteur": "",
+        "licence": "",
+        "lien": ""
+      },
+      "sources": [
+        {
+          "titre": "Wikipédia (en) – David Bronstein",
+          "url": "https://en.wikipedia.org/wiki/David_Bronstein"
+        },
+        {
+          "titre": "ChessBase – David Bronstein dies at 82",
+          "url": "https://en.chessbase.com/post/david-bronstein-dies-at-82"
+        }
+      ]
+    },
+    {
+      "id": "byrne",
+      "nom": "Donald Byrne",
+      "nom_complet": null,
+      "type": "joueur",
+      "epoque": "sovietique",
+      "vie": "1930 – 1976",
+      "naissance": {
+        "annee": 1930,
+        "lieu": "New York"
+      },
+      "deces": {
+        "annee": 1976,
+        "lieu": "Philadelphie (États-Unis)"
+      },
+      "vivant": false,
+      "pays": "États-Unis",
+      "titre": "Maître international, professeur de littérature",
+      "style": "Un joueur agressif, qui refusait les nulles faciles.",
+      "portrait": "Donald Byrne est l’un des meilleurs joueurs américains des années 1950 et 1960. Professeur de littérature anglaise à l’université de Penn State, il y entraîne aussi l’équipe d’échecs.",
+      "moments": [
+        "1953 : il remporte l’US Open, l’un des grands tournois américains.",
+        "1956 : il perd contre Bobby Fischer, 13 ans, « la partie du siècle ».",
+        "1962 – 1972 : il joue ou dirige l’équipe des États-Unis lors de cinq Olympiades d’échecs."
+      ],
+      "anecdote": "Son frère aîné, Robert Byrne, est devenu grand maître et chroniqueur d’échecs au New York Times. Donald, lui, est mort jeune, à 45 ans.",
+      "lecon": "Ne sous-estime jamais un adversaire, quel que soit son âge ou son classement : même un très bon joueur peut perdre contre un enfant de 13 ans.",
+      "parties": [
+        "byrne-fischer"
+      ],
+      "photo": null,
+      "credit": {
+        "auteur": "",
+        "licence": "",
+        "lien": ""
+      },
+      "sources": [
+        {
+          "titre": "Wikipédia (en) – Donald Byrne",
+          "url": "https://en.wikipedia.org/wiki/Donald_Byrne"
+        },
+        {
+          "titre": "World Chess Hall of Fame – Donald Byrne",
+          "url": "https://worldchesshof.org/inductee/donald-byrne/"
+        }
+      ]
+    },
+    {
+      "id": "spassky",
+      "nom": "Boris Spassky",
+      "nom_complet": null,
+      "type": "joueur",
+      "epoque": "sovietique",
+      "vie": "1937 – 2025",
+      "naissance": {
+        "annee": 1937,
+        "lieu": "Léningrad (aujourd’hui Saint-Pétersbourg)"
+      },
+      "deces": {
+        "annee": 2025,
+        "lieu": "Moscou"
+      },
+      "vivant": false,
+      "pays": "URSS, puis France, puis Russie",
+      "titre": "10e champion du monde (1969 – 1972)",
+      "style": "Un joueur universel, aussi à l’aise en attaque qu’en défense.",
+      "portrait": "Repéré très jeune à Léningrad, Spassky devient champion du monde junior puis grand maître à 18 ans. Champion du monde de 1969 à 1972, il perd son titre contre Bobby Fischer lors du « match du siècle ». Il meurt à Moscou en février 2025, à 88 ans.",
+      "moments": [
+        "1955 : il devient grand maître à 18 ans, le plus jeune de l’époque.",
+        "1960 : il bat Bronstein avec le gambit du roi ; la position est reprise dans le film de James Bond Bons baisers de Russie.",
+        "1969 : il bat Tigran Petrossian et devient champion du monde."
+      ],
+      "anecdote": "Pendant la 6e partie du match de 1972, il a applaudi la victoire de son adversaire Fischer. Il a ensuite pris la nationalité française et vécu longtemps en France.",
+      "lecon": "Apprends à jouer tous les types de positions, calmes ou agitées : un joueur universel n’a pas de point faible à viser.",
+      "parties": [
+        "spassky-bronstein",
+        "fischer-spassky-6"
+      ],
+      "photo": null,
+      "credit": {
+        "auteur": "",
+        "licence": "",
+        "lien": ""
+      },
+      "sources": [
+        {
+          "titre": "FIDE – Boris Spassky (1937–2025)",
+          "url": "https://www.fide.com/boris-spassky-1937-2025"
+        },
+        {
+          "titre": "Wikipédia (en) – Boris Spassky",
+          "url": "https://en.wikipedia.org/wiki/Boris_Spassky"
+        }
+      ]
+    },
+    {
+      "id": "fischer",
+      "nom": "Bobby Fischer",
+      "nom_complet": "Robert James Fischer",
+      "type": "joueur",
+      "epoque": "sovietique",
+      "vie": "1943 – 2008",
+      "naissance": {
+        "annee": 1943,
+        "lieu": "Chicago (États-Unis)"
+      },
+      "deces": {
+        "annee": 2008,
+        "lieu": "Reykjavik (Islande)"
+      },
+      "vivant": false,
+      "pays": "États-Unis",
+      "titre": "11e champion du monde (1972 – 1975)",
+      "style": "Clair, énergique et précis : Fischer jouait chaque position jusqu’au bout, pour gagner.",
+      "portrait": "Bobby Fischer grandit à Brooklyn et devient un phénomène : champion des États-Unis à 14 ans, grand maître à 15. En 1972, en pleine guerre froide, il bat le Soviétique Boris Spassky à Reykjavik, un match suivi dans le monde entier.",
+      "moments": [
+        "1956 : à 13 ans, il gagne « la partie du siècle » contre Donald Byrne.",
+        "1958 : il devient grand maître à 15 ans, le plus jeune de l’époque.",
+        "1972 : il devient champion du monde en battant Spassky 12½ à 8½."
+      ],
+      "anecdote": "En 1975, il refuse de défendre son titre et s’éloigne de la compétition ; sa vie devient ensuite très discrète et souvent controversée. Il a inventé une variante du jeu, les « échecs 960 », où les pièces de la dernière rangée sont placées au hasard.",
+      "lecon": "Ne joue pas pour la nulle : même dans une position calme, cherche le plan qui te donne des chances de gagner.",
+      "parties": [
+        "byrne-fischer",
+        "fischer-spassky-6"
+      ],
+      "photo": null,
+      "credit": {
+        "auteur": "",
+        "licence": "",
+        "lien": ""
+      },
+      "sources": [
+        {
+          "titre": "Wikipédia (en) – Bobby Fischer",
+          "url": "https://en.wikipedia.org/wiki/Bobby_Fischer"
+        },
+        {
+          "titre": "Biography.com – Bobby Fischer",
+          "url": "https://www.biography.com/athlete/bobby-fischer"
+        }
+      ]
+    },
+    {
+      "id": "karpov",
+      "nom": "Anatoli Karpov",
+      "nom_complet": null,
+      "type": "joueur",
+      "epoque": "sovietique",
+      "vie": "né en 1951",
+      "naissance": {
+        "annee": 1951,
+        "lieu": "Zlatooust (Oural, Russie)"
+      },
+      "deces": null,
+      "vivant": true,
+      "pays": "URSS, puis Russie",
+      "titre": "12e champion du monde (1975 – 1985), champion FIDE (1993 – 1999)",
+      "style": "Le « boa constricteur » : il prend peu à peu tout l’espace et étouffe chaque idée de l’adversaire.",
+      "portrait": "Formé à l’école de Botvinnik, Karpov devient champion du monde en 1975, lorsque Fischer refuse de défendre son titre. Pour prouver qu’il le mérite, il joue presque tous les grands tournois pendant dix ans et les gagne très souvent.",
+      "moments": [
+        "1975 : il devient champion du monde à 23 ans, sans jouer, après le forfait de Fischer.",
+        "1978 et 1981 : il défend son titre contre Viktor Kortchnoï.",
+        "1984 – 1990 : il joue cinq matchs pour le titre contre Garry Kasparov, l’une des plus grandes rivalités de l’histoire."
+      ],
+      "anecdote": "Il fait partie des joueurs qui ont gagné le plus de tournois dans toute l’histoire des échecs.",
+      "lecon": "Avant d’attaquer, prive l’adversaire de bons coups : chaque case que tu contrôles est une case qu’il ne pourra pas utiliser.",
+      "parties": [
+        "karpov-kasparov-16"
+      ],
+      "photo": null,
+      "credit": {
+        "auteur": "",
+        "licence": "",
+        "lien": ""
+      },
+      "sources": [
+        {
+          "titre": "Wikipédia (en) – Anatoly Karpov",
+          "url": "https://en.wikipedia.org/wiki/Anatoly_Karpov"
+        },
+        {
+          "titre": "Chess.com – Anatoly Karpov",
+          "url": "https://www.chess.com/players/anatoly-karpov"
+        }
+      ]
+    },
+    {
+      "id": "kasparov",
+      "nom": "Garry Kasparov",
+      "nom_complet": null,
+      "type": "joueur",
+      "epoque": "moderne",
+      "vie": "né en 1963",
+      "naissance": {
+        "annee": 1963,
+        "lieu": "Bakou (Azerbaïdjan)"
+      },
+      "deces": null,
+      "vivant": true,
+      "pays": "URSS, puis Russie",
+      "titre": "13e champion du monde (1985 – 2000)",
+      "style": "Une énergie folle et une préparation immense : il attaquait avec des idées travaillées très en profondeur.",
+      "portrait": "Formé lui aussi à l’école de Botvinnik, Kasparov devient en 1985, à 22 ans, le plus jeune champion du monde jusque-là. Il reste numéro 1 mondial pendant 255 mois au total, un record.",
+      "moments": [
+        "1985 : il bat Anatoli Karpov et devient champion du monde.",
+        "1999 : à Wijk aan Zee, il bat Topalov avec une attaque souvent appelée « l’Immortelle de Kasparov ».",
+        "2005 : il arrête la compétition alors qu’il est encore numéro 1 mondial."
+      ],
+      "anecdote": "Il a perdu son match revanche contre l’ordinateur Deep Blue en 1997, puis son titre contre Vladimir Kramnik en 2000. Il a ensuite écrit une grande série de livres sur les champions qui l’ont précédé.",
+      "lecon": "Prépare tes ouvertures, mais surtout comprends-les : Kasparov savait pourquoi chaque coup était joué, pas seulement lequel.",
+      "parties": [
+        "karpov-kasparov-16",
+        "deepblue-kasparov",
+        "kasparov-topalov",
+        "polgar-kasparov"
+      ],
+      "photo": null,
+      "credit": {
+        "auteur": "",
+        "licence": "",
+        "lien": ""
+      },
+      "sources": [
+        {
+          "titre": "Wikipédia (en) – Garry Kasparov",
+          "url": "https://en.wikipedia.org/wiki/Garry_Kasparov"
+        },
+        {
+          "titre": "Chess.com – Garry Kasparov",
+          "url": "https://www.chess.com/players/garry-kasparov"
+        }
+      ]
+    },
+    {
+      "id": "deep-blue",
+      "nom": "Deep Blue",
+      "nom_complet": null,
+      "type": "machine",
+      "epoque": "moderne",
+      "vie": "1989 – 1997",
+      "naissance": null,
+      "deces": null,
+      "vivant": false,
+      "pays": "États-Unis (IBM)",
+      "titre": "Premier ordinateur à battre le champion du monde en match",
+      "style": "La force brute : environ 200 millions de positions calculées chaque seconde.",
+      "portrait": "Deep Blue est un superordinateur conçu chez IBM par une équipe d’ingénieurs, dont Feng-hsiung Hsu et Murray Campbell. Il ne « comprend » pas les échecs comme un humain : il calcule un nombre énorme de positions et les note avec une formule réglée avec l’aide de grands maîtres.",
+      "moments": [
+        "Février 1996 : à Philadelphie, il gagne la première partie contre Kasparov, mais perd le match 4 à 2.",
+        "Mai 1997 : à New York, il gagne le match revanche 3½ à 2½.",
+        "Juste après sa victoire, IBM arrête le projet : Deep Blue ne jouera plus jamais."
+      ],
+      "anecdote": "Aujourd’hui, un simple téléphone fait tourner des programmes bien plus forts que Deep Blue, comme Stockfish, le moteur qui a inspiré le nom de PawnFish !",
+      "lecon": "Contre un ordinateur, la moindre imprécision est punie. Contre un humain aussi, en fait : vérifie bien l’ordre de tes coups dans l’ouverture.",
+      "parties": [
+        "deepblue-kasparov"
+      ],
+      "photo": null,
+      "credit": {
+        "auteur": "",
+        "licence": "",
+        "lien": ""
+      },
+      "sources": [
+        {
+          "titre": "IBM – Deep Blue",
+          "url": "https://www.ibm.com/history/deep-blue"
+        },
+        {
+          "titre": "Wikipédia (en) – Deep Blue versus Kasparov, 1997, Game 6",
+          "url": "https://en.wikipedia.org/wiki/Deep_Blue_versus_Kasparov,_1997,_Game_6"
+        }
+      ]
+    },
+    {
+      "id": "shirov",
+      "nom": "Alexeï Shirov",
+      "nom_complet": null,
+      "type": "joueur",
+      "epoque": "moderne",
+      "vie": "né en 1972",
+      "naissance": {
+        "annee": 1972,
+        "lieu": "Riga (Lettonie)"
+      },
+      "deces": null,
+      "vivant": true,
+      "pays": "Lettonie, puis Espagne",
+      "titre": "Grand maître, n° 2 mondial en 1994",
+      "style": "Le feu sur l’échiquier : des attaques et des sacrifices pleins d’imagination.",
+      "portrait": "Né à Riga, la ville de Mikhaïl Tal, Shirov est connu pour son style spectaculaire. Il s’installe en Espagne en 1994 et joue pendant des années pour l’équipe espagnole.",
+      "moments": [
+        "1990 : il devient grand maître à 18 ans.",
+        "1998 : il bat Vladimir Kramnik en match et gagne le droit de défier Kasparov, mais ce match n’a jamais eu lieu, faute de sponsor.",
+        "2000 : il atteint la finale du championnat du monde FIDE, perdue contre Viswanathan Anand."
+      ],
+      "anecdote": "Son recueil de parties s’intitule Fire on Board (le feu sur l’échiquier). Son coup 47…Bh3 !! contre Topalov est l’un des plus célèbres de l’histoire des finales.",
+      "lecon": "En finale, compte les temps : sacrifier une pièce pour gagner un temps décisif vaut parfois bien plus que la pièce.",
+      "parties": [
+        "topalov-shirov"
+      ],
+      "photo": null,
+      "credit": {
+        "auteur": "",
+        "licence": "",
+        "lien": ""
+      },
+      "sources": [
+        {
+          "titre": "Wikipédia (en) – Alexei Shirov",
+          "url": "https://en.wikipedia.org/wiki/Alexei_Shirov"
+        },
+        {
+          "titre": "Chess.com – Alexei Shirov",
+          "url": "https://www.chess.com/players/alexei-shirov"
+        }
+      ]
+    },
+    {
+      "id": "topalov",
+      "nom": "Veselin Topalov",
+      "nom_complet": null,
+      "type": "joueur",
+      "epoque": "moderne",
+      "vie": "né en 1975",
+      "naissance": {
+        "annee": 1975,
+        "lieu": "Roussé (Bulgarie)"
+      },
+      "deces": null,
+      "vivant": true,
+      "pays": "Bulgarie",
+      "titre": "Champion du monde FIDE (2005 – 2006)",
+      "style": "Un attaquant prêt à sacrifier du matériel pour prendre l’initiative.",
+      "portrait": "Topalov apprend les échecs à 8 ans avec son père. Grand maître en 1992, il s’impose comme l’un des joueurs les plus combatifs de sa génération et devient numéro 1 mondial.",
+      "moments": [
+        "1989 : il devient champion du monde des moins de 14 ans.",
+        "2005 : il gagne le championnat du monde FIDE à San Luis, en Argentine.",
+        "2006 : il perd contre Vladimir Kramnik le match qui réunifie le titre mondial ; il redevient challenger en 2010, contre Anand."
+      ],
+      "anecdote": "Il apparaît deux fois dans nos parties célèbres… du côté du perdant ! La preuve que même un futur champion du monde peut tomber sur un coup de génie.",
+      "lecon": "Prends des risques calculés : Topalov préférait souvent une position déséquilibrée à une nulle tranquille.",
+      "parties": [
+        "topalov-shirov",
+        "kasparov-topalov"
+      ],
+      "photo": null,
+      "credit": {
+        "auteur": "",
+        "licence": "",
+        "lien": ""
+      },
+      "sources": [
+        {
+          "titre": "Wikipédia (en) – Veselin Topalov",
+          "url": "https://en.wikipedia.org/wiki/Veselin_Topalov"
+        },
+        {
+          "titre": "Chess.com – Veselin Topalov",
+          "url": "https://www.chess.com/players/veselin-topalov"
+        }
+      ]
+    },
+    {
+      "id": "polgar",
+      "nom": "Judit Polgar",
+      "nom_complet": null,
+      "type": "joueur",
+      "epoque": "moderne",
+      "vie": "née en 1976",
+      "naissance": {
+        "annee": 1976,
+        "lieu": "Budapest (Hongrie)"
+      },
+      "deces": null,
+      "vivant": true,
+      "pays": "Hongrie",
+      "titre": "La meilleure joueuse de l’histoire",
+      "style": "Une tacticienne redoutable, qui adorait les attaques directes sur le roi.",
+      "portrait": "Judit est la plus jeune des trois sœurs Polgar, toutes très fortes. Elle choisit d’affronter les meilleurs joueurs du monde plutôt que de jouer seulement les tournois féminins, et entre dans le top 10 mondial : la seule femme à l’avoir jamais fait.",
+      "moments": [
+        "1991 : elle devient grand maître à 15 ans et 4 mois, et bat le record de précocité de Bobby Fischer.",
+        "2002 : elle bat Garry Kasparov, numéro 1 mondial, lors du match Russie contre le reste du monde.",
+        "2014 : elle arrête la compétition, après plus de 25 ans comme numéro 1 mondiale chez les femmes."
+      ],
+      "anecdote": "Elle a atteint la 8e place du classement mondial, tous joueurs confondus. Depuis, elle consacre beaucoup de temps à faire découvrir les échecs aux enfants.",
+      "lecon": "Affronte des adversaires plus forts que toi : c’est en perdant contre les meilleurs, puis en les battant, que Judit est devenue si forte.",
+      "parties": [
+        "polgar-kasparov"
+      ],
+      "photo": null,
+      "credit": {
+        "auteur": "",
+        "licence": "",
+        "lien": ""
+      },
+      "sources": [
+        {
+          "titre": "Wikipédia (en) – Judit Polgár",
+          "url": "https://en.wikipedia.org/wiki/Judit_Polg%C3%A1r"
+        },
+        {
+          "titre": "FIDE – Judit Polgar",
+          "url": "https://wom.fide.com/judit-polgar/"
+        }
+      ]
+    },
+    {
+      "id": "ernst",
+      "nom": "Sipke Ernst",
+      "nom_complet": null,
+      "type": "joueur",
+      "epoque": "moderne",
+      "vie": "né en 1979",
+      "naissance": {
+        "annee": 1979,
+        "lieu": "Damwâld (Pays-Bas)"
+      },
+      "deces": null,
+      "vivant": true,
+      "pays": "Pays-Bas",
+      "titre": "Grand maître néerlandais",
+      "style": "Un joueur classique, devenu aussi entraîneur.",
+      "portrait": "Sipke Ernst fait partie des meilleurs joueurs néerlandais des années 2000. Maître international en 1999, il devient grand maître en 2007, puis entraîneur diplômé de la FIDE.",
+      "moments": [
+        "2004 : à Wijk aan Zee, il termine 2e du groupe C avec 10 points sur 13, juste derrière Carlsen.",
+        "Il monte plusieurs fois sur le podium du championnat des Pays-Bas.",
+        "2007 : il obtient le titre de grand maître ; en 2018, il devient entraîneur FIDE."
+      ],
+      "anecdote": null,
+      "lecon": "Une défaite célèbre ne résume pas une carrière : Ernst a fini 2e du tournoi, puis il est devenu grand maître. Ce qui compte, c’est de continuer.",
+      "parties": [
+        "carlsen-ernst"
+      ],
+      "photo": null,
+      "credit": {
+        "auteur": "",
+        "licence": "",
+        "lien": ""
+      },
+      "sources": [
+        {
+          "titre": "Wikipédia (en) – Sipke Ernst",
+          "url": "https://en.wikipedia.org/wiki/Sipke_Ernst"
+        },
+        {
+          "titre": "ChessBase – The Mozart of Chess (2004)",
+          "url": "https://en.chessbase.com/post/newsdetail.asp?newsid=1447"
+        }
+      ]
+    },
+    {
+      "id": "carlsen",
+      "nom": "Magnus Carlsen",
+      "nom_complet": null,
+      "type": "joueur",
+      "epoque": "moderne",
+      "vie": "né en 1990",
+      "naissance": {
+        "annee": 1990,
+        "lieu": "Tønsberg (Norvège)"
+      },
+      "deces": null,
+      "vivant": true,
+      "pays": "Norvège",
+      "titre": "16e champion du monde (2013 – 2023)",
+      "style": "Patient et précis : il gagne des positions que tout le monde croit nulles.",
+      "portrait": "Carlsen devient grand maître à 13 ans et numéro 1 mondial à 19 ans. Champion du monde de 2013 à 2023, il atteint en 2014 le meilleur classement Elo de l’histoire : 2882.",
+      "moments": [
+        "2004 : à 13 ans, il gagne le groupe C de Wijk aan Zee, puis devient grand maître quelques mois plus tard.",
+        "2013 : il bat Viswanathan Anand et devient champion du monde ; il défend ensuite son titre quatre fois.",
+        "2023 : il choisit de ne pas remettre son titre en jeu, faute de motivation, mais reste numéro 1 mondial."
+      ],
+      "anecdote": "Fin 2026, il est numéro 1 mondial sans interruption depuis juillet 2011, soit plus de 15 ans. Garry Kasparov l’a entraîné pendant un temps quand il était adolescent.",
+      "lecon": "Ne lâche jamais une position égale : en jouant de bons coups simples plus longtemps que l’adversaire, tu lui laisses le temps de se tromper.",
+      "parties": [
+        "carlsen-ernst"
+      ],
+      "photo": null,
+      "credit": {
+        "auteur": "",
+        "licence": "",
+        "lien": ""
+      },
+      "sources": [
+        {
+          "titre": "Wikipédia (en) – Magnus Carlsen",
+          "url": "https://en.wikipedia.org/wiki/Magnus_Carlsen"
+        },
+        {
+          "titre": "Chess.com – Carlsen : 15 ans n° 1 mondial",
+          "url": "https://www.chess.com/news/view/magnus-carlsen-15-years-unbroken-world-number-one"
+        }
+      ]
+    }
+  ]
+}

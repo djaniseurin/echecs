@@ -176,6 +176,7 @@ section{container-type:inline-size}
     <li><i class="ci" aria-hidden="true">SF</i><div><b>Stockfish</b><span>Moteur d’analyse · licence <a href="https://www.gnu.org/licenses/gpl-3.0.txt" rel="noopener">GPL</a></span></div></li>
     <li><img class="ci cm" src="../mascottes/morra/explique.svg" alt="" width="200" height="200" aria-hidden="true"><div><b>Mascottes</b><span>Dessins originaux créés pour PawnFish.</span></div></li>
     <li><i class="ci" aria-hidden="true">“</i><div><b>Citations</b><span>Philidor, <cite>L’Analyse des échecs</cite> (1749), domaine public.<br>Garry Kasparov, <cite>How Life Imitates Chess</cite> (2007).<br>Bobby Fischer, cité par <cite>Rolling Stone</cite> (1972).<br>Mikhaïl Tal et Paul Morphy&nbsp;: citations attribuées, source d’origine inconnue.</span></div></li>
+    <li id="credPhotos"><i class="ci" aria-hidden="true">📷</i><div><b>Crédits photos</b><span id="credPhotosL">Portraits des joueurs des Parties célèbres.</span></div></li>
     <li><i class="ci" aria-hidden="true">🐟</i><div><b>Le nom PawnFish</b><span>Un clin d’œil à Stockfish, le moteur d’analyse libre utilisé par le site.</span></div></li>
     <li><i class="ci" aria-hidden="true">js</i><div><b>chess.js</b><span>Règles du jeu (coups légaux, échec, mat) · licence <a href="https://opensource.org/license/bsd-2-clause" rel="noopener">BSD</a></span></div></li>
   </ul>
@@ -191,6 +192,9 @@ const msg=(t,err)=>{const M=$('msg'),sec=document.activeElement&&document.active
   if(sec&&M.parentNode!==sec&&!sec.classList.contains('cred'))sec.appendChild(M);
   M.classList.toggle('err',!!err);if(!t){M.textContent='';return}
   if(E.coach)E.coach(M,{qui:'morra',expr:err?'oups':'bravo',texte:E.esc(t),cle:t,voix:true,auto:true});else M.textContent=t};
+// Crédits photos : générés depuis les fiches des joueurs, seulement celles qui ont une photo (et un crédit complet).
+fetch('../parties/joueurs.json').then(r=>r.json()).then(d=>{const ph=d.joueurs.filter(j=>j.photo&&j.credit&&j.credit.auteur&&j.credit.licence&&j.credit.lien);
+  $('credPhotosL').innerHTML=ph.length?ph.map(j=>`${E.esc(j.nom)}&nbsp;: ${E.esc(j.credit.auteur)} · ${E.esc(j.credit.licence)} · <a href="${E.esc(j.credit.lien)}" target="_blank" rel="noopener">Wikimedia Commons</a>`).join('<br>'):'Aucune photo pour l’instant&nbsp;: les fiches des joueurs affichent un portrait de remplacement.'}).catch(()=>{$('credPhotos').hidden=true});
 if(E.coach)E.coach($('intro'),{qui:'morra',expr:'explique',texte:'Tes choix sont enregistrés sur cet appareil et s’appliquent à tout le site. Rien ne presse : tu peux tout changer quand tu veux.',cle:'intro',voix:true,auto:true});
 
 // Thèmes

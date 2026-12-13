@@ -36,6 +36,13 @@ La page Réglages enregistre les choix dans `localStorage` (clé `echecs-reglage
 2. Ajoute l'`id` dans `parties/games/index.json`, à sa place dans l'ordre.
 3. Vérifie avec `node parties/verifier.js` : chaque coup est rejoué avec chess.js, ainsi que la fin (mat), les variantes, les flèches et les coups cités dans les textes.
 
+## Les joueurs des parties célèbres
+
+La page `parties/joueurs.html` affiche les fiches de `parties/joueurs.json` (liste filtrable par époque, fiche avec `?id=<id>`). Les noms des joueurs dans une partie mènent à leur fiche grâce à `par_partie`.
+
+- Photos : mettre le fichier dans `parties/joueurs/photos/<id>.jpg`, puis renseigner `photo` (`"<id>.jpg"`) et le crédit complet (`auteur`, `licence`, `lien`). Sans crédit complet, la photo n'est pas affichée (portrait de remplacement et avertissement dans la console).
+- Vérifier : `node tools/verifier-joueurs.js` (ids, `par_partie`, photos et crédits). Avec `--readme`, la liste des crédits photos ci-dessous est mise à jour.
+
 ## Installer sur un téléphone
 
 Ouvre le site publié (GitHub Pages) puis :
@@ -105,6 +112,11 @@ Après une modification, change `VERSION` dans `sw.js` pour que les appareils d�
   - Garry Kasparov, *How Life Imitates Chess* (2007) ;
   - Bobby Fischer, cité par *Rolling Stone* (1972) ;
   - Mikhaïl Tal et Paul Morphy : citations attribuées, source d'origine inconnue.
+- Biographies des joueurs (`parties/joueurs.json`) : textes originaux écrits pour PawnFish, avec leurs sources dans chaque fiche.
+- Crédits photos (portraits des joueurs, `parties/joueurs/photos/`) — liste générée depuis `parties/joueurs.json` par `node tools/verifier-joueurs.js --readme` :
+<!-- photos:debut -->
+  - Aucune photo pour l’instant : les fiches affichent un portrait de remplacement.
+<!-- photos:fin -->
 - Le nom PawnFish est un clin d'œil à [Stockfish](https://stockfishchess.org/), le moteur d'analyse libre utilisé par le site.
 - [Stockfish](https://stockfishchess.org/) (GPL v3), version JavaScript `stockfish.js`.
 - [chess.js](https://github.com/jhlywa/chess.js) (BSD 2-Clause).
