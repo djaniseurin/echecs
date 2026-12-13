@@ -82,6 +82,13 @@ footer.band{padding-bottom:60px}
 /* échiquier */
 /* Écran de travail (disposition commune dans site.css) : la jauge (22 px + 8 px) est retirée de la largeur de l'échiquier */
 #aws{--bx:30px;--exp-min:5.5em}
+/* Citation de Nimzo au-dessus de l'échiquier : sa hauteur (--cit-h, mesurée par script) est retirée de la hauteur
+   de l'écran de travail, qui tient donc toujours en entier à l'écran. */
+#acit{display:grid;grid-template-rows:1fr;padding:8px 0;transition:grid-template-rows .4s ease,padding .4s ease,opacity .25s ease}
+#acit>.citation{margin:0;min-height:0;overflow:hidden}
+#acit.rangee{grid-template-rows:0fr;padding:0;opacity:0}
+#aws{--ws-dispo:calc(100vh - var(--nav-h) - var(--bar-h) - var(--cit-h,0px))}
+@supports(height:100svh){#aws{--ws-dispo:calc(100svh - var(--nav-h) - var(--bar-h) - var(--cit-h,0px))}}
 .bw{display:grid;grid-template-columns:22px var(--sq);gap:8px}
 #aws .hhead{padding:0;gap:4px 16px;flex-wrap:nowrap}
 #aws .hhead h1{flex:none}
@@ -232,7 +239,7 @@ html{scroll-behavior:smooth}
 <script src="../splash.js"></script>
 <nav class="top"><div class="nav"><a class="brand" href="../"><img src="../icons/favicon.svg" alt="" width="34" height="34"><b>PawnFish</b></a><div class="site"><a href="../bases/">Base<span class="lg">&nbsp;des échecs</span></a><a  href="../ouvertures/">Ouvertures</a><a href="../parties/">Parties<span class="lg">&nbsp;célèbres</span></a><a class="on" href="../analyse/">Analyse</a></div><a class="gear" href="../reglages/" aria-label="Réglages" title="Réglages"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></a></div>
 <div class="nav sub"><div class="tabs"><a class="on" href="#plateau">Échiquier</a><a href="#strategie">Stratégie</a><a href="#matnulle">Mat et nulle</a><a href="#variantes">Variantes</a><a href="#importer">Importer</a></div></div></nav>
-<section class="band ws-vue" id="plateau" data-wb-titre="Analyse" data-wb-retour="../"><div class="in ws" id="aws" data-plus="Détails de l’analyse">
+<section class="band ws-vue" id="plateau" data-wb-titre="Analyse" data-wb-retour="../"><div class="in" id="acit"><figure class="citation compacte"><img src="../mascottes/nimzo/explique.svg" alt="" width="200" height="200" aria-hidden="true"><div><blockquote>«&nbsp;Il y a deux sortes de sacrifices&nbsp;: les corrects, et les miens.&nbsp;»</blockquote><figcaption>— Mikhaïl Tal <small>(attribuée)</small></figcaption></div></figure></div><div class="in ws" id="aws" data-plus="Détails de l’analyse">
   <div class="ws-head hhead"><h1 class="ws-opt">Analyse de partie</h1><p id="status">Chargement du moteur Stockfish…</p></div>
   <div class="ws-board"><div class="bw">
     <div id="ebar" aria-label="Jauge d'évaluation"><div id="efill"></div><span id="etxt">0.0</span></div>
@@ -294,7 +301,6 @@ html{scroll-behavior:smooth}
   <div id="vars"></div>
 </div></section>
 
-<div class="band" id="citation"><div class="in"><figure class="citation"><img src="../mascottes/nimzo/explique.svg" alt="" width="200" height="200" aria-hidden="true"><div><blockquote>«&nbsp;Il y a deux sortes de sacrifices&nbsp;: les corrects, et les miens.&nbsp;»</blockquote><figcaption>— Mikhaïl Tal <small>(attribuée)</small></figcaption></div></figure></div></div>
 <footer class="band" id="importer"><div class="in sec">
   <h3>Importer ou exporter</h3>
   <textarea id="imp" placeholder="Colle ici une partie PGN ou une position FEN"></textarea>
@@ -722,7 +728,7 @@ function drawAdv(F,r,fen){
 /* ---------- rendu ---------- */
 const sqs=$('sqs'),svg=$('arrows');
 function sqXY(sq){let c=FL.indexOf(sq[0]),r=8-(+sq[1]);if(S.flip){c=7-c;r=7-r}return [c*100+50,r*100+50]}
-function renderBoard(){queueMicrotask(lect);
+function renderBoard(){queueMicrotask(lect);if(window.citationPos)citationPos(curFen());
   const g=curGame(),fen=curFen(),last=S.prev?S.prev.vm[S.prev.i-1]:D.vm[S.ply-1];
   const tg=S.sel?g.moves({square:S.sel,verbose:true}):[];
   const chk=g.in_check()?g.board().flat().find(x=>x&&x.type==='k'&&x.color===g.turn()):null;
@@ -1160,5 +1166,18 @@ window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.ho
 </script>
 <script>{const L=[...document.querySelectorAll('.tabs a')],T=L.map(a=>document.querySelector(a.getAttribute('href')));
 addEventListener('scroll',()=>{let k=0;T.forEach((t,i)=>{if(t&&t.getBoundingClientRect().top<140)k=i});if(innerHeight+scrollY>=document.body.scrollHeight-4)k=L.length-1;L.forEach((a,i)=>a.classList.toggle('on',i===k))},{passive:true})}</script>
+<script>
+// Citation de Nimzo au-dessus de l'échiquier. Sa hauteur (avec ses marges) est retirée de l'écran de travail (--cit-h),
+// qui tient donc toujours en entier à l'écran. Dès que la position change (coup joué ou parcouru), elle se replie
+// en douceur et l'échiquier reprend toute sa taille ; elle revient à la prochaine visite.
+(function(){const c=document.getElementById('acit'),w=document.getElementById('aws');if(!c||!w)return;
+  const maj=()=>{w.style.setProperty('--cit-h',(c.hidden?0:Math.ceil(c.getBoundingClientRect().height))+'px')};
+  maj();if(window.ResizeObserver)new ResizeObserver(maj).observe(c);addEventListener('resize',maj);
+  let fen0=null;try{fen0=curFen()}catch(e){} // position affichée à l'arrivée
+  window.citationPos=fen=>{if(c.classList.contains('rangee'))return;if(fen0===null){fen0=fen;return}if(fen===fen0)return;
+    const fin=()=>{c.hidden=true;maj()};c.classList.add('rangee');maj();
+    if(matchMedia('(prefers-reduced-motion: reduce)').matches)fin();else{c.addEventListener('transitionend',fin,{once:true});setTimeout(fin,600)}};
+})();
+</script>
 </body>
 </html>

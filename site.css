@@ -357,3 +357,11 @@ button.pq-lien{display:inline;min-height:0;height:auto;border:0;border-radius:0;
   .citation.parle>div{position:relative;flex:1;background:var(--pan,#262421);border-radius:12px;padding:10px 14px 11px}
   .citation.parle>div::before{content:"";position:absolute;left:-8px;top:14px;border:8px solid transparent;border-left:0;border-right-color:var(--pan,#262421)}
 }
+/* .citation.compacte : petite mascotte qui parle dans une bulle, sur une ligne quand la place le permet (Analyse, au-dessus de l'échiquier). */
+.citation.compacte{width:100%;align-items:center;gap:12px;padding:0;background:none;border-left:0;border-radius:0}
+.citation.compacte img{width:40px;height:40px}
+.citation.compacte>div{position:relative;flex:0 1 auto;display:flex;flex-wrap:wrap;align-items:baseline;gap:0 12px;background:var(--pan,#262421);border-radius:12px;padding:7px 14px 8px}
+.citation.compacte>div::before{content:"";position:absolute;left:-8px;top:50%;margin-top:-8px;border:8px solid transparent;border-left:0;border-right-color:var(--pan,#262421)}
+.citation.compacte blockquote{font-size:clamp(16px,.9rem + .3vw,18px);line-height:1.3}
+.citation.compacte figcaption{margin-top:0;font-size:13px}
+@media(max-width:480px){.citation.compacte{gap:10px}.citation.compacte img{width:34px;height:34px}.citation.compacte>div{padding:6px 12px 7px}}
