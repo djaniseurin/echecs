@@ -1,6 +1,6 @@
 {
-  "name": "PawnUp : du pion à la dame",
-  "short_name": "PawnUp",
+  "name": "PawnFish – Apprendre les échecs",
+  "short_name": "PawnFish",
   "description": "Apprends les ouvertures d'échecs et analyse tes parties, même hors ligne.",
   "lang": "fr",
   "start_url": "./",

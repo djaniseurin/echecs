@@ -3,7 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Base des échecs · PawnUp</title>
+<title>Base des échecs · PawnFish</title>
+<meta name="description" content="Les règles des échecs en huit leçons courtes, avec un échiquier pour essayer et un quiz par leçon.">
+<meta property="og:title" content="Base des échecs · PawnFish">
+<meta property="og:site_name" content="PawnFish">
 <link rel="stylesheet" href="../fonts/fonts.css">
 <link rel="preload" href="../fonts/e56e84e540.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../fonts/fb36cb3c6b.woff2" as="font" type="font/woff2" crossorigin>
@@ -15,8 +18,8 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="application-name" content="PawnUp">
-<meta name="apple-mobile-web-app-title" content="PawnUp">
+<meta name="application-name" content="PawnFish">
+<meta name="apple-mobile-web-app-title" content="PawnFish">
 <link rel="apple-touch-icon" href="../icons/icon-180.png">
 <link rel="apple-touch-startup-image" media="(device-width: 430px) and (device-height: 932px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="../icons/launch/1290x2796.png">
 <link rel="apple-touch-startup-image" media="(device-width: 393px) and (device-height: 852px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="../icons/launch/1179x2556.png">
@@ -52,6 +55,14 @@ button:focus-visible,a:focus-visible{outline:3px solid #5aa7ff;outline-offset:2p
 .sbtn{min-height:44px;border:0;border-radius:8px;background:var(--row);font-weight:700;padding:0 16px;box-shadow:0 3px 0 #0000002e;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
 .sbtn:hover{filter:brightness(1.15)}
 .wrap{max-width:1240px;margin:auto;padding:clamp(14px,2vw,28px) max(16px,3vw) 60px}
+/* Citation de Philidor en haut de l'accueil : une ligne sur ordinateur, deux au plus sur téléphone. */
+.cit{display:flex;align-items:center;gap:14px;width:fit-content;max-width:100%;box-sizing:border-box;margin:0 0 18px;padding:12px 20px 12px 14px;background:var(--pan);border-radius:12px;border-left:3px solid #e2aa50}
+.cit img{flex:none;width:64px;height:64px;display:block}
+.cit>div{min-width:0}
+.cit blockquote{margin:0;font:italic 400 clamp(18px,1rem + .5vw,22px)/1.3 Georgia,"Times New Roman",serif;color:var(--ink)}
+.cit blockquote p{margin:0}
+.cit figcaption{margin-top:4px;color:#e2aa50;font-weight:800;font-size:14px}
+@media(max-width:400px){.cit{gap:10px;padding:10px 14px 10px 10px}.cit img{width:56px;height:56px}}
 .hhead{display:flex;flex-wrap:wrap;gap:16px;align-items:end;justify-content:space-between;margin-bottom:8px}
 .hhead h1{font-size:clamp(28px,4vw,40px)}
 .hhead p{color:var(--mute);margin:6px 0 0;max-width:640px}
@@ -217,8 +228,8 @@ table.val tr:last-child td{border-bottom:0}
   #lws{--exp-min:0px;grid-template-rows:auto minmax(0,1fr) calc(var(--ws-dispo)*.35) auto}
   #lws .ws-exp{max-height:none;height:auto}
 }
-/* Petit prof en haut de l'écran de travail : visible seulement sur téléphone en portrait (sinon, la mascotte est dans la bulle). */
-/* Le petit prof en haut à gauche du texte de l'étape, la consigne en dessous (sur toute la largeur). */
+/* Philidor en haut de l'écran de travail : visible seulement sur téléphone en portrait (sinon, la mascotte est dans la bulle). */
+/* Philidor en haut à gauche du texte de l'étape, la consigne en dessous (sur toute la largeur). */
 #wsE{display:grid;grid-template-columns:56px minmax(0,1fr);column-gap:12px;row-gap:8px;align-content:start;align-items:start}
 #wsM{display:block;width:56px;height:56px}
 #wsE>.cons,#wsE::after{grid-column:1/-1}
@@ -239,7 +250,7 @@ table.val tr:last-child td{border-bottom:0}
 #wsT{display:flex;flex-direction:column;gap:8px;min-width:0}
 #wsM.pop{animation:mascPop .35s cubic-bezier(.3,1.6,.5,1)}
 @media(prefers-reduced-motion:reduce){#wsM.pop{animation:none}}
-/* Téléphone en portrait (comme un écran de problèmes) : le prof et sa bulle en haut, l'échiquier bord à bord,
+/* Téléphone en portrait (comme un écran de problèmes) : Philidor et sa bulle en haut, l'échiquier bord à bord,
    puis la progression et une barre d'actions plate (site.css, .lect.plat). */
 @media(max-width:640px) and (orientation:portrait){
   #lws{grid-template-areas:"head" "exp" "board" "ctl";grid-template-rows:auto minmax(max(calc(var(--ws-dispo)*.27),165px),1fr) minmax(var(--board-min,9rem),var(--bmax)) auto;--by:0px}
@@ -280,10 +291,11 @@ table.val tr:last-child td{border-bottom:0}
 </head>
 <body>
 <script src="../splash.js"></script>
-<nav class="top"><div class="nav"><a class="brand" href="../"><img src="../icons/favicon.svg" alt="" width="34" height="34"><b>PawnUp</b></a><div class="site"><a class="on" href="../bases/">Base<span class="lg">&nbsp;des échecs</span></a><a href="../ouvertures/">Ouvertures</a><a href="../parties/">Parties<span class="lg">&nbsp;célèbres</span></a><a href="../analyse/">Analyse</a></div><a class="gear" href="../reglages/" aria-label="Réglages" title="Réglages"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></a></div>
+<nav class="top"><div class="nav"><a class="brand" href="../"><img src="../icons/favicon.svg" alt="" width="34" height="34"><b>PawnFish</b></a><div class="site"><a class="on" href="../bases/">Base<span class="lg">&nbsp;des échecs</span></a><a href="../ouvertures/">Ouvertures</a><a href="../parties/">Parties<span class="lg">&nbsp;célèbres</span></a><a href="../analyse/">Analyse</a></div><a class="gear" href="../reglages/" aria-label="Réglages" title="Réglages"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></a></div>
 <div class="nav sub"><div class="tabs" id="tabs"></div></div></nav>
 
 <div class="wrap" id="home">
+  <figure class="cit"><img src="../mascottes/philidor/explique.svg" alt="" width="200" height="200" aria-hidden="true"><div><blockquote><p>«&nbsp;Les pions sont l’âme des échecs.&nbsp;»</p></blockquote><figcaption>— Philidor, 1749</figcaption></div></figure>
   <div class="hhead"><div><h1>Base des échecs</h1><p>Les règles du jeu en huit leçons courtes. Chaque leçon a un échiquier pour essayer et un mini-quiz pour vérifier que tout est clair.</p></div><div class="stats" id="stats"></div></div>
   <div class="grid" id="grid"></div>
 </div>
@@ -401,23 +413,23 @@ function consUpd(){const C=$('cons');if(!C)return;if(!STM()||!L||!L.steps[STEP])
   if(SC.type==='endgame'&&ST.n)c+=` · coup ${ST.n}`;
   if(SC.type==='task'&&SC.goal==='parry'&&ST.ways)c+=` · ${ST.ways.size}/3`;
   const I=window.Echecs&&Echecs.insec||(x=>x);C.innerHTML='<span aria-hidden="true">👆</span>\u00A0'+I(c)}
-// Messages de l'échiquier : bulle du petit prof (bravo, oups, astuce ou explique selon la situation).
+// Messages de l'échiquier : bulle de Philidor (bravo, oups, astuce ou explique selon la situation).
 // Mode pas à pas : la consigne (#cons) reste en bas de la bulle ; le message de l'atelier devient un retour court,
 // sans répéter le texte de l'étape (les messages d'ouverture d'un exercice ne s'affichent pas).
 const STM=()=>!$('lws').hidden;let INIT=false;
 const GEN=['Clique sur une case.','À toi de jouer.','À toi : trait aux Blancs.','Trait aux Blancs.','Trait aux Noirs.','Joue un coup avec les Blancs.'];
-function prof(expr){const W=$('wsM'),E=window.Echecs;if(!W||!E||!E.mascotte)return;const u=E.mascotte('prof',expr);if(W.getAttribute('src')!==u){const p=W.hasAttribute('src');W.src=u;if(p){W.classList.remove('pop');void W.offsetWidth;W.classList.add('pop')}}}
+function philidor(expr){const W=$('wsM'),E=window.Echecs;if(!W||!E||!E.mascotte)return;const u=E.mascotte('philidor',expr);if(W.getAttribute('src')!==u){const p=W.hasAttribute('src');W.src=u;if(p){W.classList.remove('pop');void W.offsetWidth;W.classList.add('pop')}}}
 function setMsg(t,k='',sm='',o){const M=$('msg');
   if(STM()){if(INIT||GEN.includes(t)||(L&&L.steps[STEP]&&/^Joue <b>/.test(t)&&SC.type==='san')){if(!INIT&&GEN.includes(t)){M.className='msg';M.innerHTML=''}return}
     const I=window.Echecs&&Echecs.insec||(x=>x),ic=k==='good'?'✓':k==='bad'?'✗':k==='tip'?'💡':'';
     const sp=String(sm||'').replace(/<[^>]+>/g,''),x=sm&&(k==='bad'||k==='tip'||(k!=='good'&&sp.length<=45))?' '+String(sm).replace(/<span class="regle">[\s\S]*?<\/span>/g,'').replace(/\s*\d+\/\d+ trouvée?s?$/,''):'';
     M.className='msg fb '+k;M.dataset.t=t;M.innerHTML=(ic?`<b class="ic">${ic}</b> `:'')+I(t+x);
-    prof((o&&o.expr)||(k==='good'?'bravo':k==='bad'?'oups':k==='tip'?'astuce':'explique'));return}
+    philidor((o&&o.expr)||(k==='good'?'bravo':k==='bad'?'oups':k==='tip'?'astuce':'explique'));return}
 M.className='msg '+k;M.dataset.t=t;const E=window.Echecs,expr=(o&&o.expr)||(k==='good'?'bravo':k==='bad'?'oups':k==='tip'?'astuce':'explique');
-  if(E&&E.coach)E.coach(M,Object.assign({qui:'prof',expr,texte:t+(sm?`<small>${sm}</small>`:''),voix:k==='good'||k==='bad'||k==='tip',cle:t+sm,auto:true},o||{}));
+  if(E&&E.coach)E.coach(M,Object.assign({qui:'philidor',expr,texte:t+(sm?`<small>${sm}</small>`:''),voix:k==='good'||k==='bad'||k==='tip',cle:t+sm,auto:true},o||{}));
   else M.innerHTML=t+(sm?`<small>${sm}</small>`:'');
-  // Dans l'écran de travail : le petit prof du haut prend l'expression du message, et la bulle reste visible quand elle change.
-  const W=$('wsM');if(W&&E&&E.mascotte){const u=E.mascotte('prof',expr);if(W.getAttribute('src')!==u){const p=W.hasAttribute('src');W.src=u;if(p){W.classList.remove('pop');void W.offsetWidth;W.classList.add('pop')}}}
+  // Dans l'écran de travail : Philidor, en haut, prend l'expression du message, et la bulle reste visible quand elle change.
+  const W=$('wsM');if(W&&E&&E.mascotte){const u=E.mascotte('philidor',expr);if(W.getAttribute('src')!==u){const p=W.hasAttribute('src');W.src=u;if(p){W.classList.remove('pop');void W.offsetWidth;W.classList.add('pop')}}}
   if(!$('lws').hidden&&$('wsT').contains(M)){const T=$('wsT'),z=getComputedStyle(T).overflowY==='auto'?T:$('wsE');const b=M.getBoundingClientRect().bottom-z.getBoundingClientRect().bottom+8;if(b>0)z.scrollTop+=b}}
 function statusTxt(c){
   if(c.in_checkmate())return ['Échec et mat ! Les '+side(c.turn()==='w'?'b':'w')+' gagnent.','good'];
@@ -521,7 +533,7 @@ function defend(){
   return best;
 }
 
-/* Règle rappelée par le petit prof après une mauvaise réponse */
+/* Règle rappelée par Philidor après une mauvaise réponse */
 const REGLES={
   castle:'Le roi va de deux cases vers la tour, et la tour passe de l’autre côté du roi. Ni l’un ni l’autre ne doit avoir déjà bougé, et le roi ne peut pas roquer s’il est en échec ou s’il traverse une case attaquée.',
   ep:'Juste après qu’un pion adverse a avancé de deux cases pour arriver à côté du tien, tu peux le prendre comme s’il n’avait avancé que d’une case. C’est possible seulement au coup suivant.',
@@ -629,7 +641,7 @@ $('bd').addEventListener('click',e=>{
     if(ms.length>1&&ms[0].promotion){B.promo={from:B.sel,to:sq};B.sel=null;B.tg=[];draw();return}
     play({from:B.sel,to:sq,promotion:ms[0]&&ms[0].promotion?'q':undefined});return}
   const p=c.get(sq);
-  /* Coup impossible : le petit prof explique la règle au lieu de simplement refuser */
+  /* Coup impossible : Philidor explique la règle au lieu de simplement refuser */
   if(B.sel&&B.sel!==sq&&!(p&&p.color===c.turn())&&window.Echecs&&Echecs.expliqueIllegal){
     const r=Echecs.expliqueIllegal(c.fen(),B.sel,sq);
     if(r){SND('erreur');B.marks={};(SC.marks||[]).forEach(([s,k])=>B.marks[s]=k);const from=B.sel;B.sel=null;B.tg=[];
@@ -738,10 +750,11 @@ function showStep(){
   $('qhead').innerHTML='';
   const s=L.steps[STEP];QP=0;
   if(STM0()){$('wsP').innerHTML='';{const E=window.Echecs;if(E&&E.lectProg)E.lectProg($('wsC'),STEP+1,tot,'Étape')}
-    stepTxt();$('msg').className='msg';$('msg').innerHTML='';prof('explique');
+    stepTxt();$('msg').className='msg';$('msg').innerHTML='';philidor('explique');
     $('bRet').disabled=!STEP;
     $('snav').innerHTML=`<button class="lect-m" data-s="1">${STEP===n-1&&!s.qc?'<span class="pl-non">Passer au quiz</span><span class="pl-oui">Quiz</span>':'<span>Continuer</span>'}${window.Echecs&&Echecs.ico?Echecs.ico('fleche'):''}</button>`;
-    loadSc(s.sc);$('wsE').scrollTop=$('wsT').scrollTop=0;return}
+    // Philidor réfléchit avec toi pendant que tu cherches (exercice à réussir), sinon il explique.
+    loadSc(s.sc);philidor(SC&&['find','squares','san','task','endgame'].includes(SC.type)?'reflechit':'explique');$('wsE').scrollTop=$('wsT').scrollTop=0;return}
   const q=s.q?`<div class="q sq"><h3>${esc(s.q.q)}</h3><div class="opts">${s.q.o.map((o,j)=>`<button data-qo="${j}">${esc(o)}</button>`).join('')}</div><p class="ex" hidden></p></div>`:'';
   $('wsP').innerHTML='';{const E=window.Echecs;if(E&&E.lectProg)E.lectProg($('wsC'),STEP+1,tot,'Étape')}
   $('ltext').innerHTML=`<div class="box stp"><h2>${esc(s.h)}</h2>${s.t}${q}</div>`;$('wsE').scrollTop=$('wsT').scrollTop=0;
@@ -761,10 +774,10 @@ function stepTxt(){const s=L.steps[STEP],q=s.qc,I=window.Echecs&&Echecs.insec||(
   if(q&&QP===2&&STEP===L.steps.length-1)$('snav').querySelector('.lect-m').firstElementChild.outerHTML='<span class="pl-non">Passer au quiz</span><span class="pl-oui">Quiz</span>'}
 function stepClick(e){
   const nv=e.target.closest('[data-s]');
-  if(nv&&+nv.dataset.s===1&&STM0()&&L.steps[STEP].qc&&QP<2&&!nv.closest('#qhead')){if(QP===0){QP=1;stepTxt();return}}
+  if(nv&&+nv.dataset.s===1&&STM0()&&L.steps[STEP].qc&&QP<2&&!nv.closest('#qhead')){if(QP===0){QP=1;stepTxt();philidor('reflechit');return}}
   if(nv){const d=+nv.dataset.s;STEP=d===0?0:Math.max(0,Math.min(L.steps.length,STEP+d));showStep();window.scrollTo(0,0);return}
   const o=e.target.closest('[data-qo]');if(!o)return;
-  if(STM0()&&L.steps[STEP].qc&&QP===1){const x=L.steps[STEP].qc,ok=+o.dataset.qo===x.a;ST.qok=ok;ok?SND('son','reussite'):SND('erreur');prof(ok?'bravo':'oups');QP=2;stepTxt();return}
+  if(STM0()&&L.steps[STEP].qc&&QP===1){const x=L.steps[STEP].qc,ok=+o.dataset.qo===x.a;ST.qok=ok;ok?SND('son','reussite'):SND('erreur');philidor(ok?'bravo':'oups');QP=2;stepTxt();return}
   const box=o.closest('.sq'),x=L.steps[STEP].q,j=+o.dataset.qo,ok=j===x.a;if(box.dataset.done)return;box.dataset.done=1;ok?SND('son','reussite'):SND('erreur');
   box.querySelectorAll('[data-qo]').forEach(b=>{b.disabled=true;if(+b.dataset.qo===x.a)b.classList.add('right')});if(!ok)o.classList.add('wrong');
   const ex=box.querySelector('.ex');ex.hidden=false;ex.innerHTML=`<b>${ok?'Bonne réponse.':'Pas tout à fait.'}</b> ${esc(x.e)}`;

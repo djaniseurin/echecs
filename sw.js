@@ -1,5 +1,5 @@
 // Met tout le site en cache pour qu'il fonctionne hors ligne.
-const VERSION='echecs-v27';
+const VERSION='echecs-v28';
 const FILES=[
   './','./index.html','./manifest.webmanifest','./fonts/fonts.css',
   "./fonts/1dad90af07.woff2",
@@ -19,7 +19,7 @@ const FILES=[
   // Pièces merida (Armando Hernandez Marroquin, GPLv2+), utilisées par tout le site
   './pieces/merida/wK.svg','./pieces/merida/wQ.svg','./pieces/merida/wR.svg','./pieces/merida/wB.svg','./pieces/merida/wN.svg','./pieces/merida/wP.svg','./pieces/merida/bK.svg','./pieces/merida/bQ.svg','./pieces/merida/bR.svg','./pieces/merida/bB.svg','./pieces/merida/bN.svg','./pieces/merida/bP.svg','./pieces/merida/LICENSE',
   // Mascottes coachs (5 mascottes × 5 expressions)
-  './mascottes/prof/explique.svg','./mascottes/prof/reflechit.svg','./mascottes/prof/bravo.svg','./mascottes/prof/oups.svg','./mascottes/prof/astuce.svg','./mascottes/cavalier/explique.svg','./mascottes/cavalier/reflechit.svg','./mascottes/cavalier/bravo.svg','./mascottes/cavalier/oups.svg','./mascottes/cavalier/astuce.svg','./mascottes/roi/explique.svg','./mascottes/roi/reflechit.svg','./mascottes/roi/bravo.svg','./mascottes/roi/oups.svg','./mascottes/roi/astuce.svg','./mascottes/robot/explique.svg','./mascottes/robot/reflechit.svg','./mascottes/robot/bravo.svg','./mascottes/robot/oups.svg','./mascottes/robot/astuce.svg','./mascottes/tour/explique.svg','./mascottes/tour/reflechit.svg','./mascottes/tour/bravo.svg','./mascottes/tour/oups.svg','./mascottes/tour/astuce.svg'
+  './mascottes/morra/explique.svg','./mascottes/morra/reflechit.svg','./mascottes/morra/bravo.svg','./mascottes/morra/oups.svg','./mascottes/morra/astuce.svg','./mascottes/philidor/explique.svg','./mascottes/philidor/reflechit.svg','./mascottes/philidor/bravo.svg','./mascottes/philidor/oups.svg','./mascottes/philidor/astuce.svg','./mascottes/najdorf/explique.svg','./mascottes/najdorf/reflechit.svg','./mascottes/najdorf/bravo.svg','./mascottes/najdorf/oups.svg','./mascottes/najdorf/astuce.svg','./mascottes/alfil/explique.svg','./mascottes/alfil/reflechit.svg','./mascottes/alfil/bravo.svg','./mascottes/alfil/oups.svg','./mascottes/alfil/astuce.svg','./mascottes/nimzo/explique.svg','./mascottes/nimzo/reflechit.svg','./mascottes/nimzo/bravo.svg','./mascottes/nimzo/oups.svg','./mascottes/nimzo/astuce.svg',
 ];
 // Met aussi en cache toutes les parties listées dans games/index.json,
 // pour que les Parties célèbres marchent hors ligne sans avoir à les ajouter ici une par une.

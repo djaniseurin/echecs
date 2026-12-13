@@ -3,8 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>PawnUp : du pion à la dame</title>
+<title>PawnFish · Du pion à la dame</title>
 <meta name="description" content="Apprends les ouvertures d'échecs coup par coup avec la répétition espacée, et analyse tes parties avec Stockfish. Fonctionne hors ligne sur téléphone.">
+<meta property="og:title" content="PawnFish · Du pion à la dame">
+<meta property="og:site_name" content="PawnFish">
 <link rel="stylesheet" href="fonts/fonts.css">
 <link rel="preload" href="fonts/e56e84e540.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/fb36cb3c6b.woff2" as="font" type="font/woff2" crossorigin>
@@ -16,8 +18,8 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="application-name" content="PawnUp">
-<meta name="apple-mobile-web-app-title" content="PawnUp">
+<meta name="application-name" content="PawnFish">
+<meta name="apple-mobile-web-app-title" content="PawnFish">
 <link rel="apple-touch-icon" href="icons/icon-180.png">
 <link rel="apple-touch-startup-image" media="(device-width: 430px) and (device-height: 932px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="icons/launch/1290x2796.png">
 <link rel="apple-touch-startup-image" media="(device-width: 393px) and (device-height: 852px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="icons/launch/1179x2556.png">
@@ -148,7 +150,7 @@ header.court .today{container:today/inline-size}
 </head>
 <body>
 <script src="splash.js"></script>
-<nav class="top"><div class="nav"><a class="brand" href="./"><img src="icons/favicon.svg" alt="" width="34" height="34"><b>PawnUp</b></a><div class="site"><a href="bases/">Base<span class="lg">&nbsp;des échecs</span></a><a href="ouvertures/">Ouvertures</a><a href="parties/">Parties<span class="lg">&nbsp;célèbres</span></a><a href="analyse/">Analyse</a></div><a class="gear" href="reglages/" aria-label="Réglages" title="Réglages"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></a></div></nav>
+<nav class="top"><div class="nav"><a class="brand" href="./"><img src="icons/favicon.svg" alt="" width="34" height="34"><b>PawnFish</b></a><div class="site"><a href="bases/">Base<span class="lg">&nbsp;des échecs</span></a><a href="ouvertures/">Ouvertures</a><a href="parties/">Parties<span class="lg">&nbsp;célèbres</span></a><a href="analyse/">Analyse</a></div><a class="gear" href="reglages/" aria-label="Réglages" title="Réglages"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></a></div></nav>
 <main class="wrap">
 <header id="hero">
   <div class="ht">
@@ -170,7 +172,7 @@ header.court .today{container:today/inline-size}
 </script>
 <div class="apps">
   <a class="app" href="bases/">
-    <div class="vis"><img class="masc" src="mascottes/prof/explique.svg" alt="" width="200" height="200" aria-hidden="true"><span class="vn">Avec le petit prof</span></div>
+    <div class="vis"><img class="masc" src="mascottes/philidor/explique.svg" alt="" width="200" height="200" aria-hidden="true"><span class="vn">Avec Philidor</span></div>
     <div class="in">
       <h2>Base des échecs</h2>
       <p>Les règles du jeu en huit leçons courtes, pour bien démarrer.</p>
@@ -180,7 +182,7 @@ header.court .today{container:today/inline-size}
     </div>
   </a>
   <a class="app" href="ouvertures/">
-    <div class="vis"><img class="masc" src="mascottes/cavalier/explique.svg" alt="" width="200" height="200" aria-hidden="true"><span class="vn">Avec le cavalier</span></div>
+    <div class="vis"><img class="masc" src="mascottes/najdorf/explique.svg" alt="" width="200" height="200" aria-hidden="true"><span class="vn">Avec Najdorf</span></div>
     <div class="in">
       <h2>Ouvertures</h2>
       <p>44 ouvertures et 140 variantes, de l’italienne à la catalane, avec l’idée de chaque coup.</p>
@@ -190,7 +192,7 @@ header.court .today{container:today/inline-size}
     </div>
   </a>
   <a class="app" href="parties/">
-    <div class="vis"><img class="masc" src="mascottes/roi/explique.svg" alt="" width="200" height="200" aria-hidden="true"><span class="vn">Avec le roi</span></div>
+    <div class="vis"><img class="masc" src="mascottes/alfil/explique.svg" alt="" width="200" height="200" aria-hidden="true"><span class="vn">Avec Alfil</span></div>
     <div class="in">
       <h2>Parties célèbres</h2>
       <p>Les plus belles parties de l’histoire, commentées coup par coup.</p>
@@ -200,7 +202,7 @@ header.court .today{container:today/inline-size}
     </div>
   </a>
   <a class="app" href="analyse/">
-    <div class="vis"><img class="masc" src="mascottes/robot/explique.svg" alt="" width="200" height="200" aria-hidden="true"><span class="vn">Avec le robot</span></div>
+    <div class="vis"><img class="masc" src="mascottes/nimzo/explique.svg" alt="" width="200" height="200" aria-hidden="true"><span class="vn">Avec Nimzo</span></div>
     <div class="in">
       <h2>Analyse</h2>
       <p>Joue les deux camps : le moteur Stockfish note chaque coup et t’explique le plan.</p>
@@ -250,8 +252,8 @@ const nouveau=!started&&!Object.keys(BA).length&&!Object.keys(VU).length&&!LAST;
 const it=(href,ic,b,sp,go,sec)=>`<a class="it" href="${href}"><span class="ic" aria-hidden="true"><i class="pm ${ic}"></i></span><span class="tx"><b>${b}</b><span>${sp}</span></span>${go?`<span class="go${sec?' sec':''}">${go}</span>`:''}</a>`;
 let h;
 if(nouveau){
-  const C=[['prof','Le petit prof','Bases','bases/'],['cavalier','Le cavalier','Ouvertures','ouvertures/'],['roi','Le roi','Parties célèbres','parties/'],['robot','Le robot','Analyse','analyse/'],['tour','La tour','Réglages','reglages/']];
-  h=`<div class="tete"><img class="masc" src="mascottes/prof/explique.svg" alt="" width="200" height="200" aria-hidden="true"><div><h2>Par où commencer ?</h2><p>Cinq coachs t’accompagnent : chacun explique les coups de sa section.</p></div></div>
+  const C=[['morra','Morra','Accueil et Réglages','reglages/'],['philidor','Philidor','Bases','bases/'],['najdorf','Najdorf','Ouvertures','ouvertures/'],['alfil','Alfil','Parties célèbres','parties/'],['nimzo','Nimzo','Analyse','analyse/']];
+  h=`<div class="tete"><img class="masc" src="mascottes/morra/explique.svg" alt="" width="200" height="200" aria-hidden="true"><div><h2>Par où commencer ?</h2><p>Cinq coachs t’accompagnent, chacun dans sa section.</p></div></div>
   <ul class="coachs" aria-label="Les cinq coachs">${C.map(([q,n,s])=>`<li><img src="mascottes/${q}/explique.svg" alt="" width="200" height="200" aria-hidden="true"><span><b>${n}</b><span>${s}</span></span></li>`).join('')}</ul>
   <p class="stit">Ton parcours :</p><ol>
   <li><a href="bases/">Les bases</a> : <b>huit leçons courtes</b> pour connaître les règles.</li>
@@ -260,9 +262,9 @@ if(nouveau){
 }else{
   // Série de jours d'affilée et objectif du jour (révisions)
   const se=E.serie?E.serie():0,nr=E.revsJour?E.revsJour():0,ob=E.objectif?E.objectif():5,pc=Math.min(100,Math.round(nr/ob*100));
-  // Le petit prof accueille : content si l'objectif est atteint, sinon il donne la prochaine idée.
+  // Morra accueille : content si l'objectif est atteint, sinon il donne la prochaine idée.
   const fait=nr>=ob,mot=fait?'Objectif atteint, bravo ! Tu peux continuer ou te reposer.':due?'Commence par tes révisions : quelques minutes suffisent.':se?'Garde ta série : un petit exercice aujourd’hui.':'Un peu chaque jour, c’est comme ça qu’on progresse.';
-  h=`<div class="tete"><img class="masc" src="mascottes/prof/${fait?'bravo':'explique'}.svg" alt="" width="200" height="200" aria-hidden="true"><div><h2>Aujourd’hui</h2><p>${mot}</p></div></div>`;
+  h=`<div class="tete"><img class="masc" src="mascottes/morra/${fait?'bravo':'explique'}.svg" alt="" width="200" height="200" aria-hidden="true"><div><h2>Aujourd’hui</h2><p>${mot}</p></div></div>`;
   h+=`<div class="hab"><span class="fl">${se?`🔥 <b>${se} jour${se>1?'s':''} de suite</b>`:'🔥 <b>Lance ta série aujourd’hui</b>'}</span>
     <div class="obj${nr>=ob?' fait':''}"><div class="ol"><span>Objectif du jour</span><b>${nr>=ob?'✓ ':''}${Math.min(nr,ob)}/${ob} révision${ob>1?'s':''}</b></div><div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="${ob}" aria-valuenow="${Math.min(nr,ob)}" aria-label="Objectif du jour"><i style="width:${pc}%"></i></div></div></div>`;
   h+='<div class="its">';

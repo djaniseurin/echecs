@@ -1,8 +1,8 @@
-// Écran de démarrage « PawnUp » : le pion du logo reçoit sa toque de diplômé.
+// Écran de démarrage « PawnFish » : le pion du logo reçoit sa toque de diplômé.
 // Affiché une fois par session : ouverture de l'appli installée ou arrivée sur le site depuis l'extérieur.
 // Pas rejoué quand on navigue entre les sections. Toucher l'écran pour passer.
 (function(){
-  var NOM='PawnUp';                      // nom du site
+  var NOM='PawnFish';                      // nom du site
   var SLOGAN='Du pion à la dame';         // phrase sous le nom
   var interne=false;try{interne=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
   if(interne&&!/splash-app/.test(location.search))return;

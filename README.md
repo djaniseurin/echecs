@@ -1,4 +1,4 @@
-# PawnUp : du pion à la dame
+# PawnFish : du pion à la dame
 
 Un site d'entraînement aux échecs en quatre parties, installables sur téléphone et utilisables hors ligne.
 
@@ -52,15 +52,15 @@ Settings → Pages → *Deploy from a branch* → branche `main`, dossier `/ (ro
 ## Les mascottes coachs
 
 Chaque section a sa mascotte (`mascottes/<qui>/<expression>.svg`, 5 expressions : `explique`, `reflechit`, `bravo`, `oups`, `astuce`) :
-le petit prof (Bases), le cavalier (Ouvertures), le roi (Parties célèbres), le robot (Analyse) et la tour (Réglages).
+Morra, le pion-poisson accueillant (Accueil et Réglages), Philidor, le professeur patient (Bases), Najdorf, l'énergique (Ouvertures), Alfil, le conteur à la mémoire d'éléphant (Parties célèbres) et Nimzo, l'enquêteur à la loupe (Analyse). Leurs noms et leurs petites phrases sont dans `E.MASCOTTES` et `VOIX` (`site.js`).
 `Echecs.coach(element, options)` (dans `site.js`) affiche la mascotte et sa bulle, avec le lien « Pourquoi ? » et des boutons ;
 `Echecs.expliqueCoup()` ajoute le ton de chaque mascotte, `Echecs.indice()` donne les indices en 3 niveaux
 (l'idée, gratuite ; la pièce en surbrillance ; le coup avec une flèche — ces deux derniers comptent comme une erreur).
 
 - **Moteur d'explications** (`explique.js`, sans bibliothèque) : à partir d'une position et d'un coup, il calcule attaquants, défenseurs et échange statique (SEE) sur `board()` de chess.js, puis détecte les motifs (mat, mat raté, menace de mat, double échec, échec et attaque à la découverte, fourchette, clouage, enfilade, gain, échange, pièce en prise ou piégée, promotion, pion passé, développement, roque, centre, colonne ouverte, avant-poste, roi actif, conseils d'ouverture) et écrit une ou deux phrases au tutoiement. Il explique aussi les coups impossibles (`Explique.illegal`) et les menaces immédiates (`Explique.menaces`). Il écrit toujours en notation internationale : la conversion en notation française se fait à l'affichage.
 - **Ouvertures** : bravo et « Pourquoi ce coup » pour un bon coup ; pour un mauvais coup, ce qu'il permet ou ce qu'il rate, sinon l'idée du bon coup sans le dévoiler, avec « Réessayer » et « Montrer le coup ».
-- **Parties célèbres** : bouton « Devine le coup » : la lecture s'arrête aux coups clés (avec un détail, ou annotés ! ou !!), le roi demande ton coup ; les variantes du fichier sont reconnues ; le score est enregistré avec la partie (`parties-vues-v1`). En lecture normale, les coups annotés ? ou ?? reçoivent l'explication du moteur.
-- **Analyse** : le robot donne la catégorie puis le pourquoi de chaque coup (les chiffres sont dans « Pourquoi ? ») ; sur une faute : « Réessayer », « Meilleur coup » (joué lentement avec flèches et explications) et « Suivant » ; boutons des moments clés ; bilan de fin (précision, meilleur coup, plus grosse erreur, thèmes à travailler) ; en jouant, il ne parle que pour une gaffe, un coup brillant ou une menace.
+- **Parties célèbres** : bouton « Devine le coup » : la lecture s'arrête aux coups clés (avec un détail, ou annotés ! ou !!), Alfil demande ton coup ; les variantes du fichier sont reconnues ; le score est enregistré avec la partie (`parties-vues-v1`). En lecture normale, les coups annotés ? ou ?? reçoivent l'explication du moteur.
+- **Analyse** : Nimzo donne la catégorie puis le pourquoi de chaque coup (les chiffres sont dans « Pourquoi ? ») ; sur une faute : « Réessayer », « Meilleur coup » (joué lentement avec flèches et explications) et « Suivant » ; boutons des moments clés ; bilan de fin (précision, meilleur coup, plus grosse erreur, thèmes à travailler) ; en jouant, il ne parle que pour une gaffe, un coup brillant ou une menace.
 - **Bases** : indices en 3 niveaux, règle rappelée à chaque mauvaise réponse, score de l'exercice, coups illégaux expliqués.
 
 - **Vues de travail sur téléphone en portrait** : dans une leçon, une variante, une partie ou une analyse, `site.js` pose la classe `travail` sur `<html>`. La barre d'onglets du bas disparaît et la barre du haut devient une seule ligne : ← (retour à la liste), titre, sélecteur ▾ éventuel, ⚙. Chaque page marque ses éléments avec `data-wb="retour"`, `data-wb="titre"` et `data-wb="choix"` (sinon `data-wb-titre` / `data-wb-retour` sur la vue). L'échiquier est bord à bord. Il grandit d'abord jusqu'à toute la largeur, la bulle prend le reste ; les hauteurs utilisent `100svh`, donc rien ne bouge quand la barre d'adresse se replie. Sur l'échiquier, `touch-action: pan-y` et `Echecs.toucherPiece()` : un doigt sur une pièce jouable la fait glisser, ailleurs il fait défiler la page. `data-plus` sur `.ws` ajoute le lien « ⌄ … » vers le bloc du dessous ; le bouton « ↑ Échiquier » ramène en haut.
@@ -99,7 +99,9 @@ Après une modification, change `VERSION` dans `sw.js` pour que les appareils d�
 ## Crédits et licences
 
 - Pièces « merida » : Armando Hernandez Marroquin, licence [GPLv2 ou ultérieure](https://www.gnu.org/licenses/gpl-2.0.txt). Les 12 fichiers SVG viennent sans modification du dépôt de Lichess ([lichess-org/lila](https://github.com/lichess-org/lila/tree/master/public/piece/merida)) et se trouvent dans `pieces/merida/` avec leur fichier `LICENSE`. C'est le seul jeu de pièces du site.
-- Mascottes coachs (`mascottes/`) : dessins SVG fournis pour ce site.
+- Mascottes : dessins originaux créés pour PawnFish (`mascottes/`).
+- Citation : Philidor, *L'Analyse des échecs* (1749), domaine public.
+- Le nom PawnFish est un clin d'œil à [Stockfish](https://stockfishchess.org/), le moteur d'analyse libre utilisé par le site.
 - [Stockfish](https://stockfishchess.org/) (GPL v3), version JavaScript `stockfish.js`.
 - [chess.js](https://github.com/jhlywa/chess.js) (BSD 2-Clause).
 - Polices Montserrat, Nunito Sans et Figtree (SIL Open Font License).

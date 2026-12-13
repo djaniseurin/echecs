@@ -3,7 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Analyseur d'échecs · PawnUp</title>
+<title>Analyse · PawnFish</title>
+<meta name="description" content="Joue les deux camps : Stockfish classe chaque coup et l’explique.">
+<meta property="og:title" content="Analyse · PawnFish">
+<meta property="og:site_name" content="PawnFish">
 <link rel="stylesheet" href="../fonts/fonts.css">
 <link rel="preload" href="../fonts/e56e84e540.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../fonts/fb36cb3c6b.woff2" as="font" type="font/woff2" crossorigin>
@@ -15,8 +18,8 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="application-name" content="PawnUp">
-<meta name="apple-mobile-web-app-title" content="PawnUp">
+<meta name="application-name" content="PawnFish">
+<meta name="apple-mobile-web-app-title" content="PawnFish">
 <link rel="apple-touch-icon" href="../icons/icon-180.png">
 <link rel="apple-touch-startup-image" media="(device-width: 430px) and (device-height: 932px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="../icons/launch/1290x2796.png">
 <link rel="apple-touch-startup-image" media="(device-width: 393px) and (device-height: 852px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="../icons/launch/1179x2556.png">
@@ -142,7 +145,7 @@ footer.band{padding-bottom:60px}
 #verdict p{margin:8px 0 0;color:var(--ink)}
 #verdict .coachm p{margin:2px 0 0}
 #verdict .cls{font-size:14px;font-weight:800;margin-left:4px;white-space:nowrap}
-/* Téléphone en portrait : un seul cadre (la bulle du robot), plus de largeur pour le texte. */
+/* Téléphone en portrait : un seul cadre (la bulle de Nimzo), plus de largeur pour le texte. */
 @media(max-width:640px) and (orientation:portrait){
   .ws #verdict{background:none;padding:2px 0 0;border-radius:0}
   #verdict .coachm{--masc:44px;gap:8px}
@@ -227,7 +230,7 @@ html{scroll-behavior:smooth}
 </head>
 <body>
 <script src="../splash.js"></script>
-<nav class="top"><div class="nav"><a class="brand" href="../"><img src="../icons/favicon.svg" alt="" width="34" height="34"><b>PawnUp</b></a><div class="site"><a href="../bases/">Base<span class="lg">&nbsp;des échecs</span></a><a  href="../ouvertures/">Ouvertures</a><a href="../parties/">Parties<span class="lg">&nbsp;célèbres</span></a><a class="on" href="../analyse/">Analyse</a></div><a class="gear" href="../reglages/" aria-label="Réglages" title="Réglages"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></a></div>
+<nav class="top"><div class="nav"><a class="brand" href="../"><img src="../icons/favicon.svg" alt="" width="34" height="34"><b>PawnFish</b></a><div class="site"><a href="../bases/">Base<span class="lg">&nbsp;des échecs</span></a><a  href="../ouvertures/">Ouvertures</a><a href="../parties/">Parties<span class="lg">&nbsp;célèbres</span></a><a class="on" href="../analyse/">Analyse</a></div><a class="gear" href="../reglages/" aria-label="Réglages" title="Réglages"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></a></div>
 <div class="nav sub"><div class="tabs"><a class="on" href="#plateau">Échiquier</a><a href="#strategie">Stratégie</a><a href="#matnulle">Mat et nulle</a><a href="#variantes">Variantes</a><a href="#importer">Importer</a></div></div></nav>
 <section class="band ws-vue" id="plateau" data-wb-titre="Analyse" data-wb-retour="../"><div class="in ws" id="aws" data-plus="Détails de l’analyse">
   <div class="ws-head hhead"><h1 class="ws-opt">Analyse de partie</h1><p id="status">Chargement du moteur Stockfish…</p></div>
@@ -774,17 +777,17 @@ function info(){
   /* meilleurs coups */
   $('depth').textContent=E.err?E.err:r?(r.term?'Partie terminée.':`Profondeur ${r.depth}${r.live?' (calcul en cours)':''} · ${words(sc)}`):'Analyse en cours…';
   $('lines').innerHTML=r&&!r.term?r.lines.map((l,i)=>{const w=wcW(l.sc)>=0.5;return `<li><button data-l="${i}"><span class="ev ${w?'w':'b'}">${esc(fmt(l.sc))}</span><span class="ln">${esc(lineTxt(fen,l.pv,10))}</span></button></li>`}).join(''):'';
-  /* verdict : le robot commente */
+  /* verdict : Nimzo commente */
   if(S.ill&&(S.prev||S.ill.fen!==fen))S.ill=null;
   if(S.retry&&(S.prev||fen!==S.retry.fb))S.retry=null;
-  if(S.ill)robot({expr:'oups',tag:{t:'Coup impossible',c:'#d9412b'},texte:esc(S.ill.texte),cle:S.ill.fen+S.ill.texte});
-  else if(S.retry)robot(retryCoach());
-  else if(S.prev)robot(prevCoach());
-  else if(!S.ply)robot({expr:'explique',titre:'Position de départ',texte:'Joue un coup sur l’échiquier (clic ou glisser) : chaque coup sera classé et expliqué.',cle:'depart'});
+  if(S.ill)nimzo({expr:'oups',tag:{t:'Coup impossible',c:'#d9412b'},texte:esc(S.ill.texte),cle:S.ill.fen+S.ill.texte});
+  else if(S.retry)nimzo(retryCoach());
+  else if(S.prev)nimzo(prevCoach());
+  else if(!S.ply)nimzo({expr:'explique',titre:'Position de départ',texte:'Joue un coup sur l’échiquier (clic ou glisser) : chaque coup sera classé et expliqué.',cle:'depart'});
   else{const j=judge(S.ply),m=D.vm[S.ply-1],live=S.live&&S.ply===D.vm.length;
-    if(live)robot(liveCoach(j,m,fen));
-    else if(!j)robot({expr:'reflechit',titre:esc(numOf(S.ply)+' '+fr(m.san)),texte:'Je classe ce coup dans un instant.',cle:'calc'+S.ply});
-    else robot(verdictCoach(j))}
+    if(live)nimzo(liveCoach(j,m,fen));
+    else if(!j)nimzo({expr:'reflechit',titre:esc(numOf(S.ply)+' '+fr(m.san)),texte:'Je passe ce coup à la loupe, un instant.',cle:'calc'+S.ply});
+    else nimzo(verdictCoach(j))}
   keyMoments();
   /* liste des coups */
   let mh='';const off=S.start.split(' ')[1]==='b'?1:0,n0=+S.start.split(' ')[5];
@@ -806,13 +809,13 @@ function info(){
   $('demo').style.display=S.moves.join()===DEMO.join()?'block':'none';$('demo').style.visibility=S.moves.join()===DEMO.join()?'visible':'hidden';
   $('bArr').setAttribute('aria-pressed',S.arrows?'true':'false');$('bArr').title=S.arrows?'Flèches affichées':'Flèches masquées';
 }
-let ROBOT_K='';
-// Bulle du robot sur téléphone comme ailleurs : une ligne d'en-tête et une phrase courte. Le reste du texte, les chiffres
+let NIMZO_K='';
+// Bulle de Nimzo sur téléphone comme ailleurs : une ligne d'en-tête et une phrase courte. Le reste du texte, les chiffres
 // (« pourquoi ») et les actions secondaires passent dans le panneau « Pourquoi ? › » (site.js, Echecs.pourquoi).
 let PQV=null;
 function premiere(h){const m=/([.!?…])(\s+)(?=[A-ZÀÂÉÈÊÎÔÛÇ«])/.exec(h);if(!m)return h;const i=m.index+1,av=h.slice(0,i);
   if((av.match(/</g)||[]).length!==(av.match(/>/g)||[]).length)return h;return av}
-function robot(o){const V2=$('verdict'),Ec=window.Echecs,k=JSON.stringify(o);if(k===ROBOT_K&&V2.querySelector('.coachm'))return;ROBOT_K=k;
+function nimzo(o){const V2=$('verdict'),Ec=window.Echecs,k=JSON.stringify(o);if(k===NIMZO_K&&V2.querySelector('.coachm'))return;NIMZO_K=k;
   PQV=null;
   if(Ec&&Ec.pourquoi&&Ec.lienPq&&(o.court||o.pourquoi)){o=Object.assign({},o);const full=o.texte||'',court=o.court?premiere(full):full,reste=court!==full;
     let h='';if(reste)h+=`<p>${full}</p>`;if(o.pourquoi)h+=`<div class="bloc"><h3>Les chiffres</h3><p>${o.pourquoi}</p></div>`;
@@ -820,17 +823,17 @@ function robot(o){const V2=$('verdict'),Ec=window.Echecs,k=JSON.stringify(o);if(
     if(o.suite){h+=o.suite;o.suite=''}
     if(h){PQV={titre:(o.pqTitre||'Pourquoi ?'),html:h};o.texte=court+' '+Ec.lienPq()+(o.lien2||'')}
     o.pourquoi='';}
-  if(Ec&&Ec.coach)Ec.coach(V2,Object.assign({qui:'robot',auto:o.ex?undefined:true},o));
+  if(Ec&&Ec.coach)Ec.coach(V2,Object.assign({qui:'nimzo',auto:o.ex?undefined:true},o));
   else V2.innerHTML=`<div class="tag">${o.titre||''}</div><p>${o.texte||''}</p>`}
 const BONS=['brilliant','great','best','excellent'],FAUTES=['inacc','mistake','blunder'];
-/* Explication en langage humain d'un coup jugé (explique.js via la personnalité du robot) — mise en cache */
+/* Explication en langage humain d'un coup jugé (explique.js via la personnalité de Nimzo) — mise en cache */
 const EXPL={};
 function explication(j){
   const Ec=window.Echecs,niv=Ec&&Ec.explNiveau?Ec.explNiveau():'debutant',key=j.fb+'|'+j.m.san+'|'+j.cl+'|'+niv+'|'+j.rb.depth+'|'+j.ra.depth;
   if(key in EXPL)return EXPL[key];
   const b0=j.rb.lines[0],ra0=j.ra.lines[0],faute=FAUTES.includes(j.cl);
   const best=pvSan(j.fb,b0.pv,1)[0],ref=pvSan(j.fa,ra0.pv,1)[0];
-  let r=null;try{r=Ec&&Ec.expliqueCoup&&Ec.expliqueCoup({qui:'robot',fen:j.fb,coup:j.m.san,pov:j.col,
+  let r=null;try{r=Ec&&Ec.expliqueCoup&&Ec.expliqueCoup({qui:'nimzo',fen:j.fb,coup:j.m.san,pov:j.col,
     qualite:faute?'mauvais':'bon',meilleur:faute&&best?best.san:undefined,reponse:faute&&ref?ref.san:undefined,
     ligne:faute&&b0.pv.length?lineTxt(j.fb,b0.pv,6):'',eval:fmt(b0.sc)+' → '+fmt(ra0.sc),precision:j.acc.toFixed(0)+' %'})}catch(e){}
   return EXPL[key]=r}
@@ -862,9 +865,9 @@ function reponseMots(j){
   return `Après ça, ${adv} jouent ${ref.san}${sac?' !':''}${mots.startsWith('qui ')?', ':' : '}${mots}${cons?', '+cons:''}.`;
 }
 const GENERIQUE=/(Ce coup laisse passer une meilleure occasion|Il y avait plus précis dans cette position)\.\s*/g;
-// Petite phrase du robot seulement sur les coups importants
+// Petite phrase de Nimzo seulement sur les coups importants
 const VOIX=['brilliant','great','mistake','blunder'];
-/* Le robot : catégorie d'abord (badge), puis le pourquoi ; les chiffres vont dans « Pourquoi ? » */
+/* Nimzo : catégorie d'abord (badge), puis le pourquoi ; les chiffres vont dans « Pourquoi ? » */
 function verdictCoach(j){const k=CL[j.cl],m=j.m,x=explication(j),faute=FAUTES.includes(j.cl),Ec=window.Echecs,conf=Ec&&Ec.explNiveau&&Ec.explNiveau()==='confirme';
   let texte=x?x.texte:esc(explain(j)),pq=x?x.pourquoi:'';
   if(faute){const ref=pvSan(j.fa,j.ra.lines[0].pv,1)[0],rm=reponseMots(j);
@@ -880,9 +883,9 @@ function verdictCoach(j){const k=CL[j.cl],m=j.m,x=explication(j),faute=FAUTES.in
     if(l)suite=`<p class="theo">Fin de la théorie${op?' ('+esc(op.name)+')':''}. <a href="../ouvertures/#${encodeURIComponent(l.id)}/${l.vi}">Apprendre cette ouverture ›</a></p>`}
   // En-tête sur une ligne : le coup puis son classement ; une phrase ; le reste derrière « Pourquoi ? ».
   const ttl=esc(numOf(j.k)+'\u00A0'+fr(m.san));
-  return {suite,voix:false,ex:1,court:1,expr:BONS.includes(j.cl)?'bravo':faute?'oups':'explique',titre:`${ttl} <span class="cls" style="color:${k.c}">${esc(k.s)}\u00A0${k.t}</span>`,
+  return {suite,voix:false,ex:1,court:1,expr:BONS.includes(j.cl)||j.cl==='book'?'bravo':faute?'oups':'explique',titre:`${ttl} <span class="cls" style="color:${k.c}">${esc(k.s)}\u00A0${k.t}</span>`,
     texte,pourquoi:pq,pqTitre:`${ttl} · ${k.t}`,pqBt:bt.filter(b=>b.a!=='retry'),lien2:faute?' <button type="button" class="pq-lien" data-coach="retry">Réessayer\u00A0›</button>':'',boutons:[],cle:j.fb+m.san}}
-/* En direct (on joue les deux camps) : le robot ne parle que si c'est utile */
+/* En direct (on joue les deux camps) : Nimzo ne parle que si c'est utile */
 function liveCoach(j,m,fen){const X=window.Explique,t=esc(numOf(S.ply)+' '+fr(m.san));
   if(j&&['blunder','mistake','brilliant','great'].includes(j.cl))return verdictCoach(j);
   const mk='men|'+fen;let me=null;if(mk in EXPL)me=EXPL[mk];else{try{me=X&&X.menaces(fen,{pov:fen.split(' ')[1]})[0]}catch(e){}EXPL[mk]=me||null}
@@ -897,7 +900,7 @@ function prevCoach(){const p=S.prev,Ec=window.Echecs;const bt=[];
   if(!p.i)return {expr:'explique',titre:p.auto!=null?'Meilleure suite':'Aperçu de variante',texte:esc(p.label)+'<br><small>Utilise ‹ et › pour parcourir la variante.</small>',voix:false,boutons:bt};
   const mv=p.vm[p.i-1],fen=p.fens[p.i-1];let x=null;
   const pk=fen+'|'+mv.san+'|'+(Ec&&Ec.explNiveau?Ec.explNiveau():'');
-  if(pk in EXPL)x=EXPL[pk];else{try{x=Ec&&Ec.expliqueCoup&&Ec.expliqueCoup({qui:'robot',fen,coup:mv.san,pov:mv.color,qualite:'bon'})}catch(e){}EXPL[pk]=x}
+  if(pk in EXPL)x=EXPL[pk];else{try{x=Ec&&Ec.expliqueCoup&&Ec.expliqueCoup({qui:'nimzo',fen,coup:mv.san,pov:mv.color,qualite:'bon'})}catch(e){}EXPL[pk]=x}
   return {ex:1,expr:'explique',tag:{t:`${p.auto!=null?'Meilleure suite':'Variante'} ${p.i}/${p.vm.length}`,c:'#3d7bd9'},titre:esc(fr(mv.san)),texte:x&&x.texte?x.texte:esc(p.label),pourquoi:x?x.pourquoi:'',voix:false,boutons:bt,cle:fen+mv.san}}
 let AUTO=0;
 function stopAuto(){if(AUTO){clearTimeout(AUTO);AUTO=0}if(S.prev&&S.prev.auto)S.prev.auto=false}
@@ -915,7 +918,7 @@ function retryHint(){const R=S.retry;if(!R||!R.IS.niveau)return null;const rb=re
 function retryBtns(){const h=retryHint(),n=h?h.n:0,b=[];if(n<3)b.push({a:'rhint',t:n?`Indice ${n+1}/3`:'Indice'});b.push({a:'best',t:'Meilleur coup'},{a:'rback',t:'Revenir à la partie'});return b}
 function retryCoach(){const R=S.retry;
   if(R.pend){const r=res(R.pend.fa);if(r)retryDone(R.pend.uci,R.pend.san,wcF(R.col,r.lines[0].sc),r.lines[0].pv);
-    else return {expr:'reflechit',titre:esc(fr(R.pend.san)),texte:'Je calcule ton coup…',voix:false,cle:'rpend'+R.pend.fa}}
+    else return {expr:'reflechit',titre:esc(fr(R.pend.san)),texte:'J’enquête sur ton coup…',voix:false,cle:'rpend'+R.pend.fa}}
   return R.msg||{expr:'reflechit',tag:{t:'Réessaie',c:'#3d7bd9'},titre:esc(`Au lieu de ${numOf(R.k)} ${fr(R.san)}`),texte:`Cherche un meilleur coup pour ${side(R.col)}. Si tu bloques, demande un indice.`,boutons:retryBtns(),cle:'retry'+R.fb}}
 function retryMove(uci){const R=S.retry,c=new Chess(R.fb),m=c.move({from:uci.slice(0,2),to:uci.slice(2,4),promotion:uci[4]||'q'});if(!m)return;
   S.sel=null;R.tried={from:m.from,to:m.to,ok:false};SND('coup',m);
@@ -929,7 +932,7 @@ function retryDone(uci,san,wa,suite){const R=S.retry;R.pend=null;const loss=Math
   const cl=loss<0.01?'best':loss<0.025?'excellent':loss<0.06?'good':loss<0.12?'inacc':loss<0.22?'mistake':'blunder',k=CL[cl];
   const Ec=window.Echecs;let x=null;const fa=(()=>{const c=new Chess(R.fb);c.move({from:uci.slice(0,2),to:uci.slice(2,4),promotion:uci[4]||'q'});return c.fen()})();
   const ref=suite&&suite.length?pvSan(fa,suite,1)[0]:null;
-  try{x=Ec.expliqueCoup({qui:'robot',fen:R.fb,coup:san,pov:R.col,qualite:BONS.includes(cl)?'bon':loss<R.loss?undefined:'mauvais',reponse:ref?ref.san:undefined})}catch(e){}
+  try{x=Ec.expliqueCoup({qui:'nimzo',fen:R.fb,coup:san,pov:R.col,qualite:BONS.includes(cl)?'bon':loss<R.loss?undefined:'mauvais',reponse:ref?ref.san:undefined})}catch(e){}
   const ok=BONS.includes(cl);R.tried.ok=ok||loss<R.loss;R.suite={uci,pv:suite||[]};
   if(ok){SND('son','reussite');R.msg={expr:'bravo',tag:{t:esc(k.s)+' '+k.t,c:k.c},titre:esc(fr(san))+' : bien mieux !',texte:(x?x.texte+' ':'')+`C’est ${cl==='best'?'le meilleur coup':'un excellent coup'}, bien plus fort que ${fr(R.san)}.`,pourquoi:x?x.pourquoi:'',
     boutons:[{a:'rsuite',t:'Voir la suite',p:1},{a:'rback',t:'Revenir à la partie'},...(R.k<D.vm.length?[{a:'rnext',t:'Suivant'}]:[])],cle:'ok'+R.fb+uci}}
@@ -961,7 +964,7 @@ function keyMoments(){const L=[];
   const el=$('kmom');el.hidden=!top.length;
   el.innerHTML=top.length?'<b>Moments clés :</b>'+top.map(x=>`<button type="button" data-km="${x.k}" aria-label="Aller au coup ${esc(numOf(x.k)+' '+fr(D.vm[x.k-1].san))}"${S.ply===x.k&&!S.prev?' aria-current="true"':''}>${esc(numOf(x.k)+' '+fr(D.vm[x.k-1].san))}<i>${x.d>0?'▲ Blancs':'▼ Noirs'} ${Math.round(Math.abs(x.d)*100)} %</i></button>`).join(''):''}
 $('kmom').addEventListener('click',e=>{const b=e.target.closest('[data-km]');if(b)goPly(+b.dataset.km)});
-/* Bilan de fin de partie par le robot */
+/* Bilan de fin de partie par Nimzo */
 const THEMES={
   enPrise:['pièce laissée en prise','pièces laissées en prise','prends l’habitude de vérifier ce qui est attaqué avant de jouer'],
   fourchette:['fourchette subie','fourchettes subies','repère les cases d’où une pièce adverse peut attaquer deux de tes pièces'],
@@ -992,7 +995,7 @@ function bilan(){
   if(best)li.push(`<li><b>Meilleur coup de la partie</b> : <button type="button" class="lk" data-km="${best.j.k}">${esc(numOf(best.j.k)+' '+fr(best.j.m.san))}</button> (${esc(CL[best.j.cl].t.toLowerCase())}, ${side(best.j.col)}).</li>`);
   if(worst)li.push(`<li><b>Plus grosse erreur</b> : <button type="button" class="lk" data-km="${worst.k}">${esc(numOf(worst.k)+' '+fr(worst.m.san))}</button> (${esc(CL[worst.cl].t.toLowerCase())}, ${side(worst.col)}).</li>`);
   const tt=th.map(([id,c])=>{const T=THEMES[id];return `<li><b>${c} ${c>1?T[1]:T[0]}</b> : ${T[2]}.</li>`});
-  const Ec=window.Echecs,o={qui:'robot',voix:false,expr:worst&&worst.cl==='blunder'?'explique':'bravo',tag:{t:'Bilan',c:'#3d7bd9'},titre:'Bilan de la partie',
+  const Ec=window.Echecs,o={qui:'nimzo',voix:false,expr:worst&&worst.cl==='blunder'?'explique':'bravo',tag:{t:'Bilan',c:'#3d7bd9'},titre:'Bilan de la partie',
     texte:tt.length?'Voici les thèmes à travailler en priorité.':'Aucun thème faible ne ressort : continue comme ça !',suite:`<ul>${li.join('')}${tt.join('')}</ul>`,cle:'bilan'+key};
   if(Ec&&Ec.coach)Ec.coach(el,Object.assign({auto:true},o));else el.innerHTML=`<ul>${li.join('')}${tt.join('')}</ul>`}
 $('bilan').addEventListener('click',e=>{const b=e.target.closest('[data-km]');if(b){goPly(+b.dataset.km);window.scrollTo({top:0,behavior:'smooth'})}});

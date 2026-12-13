@@ -257,7 +257,7 @@
 
 // ===== Mascottes et bulle d'explication (mascottes/<qui>/<expression>.svg) =====
 // Echecs.coach(el, {qui, expr, tag, titre, texte, pourquoi, boutons, cle, voix})
-//   qui   : 'prof' (Bases), 'cavalier' (Ouvertures), 'roi' (Parties), 'robot' (Analyse), 'tour' (Réglages)
+//   qui   : 'morra' (Accueil, Réglages), 'philidor' (Bases), 'najdorf' (Ouvertures), 'alfil' (Parties), 'nimzo' (Analyse)
 //   expr  : 'explique' | 'reflechit' | 'bravo' | 'oups' | 'astuce'
 //   tag   : {t:'Erreur', c:'#fa412d'} pastille facultative · titre, texte, pourquoi : HTML déjà échappé
 //   boutons : [{a:'retry', t:'Réessayer', p:true}] → <button data-coach="retry"> (la page écoute les clics)
@@ -270,23 +270,28 @@
   const src=(document.currentScript&&document.currentScript.src)||'';
   const BASE=src.replace(/[^/]*$/,'')+'mascottes/';
   E.MASCOTTES={
-    prof:{nom:'le petit prof',section:'Bases'},cavalier:{nom:'le cavalier',section:'Ouvertures'},
-    roi:{nom:'le roi',section:'Parties célèbres'},robot:{nom:'le robot',section:'Analyse'},tour:{nom:'la tour',section:'Réglages'}
+    morra:{nom:'Morra',section:'Accueil et Réglages'},philidor:{nom:'Philidor',section:'Bases'},najdorf:{nom:'Najdorf',section:'Ouvertures'},
+    alfil:{nom:'Alfil',section:'Parties célèbres'},nimzo:{nom:'Nimzo',section:'Analyse'}
   };
   const EXPR=['explique','reflechit','bravo','oups','astuce'];
   E.mascotte=(qui,expr)=>BASE+qui+'/'+(EXPR.includes(expr)?expr:'explique')+'.svg';
   // Petites phrases de chaque mascotte : le ton change, le fond reste le même.
   const VOIX={
-    prof:{explique:['Regarde bien.','Petit rappel.','Voyons ensemble.'],bravo:['Très bien !','C’est exactement ça !','Bravo, tu as compris !'],
+    // Morra : pion-poisson accueillant, un peu taquin (Accueil, Réglages)
+    morra:{explique:['Bienvenue à bord !','Suis-moi.','Voilà.'],bravo:['Tu as la pêche !','Parfait !','C’est noté.'],
+      oups:['Pas de panique.','Ce n’est pas grave.','On corrige ensemble.'],astuce:['Un tuyau tout frais !','Bon à savoir.','Petite astuce.'],reflechit:['Je calcule…','Un instant…','Je vérifie…']},
+    // Philidor : professeur patient (Bases)
+    philidor:{explique:['Regarde bien.','Petit rappel.','Voyons ensemble.'],bravo:['Très bien !','C’est exactement ça !','Bravo, tu as compris !'],
       oups:['Pas tout à fait.','Presque !','On reprend calmement.'],astuce:['Un indice.','Je t’aide un peu.','Pense à ceci.'],reflechit:['À toi de chercher.','Prends ton temps.','Réfléchis bien.']},
-    cavalier:{explique:['Hop !','En avant !','Regarde ça !'],bravo:['Au galop, bien joué !','Superbe, c’est la bonne route !','Génial !'],
-      oups:['Oh là, petit écart !','Ce n’est pas le bon chemin.','Hop, on recommence !'],astuce:['Psst !','Un tuyau !','Écoute ça !'],reflechit:['À toi de sauter !','Quel est ton coup ?','Je t’attends !']},
-    roi:{explique:['Écoute bien.','Voici ce qui s’est passé.','Retiens ceci.'],bravo:['Digne des plus grands !','Le maître aurait approuvé.','Magnifique, tu as trouvé !'],
-      oups:['Hélas, ce n’était pas cela.','L’histoire en a décidé autrement.','Pas ce coup-là.'],astuce:['Un conseil royal.','Laisse-moi t’aider.','Un indice.'],reflechit:['Qu’aurais-tu joué ici ?','À toi de deviner.','Le moment est venu de choisir.']},
-    robot:{explique:['Analyse terminée.','Résultat du calcul.','Voici les faits.'],bravo:['Coup validé.','Précision excellente.','Calcul confirmé : bravo.'],
-      oups:['Écart détecté.','Perte calculée.','Erreur détectée.'],astuce:['Piste détectée.','Suggestion calculée.','Indice disponible.'],reflechit:['Calcul en cours…','Je calcule…','Analyse en cours…']},
-    tour:{explique:['Pas d’inquiétude.','Tranquillement.','Voilà.'],bravo:['C’est enregistré.','Parfait, tout est en ordre.','C’est noté.'],
-      oups:['Pas de souci, on corrige.','Ce n’est pas grave.','Rien de cassé.'],astuce:['Bon à savoir.','Un conseil.','Petite astuce.'],reflechit:['Je m’en occupe…','Un instant…','Je vérifie…']}
+    // Najdorf : énergique (Ouvertures)
+    najdorf:{explique:['C’est parti !','En avant !','Regarde ça !'],bravo:['Ça chauffe, bien joué !','Feu d’artifice !','Superbe !'],
+      oups:['Pschitt… pas cette route-là.','Oups, petit écart !','On rallume et on recommence !'],astuce:['Psst !','Un tuyau brûlant !','Écoute ça !'],reflechit:['À toi de jouer !','Quel est ton coup ?','Je t’attends !']},
+    // Alfil : conteur à la mémoire d'éléphant (Parties célèbres)
+    alfil:{explique:['Écoute bien.','Je m’en souviens…','Voici ce qui s’est passé.'],bravo:['Digne des plus grands !','Le champion a joué la même chose !','Magnifique, tu as trouvé !'],
+      oups:['Hélas, pas ce coup-là.','L’histoire en a décidé autrement.','Presque !'],astuce:['Un souvenir peut t’aider.','Laisse-moi t’aider.','Un indice.'],reflechit:['Qu’aurais-tu joué ici ?','À toi de deviner.','Fouille dans ta mémoire…']},
+    // Nimzo : enquêteur rusé avec sa loupe (Analyse)
+    nimzo:{explique:['Voyons ça de près.','J’ai regardé à la loupe.','Voici ce que j’ai trouvé.'],bravo:['Bien vu !','Rien à redire.','Coup de maître !'],
+      oups:['Aïe, j’ai repéré un souci.','Celui-là t’a coûté cher.','Petite erreur repérée.'],astuce:['Psst, une piste !','Regarde par ici.','J’ai flairé quelque chose.'],reflechit:['J’enquête…','Je cherche…','Analyse en cours…']}
   };
   // Choix stable : la même clé donne toujours le même numéro.
   E.stable=(cle,n)=>{let h=2166136261;const s=String(cle||'');for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return (h>>>0)%n};
@@ -297,7 +302,7 @@
   const vu={};
   function precharger(qui){if(vu[qui])return;vu[qui]=1;EXPR.forEach(x=>{const i=new Image();i.src=E.mascotte(qui,x)})}
   E.coach=(el,o)=>{
-    if(!el)return el;o=o||{};const qui=o.qui||'prof',expr=EXPR.includes(o.expr)?o.expr:'explique';precharger(qui);
+    if(!el)return el;o=o||{};const qui=o.qui||'philidor',expr=EXPR.includes(o.expr)?o.expr:'explique';precharger(qui);
     const auto=o.auto!=null?o.auto:E.explAuto();
     const vx=o.voix===false?'':E.voix(qui,expr,o.cle||o.titre||o.texte||'');
     const tag=o.tag?`<span class="ctag" style="background:${o.tag.c||'#5d5a57'}">${o.tag.t}</span>`:'';
@@ -318,8 +323,8 @@
 // Echecs.expliqueCoup({qui, fen, coup, pov, qualite, meilleur, reponse, ligne, eval, precision, plan, recit})
 //   → {expr, texte, pourquoi, res}  (texte et pourquoi en HTML échappé, prêts pour Echecs.coach)
 // Le fond vient d'Explique.expliquer ; chaque mascotte ajoute sa touche :
-//   prof : rappelle la règle · cavalier : le plan de l'ouverture · roi : l'histoire de la partie
-//   robot : les chiffres (évaluation, précision) · tour : calme et rassurante.
+//   philidor : rappelle la règle · najdorf : le plan de l'ouverture · alfil : l'histoire de la partie
+//   nimzo : les chiffres (évaluation, précision) · morra : accueillant et rassurant.
 (function(){
   const E=window.Echecs=window.Echecs||{};
   const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -358,20 +363,20 @@
     const niv=E.explNiveau();
     const res=X.expliquer(o.fen,o.coup,{pov:o.pov,qualite:o.qualite,meilleur:o.meilleur,reponse:o.reponse,niveau:niv});
     if(!res)return null;
-    const qui=o.qui||'prof',mauvais=res.qualite==='mauvais';
+    const qui=o.qui||'philidor',mauvais=res.qualite==='mauvais';
     const fort=res.motifs.some(x=>x.signe>0&&['mat','doubleEchec','echecDecouverte','attaqueDecouverte','fourchette','clouage','enfilade','gain','piegee','menaceMat','promotion'].includes(x.id));
     const expr=o.expr||(mauvais?'oups':(o.qualite==='bon'||fort)?'bravo':'explique');
     let texte=esc(res.phrase);const pq=[];
     const m0=(mauvais?(res.reponse&&res.reponse.motifs.find(x=>REGLE[x.id]))||res.motifs.find(x=>x.signe<0):null)||res.motifs.find(x=>REGLE[x.id]&&x.signe>=0)||res.motifs[0];
-    if(qui==='prof'&&m0&&REGLE[m0.id]){if(niv==='debutant')texte+=` <span class="regle">${esc(REGLE[m0.id])}</span>`;else pq.push('Règle : '+esc(REGLE[m0.id]))}
-    if(qui==='cavalier'&&o.plan)pq.push('Le plan de l’ouverture : '+esc(o.plan));
-    if(qui==='roi'&&o.recit)texte+=' '+esc(o.recit);
-    if(qui==='robot'){
+    if(qui==='philidor'&&m0&&REGLE[m0.id]){if(niv==='debutant')texte+=` <span class="regle">${esc(REGLE[m0.id])}</span>`;else pq.push('Règle : '+esc(REGLE[m0.id]))}
+    if(qui==='najdorf'&&o.plan)pq.push('Le plan de l’ouverture : '+esc(o.plan));
+    if(qui==='alfil'&&o.recit)texte+=' '+esc(o.recit);
+    if(qui==='nimzo'){
       const ch=[o.eval?'évaluation '+o.eval:'',o.precision!=null?'précision '+o.precision:''].filter(Boolean).join(', ');
       if(ch){if(niv==='confirme')texte+=` <span class="chiffres">(${esc(ch)})</span>`;else pq.push('En chiffres : '+esc(ch)+'.')}
     }
-    if(res.detail&&!(qui==='prof'&&niv==='debutant'))pq.push(esc(res.detail));
-    else if(res.detail&&qui==='prof'&&niv==='debutant'&&res.conseil)pq.push(esc(res.conseil));
+    if(res.detail&&!(qui==='philidor'&&niv==='debutant'))pq.push(esc(res.detail));
+    else if(res.detail&&qui==='philidor'&&niv==='debutant'&&res.conseil)pq.push(esc(res.conseil));
     if(o.ligne)pq.push('Suite du moteur : '+esc(o.ligne)+'.');
     return {expr,texte,pourquoi:pq.join('<br>'),res};
   };

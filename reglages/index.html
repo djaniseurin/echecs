@@ -3,7 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Réglages · PawnUp</title>
+<title>Réglages · PawnFish</title>
+<meta name="description" content="Thème, sons, explications et sauvegarde de ta progression.">
+<meta property="og:title" content="Réglages · PawnFish">
+<meta property="og:site_name" content="PawnFish">
 <link rel="stylesheet" href="../fonts/fonts.css">
 <link rel="preload" href="../fonts/e56e84e540.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../fonts/fb36cb3c6b.woff2" as="font" type="font/woff2" crossorigin>
@@ -15,8 +18,8 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="application-name" content="PawnUp">
-<meta name="apple-mobile-web-app-title" content="PawnUp">
+<meta name="application-name" content="PawnFish">
+<meta name="apple-mobile-web-app-title" content="PawnFish">
 <link rel="apple-touch-icon" href="../icons/icon-180.png">
 <link rel="icon" href="../icons/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../icons/favicon-32.png" sizes="32x32" type="image/png">
@@ -52,6 +55,7 @@ section{container-type:inline-size}
 .cred li>i{flex:none;width:40px;height:40px;border-radius:8px;background:var(--pan2,#21201d);display:grid;place-items:center;font:800 14px/1 Montserrat,sans-serif;color:var(--g,#81b64c);font-style:normal}
 .cred li>i.pm{font-size:40px;background:var(--lt) center/86% no-repeat}
 .cred li>i.pm.wn{background-image:url(../pieces/merida/wN.svg)}
+.cred li>img.cm{flex:none;width:40px;height:40px;display:block}
 .cred li div{min-width:0;display:grid;gap:2px}
 .cred li span{color:var(--mute,#bababa);font-size:14px;overflow-wrap:anywhere}
 .cred a{color:var(--g,#81b64c)}
@@ -97,7 +101,7 @@ section{container-type:inline-size}
 </head>
 <body>
 <script src="../splash.js"></script>
-<nav class="top"><div class="nav"><a class="brand" href="../"><img src="../icons/favicon.svg" alt="" width="34" height="34"><b>PawnUp</b></a><div class="site"><a href="../bases/">Base<span class="lg">&nbsp;des échecs</span></a><a href="../ouvertures/">Ouvertures</a><a href="../parties/">Parties<span class="lg">&nbsp;célèbres</span></a><a href="../analyse/">Analyse</a></div><a class="gear on" aria-current="page" href="../reglages/" aria-label="Réglages" title="Réglages"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></a></div></nav>
+<nav class="top"><div class="nav"><a class="brand" href="../"><img src="../icons/favicon.svg" alt="" width="34" height="34"><b>PawnFish</b></a><div class="site"><a href="../bases/">Base<span class="lg">&nbsp;des échecs</span></a><a href="../ouvertures/">Ouvertures</a><a href="../parties/">Parties<span class="lg">&nbsp;célèbres</span></a><a href="../analyse/">Analyse</a></div><a class="gear on" aria-current="page" href="../reglages/" aria-label="Réglages" title="Réglages"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></a></div></nav>
 <main class="wrap">
 <h1>Réglages</h1>
 <div class="intro" id="intro"><p>Tes choix sont enregistrés sur cet appareil et s’appliquent à tout le site.</p></div>
@@ -170,6 +174,9 @@ section{container-type:inline-size}
   <ul>
     <li><i class="pm wn" aria-hidden="true"></i><div><b>Pièces « merida »</b><span>Armando Hernandez Marroquin · licence <a href="https://www.gnu.org/licenses/gpl-2.0.txt" rel="noopener">GPLv2 ou ultérieure</a> · fichiers repris du dépôt de Lichess (lichess-org/lila)</span></div></li>
     <li><i class="ci" aria-hidden="true">SF</i><div><b>Stockfish</b><span>Moteur d’analyse · licence <a href="https://www.gnu.org/licenses/gpl-3.0.txt" rel="noopener">GPL</a></span></div></li>
+    <li><img class="ci cm" src="../mascottes/morra/explique.svg" alt="" width="200" height="200" aria-hidden="true"><div><b>Mascottes</b><span>Dessins originaux créés pour PawnFish.</span></div></li>
+    <li><i class="ci" aria-hidden="true">“</i><div><b>Citation</b><span>Philidor, <cite>L’Analyse des échecs</cite> (1749), domaine public.</span></div></li>
+    <li><i class="ci" aria-hidden="true">🐟</i><div><b>Le nom PawnFish</b><span>Un clin d’œil à Stockfish, le moteur d’analyse libre utilisé par le site.</span></div></li>
     <li><i class="ci" aria-hidden="true">js</i><div><b>chess.js</b><span>Règles du jeu (coups légaux, échec, mat) · licence <a href="https://opensource.org/license/bsd-2-clause" rel="noopener">BSD</a></span></div></li>
   </ul>
 </section>
@@ -183,8 +190,8 @@ const nos=()=>{const ks=[];try{for(let i=0;i<localStorage.length;i++){const k=lo
 const msg=(t,err)=>{const M=$('msg'),sec=document.activeElement&&document.activeElement.closest('section');
   if(sec&&M.parentNode!==sec&&!sec.classList.contains('cred'))sec.appendChild(M);
   M.classList.toggle('err',!!err);if(!t){M.textContent='';return}
-  if(E.coach)E.coach(M,{qui:'tour',expr:err?'oups':'bravo',texte:E.esc(t),cle:t,voix:true,auto:true});else M.textContent=t};
-if(E.coach)E.coach($('intro'),{qui:'tour',expr:'explique',texte:'Tes choix sont enregistrés sur cet appareil et s’appliquent à tout le site. Rien ne presse : tu peux tout changer quand tu veux.',cle:'intro',voix:true,auto:true});
+  if(E.coach)E.coach(M,{qui:'morra',expr:err?'oups':'bravo',texte:E.esc(t),cle:t,voix:true,auto:true});else M.textContent=t};
+if(E.coach)E.coach($('intro'),{qui:'morra',expr:'explique',texte:'Tes choix sont enregistrés sur cet appareil et s’appliquent à tout le site. Rien ne presse : tu peux tout changer quand tu veux.',cle:'intro',voix:true,auto:true});
 
 // Thèmes
 $('themes').insertAdjacentHTML('beforeend',Object.entries(E.THEMES).map(([k,[l,d,n]])=>
@@ -201,7 +208,7 @@ function afficher(){
 }
 // Aperçu d'une explication avec les réglages choisis
 function apercuExpl(){if(!E.coach)return;const conf=E.explNiveau()==='confirme';
-  E.coach($('explEx'),{qui:'tour',expr:'explique',tag:{t:'✓ Bon coup',c:'#5d9b2e'},titre:'2. Nf3',cle:'apercu',
+  E.coach($('explEx'),{qui:'morra',expr:'explique',tag:{t:'✓ Bon coup',c:'#5d9b2e'},titre:'2. Nf3',cle:'apercu',
     texte:conf?'Ton cavalier se développe et attaque le pion e5. <span class="chiffres">(évaluation +0.35)</span>':'Ton cavalier se développe : une pièce de plus prête à combattre. <span class="regle">Sors tes cavaliers et tes fous vers le centre avant d’attaquer.</span>',
     pourquoi:conf?'Suite du moteur : 2… Nc6 3. Bb5 a6 4. Ba4.':'Un cavalier au centre contrôle jusqu’à huit cases.'})}
 const appliquerTheme=t=>{if(t&&t!=='vert')document.documentElement.setAttribute('data-theme',t);else document.documentElement.removeAttribute('data-theme')};

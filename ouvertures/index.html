@@ -3,7 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Ouvertures d'échecs · PawnUp</title>
+<title>Ouvertures · PawnFish</title>
+<meta name="description" content="44 ouvertures et 140 variantes à apprendre coup par coup, avec des révisions espacées.">
+<meta property="og:title" content="Ouvertures · PawnFish">
+<meta property="og:site_name" content="PawnFish">
 <link rel="stylesheet" href="../fonts/fonts.css">
 <link rel="preload" href="../fonts/e56e84e540.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../fonts/fb36cb3c6b.woff2" as="font" type="font/woff2" crossorigin>
@@ -15,8 +18,8 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="application-name" content="PawnUp">
-<meta name="apple-mobile-web-app-title" content="PawnUp">
+<meta name="application-name" content="PawnFish">
+<meta name="apple-mobile-web-app-title" content="PawnFish">
 <link rel="apple-touch-icon" href="../icons/icon-180.png">
 <link rel="apple-touch-startup-image" media="(device-width: 430px) and (device-height: 932px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="../icons/launch/1290x2796.png">
 <link rel="apple-touch-startup-image" media="(device-width: 393px) and (device-height: 852px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="../icons/launch/1179x2556.png">
@@ -95,7 +98,7 @@ nav{background:var(--pan2);border-bottom:1px solid var(--line);position:sticky;t
 .dragging .pc{opacity:.3}
 /* Écran de travail (disposition commune dans site.css) */
 #tws{--by:60px;--exp-min:6.2em}
-/* Téléphone en portrait : le cavalier et sa bulle en haut, l'échiquier bord à bord au milieu, la barre d'actions en bas. */
+/* Téléphone en portrait : Najdorf et sa bulle en haut, l'échiquier bord à bord au milieu, la barre d'actions en bas. */
 @media(max-width:640px) and (orientation:portrait){
   #tws{grid-template-areas:"head" "exp" "board" "ctl";grid-template-rows:auto minmax(var(--exp-h0),1fr) minmax(var(--board-min,9rem),var(--bmax)) auto}
   #tws .bw{border-radius:0;box-shadow:none}
@@ -245,7 +248,7 @@ nav{background:var(--pan2);border-bottom:1px solid var(--line);position:sticky;t
 </head>
 <body>
 <script src="../splash.js"></script>
-<nav class="top"><div class="nav"><a class="brand" href="../"><img src="../icons/favicon.svg" alt="" width="34" height="34"><b>PawnUp</b></a><div class="site"><a href="../bases/">Base<span class="lg">&nbsp;des échecs</span></a><a class="on" href="../ouvertures/">Ouvertures</a><a href="../parties/">Parties<span class="lg">&nbsp;célèbres</span></a><a  href="../analyse/">Analyse</a></div><a class="gear" href="../reglages/" aria-label="Réglages" title="Réglages"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></a></div>
+<nav class="top"><div class="nav"><a class="brand" href="../"><img src="../icons/favicon.svg" alt="" width="34" height="34"><b>PawnFish</b></a><div class="site"><a href="../bases/">Base<span class="lg">&nbsp;des échecs</span></a><a class="on" href="../ouvertures/">Ouvertures</a><a href="../parties/">Parties<span class="lg">&nbsp;célèbres</span></a><a  href="../analyse/">Analyse</a></div><a class="gear" href="../reglages/" aria-label="Réglages" title="Réglages"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></a></div>
 <div class="nav sub"><div class="tabs" id="tabs"></div></div></nav>
 
 <div class="wrap" id="home">
@@ -430,7 +433,7 @@ function draw(){
   const N=$('note'),num=k=>Math.ceil(k/2)+(k%2?'. ':'… ');
   // Aide affichée une seule fois : la première variante ouverte la montre (et la réaffiche tant qu'on y reste).
   function premiereFois(k,id){let v=null;try{v=localStorage.getItem(k)}catch(e){}if(v===null){try{localStorage.setItem(k,id)}catch(e){}return true}return v===id}
-  const CO=o=>{const E=window.Echecs;if(E&&E.coach)E.coach(N,{qui:'cavalier',...o});else N.innerHTML=`<p>${o.titre||''} ${o.texte||''}</p>`};
+  const CO=o=>{const E=window.Echecs;if(E&&E.coach)E.coach(N,{qui:'najdorf',...o});else N.innerHTML=`<p>${o.titre||''} ${o.texte||''}</p>`};
   if(T.msg)CO({auto:T.msg.k==='ok'||(T.msg.k==='bad'&&T.msg.h!=='Coup impossible')?undefined:true,expr:T.msg.k==='ok'?'bravo':T.msg.k==='bad'?'oups':T.msg.k==='tip'?'astuce':'explique',tag:T.msg.k?{t:T.msg.k==='ok'?'Correct':T.msg.k==='tip'?esc(T.msg.h):'Erreur',c:T.msg.k==='ok'?'#5d9b2e':T.msg.k==='tip'?'#b9822a':'#d9412b'}:null,titre:T.msg.k==='tip'?'':esc(T.msg.h),texte:esc(T.msg.t),pourquoi:T.msg.pq?esc(T.msg.pq):'',boutons:T.msg.b,cle:v.fens[T.ply]+T.msg.h});
   // Intro d'une variante : une phrase. L'aide sur les boutons ne s'affiche qu'à la toute première variante ouverte.
   else if(T.ply===0){const k=T.mode==='learn'?'ouv-aide-lecture':'ouv-aide-entrainement',aide=premiereFois(k,v.name+T.mode);
@@ -480,14 +483,14 @@ function attempt(from,to,promo){
   T.msg.b=[{a:'retry',t:'Réessayer',p:1},{a:'show',t:'Montrer le coup'}];
   draw();return true;
 }
-/* Coup impossible : le cavalier explique pourquoi (déplacement, chemin bloqué, clouage, échec…) */
+/* Coup impossible : Najdorf explique pourquoi (déplacement, chemin bloqué, clouage, échec…) */
 function illegal(from,to){
   const E=window.Echecs,fen=V().fens[T.ply],c=new Chess(fen),p=c.get(to);
   if(p&&p.color===c.turn())return false;
   if(c.moves({verbose:true}).some(m=>m.from===from&&m.to===to))return false;
   const r=E&&E.expliqueIllegal&&E.expliqueIllegal(fen,from,to);if(!r)return false;
   SND('erreur');T.sel=null;T.mark={sq:from,k:'ko'};T.msg={k:'bad',h:'Coup impossible',t:r.texte};draw();return true}
-/* Mauvais coup : le cavalier dit ce qui cloche (pièce en prise, gain raté…) grâce à explique.js,
+/* Mauvais coup : Najdorf dit ce qui cloche (pièce en prise, gain raté…) grâce à explique.js,
    sinon « pas le coup de cette variante » et l'idée du bon coup, sans jamais le dévoiler. */
 function badMsg(fen,san,good,plan){
   const X=window.Explique,col=fen.split(' ')[1];let r=null,g=null;
