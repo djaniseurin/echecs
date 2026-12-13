@@ -51,19 +51,39 @@
   var spark=function(x,y,s,del){return '<g transform="translate('+x+' '+y+') scale('+s+')"><path class="sp-spark" style="animation-delay:'+del+'s" d="M0 -18 C3 -4 4 -3 18 0 C4 3 3 4 0 18 C-3 4 -4 3 -18 0 C-4 -3 -3 -4 0 -18 Z" fill="#e2aa50"/></g>'};
   var d=document.createElement('div');d.id='splash';d.setAttribute('role','presentation');
   d.innerHTML='<div class="sp-grid"></div><div class="sp-box"><svg viewBox="0 0 512 512" aria-hidden="true">'+
+   // Même relief que icons/logo.svg : dégradé du fond, ombre portée du pion, faces ombrées découpées (clipPath),
+   // dessous et tranche plus sombres pour la toque, ombre du cordon et gland à moitié ombré. Les id sont préfixés « sp- ».
    '<defs><clipPath id="spClip"><rect width="512" height="512" rx="112"/></clipPath>'+
-   '<linearGradient id="spGl" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".25"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>'+
-   '<g class="sp-tile"><rect width="512" height="512" rx="112" fill="#2e5a4e"/>'+
+   '<linearGradient id="spGl" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".25"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>'+
+   '<linearGradient id="sp-bgb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#357061"/><stop offset="1" stop-color="#2a5247"/></linearGradient>'+
+   '<clipPath id="sp-cbaseb"><rect x="160" y="414" width="192" height="40" rx="12"/></clipPath>'+
+   '<clipPath id="sp-cbodyb"><path d="M222 322 H290 C292 360 304 392 330 418 H182 C208 392 220 360 222 322 Z"/></clipPath>'+
+   '<clipPath id="sp-ccolb"><rect x="198" y="296" width="116" height="26" rx="13"/></clipPath>'+
+   '<clipPath id="sp-cheadb"><circle cx="256" cy="246" r="44"/></clipPath></defs>'+
+   '<g class="sp-tile"><rect width="512" height="512" rx="112" fill="url(#sp-bgb)"/>'+
    '<g clip-path="url(#spClip)">'+
      '<circle class="sp-ring" cx="256" cy="230" r="150" fill="none" stroke="#e2aa50" stroke-width="10"/>'+
      '<g transform="translate(256 262) scale(.84) translate(-256 -297)">'+
-       '<g class="sp-pawn" fill="#f1e7d2"><circle cx="256" cy="246" r="44"/><rect x="198" y="296" width="116" height="26" rx="13"/><path d="M222 322 H290 C292 360 304 392 330 418 H182 C208 392 220 360 222 322 Z"/><rect x="160" y="414" width="192" height="40" rx="12"/></g>'+
+       '<g class="sp-pawn">'+
+         '<g fill="#1c3a31" opacity=".55" transform="translate(10 12)"><rect x="160" y="414" width="192" height="40" rx="12"/><path d="M222 322 H290 C292 360 304 392 330 418 H182 C208 392 220 360 222 322 Z"/><rect x="198" y="296" width="116" height="26" rx="13"/><circle cx="256" cy="246" r="44"/></g>'+
+         '<rect x="160" y="414" width="192" height="40" rx="12" fill="#f8f0df"/>'+
+         '<g clip-path="url(#sp-cbaseb)"><rect x="266" y="400" width="120" height="60" fill="#d6c39d"/><rect x="150" y="440" width="220" height="20" fill="#bfa97f"/></g>'+
+         '<path d="M222 322 H290 C292 360 304 392 330 418 H182 C208 392 220 360 222 322 Z" fill="#f8f0df"/>'+
+         '<g clip-path="url(#sp-cbodyb)"><path d="M262 300 C266 350 278 392 300 430 H360 V300 Z" fill="#d6c39d"/></g>'+
+         '<rect x="198" y="296" width="116" height="26" rx="13" fill="#f8f0df"/>'+
+         '<g clip-path="url(#sp-ccolb)"><rect x="266" y="290" width="60" height="40" fill="#d6c39d"/><rect x="190" y="314" width="140" height="12" fill="#bfa97f"/></g>'+
+         '<circle cx="256" cy="246" r="44" fill="#f8f0df"/>'+
+         '<g clip-path="url(#sp-cheadb)"><path d="M262 206 C288 220 294 262 268 292 H320 V206 Z" fill="#d6c39d"/></g>'+
+       '</g>'+
      '</g>'+
      '<rect class="sp-shine" x="-60" y="-100" width="140" height="720" fill="url(#spGl)" transform="rotate(20 256 256)"/>'+
    '</g></g>'+
    '<g transform="translate(256 262) scale(.84) translate(-256 -297)"><g class="sp-cap">'+
-     '<path d="M196 196 H316 V238 C282 258 230 258 196 238 Z" fill="#c8913c"/><path d="M256 140 L372 186 L256 232 L140 186 Z" fill="#e2aa50"/>'+
-     '<g class="sp-tassel"><path d="M256 186 L336 196 V246" fill="none" stroke="#f1e7d2" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="336" cy="256" r="12" fill="#f1e7d2"/></g>'+
+     '<path d="M196 196 H316 V238 C282 258 230 258 196 238 Z" fill="#d9a04a"/><path d="M262 196 H316 V238 C300 247 282 252 262 254 Z" fill="#b37a30"/>'+
+     '<path d="M256 152 L372 198 L256 244 L140 198 Z" fill="#a36d26"/><path d="M256 140 L372 186 L256 232 L140 186 Z" fill="#efb85a"/><path d="M256 186 L372 186 L256 232 Z" fill="#dfa047"/>'+
+     '<g class="sp-tassel"><path d="M256 190 L336 200 V250" fill="none" stroke="#7a521c" stroke-opacity=".45" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>'+
+       '<path d="M256 186 L336 196 V246" fill="none" stroke="#f8f0df" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>'+
+       '<circle cx="336" cy="256" r="12" fill="#f8f0df"/><path d="M336 244 A12 12 0 0 1 336 268 Z" fill="#d6c39d"/></g>'+
    '</g></g>'+
    spark(-40,60,2.2,1.04)+spark(556,30,2.8,1.1)+spark(566,410,1.8,1.18)+spark(-54,440,1.5,1.14)+
    '</svg><div class="sp-name" aria-label="'+NOM+'">'+lettres+'</div><div class="sp-tag">'+SLOGAN+'</div><div class="sp-dots"><i></i><i></i><i></i></div></div>';
