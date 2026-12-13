@@ -99,7 +99,7 @@ a.jl:hover{text-decoration-style:solid;text-decoration-color:currentColor}
 .tag.vu{background:transparent;color:var(--g);padding:0 2px}
 .empty{color:var(--mute);background:var(--pan);border-radius:10px;padding:20px;margin-top:18px}
 /* ===== partie ===== */
-.ghead a.back{gap:4px;color:var(--mute);text-decoration:none;font-weight:700;font-size:14px;display:inline-flex;min-height:32px;align-items:center}
+.ghead a.back{gap:4px;color:var(--mute);text-decoration:none;font-weight:700;font-size:14px;display:inline-flex;min-height:44px;margin-block:-6px;align-items:center}
 .ghead a.back:hover{color:#fff}
 .ghead .k,.gctx .k{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;color:var(--mute);font-size:14px;font-weight:700;margin-top:2px}
 .ghead h1{font-size:clamp(28px,4vw,40px);margin-top:6px}
@@ -226,7 +226,7 @@ a.jl:hover{text-decoration-style:solid;text-decoration-color:currentColor}
 .ws .intro{margin-top:8px;padding:10px 14px}
 .ws .intro h2{font-size:16px}
 .ws .ghead .k,.ws .gctx .k{font-size:13px}
-.ws .ghead a.back{min-height:28px}
+.ws .ghead a.back{min-height:44px;margin-block:-8px}
 #game>.ws-head{margin-top:clamp(14px,2vw,28px)}
 #game>.ml{margin-top:16px}
 .ws>.ml{display:flex;flex-direction:column}
@@ -247,7 +247,7 @@ a.jl:hover{text-decoration-style:solid;text-decoration-color:currentColor}
 @media(orientation:portrait){
   #ghd{position:relative;z-index:8}
   #gws .ghead{display:flex;align-items:center;gap:10px;min-height:40px}
-  #gws .ghead a.back{flex:none;font-size:20px;min-width:32px;min-height:40px;justify-content:center}
+  #gws .ghead a.back{flex:none;font-size:20px;min-width:32px;min-height:44px;margin-block:-2px;justify-content:center}
   #gws .ghead a.back .t{display:none}
   #gws #gt{flex:1;min-width:0;margin:0;font-size:clamp(17px,.9rem + 1vw,24px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .ctxb{display:inline-flex;align-items:center;gap:6px;flex:none;min-height:40px;border:0;border-radius:8px;background:var(--row);color:#fff;font-weight:800;font-size:14.5px;padding:0 12px;cursor:pointer;touch-action:manipulation}
@@ -461,7 +461,7 @@ function ouvrePq(){const E=window.Echecs;if(!G||!P||!E||!E.pourquoi)return;const
 function comment(){
   const g=G,E=window.Echecs;
   if(DV&&E&&E.coach){E.coach($('cm'),Object.assign({qui:'alfil',auto:true},dvMsg()));$('cm').scrollTop=0;return}
-  if(P===0){const t=`${esc(g.blancs)} (Blancs) contre ${esc(g.noirs)}. ${TOUCH.matches?'Touche <b>▶</b> pour commencer.':'Appuie sur <b>▶</b> ou sur <b>→</b> pour commencer.'}`;
+  if(P===0){const t=`${noms(g,'w')} (Blancs) contre ${noms(g,'b')}. ${TOUCH.matches?'Touche <b>▶</b> pour commencer.':'Appuie sur <b>▶</b> ou sur <b>→</b> pour commencer.'}`;
     if(E&&E.coach)E.coach($('cm'),{qui:'alfil',expr:'explique',texte:t,cle:g.id,voix:false,auto:true});
     else $('cm').innerHTML=`<div class="start"><p>${t}</p></div>`;return}
   // Un coup : une ligne d'en-tête (« 23… Qg3!! Coup brillant ») et le commentaire court.

@@ -69,7 +69,7 @@ b{color:#fff}
 .hhead{display:flex;flex-wrap:wrap;gap:.75rem 1rem;align-items:end;justify-content:space-between}
 .hhead h1{font-size:clamp(1.75rem,1.2rem + 2.4vw,2.5rem)}
 .hhead p{color:var(--mute);margin:.4rem 0 0;max-width:41rem}
-.retour{display:inline-flex;align-items:center;gap:.3rem;min-height:var(--cible);color:var(--mute);text-decoration:none;font-weight:700;font-size:.9rem;border:0;background:none;padding:0 .25rem 0 0}
+.retour{display:inline-flex;align-items:center;gap:.3rem;min-height:max(var(--cible),44px);color:var(--mute);text-decoration:none;font-weight:700;font-size:.9rem;border:0;background:none;padding:0 .25rem 0 0}
 .retour:hover{color:#fff}
 #intro{margin:.75rem 0 0;max-width:44rem}
 .filters{display:flex;flex-wrap:wrap;gap:.5rem;margin:1.25rem 0 0}
@@ -168,7 +168,11 @@ function photoOk(j){
   return true;
 }
 const photoSrc=j=>String(j.photo).includes('/')?j.photo:`joueurs/photos/${j.photo}`;
-const initiales=n=>n.replace(/^(Sir|Duc de|Comte)\s+/i,'').split(/[\s-]+/).filter(w=>/^[A-ZÀ-ÝŁ]/.test(w)).slice(0,2).map(w=>w[0]).join('');
+// Toujours deux lettres. « Sir », « Duc de », « Comte » sont ignorés, sauf s'il ne reste qu'un mot :
+// on garde alors l'initiale du titre (Duc de Brunswick → DB, Comte Isouard → CI).
+const initiales=n=>{const m=/^(Sir|Duc de|Comte)\s+(.+)$/i.exec(n),cap=s=>s.split(/[\s-]+/).filter(w=>/^[A-ZÀ-ÝŁ]/.test(w));
+  let w=cap(m?m[2]:n);if(w.length<2&&m)w=[m[1],...w];
+  const l=w.slice(0,2).map(x=>x[0].toUpperCase());if(l.length<2){const x=(w[0]||n).replace(/[^A-Za-zÀ-ÿŁł]/g,'');return (x.slice(0,2)).toUpperCase()}return l.join('')};
 const ORDI='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M8 20h8M12 16v4"/><path d="M7 8h4M7 11h7"/></svg>';
 const rempl=j=>j.type==='machine'?`<span class="ph m">${ORDI}</span>`:`<span class="ph"><span aria-hidden="true">${esc(initiales(j.nom))}</span><i class="pm wk" aria-hidden="true"></i></span>`;
 function portrait(j,avecCredit){
@@ -197,8 +201,8 @@ $('epoques').addEventListener('click',e=>{const a=e.target.closest('a.carte');if
   history.pushState({id:a.dataset.id,depuisListe:true},'','?id='+encodeURIComponent(a.dataset.id));afficher()});
 
 /* ===== Fiche ===== */
-const lieux=j=>[j.naissance&&j.naissance.lieu?`Naissance : ${j.naissance.lieu}${j.naissance.annee?', '+j.naissance.annee:''}`:'',
-  j.deces&&j.deces.lieu?`Décès : ${j.deces.lieu}${j.deces.annee?', '+j.deces.annee:''}`:''].filter(Boolean);
+const lieux=j=>[j.naissance&&j.naissance.lieu?`Naissance : ${j.naissance.lieu}`:'',
+  j.deces&&j.deces.lieu?`Décès : ${j.deces.lieu}`:''].filter(Boolean);
 function fiche(j){
   const dep=history.state&&history.state.depuisListe;
   // Venu d'une partie (lien sur le nom d'un joueur, ?id=…&partie=…) : le bouton ramène à cette partie.

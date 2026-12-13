@@ -270,7 +270,7 @@ html{scroll-behavior:smooth}
       </div>
       <div class="mmenu" id="moreMenu" hidden><button data-p="bNew">Nouvelle partie</button><button data-p="bFlip">Retourner l’échiquier</button><button data-p="bArr" id="mArr">Flèches : oui</button></div>
     </div>
-    <p class="sm ws-opt" id="demo" style="text-align:center;display:none">Exemple chargé : attaque Fegatello (italienne). Clique « Nouvelle » pour commencer ta propre partie.</p>
+    <p class="sm ws-opt" id="demo" style="text-align:center;display:none">Exemple chargé : attaque Fegatello (italienne). <span id="demoVerbe">Clique</span> « Nouvelle » pour commencer ta propre partie.</p>
     <div id="pbar"><span id="ptxt"></span><button id="bPlay">Reprendre d'ici</button><button id="bBack">Revenir à la partie</button></div>
   </div>
   <div class="panel ws-more" data-ws="grand">
@@ -828,6 +828,7 @@ function info(){
   /* résumé + variantes */
   summary();graph();bilan();
   $('pbar').style.display=S.prev?'flex':'none';if(S.prev)$('ptxt').textContent=S.prev.label+` (${S.prev.i}/${S.prev.fens.length-1})`;
+  if(matchMedia('(hover:none) and (pointer:coarse)').matches)$('demoVerbe').textContent='Touche';
   $('demo').style.display=S.moves.join()===DEMO.join()?'block':'none';$('demo').style.visibility=S.moves.join()===DEMO.join()?'visible':'hidden';
   $('bArr').setAttribute('aria-pressed',S.arrows?'true':'false');$('bArr').title=S.arrows?'Flèches affichées':'Flèches masquées';
 }

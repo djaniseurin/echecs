@@ -147,7 +147,7 @@ nav.top .gear svg{width:24px;height:24px;display:block}
   .ws>.ws-head,.ws>.ws-ctl,.ws>.ws-plus{min-height:auto}
   .ws .ws-board{margin-inline:calc(50% - 50vw)}
   .ws .ws-sq{border-radius:0!important;box-shadow:none!important}
-  .ws>button.ws-plus{display:flex;align-items:center;justify-content:center;gap:6px;justify-self:center;min-height:28px;height:28px;margin:-2px 0 0;padding:0 14px;border:0;border-radius:14px;background:none;box-shadow:none;
+  .ws>button.ws-plus{display:flex;align-items:center;justify-content:center;gap:6px;justify-self:center;min-height:44px;height:44px;margin:calc(-1*var(--ws-gap)) 0 calc(-1*var(--ws-gap));padding:0 14px;border:0;border-radius:14px;background:none;box-shadow:none;
     color:var(--mute,#bababa);font:inherit;font-size:13.5px;font-weight:700;line-height:1;cursor:pointer;filter:none}
   .ws>button.ws-plus:active{background:var(--row,#3a3734);transform:none}
   button.ws-haut:not([hidden]){display:flex;align-items:center;gap:6px;position:fixed;right:12px;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:25;
