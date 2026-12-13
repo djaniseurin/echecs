@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Analyseur d'échecs</title>
+<title>Analyseur d'échecs · PawnUp</title>
 <link rel="stylesheet" href="../fonts/fonts.css">
 <link rel="preload" href="../fonts/e56e84e540.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../fonts/fb36cb3c6b.woff2" as="font" type="font/woff2" crossorigin>
@@ -15,7 +15,8 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Échecs">
+<meta name="application-name" content="PawnUp">
+<meta name="apple-mobile-web-app-title" content="PawnUp">
 <link rel="apple-touch-icon" href="../icons/icon-180.png">
 <link rel="apple-touch-startup-image" media="(device-width: 430px) and (device-height: 932px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="../icons/launch/1290x2796.png">
 <link rel="apple-touch-startup-image" media="(device-width: 393px) and (device-height: 852px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="../icons/launch/1179x2556.png">
@@ -208,7 +209,7 @@ html{scroll-behavior:smooth}
 </head>
 <body>
 <script src="../splash.js"></script>
-<nav class="top"><div class="nav"><a class="brand" href="../"><img src="../icons/favicon.svg" alt="" width="34" height="34"><b>Échecs</b></a><div class="site"><a href="../bases/">Base<span class="lg">&nbsp;des échecs</span></a><a  href="../ouvertures/">Ouvertures</a><a href="../parties/">Parties<span class="lg">&nbsp;célèbres</span></a><a class="on" href="../analyse/">Analyse</a></div><a class="gear" href="../reglages/" aria-label="Réglages" title="Réglages"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></a></div>
+<nav class="top"><div class="nav"><a class="brand" href="../"><img src="../icons/favicon.svg" alt="" width="34" height="34"><b>PawnUp</b></a><div class="site"><a href="../bases/">Base<span class="lg">&nbsp;des échecs</span></a><a  href="../ouvertures/">Ouvertures</a><a href="../parties/">Parties<span class="lg">&nbsp;célèbres</span></a><a class="on" href="../analyse/">Analyse</a></div><a class="gear" href="../reglages/" aria-label="Réglages" title="Réglages"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></a></div>
 <div class="nav sub"><div class="tabs"><a class="on" href="#plateau">Échiquier</a><a href="#strategie">Stratégie</a><a href="#matnulle">Mat et nulle</a><a href="#variantes">Variantes</a><a href="#importer">Importer</a></div></div></nav>
 <section class="band ws-vue" id="plateau"><div class="in ws" id="aws">
   <div class="ws-head hhead"><h1 class="ws-opt">Analyse de partie</h1><p id="status">Chargement du moteur Stockfish…</p></div>

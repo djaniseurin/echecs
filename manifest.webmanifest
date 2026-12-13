@@ -1,6 +1,6 @@
 {
-  "name": "Échecs : ouvertures et analyse",
-  "short_name": "Échecs",
+  "name": "PawnUp : du pion à la dame",
+  "short_name": "PawnUp",
   "description": "Apprends les ouvertures d'échecs et analyse tes parties, même hors ligne.",
   "lang": "fr",
   "start_url": "./",

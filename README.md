@@ -1,4 +1,4 @@
-# Échecs : ouvertures et analyse
+# PawnUp : du pion à la dame
 
 Un site d'entraînement aux échecs en quatre parties, installables sur téléphone et utilisables hors ligne.
 
