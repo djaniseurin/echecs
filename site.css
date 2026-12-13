@@ -83,7 +83,8 @@ nav.top .gear svg{width:24px;height:24px;display:block}
   min-height:var(--ws-dispo);
   grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(var(--board-min,9rem),1fr) auto auto;
   grid-template-areas:"head" "board" "exp" "ctl";scroll-margin-top:var(--nav-h)}
-@supports(height:100dvh){.ws{--ws-dispo:calc(100dvh - var(--nav-h) - var(--bar-h))}}
+/* 100svh (petite hauteur visible, barre d'adresse affichée) : la taille ne bouge pas quand le navigateur réduit sa barre pendant le défilement. */
+@supports(height:100svh){.ws{--ws-dispo:calc(100svh - var(--nav-h) - var(--bar-h))}}
 .ws>*{min-width:0;min-height:0;margin:0}
 .ws-head{grid-area:head}.ws-exp{grid-area:exp}.ws-ctl{grid-area:ctl}.ws>.ws-more{grid-area:more}
 .ws-board{grid-area:board;container:wsb/size;display:grid;place-items:center}
@@ -120,6 +121,38 @@ nav.top .gear svg{width:24px;height:24px;display:block}
 }
 /* Écran peu haut : les éléments facultatifs des vues de travail (grand titre, noms des joueurs, aide) disparaissent. */
 @media(max-height:600px){.ws .ws-opt{display:none!important}.ws{--by:0px!important}}
+/* ===== Vue de travail sur téléphone en portrait (classe « travail » posée sur <html> par site.js) =====
+   Une seule barre en haut (← · titre · sélecteur · ⚙), plus de barre d'onglets en bas : la place revient à l'échiquier.
+   Rangées : l'échiquier grandit d'abord jusqu'à toute la largeur (--bmax), la bulle prend ensuite le reste ;
+   tout dépend seulement de la taille de l'écran, jamais du texte : l'échiquier ne change pas de taille d'un coup à l'autre. */
+.wbar,.ws-plus,.ws-haut{display:none}
+@media(max-width:640px) and (orientation:portrait){
+  html.travail{--bar-h:env(safe-area-inset-bottom,0px);scroll-padding-bottom:env(safe-area-inset-bottom,0px)}
+  html.travail body{padding-bottom:env(safe-area-inset-bottom,0px)!important}
+  html.travail nav.top .brand,html.travail nav.top .site,html.travail nav.top .sub{display:none!important}
+  html.travail nav.top .nav{flex-wrap:nowrap;gap:0 4px;padding:0 4px 0 2px}
+  html.travail nav.top .wbar{display:flex;align-items:center;gap:4px;flex:1 1 auto;min-width:0;min-height:52px}
+  .wb-back{flex:none;width:44px;height:44px;min-height:44px;display:grid;place-items:center;padding:0;margin:0;border:0;border-radius:10px;background:none;color:#fff;box-shadow:none;cursor:pointer}
+  .wb-back:active{background:var(--row,#3a3734)}
+  .wb-back svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+  .wb-t{flex:1 1 auto;min-width:0;font-family:Montserrat,sans-serif;font-weight:800;font-size:17px;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .wb-x{flex:0 1 auto;min-width:0;max-width:55%;display:flex;gap:6px;align-items:center}
+  .wb-x:empty{display:none}
+  .wb-x>*{min-width:0;max-width:100%;margin:0!important}
+  html.travail nav.top .gear{margin-left:0;width:44px;height:44px}
+  .ws{--bmax:calc(100vw - var(--bx) + var(--by));--exp-h0:clamp(120px,calc(var(--ws-dispo)*.24),220px);
+    height:var(--ws-dispo);min-height:0;grid-template-rows:auto minmax(var(--board-min,9rem),var(--bmax)) minmax(var(--exp-h0),1fr) auto}
+  .ws>.ws-exp{height:auto}
+  /* En-tête, boutons et lien gardent toujours leur hauteur : si la place manque, c'est l'échiquier qui rétrécit. */
+  .ws>.ws-head,.ws>.ws-ctl,.ws>.ws-plus{min-height:auto}
+  .ws .ws-board{margin-inline:calc(50% - 50vw)}
+  .ws .ws-sq{border-radius:0!important;box-shadow:none!important}
+  .ws>button.ws-plus{display:flex;align-items:center;justify-content:center;gap:6px;justify-self:center;min-height:28px;height:28px;margin:-2px 0 0;padding:0 14px;border:0;border-radius:14px;background:none;box-shadow:none;
+    color:var(--mute,#bababa);font:inherit;font-size:13.5px;font-weight:700;line-height:1;cursor:pointer;filter:none}
+  .ws>button.ws-plus:active{background:var(--row,#3a3734);transform:none}
+  button.ws-haut:not([hidden]){display:flex;align-items:center;gap:6px;position:fixed;right:12px;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:25;
+    min-height:44px;padding:0 16px;border:0;border-radius:22px;background:var(--gb);color:#fff;font:inherit;font-size:15px;font-weight:800;box-shadow:0 3px 0 var(--gbd),0 8px 20px #0007;cursor:pointer}
+}
 /* La vue de travail commence juste sous la barre du haut */
 .ws-vue{padding-top:0!important}
 /* Très étroit (ou texte zoomé) : un mot long peut passer à la ligne plutôt que de déborder */

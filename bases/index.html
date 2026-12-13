@@ -242,9 +242,12 @@ table.val tr:last-child td{border-bottom:0}
 /* Téléphone en portrait (comme un écran de problèmes) : le prof et sa bulle en haut, l'échiquier bord à bord,
    puis la progression et une barre d'actions plate (site.css, .lect.plat). */
 @media(max-width:640px) and (orientation:portrait){
-  #lws{grid-template-areas:"head" "exp" "board" "ctl";grid-template-rows:auto calc(var(--ws-dispo)*.27) minmax(var(--board-min,9rem),1fr) auto;--by:0px}
-  #lws .ws-board{margin-inline:calc(50% - 50vw)}
+  #lws{grid-template-areas:"head" "exp" "board" "ctl";grid-template-rows:auto minmax(max(calc(var(--ws-dispo)*.27),165px),1fr) minmax(var(--board-min,9rem),var(--bmax)) auto;--by:0px}
   #lws .bd{border-radius:0}
+  /* Une seule barre en haut (site.css, .wbar) : ←, titre de la leçon, « Tout voir », ⚙. */
+  html.travail #lws .lhead{display:none}
+  .wb-x .lg2{display:none}.wb-x .sh2{display:inline}
+  .wb-x .lnk{min-height:36px;padding:0 8px;margin:0;border:0;background:none;box-shadow:none;color:var(--g);font:inherit;font-size:14px;font-weight:800;white-space:nowrap}
   #wsE{position:relative;display:grid;grid-template-columns:48px minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto;gap:6px 8px;align-items:start;background:none;border-radius:0;padding:4px 0 0;margin-inline:-8px;overflow:hidden}
   #wsE::after{display:none}
   #wsE::before{content:"";position:absolute;left:49px;top:20px;border:7px solid transparent;border-left:0;border-right-color:var(--pan)}
@@ -286,7 +289,7 @@ table.val tr:last-child td{border-bottom:0}
 </div>
 
 <div class="wrap" id="lesson" hidden>
-  <div class="lhead"><a href="#" aria-label="Toutes les leçons">‹<span class="t"> Toutes les leçons</span></a><div class="k" id="lk"></div><h1 id="lt"></h1><p id="li"></p><button class="lnk" id="bMode"></button></div>
+  <div class="lhead"><a href="#" aria-label="Toutes les leçons" data-wb="retour">‹<span class="t"> Toutes les leçons</span></a><div class="k" id="lk"></div><h1 id="lt" data-wb="titre"></h1><p id="li"></p><button class="lnk" id="bMode" data-wb="choix"></button></div>
   <div class="lgrid" id="lgrid">
     <div class="text" id="ltext"></div>
     <div class="lab" id="lab">

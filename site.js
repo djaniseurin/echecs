@@ -148,7 +148,7 @@
   function barres(){
     const n=document.querySelector('nav.top');if(!n)return;
     R.style.setProperty('--nav-h',n.offsetHeight+'px');
-    const s=n.querySelector('.site'),fixe=s&&getComputedStyle(s).position==='fixed';
+    const s=n.querySelector('.site'),fixe=s&&getComputedStyle(s).position==='fixed'&&s.offsetHeight>0;
     // Sans barre d'onglets en bas (paysage, grand écran) : on garde la marge du bord bas de l'écran (iPhone), pour que la barre de lecture ne passe pas dessous.
     R.style.setProperty('--bar-h',fixe?s.offsetHeight+'px':'env(safe-area-inset-bottom,0px)');
   }
@@ -178,6 +178,81 @@
     addEventListener('resize',barres);
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
+})();
+
+// ===== Vues de travail sur téléphone en portrait (classe « travail » sur <html>, styles dans site.css) =====
+// Dès qu'une vue de travail (.ws-vue visible) est ouverte : plus de barre d'onglets en bas, une seule barre en haut
+// (← · titre · sélecteur facultatif · ⚙). La page marque ses éléments :
+//   data-wb="retour" : le lien ‹ de retour à la liste (la flèche ← le déclenche) ; sinon data-wb-retour="url" sur la vue ;
+//   data-wb="titre"  : le titre affiché dans la barre ; sinon data-wb-titre="texte" sur la vue ;
+//   data-wb="choix"  : un bouton (sélecteur de variante…) déplacé dans la barre.
+// Sur l'écran de travail (.ws), data-plus="Coups et variantes" ajoute sous la barre d'actions un lien « ⌄ » vers le bloc suivant ;
+// en descendant, un bouton « ↑ Échiquier » permet de remonter.
+(function(){
+  const E=window.Echecs=window.Echecs||{},R=document.documentElement;
+  const TEL=matchMedia('(max-width: 640px) and (orientation: portrait)');
+  let bar,tit,slot,vue=null,obsT=null,haut=null;const pl=[];
+  const visible=()=>[...document.querySelectorAll('.ws-vue')].find(v=>!v.hidden&&!v.closest('[hidden]'))||null;
+  const dans=(v,k)=>v&&v.querySelector(`[data-wb="${k}"]`);
+  function construire(){
+    const n=document.querySelector('nav.top .nav');if(!n||bar)return;
+    bar=document.createElement('div');bar.className='wbar';
+    bar.innerHTML='<button type="button" class="wb-back" aria-label="Retour"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 5l-7 7 7 7"/></svg></button><span class="wb-t"></span><span class="wb-x"></span>';
+    n.prepend(bar);tit=bar.querySelector('.wb-t');slot=bar.querySelector('.wb-x');
+    bar.querySelector('.wb-back').addEventListener('click',()=>{const v=visible(),r=dans(v,'retour');
+      if(r)r.click();else location.href=(v&&v.dataset.wbRetour)||'../'});
+  }
+  function titre(){if(!tit)return;const v=vue,t=dans(v,'titre');tit.textContent=t?t.textContent.trim():(v&&v.dataset.wbTitre)||'';
+    const r=dans(v,'retour');bar.querySelector('.wb-back').setAttribute('aria-label',(r&&(r.getAttribute('aria-label')||r.textContent.trim()))||'Accueil')}
+  let rangee=null;
+  function ranger(on){
+    // Remet chaque bouton déplacé à sa place, puis déplace ceux de la vue ouverte (rien ne bouge si rien n'a changé).
+    const cible=on?vue:null;if(cible===rangee)return;rangee=cible;
+    pl.splice(0).forEach(p=>{p.m.after(p.el);p.m.remove()});
+    if(!cible)return;
+    cible.querySelectorAll('[data-wb="choix"]').forEach(el=>{const m=document.createComment('wb');el.before(m);pl.push({el,m});slot.appendChild(el)});
+  }
+  function maj(){
+    const v=visible(),on=!!v&&TEL.matches,av=R.classList.contains('travail');
+    if(v!==vue){vue=v;if(obsT)obsT.disconnect();const t=dans(v,'titre');if(t&&window.MutationObserver){obsT=new MutationObserver(titre);obsT.observe(t,{childList:true,characterData:true,subtree:true})}}
+    construire();titre();
+    R.classList.toggle('travail',on);ranger(on);plus();
+    if(on!==av&&E.ws)E.ws();
+    defile();
+  }
+  // Lien « ⌄ … » sous la barre d'actions : descend en douceur vers le bloc qui suit l'écran de travail.
+  function plus(){
+    document.querySelectorAll('.ws[data-plus]').forEach(ws=>{
+      if(ws.querySelector(':scope>.ws-plus'))return;
+      const b=document.createElement('button');b.type='button';b.className='ws-plus';b.textContent='⌄ '+ws.dataset.plus;
+      b.addEventListener('click',()=>{let c=ws.nextElementSibling;while(c&&(c.hidden||!c.offsetHeight))c=c.nextElementSibling;if(!c)return;
+        const nh=parseFloat(getComputedStyle(R).getPropertyValue('--nav-h'))||0;
+        scrollTo({top:c.getBoundingClientRect().top+scrollY-nh-8,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})});
+      ws.appendChild(b);
+    });
+  }
+  // Bouton « ↑ Échiquier » : visible quand l'échiquier est sorti de l'écran par le haut.
+  function defile(){
+    if(!haut){haut=document.createElement('button');haut.type='button';haut.className='ws-haut';haut.hidden=true;haut.innerHTML='↑ Échiquier';
+      haut.addEventListener('click',()=>{haut.hidden=true;E.versWs&&E.versWs(null,true)});document.body.appendChild(haut)}
+    const ws=vue&&vue.querySelector('.ws:not([hidden])'),bd=ws&&ws.querySelector('.ws-board');
+    let on=false;
+    if(R.classList.contains('travail')&&bd){const nh=parseFloat(getComputedStyle(R).getPropertyValue('--nav-h'))||0;on=bd.getBoundingClientRect().top+bd.offsetHeight*.25<nh}
+    if(haut.hidden===on)haut.hidden=!on;
+  }
+  let rq=0;const plus1=()=>{if(!rq)rq=requestAnimationFrame(()=>{rq=0;maj()})};
+  function init(){
+    maj();
+    if(window.MutationObserver)new MutationObserver(ms=>{if(ms.some(m=>m.target!==haut&&m.attributeName==='hidden'||(m.attributeName==='class'&&m.target.classList&&(m.target.classList.contains('ws-vue')||m.oldValue&&m.oldValue.includes('ws-vue')))))plus1()})
+      .observe(document.body,{attributes:true,attributeFilter:['hidden','class'],attributeOldValue:true,subtree:true});
+    TEL.addEventListener?TEL.addEventListener('change',maj):TEL.addListener(maj);
+    let rd=0;addEventListener('scroll',()=>{if(!rd)rd=requestAnimationFrame(()=>{rd=0;defile()})},{passive:true});
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
+  // Échiquier tactile (touch-action:pan-y) : un doigt posé sur une pièce jouable bloque le défilement pour pouvoir la glisser ;
+  // partout ailleurs (case vide, pièce adverse, échiquier en lecture), le doigt fait défiler la page.
+  E.toucherPiece=(el,peut)=>{if(!el)return;el.addEventListener('touchstart',e=>{if(e.touches.length!==1)return;
+    const c=e.target.closest&&e.target.closest('[data-sq]');if(c&&el.contains(c)&&peut(c.dataset.sq))e.preventDefault()},{passive:false})};
 })();
 
 // ===== Mascottes et bulle d'explication (mascottes/<qui>/<expression>.svg) =====

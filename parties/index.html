@@ -189,6 +189,11 @@ b{color:#fff}
   #cm .coachm{--masc:44px;gap:8px}
   #cm .coachm .bulle{padding:8px 12px 9px;line-height:1.4}
   .ws .cm .mv{font-size:18px}
+  /* Une seule barre en haut (site.css, .wbar) : ←, titre, « Contexte ▾ », ⚙. Les noms des joueurs laissent la place à l'échiquier. */
+  html.travail #gws .ghead{display:none}
+  #gws{--by:0px}
+  #gws .who{display:none!important}
+  .wb-x .ctxb{min-height:36px;padding:0 10px;font-size:14px;white-space:nowrap}
 }
 .ws .vbar{margin:0 0 6px}
 .ws .ctl{margin:0}
@@ -263,9 +268,9 @@ b{color:#fff}
 </div>
 
 <div class="wrap ws-vue" id="game" hidden>
-  <div class="ws" id="gws">
+  <div class="ws" id="gws" data-plus="Coups et leçons">
     <div class="ws-head" id="ghd">
-      <div class="ghead"><a class="back" href="#" aria-label="Toutes les parties">‹<span class="t"> Toutes les parties</span></a><h1 id="gt"></h1><button class="ctxb" id="bCtx" type="button" aria-expanded="false" aria-controls="gctx">Contexte <span aria-hidden="true">▾</span></button></div>
+      <div class="ghead"><a class="back" href="#" aria-label="Toutes les parties" data-wb="retour">‹<span class="t"> Toutes les parties</span></a><h1 id="gt" data-wb="titre"></h1><button class="ctxb" id="bCtx" type="button" data-wb="choix" aria-expanded="false" aria-controls="gctx">Contexte <span aria-hidden="true">▾</span></button></div>
       <div class="gctx" id="gctx"><div class="k" id="gk"></div><div class="vs" id="gvs"></div><div class="intro" id="intro"></div></div>
     </div>
     <div class="ws-board"><div class="bstack" id="bcol">
@@ -356,7 +361,7 @@ const TOUCH=matchMedia('(hover:none) and (pointer:coarse)'),RM=matchMedia('(pref
 // Bouton « Contexte » (portrait) : ouvre et ferme le contexte par-dessus l'échiquier.
 function ctx(o){const h=$('ghd'),b=$('bCtx');o=o==null?!h.classList.contains('ctx'):o;h.classList.toggle('ctx',o);b.setAttribute('aria-expanded',o)}
 $('bCtx').addEventListener('click',()=>ctx());
-document.addEventListener('pointerdown',e=>{if($('ghd').classList.contains('ctx')&&!e.target.closest('#ghd'))ctx(false)});
+document.addEventListener('pointerdown',e=>{if($('ghd').classList.contains('ctx')&&!e.target.closest('#ghd,#bCtx'))ctx(false)});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('ghd').classList.contains('ctx')){ctx(false);$('bCtx').focus()}});
 function toBoard(){const E=window.Echecs;if(E&&E.versWs)E.versWs($('gws'),true)}
 let G=null,P=0,FLIP=false,V=null,TIMER=null;

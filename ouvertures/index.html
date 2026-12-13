@@ -97,9 +97,15 @@ nav{background:var(--pan2);border-bottom:1px solid var(--line);position:sticky;t
 #tws{--by:60px;--exp-min:6.2em}
 /* Téléphone en portrait : le cavalier et sa bulle en haut, l'échiquier bord à bord au milieu, la barre d'actions en bas. */
 @media(max-width:640px) and (orientation:portrait){
-  #tws{grid-template-areas:"head" "exp" "board" "ctl";grid-template-rows:auto auto minmax(var(--board-min,9rem),1fr) auto}
-  #tws .ws-board{margin-inline:calc(50% - 50vw)}
+  #tws{grid-template-areas:"head" "exp" "board" "ctl";grid-template-rows:auto minmax(var(--exp-h0),1fr) minmax(var(--board-min,9rem),var(--bmax)) auto}
   #tws .bw{border-radius:0;box-shadow:none}
+  /* Une seule barre en haut (site.css, .wbar) : ←, nom de l'ouverture, sélecteur de variante, ⚙. Apprendre / Blancs / Noirs en petit sélecteur. */
+  html.travail #tws .tl{display:none}
+  html.travail #tws .thead .seg{padding:2px;gap:2px;border-radius:9px}
+  html.travail #tws .thead .seg button{min-height:30px;height:30px;padding:0 6px;font-size:13.5px;border-radius:7px}
+  .wb-x .vbtn{display:flex;align-items:center;gap:6px;min-height:36px;max-width:100%;border:0;border-radius:8px;background:var(--pan);color:var(--ink);padding:0 10px;font:inherit;font-weight:800;font-size:14px;text-align:start;box-shadow:none}
+  .wb-x .vbtn span{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .wb-x .vbtn i{flex:none;font-style:normal;color:var(--mute);font-size:11px}
   #tws{--by:0px}
   #tws .who{display:none}
   #tws .coachm{--masc:60px}
@@ -116,7 +122,7 @@ nav{background:var(--pan2);border-bottom:1px solid var(--line);position:sticky;t
 .who{display:flex;align-items:center;gap:10px;min-height:40px;font-weight:800;white-space:nowrap;overflow:hidden}
 .who i{width:28px;height:28px;border-radius:4px;display:grid;place-items:center;font-style:normal;font-size:24px;background:var(--pan)}
 .who small{color:var(--mute);font-weight:400}
-.bw{position:relative;touch-action:none;border-radius:4px;overflow:hidden;box-shadow:0 8px 24px #0005}
+.bw{position:relative;touch-action:pan-y;border-radius:4px;overflow:hidden;box-shadow:0 8px 24px #0005}
 #arr{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:3}
 #promo{position:absolute;inset:0;z-index:6;background:#000a;display:none;place-items:center}
 #promo>div{display:flex;gap:8px;background:var(--lt);padding:10px;border-radius:10px}
@@ -262,11 +268,11 @@ nav{background:var(--pan2);border-bottom:1px solid var(--line);position:sticky;t
 </div>
 
 <div class="wrap ws-vue" id="trainer" hidden>
-  <div class="ws" id="tws">
+  <div class="ws" id="tws" data-plus="Coups et variantes">
     <div class="ws-head">
       <div id="sbar" hidden><div class="sp"><b id="stxt"></b><div class="pbar"><i id="sprog"></i></div></div><button class="sbtn" id="bQuit">Quitter la séance</button></div>
       <div class="thead" id="thead">
-    <div class="tl"><a href="#" class="tb" id="back2" aria-label="Retour aux ouvertures">‹</a><span class="on" id="hName"></span><span class="sep" aria-hidden="true">›</span><button class="vbtn" id="hVar" aria-haspopup="dialog" aria-label="Changer de variante"><span id="hVname"></span><i aria-hidden="true">▼</i></button></div>
+    <div class="tl"><a href="#" class="tb" id="back2" aria-label="Retour aux ouvertures" data-wb="retour">‹</a><span class="on" id="hName" data-wb="titre"></span><span class="sep" aria-hidden="true">›</span><button class="vbtn" id="hVar" aria-haspopup="dialog" aria-label="Changer de variante" data-wb="choix"><span id="hVname"></span><i aria-hidden="true">▼</i></button></div>
     <div class="seg" id="modes2"><button data-m="learn">Apprendre</button><button data-m="w"><span class="j">Jouer </span>Blancs</button><button data-m="b"><span class="j">Jouer </span>Noirs</button></div>
       </div>
     </div>
@@ -516,7 +522,8 @@ function click(sq){if(T.sel&&T.sel!==sq&&tryMove(T.sel,sq))return;T.sel=canPick(
 let drag=null;const bw=$('bw');
 bw.addEventListener('pointerdown',e=>{const el=e.target.closest('[data-sq]');if(!el||e.button>0)return;const sq=el.dataset.sq;
   drag={sq,x:e.clientX,y:e.clientY,moved:false,can:canPick(sq),fresh:false};bw.setPointerCapture(e.pointerId);
-  if(drag.can&&T.sel!==sq){T.sel=sq;draw();drag.fresh=true}});
+  // Au toucher, on redessine à l'image suivante : la case touchée doit rester en place pour le « touchstart » (site.js, toucherPiece).
+  if(drag.can&&T.sel!==sq){T.sel=sq;if(e.pointerType==='touch')requestAnimationFrame(draw);else draw();drag.fresh=true}});
 bw.addEventListener('pointermove',e=>{if(!drag||!drag.can)return;
   if(!drag.moved&&Math.hypot(e.clientX-drag.x,e.clientY-drag.y)>6){drag.moved=true;const p=new Chess(V().fens[T.ply]).get(drag.sq);
     const g=document.createElement('span');g.className='pm ghost '+p.color+p.type;g.style.fontSize=($('board').clientWidth*0.1125)+'px';document.body.appendChild(g);drag.g=g;
@@ -532,6 +539,7 @@ const go=k=>{if(T.mode!=='learn')return;const p0=T.ply;T.ply=Math.max(0,Math.min
 $('bStart').onclick=()=>go(0);$('bPrev').onclick=()=>go(T.ply-1);$('bNextS').onclick=()=>go(T.ply+1);$('bEnd').onclick=()=>go(V().m.length);
 $('bFlip').onclick=$('bFlip2').onclick=()=>{T.flip=!T.flip;draw()};
 // Mode Apprendre sur écran tactile : glisser le doigt sur l'explication avance ou recule d'un coup (pas sur l'échiquier).
+if(window.Echecs&&Echecs.toucherPiece)Echecs.toucherPiece(bw,canPick);
 if(window.Echecs&&Echecs.glisser)Echecs.glisser($('coachBox'),()=>go(T.ply+1),()=>go(T.ply-1),()=>T.mode==='learn');
 const hintKey=()=>{const v=V(),nx=v.vm[T.ply];return nx?v.fens[T.ply]+'|'+nx.san:''};
 const hintLvl=()=>T.IS&&T.IS.cle===hintKey()?T.IS.niveau||0:0;

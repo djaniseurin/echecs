@@ -95,7 +95,7 @@ footer.band{padding-bottom:60px}
 #ebar.fl{flex-direction:column}
 #efill{background:#fff;transition:height .4s;height:50%}
 #etxt{position:absolute;left:0;right:0;font-size:11px;font-weight:800;text-align:center;writing-mode:vertical-rl;transform:rotate(180deg);padding:6px 0;color:#888}
-#board{position:relative;aspect-ratio:1;container-type:inline-size;border-radius:4px;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none;box-shadow:0 8px 24px #0005}
+#board{position:relative;aspect-ratio:1;container-type:inline-size;border-radius:4px;overflow:hidden;touch-action:pan-y;user-select:none;-webkit-user-select:none;box-shadow:0 8px 24px #0005}
 #sqs{display:grid;grid-template-columns:repeat(8,1fr);grid-template-rows:repeat(8,1fr);width:100%;height:100%}
 .sq{position:relative;display:grid;place-items:center;cursor:pointer}
 .l{background:var(--lt)}.d{background:var(--dk)}
@@ -147,6 +147,12 @@ footer.band{padding-bottom:60px}
   .ws #verdict{background:none;padding:2px 0 0;border-radius:0}
   #verdict .coachm{--masc:44px;gap:8px}
   #verdict .coachm .bulle{padding:8px 12px 9px;line-height:1.4}
+  /* Une seule barre en haut (site.css, .wbar) : le grand titre laisse la place ; jauge plus fine, collée à l'échiquier. */
+  html.travail #aws .hhead h1{display:none}
+  html.travail #aws .hhead{justify-content:center}
+  #aws{--bx:18px}
+  #aws .bw{grid-template-columns:14px var(--sq);gap:4px}
+  #aws #ebar{border-radius:0}
 }
 #verdict .coachm .bh{flex-wrap:nowrap;white-space:nowrap;overflow:hidden}
 .pq-bt{display:flex;flex-wrap:wrap;gap:8px}
@@ -223,7 +229,7 @@ html{scroll-behavior:smooth}
 <script src="../splash.js"></script>
 <nav class="top"><div class="nav"><a class="brand" href="../"><img src="../icons/favicon.svg" alt="" width="34" height="34"><b>PawnUp</b></a><div class="site"><a href="../bases/">Base<span class="lg">&nbsp;des échecs</span></a><a  href="../ouvertures/">Ouvertures</a><a href="../parties/">Parties<span class="lg">&nbsp;célèbres</span></a><a class="on" href="../analyse/">Analyse</a></div><a class="gear" href="../reglages/" aria-label="Réglages" title="Réglages"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></a></div>
 <div class="nav sub"><div class="tabs"><a class="on" href="#plateau">Échiquier</a><a href="#strategie">Stratégie</a><a href="#matnulle">Mat et nulle</a><a href="#variantes">Variantes</a><a href="#importer">Importer</a></div></div></nav>
-<section class="band ws-vue" id="plateau"><div class="in ws" id="aws">
+<section class="band ws-vue" id="plateau" data-wb-titre="Analyse" data-wb-retour="../"><div class="in ws" id="aws" data-plus="Détails de l’analyse">
   <div class="ws-head hhead"><h1 class="ws-opt">Analyse de partie</h1><p id="status">Chargement du moteur Stockfish…</p></div>
   <div class="ws-board"><div class="bw">
     <div id="ebar" aria-label="Jauge d'évaluation"><div id="efill"></div><span id="etxt">0.0</span></div>
@@ -1059,7 +1065,8 @@ bEl.addEventListener('pointerdown',e=>{
   const sq=el.dataset.sq,g=curGame(),p=g.get(sq);
   drag={sq,x:e.clientX,y:e.clientY,moved:false,can:!S.prev&&p&&p.color===g.turn(),gh:null,el,p};
   bEl.setPointerCapture(e.pointerId);
-  if(drag.can&&S.sel!==sq){S.sel=sq;renderBoard();drag.el=sqs.querySelector(`[data-sq="${sq}"]`);drag.fresh=true}
+  // Au toucher, on redessine à l'image suivante : la case touchée doit rester en place pour le « touchstart » (site.js, toucherPiece).
+  if(drag.can&&S.sel!==sq){S.sel=sq;drag.fresh=true;const d=drag,re=()=>{renderBoard();d.el=sqs.querySelector(`[data-sq="${sq}"]`)};if(e.pointerType==='touch')requestAnimationFrame(re);else re()}
 });
 bEl.addEventListener('pointermove',e=>{
   if(!drag||!drag.can)return;
@@ -1078,6 +1085,8 @@ function endDrag(e,cancel){
   click(to||d.sq);
 }
 bEl.addEventListener('pointerup',e=>endDrag(e,false));
+// Doigt sur une pièce jouable : on peut la glisser ; ailleurs, le doigt fait défiler la page (site.js).
+if(window.Echecs&&Echecs.toucherPiece)Echecs.toucherPiece(bEl,sq=>{const g=curGame(),p=g.get(sq);return !S.prev&&!!p&&p.color===g.turn()});
 bEl.addEventListener('pointercancel',e=>endDrag(e,true));
 
 function preview(baseFen,uci,label,root){
