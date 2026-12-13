@@ -26,7 +26,8 @@ La page Réglages enregistre les choix dans `localStorage` (clé `echecs-reglage
    - `niveau` : `debutant`, `intermediaire` ou `avance` ;
    - `resultat` : `1-0`, `0-1` ou `1/2-1/2` ; `fin` : `mat`, `abandon`, `nulle` ou `temps` ; `fin_texte` ;
    - `intro` : liste de paragraphes (`**gras**` permis) ;
-   - `coups` : un objet par demi-coup, avec `san` (notation anglaise exacte), `c` (commentaire court) et, au besoin :
+   - `coups` : un objet par demi-coup, avec `san` (notation anglaise exacte), `c` (commentaire court, **90 caractères au plus** : il doit se lire sans défiler sur téléphone) et, au besoin :
+     - `cl` (version longue du commentaire, affichée dans le panneau « Pourquoi ? ») ;
      - `nag` (`!`, `!!`, `?`, `??`, `!?`, `?!`) ;
      - `detail` (explication longue, marque le coup comme « coup clé ») ;
      - `fleches`, par exemple `["r:f3f7", "g:c3d5"]` (r = menace, g = idée, b = ligne ou défense, y = à noter) ;
@@ -62,11 +63,14 @@ le petit prof (Bases), le cavalier (Ouvertures), le roi (Parties célèbres), le
 - **Analyse** : le robot donne la catégorie puis le pourquoi de chaque coup (les chiffres sont dans « Pourquoi ? ») ; sur une faute : « Réessayer », « Meilleur coup » (joué lentement avec flèches et explications) et « Suivant » ; boutons des moments clés ; bilan de fin (précision, meilleur coup, plus grosse erreur, thèmes à travailler) ; en jouant, il ne parle que pour une gaffe, un coup brillant ou une menace.
 - **Bases** : indices en 3 niveaux, règle rappelée à chaque mauvaise réponse, score de l'exercice, coups illégaux expliqués.
 
-Tests du moteur d'explications (plus de 60 cas « position + coup ») :
+- **Textes courts sur téléphone** : chaque bulle se lit en entier sans défiler (police de 16 px au moins). Une ligne d'en-tête (« 23… Qg3 !! Coup brillant »), une phrase courte, puis « Pourquoi ? › » ouvre un panneau qui monte du bas (`Echecs.pourquoi()` dans `site.js` ; il se ferme avec ✕, en glissant vers le bas ou avec Échap) : explication complète, variantes jouables, chiffres du moteur. En Bases, le mode pas à pas utilise les textes courts de `COURT` (`bases/lessons.js` : une idée par étape, et une consigne toujours visible avec son compteur) ; « Tout voir » garde les textes complets. `Echecs.insec()` pose les espaces insécables (« 8 × 8 », « 0/2 », devant « ! ? : ; »).
+
+Tests :
 
 ```
-node tests/explique-test.js
-node parties/verifier.js
+node tests/explique-test.js   # moteur d'explications (plus de 60 cas « position + coup »)
+node parties/verifier.js      # parties : coups, variantes, flèches, coups cités
+node tests/longueurs.js       # longueurs : Bases 110/40, commentaires des parties 90, intros des variantes 90
 ```
 
 ## Modifier les ouvertures (lines.js)

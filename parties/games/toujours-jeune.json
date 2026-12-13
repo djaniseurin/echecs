@@ -56,7 +56,8 @@
   },
   {
    "san": "b4",
-   "c": "Le **gambit Evans** : les Blancs offrent un pion pour gagner du temps et construire un grand centre.",
+   "c": "Le **gambit Evans** : un pion offert pour gagner du temps et bâtir un grand centre.",
+      "cl": "Le **gambit Evans** : les Blancs offrent un pion pour gagner du temps et construire un grand centre.",
    "fleches": [
     "r:b4c5"
    ],
@@ -94,7 +95,8 @@
   },
   {
    "san": "O-O",
-   "c": "Le roi se met à l’abri. Les Blancs ne se pressent pas de reprendre le pion : le développement d’abord."
+   "c": "Le roi s’abrite. Pas de hâte pour reprendre le pion : le développement d’abord.",
+      "cl": "Le roi se met à l’abri. Les Blancs ne se pressent pas de reprendre le pion : le développement d’abord."
   },
   {
    "san": "d3",
@@ -251,14 +253,16 @@
   },
   {
    "san": "Rg8",
-   "c": "La tour prend la colonne g ouverte. Les Noirs menacent maintenant le roi blanc : la tour vise g2.",
+   "c": "La tour prend la colonne g ouverte et vise g2 : le roi blanc est menacé.",
+      "cl": "La tour prend la colonne g ouverte. Les Noirs menacent maintenant le roi blanc : la tour vise g2.",
    "fleches": [
     "r:g8g2"
    ]
   },
   {
    "san": "Rad1",
-   "c": "Un coup calme et très fin : la tour prend la colonne d, et les Blancs laissent le cavalier f3 en prise.",
+   "c": "Coup calme et fin : la tour prend la colonne d, et le cavalier f3 reste en prise.",
+      "cl": "Un coup calme et très fin : la tour prend la colonne d, et les Blancs laissent le cavalier f3 en prise.",
    "nag": "!",
    "fleches": [
     "b:d1d7"
@@ -288,7 +292,8 @@
   },
   {
    "san": "Rxe7+",
-   "c": "Échec ! La tour prend le cavalier e7 : à partir de maintenant, chaque coup blanc est un échec.",
+   "c": "Échec ! La tour prend le cavalier e7 : désormais, chaque coup blanc est un échec.",
+      "cl": "Échec ! La tour prend le cavalier e7 : à partir de maintenant, chaque coup blanc est un échec.",
    "nag": "!",
    "fleches": [
     "r:e7e8"

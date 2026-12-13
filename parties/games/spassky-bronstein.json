@@ -27,7 +27,8 @@
   },
   {
    "san": "f4",
-   "c": "Le **gambit du roi** : les Blancs offrent un pion pour ouvrir la colonne f et prendre le centre avec d4.",
+   "c": "Le **gambit du roi** : un pion offert pour ouvrir la colonne f et prendre le centre avec d4.",
+      "cl": "Le **gambit du roi** : les Blancs offrent un pion pour ouvrir la colonne f et prendre le centre avec d4.",
    "fleches": [
     "r:f4e5"
    ]
@@ -189,7 +190,8 @@
   },
   {
    "san": "Rxf1",
-   "c": "La tour reprend la nouvelle dame. Les Blancs ont une tour de moins mais une attaque terrible."
+   "c": "La tour reprend la nouvelle dame. Une tour de moins, mais une attaque terrible.",
+      "cl": "La tour reprend la nouvelle dame. Les Blancs ont une tour de moins mais une attaque terrible."
   },
   {
    "san": "Bf5",

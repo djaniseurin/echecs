@@ -20,12 +20,14 @@
   "coups": [
     {
       "san": "e4",
-      "c": "Le pion du roi avance de deux cases. Il occupe le centre et ouvre la route à la dame et au fou f1.",
+      "c": "Le pion du roi prend le centre et ouvre la route à la dame et au fou f1.",
+      "cl": "Le pion du roi avance de deux cases. Il occupe le centre et ouvre la route à la dame et au fou f1.",
       "fleches": ["b:f1c4", "b:d1h5"]
     },
     {
       "san": "e5",
-      "c": "Les Noirs font pareil : leur pion e5 prend sa part du centre et libère aussi leur dame et leur fou.",
+      "c": "Les Noirs font pareil : le pion e5 prend sa part du centre et libère dame et fou.",
+      "cl": "Les Noirs font pareil : leur pion e5 prend sa part du centre et libère aussi leur dame et leur fou.",
       "fleches": ["b:f8c5", "b:d8h4"]
     },
     {
@@ -35,18 +37,21 @@
     },
     {
       "san": "d6",
-      "c": "C’est la **défense Philidor** : le pion d6 protège e5. C’est solide, mais un peu passif : ce pion gêne le fou f8, qui ne peut plus aller en c5 ou en b4.",
+      "c": "La **défense Philidor** : d6 protège e5. Solide mais passif, car il gêne le fou f8.",
+      "cl": "C’est la **défense Philidor** : le pion d6 protège e5. C’est solide, mais un peu passif : ce pion gêne le fou f8, qui ne peut plus aller en c5 ou en b4.",
       "fleches": ["g:d6e5"]
     },
     {
       "san": "d4",
-      "c": "Un deuxième pion au centre. Il attaque e5 une deuxième fois, avec le cavalier f3 : les Blancs veulent ouvrir le jeu.",
+      "c": "Un deuxième pion au centre : avec le cavalier, il attaque e5 deux fois. On ouvre le jeu.",
+      "cl": "Un deuxième pion au centre. Il attaque e5 une deuxième fois, avec le cavalier f3 : les Blancs veulent ouvrir le jeu.",
       "fleches": ["r:d4e5", "r:f3e5"]
     },
     {
       "san": "Bg4",
       "nag": "?!",
-      "c": "Le fou cloue le cavalier f3 : s’il bougeait, la dame d1 serait prise. Les Noirs veulent échanger ce cavalier qui attaque e5.",
+      "c": "Le fou cloue le cavalier f3 contre la dame d1. Les Noirs veulent l’échanger.",
+      "cl": "Le fou cloue le cavalier f3 : s’il bougeait, la dame d1 serait prise. Les Noirs veulent échanger ce cavalier qui attaque e5.",
       "detail": "Ce coup est **douteux** : bientôt, les Noirs devront donner leur fou contre le cavalier. Les Blancs auront alors les deux fous et une dame bien placée, avec de l’avance dans le développement. Plus simple était de prendre au centre avec 3…exd4, puis de développer les pièces normalement.",
       "fleches": ["r:g4d1"],
       "variantes": [
@@ -65,7 +70,8 @@
     },
     {
       "san": "Bxf3",
-      "c": "Les Noirs échangent leur fou contre le cavalier. C’est presque obligé : sinon, ils perdent un pion.",
+      "c": "Les Noirs échangent leur fou contre le cavalier. Presque obligé : sinon, un pion tombe.",
+      "cl": "Les Noirs échangent leur fou contre le cavalier. C’est presque obligé : sinon, ils perdent un pion.",
       "detail": "Pourquoi pas 4…dxe5 ? Parce qu’après 5.Qxd8+ Kxd8 6.Nxe5, les dames sont échangées : le cavalier n’est plus cloué et il prend e5. Il attaque en plus le fou g4 et le pion f7. Les Blancs ont un pion de plus.",
       "variantes": [
         {
@@ -78,12 +84,14 @@
     },
     {
       "san": "Qxf3",
-      "c": "La dame reprend. Elle est maintenant active et vise déjà le pion f7, le point faible des Noirs : seul le roi le protège.",
+      "c": "La dame reprend et vise déjà f7, le point faible des Noirs : seul le roi le protège.",
+      "cl": "La dame reprend. Elle est maintenant active et vise déjà le pion f7, le point faible des Noirs : seul le roi le protège.",
       "fleches": ["b:f3f7"]
     },
     {
       "san": "dxe5",
-      "c": "Les Noirs reprennent le pion : le matériel est égal. Mais regarde le développement : la dame blanche est sortie, alors que toutes les pièces noires sont encore à leur place de départ."
+      "c": "Matériel égal. Mais la dame blanche est sortie, et toutes les pièces noires dorment.",
+      "cl": "Les Noirs reprennent le pion : le matériel est égal. Mais regarde le développement : la dame blanche est sortie, alors que toutes les pièces noires sont encore à leur place de départ."
     },
     {
       "san": "Bc4",
@@ -101,17 +109,20 @@
     },
     {
       "san": "Nf6",
-      "c": "Bonne défense : le cavalier se développe et coupe la ligne de la dame vers f7. Parer une menace en sortant une pièce, c’est l’idéal."
+      "c": "Bonne défense : le cavalier sort et coupe la ligne de la dame vers f7.",
+      "cl": "Bonne défense : le cavalier se développe et coupe la ligne de la dame vers f7. Parer une menace en sortant une pièce, c’est l’idéal."
     },
     {
       "san": "Qb3",
-      "c": "Double attaque ! La dame attaque le pion b7 et, cachée derrière le fou c4, vise toujours f7.",
+      "c": "Double attaque ! La dame vise b7 et, derrière le fou c4, toujours f7.",
+      "cl": "Double attaque ! La dame attaque le pion b7 et, cachée derrière le fou c4, vise toujours f7.",
       "detail": "La dame et le fou forment une **batterie** sur la diagonale b3-f7 : le pion f7 est de nouveau attaqué deux fois. Les Blancs menacent 8.Bxf7+, mais aussi 8.Qxb7, qui attaquerait ensuite la tour a8. Les Noirs ne peuvent pas tout défendre.",
       "fleches": ["r:b3b7", "r:b3f7"]
     },
     {
       "san": "Qe7",
-      "c": "La dame protège f7. Mais elle bloque le fou f8 : le développement noir prend encore plus de retard. Et le pion b7 reste sans défense.",
+      "c": "La dame protège f7, mais bloque le fou f8. Et le pion b7 reste sans défense.",
+      "cl": "La dame protège f7. Mais elle bloque le fou f8 : le développement noir prend encore plus de retard. Et le pion b7 reste sans défense.",
       "fleches": ["g:e7f7"]
     },
     {
@@ -130,7 +141,8 @@
     },
     {
       "san": "c6",
-      "c": "Le pion contrôle les cases b5 et d5 : le cavalier c3 ne peut plus y sauter. Il prépare aussi …b5 pour chasser le fou c4.",
+      "c": "Le pion contrôle b5 et d5 contre le cavalier c3, et prépare …b5 contre le fou c4.",
+      "cl": "Le pion contrôle les cases b5 et d5 : le cavalier c3 ne peut plus y sauter. Il prépare aussi …b5 pour chasser le fou c4.",
       "fleches": ["b:c6b5", "b:c6d5"]
     },
     {
@@ -141,7 +153,8 @@
     {
       "san": "b5",
       "nag": "?",
-      "c": "Les Noirs attaquent le fou c4. Mais c’est une erreur : encore un coup de pion, alors que leur roi est au centre et que leurs pièces dorment.",
+      "c": "Les Noirs attaquent le fou c4. Erreur : encore un coup de pion, avec le roi au centre.",
+      "cl": "Les Noirs attaquent le fou c4. Mais c’est une erreur : encore un coup de pion, alors que leur roi est au centre et que leurs pièces dorment.",
       "detail": "Compte les pièces sorties : les Blancs ont la dame, deux fous et un cavalier en jeu, et ils peuvent roquer. Les Noirs n’ont que la dame et un cavalier cloué. Quand on est en retard de développement, il ne faut pas ouvrir le jeu, car l’ouverture profite à celui qui a le plus de pièces actives. Mieux valait 9…Na6, qui sort une pièce : les Blancs restaient mieux, mais sans attaque immédiate.",
       "fleches": ["r:b5c4"],
       "variantes": [
@@ -156,7 +169,8 @@
     {
       "san": "Nxb5",
       "nag": "!",
-      "c": "Sacrifice ! Le cavalier se donne contre deux pions pour ouvrir les lignes vers le roi noir. Il menace aussi Nc7+, qui attaquerait le roi et la tour a8.",
+      "c": "Sacrifice ! Le cavalier se donne pour ouvrir les lignes et menace Nc7+.",
+      "cl": "Sacrifice ! Le cavalier se donne contre deux pions pour ouvrir les lignes vers le roi noir. Il menace aussi Nc7+, qui attaquerait le roi et la tour a8.",
       "detail": "Si le fou recule (10.Be2), les Noirs gagnent du temps, sortent leurs pièces et l’avantage des Blancs devient très petit. Morphy préfère **ouvrir la position** : après 10…cxb5 11.Bxb5+, le fou donne échec et toutes les pièces blanches participent à l’attaque. Contre un roi resté au centre, des lignes ouvertes valent souvent plus qu’un cavalier.",
       "fleches": ["r:b5c7"],
       "variantes": [
@@ -183,18 +197,21 @@
     },
     {
       "san": "Bxb5+",
-      "c": "Échec ! Le fou prend un pion et attaque le roi. Les Blancs ont deux pions pour le cavalier, et surtout une attaque.",
+      "c": "Échec ! Deux pions pour le cavalier, et surtout une attaque contre le roi.",
+      "cl": "Échec ! Le fou prend un pion et attaque le roi. Les Blancs ont deux pions pour le cavalier, et surtout une attaque.",
       "fleches": ["r:b5e8"]
     },
     {
       "san": "Nbd7",
-      "c": "Le cavalier s’interpose. Il est maintenant **cloué** : il ne peut plus bouger sans mettre son propre roi en échec.",
+      "c": "Le cavalier s’interpose. Le voilà **cloué** : il ne peut plus bouger.",
+      "cl": "Le cavalier s’interpose. Il est maintenant **cloué** : il ne peut plus bouger sans mettre son propre roi en échec.",
       "fleches": ["r:b5e8"]
     },
     {
       "san": "O-O-O",
       "nag": "!",
-      "c": "Le grand roque : le roi blanc se met à l’abri, et la tour arrive d’un coup sur la colonne d pour attaquer le cavalier cloué.",
+      "c": "Grand roque : le roi s’abrite, et la tour attaque d’un coup le cavalier cloué.",
+      "cl": "Le grand roque : le roi blanc se met à l’abri, et la tour arrive d’un coup sur la colonne d pour attaquer le cavalier cloué.",
       "detail": "Un seul coup, deux idées : **mettre le roi en sécurité** et **activer la tour**. Le cavalier d7 est attaqué deux fois (fou b5 et tour d1) et défendu trois fois (roi, dame et cavalier f6). Mais le cavalier f6 est lui-même cloué par le fou g5 : la défense noire ne tient qu’à un fil.",
       "fleches": ["r:d1d7", "r:g5e7"]
     },
@@ -206,7 +223,8 @@
     {
       "san": "Rxd7",
       "nag": "!",
-      "c": "La tour prend le cavalier ! Morphy donne une tour contre un cavalier pour éliminer un défenseur et garder l’attaque.",
+      "c": "La tour prend le cavalier ! Morphy donne une tour pour éliminer un défenseur.",
+      "cl": "La tour prend le cavalier ! Morphy donne une tour contre un cavalier pour éliminer un défenseur et garder l’attaque.",
       "detail": "Les Noirs ne peuvent pas reprendre avec le cavalier f6 : il est cloué. Après 13…Nxd7 ?, 14.Bxe7 prend la dame. Ils reprennent donc avec la tour… qui se retrouve à son tour clouée en d7 par le fou b5.",
       "variantes": [
         {
@@ -224,12 +242,14 @@
     },
     {
       "san": "Rd1",
-      "c": "La deuxième tour arrive sur la colonne d et attaque à son tour la tour clouée en d7. Toutes les pièces blanches sont en jeu.",
+      "c": "La deuxième tour attaque la tour clouée en d7. Toutes les pièces blanches sont en jeu.",
+      "cl": "La deuxième tour arrive sur la colonne d et attaque à son tour la tour clouée en d7. Toutes les pièces blanches sont en jeu.",
       "fleches": ["r:d1d7", "r:b5d7"]
     },
     {
       "san": "Qe6",
-      "c": "La dame quitte e7 : le cavalier f6 n’est plus cloué et le fou f8 pourra enfin sortir. La dame propose aussi l’échange des dames, car elle attaque b3.",
+      "c": "La dame quitte e7 : le cavalier f6 est libre, et elle propose l’échange des dames.",
+      "cl": "La dame quitte e7 : le cavalier f6 n’est plus cloué et le fou f8 pourra enfin sortir. La dame propose aussi l’échange des dames, car elle attaque b3.",
       "fleches": ["b:e6b3"]
     },
     {
@@ -255,7 +275,8 @@
     {
       "san": "Qb8+",
       "nag": "!!",
-      "c": "Sacrifice de la dame ! Les Noirs sont obligés de la prendre avec le cavalier : c’est leur seul coup légal.",
+      "c": "Sacrifice de la dame ! Seul coup légal des Noirs : la prendre avec le cavalier.",
+      "cl": "Sacrifice de la dame ! Les Noirs sont obligés de la prendre avec le cavalier : c’est leur seul coup légal.",
       "detail": "Pourquoi c’est brillant ? Le cavalier d7 surveillait la case d8. En prenant la dame en b8, il abandonne cette case. Le roi noir ne peut pas fuir : d8 est attaqué par la dame et la tour, e7 par le fou g5, et d7, f7, f8 sont occupés par ses propres pièces. La seule réponse est 16…Nxb8, et la case d8 n’est plus défendue.",
       "fleches": ["r:b8e8", "b:d1d8"]
     },
@@ -266,7 +287,8 @@
     },
     {
       "san": "Rd8#",
-      "c": "Échec et mat ! La tour, protégée par le fou g5, attaque le roi. Le fou contrôle e7, la tour contrôle d7, et les propres pièces noires bloquent f7 et f8.",
+      "c": "Échec et mat ! La tour, protégée par le fou g5, attaque le roi, qui n’a plus de case.",
+      "cl": "Échec et mat ! La tour, protégée par le fou g5, attaque le roi. Le fou contrôle e7, la tour contrôle d7, et les propres pièces noires bloquent f7 et f8.",
       "detail": "Regarde les pièces noires : la tour h8 et le fou f8 **n’ont jamais bougé** de toute la partie. Les Blancs, eux, matent avec seulement deux pièces, une tour et un fou, parce que chacune a un rôle précis. C’est la grande leçon de Morphy : des pièces actives valent plus que du matériel.",
       "fleches": ["r:d8e8", "g:g5d8"]
     }

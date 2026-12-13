@@ -147,6 +147,8 @@ b{color:#fff}
 .legend span::before{content:"";display:inline-block;width:14px;height:4px;border-radius:2px;margin-right:6px;vertical-align:middle;background:var(--c)}
 .endb{margin-top:12px;border-radius:8px;padding:12px 14px;background:#2c3a1f;box-shadow:inset 4px 0 0 var(--g);font-weight:700}
 .endb a{color:var(--g);font-weight:800}
+.endc{white-space:nowrap;font-weight:800;color:var(--mute)}.endc a{color:var(--g)}
+#ml .etoile{color:var(--gold);font-size:.8em;margin-right:2px}
 .start p{color:var(--mute)}
 .ml{background:var(--pan);border-radius:10px;overflow:hidden}
 .ml h2{font-size:14px;text-transform:uppercase;letter-spacing:.5px;color:var(--mute);font-family:"Nunito Sans",sans-serif;font-weight:800;padding:12px 16px 8px}
@@ -178,6 +180,16 @@ b{color:#fff}
 .cm .coachm .det,.cm .coachm .var{background:var(--pan)}
 .cm .coachm .mh{margin-bottom:2px}
 .cm .coachm .ct{font-size:16px;color:#e6e6e6}
+/* En-tête d'un coup sur une seule ligne : « 23… Qg3 !! Coup brillant ». */
+.cm .coachm .mh{flex-wrap:nowrap;white-space:nowrap;min-width:0}
+.cm .coachm .mh .nag{background:none;padding:0;font-size:14px;overflow:hidden;text-overflow:ellipsis}
+/* Téléphone en portrait : un seul cadre (la bulle), plus de largeur pour le texte. */
+@media(max-width:640px) and (orientation:portrait){
+  .ws .cm{background:none;padding:2px 0 0;border-radius:0}
+  #cm .coachm{--masc:44px;gap:8px}
+  #cm .coachm .bulle{padding:8px 12px 9px;line-height:1.4}
+  .ws .cm .mv{font-size:18px}
+}
 .ws .vbar{margin:0 0 6px}
 .ws .ctl{margin:0}
 .dvmode .ctl,.dvmode .keys{display:none}
@@ -361,7 +373,7 @@ function open(g){
   $('ml').innerHTML=g.coups.map((m,i)=>{const p=g.ply0+i;let h='';
     if(i===0&&p%2)h+=`<span class="n">${Math.floor(p/2)+1}.</span><span></span>`;
     if(p%2===0)h+=`<span class="n">${p/2+1}.</span>`;
-    h+=`<button data-p="${i+1}" class="${m.detail?'k':''}">${esc(fr(m.san))}${m.nag?`<span style="color:${NAG[m.nag][1]}">${esc(m.nag)}</span>`:''}</button>`;return h}).join('')+`<div class="res">${esc(g.resultat.replace('1/2-1/2','½-½'))} · ${FIN[g.fin]}</div>`;
+    h+=`<button data-p="${i+1}" class="${m.detail?'k':''}">${m.detail||m.nag==='!!'||m.nag==='!'?'<span class="etoile" aria-label="coup clé">★</span>':''}${esc(fr(m.san))}${m.nag?`<span style="color:${NAG[m.nag][1]}">${esc(m.nag)}</span>`:''}</button>`;return h}).join('')+`<div class="res">${esc(g.resultat.replace('1/2-1/2','½-½'))} · ${FIN[g.fin]}</div>`;
   $('lecons').innerHTML=`<h2>Ce qu’il faut retenir</h2><p>Les leçons de cette partie, à appliquer dans les tiennes.</p><div class="lgrid">${g.lecons.map((l,i)=>`<div class="lec"><span class="i">${i+1}</span><h3>${esc(frTxt(l.titre))}</h3><p>${rich(l.texte)}</p></div>`).join('')}</div>`;
   const k=ORDER.indexOf(g.id),prev=GAMES.find(x=>x.id===ORDER[k-1]),next=GAMES.find(x=>x.id===ORDER[k+1]);
   $('pn').innerHTML=(prev?`<a class="sbtn" href="#${prev.id}">‹ ${esc(prev.surnom||prev.blancs)}</a>`:'<span></span>')+(next?`<a class="sbtn" href="#${next.id}">${esc(next.surnom||next.blancs)} ›</a>`:'');
@@ -404,7 +416,7 @@ function drawBoard(arrows){
   $('bd').innerHTML=h;$('bd').classList.toggle('dvon',!!ask);
   $('wTop').innerHTML=who(FLIP?'w':'b');$('wBot').innerHTML=who(FLIP?'b':'w');
 }
-function nagHtml(n){if(!n||!NAG[n])return '';const [t,c]=NAG[n];return `<span class="nag" style="color:${c}"><b>${esc(n)}</b>${t}</span>`}
+function nagHtml(n){if(!n||!NAG[n])return '';const [t,c]=NAG[n];return `<span class="nag" style="color:${c}">${t}</span>`}
 function varMoves(g,i,v){ // libellés + positions d'une variante
   const base=v.depart==='apres'?i+1:i,c=new Chess(g.fens[base]),fens=[c.fen()],mv=[];
   for(const s of v.coups){const r=c.move(s);if(!r)break;mv.push(r);fens.push(c.fen())}
@@ -414,25 +426,33 @@ function varMoves(g,i,v){ // libellés + positions d'une variante
 function legend(arr){if(!arr||!arr.length)return '';const used=[...new Set(arr.map(a=>a[1]===':'?a[0]:'g'))];
   const T={r:'menace, attaque',g:'idée, coup utile',b:'ligne, défense',y:'à noter'};
   return `<div class="legend">${used.map(k=>`<span style="--c:${ARC[k]}">${T[k]}</span>`).join('')}</div>`}
+// Contenu du panneau « Pourquoi ? » d'un coup : commentaire complet, faute, explication, variantes jouables.
+function pqHtml(i){const g=G,m=g.coups[i];let s='';
+  if(m.cl)s+=`<p>${rich(m.cl)}</p>`;
+  if(/\?/.test(m.nag||'')&&!/!/.test(m.nag||'')){const f=faute(i);if(f)s+=`<div class="bloc faute"><h3>Pourquoi c’est une faute</h3><p>${esc(f)}</p></div>`}
+  if(m.detail)s+=`<div class="bloc"><h3>Explication</h3><p>${rich(m.detail)}</p></div>`;
+  (m.variantes||[]).forEach((v,vi)=>{const vm=varMoves(g,i,v);
+    s+=`<div class="bloc var"><h3>Variante : ${esc(frTxt(v.titre))}</h3><div class="vm">${vm.labels.map((t,k)=>`<button data-v="${vi}" data-k="${k}">${esc(t)}</button>`).join('')}</div>${v.texte?`<p>${rich(v.texte)}</p>`:''}</div>`});
+  if(s)s+=legend(m.fleches);
+  return s}
+function ouvrePq(){const E=window.Echecs;if(!G||!P||!E||!E.pourquoi)return;const i=P-1,m=G.coups[i],h=pqHtml(i);if(!h)return;
+  E.pourquoi({titre:`${label(G,i)}\u00A0${esc(fr(m.san))}${m.nag?"\u00A0"+esc(m.nag):''} · Pourquoi ?`,html:h})}
 function comment(){
   const g=G,E=window.Echecs;
   if(DV&&E&&E.coach){E.coach($('cm'),Object.assign({qui:'roi',auto:true},dvMsg()));$('cm').scrollTop=0;return}
-  if(P===0){const t=`${esc(g.blancs)} a les Blancs, ${esc(g.noirs)} les Noirs. ${TOUCH.matches?'Touche <b>▶</b> pour jouer le premier coup, ou touche un coup dans la liste.':'Appuie sur <b>▶</b> ou sur la flèche <b>→</b> du clavier pour jouer le premier coup, ou clique sur un coup dans la liste.'}`;
-    if(E&&E.coach)E.coach($('cm'),{qui:'roi',expr:'explique',titre:'Position de départ',texte:t,cle:g.id,auto:true});
-    else $('cm').innerHTML=`<div class="start"><div class="mh"><span class="mv">Position de départ</span></div><p>${t}</p></div>`;return}
-  const i=P-1,m=g.coups[i],col=(g.ply0+i)%2?'Noirs':'Blancs';
-  let s='';
-  if(/\?/.test(m.nag||'')&&!/!/.test(m.nag||'')){const f=faute(i);if(f)s+=`<div class="det faute"><h3>Pourquoi c’est une faute</h3><p>${esc(f)}</p></div>`}
-  if(m.detail)s+=`<div class="det"><h3>Explication</h3><p>${rich(m.detail)}</p></div>`;
-  (m.variantes||[]).forEach((v,vi)=>{const vm=varMoves(g,i,v);
-    s+=`<div class="var"><h3>Variante : ${esc(frTxt(v.titre))}</h3><div class="vm">${vm.labels.map((t,k)=>`<button data-v="${vi}" data-k="${k}" class="${V&&V.vi===vi&&V.k===k?'on':''}">${esc(t)}</button>`).join('')}</div>${v.texte?`<p>${rich(v.texte)}</p>`:''}</div>`});
-  s+=legend(m.fleches);
-  if(P===g.coups.length)s+=`<div class="endb">${esc(g.resultat.replace('1/2-1/2','½-½'))} · ${esc(frTxt(g.fin_texte||FIN[g.fin]))} <a href="#lecons" data-a="lecons">Voir les leçons à retenir ↓</a></div>`;
-  const mh=`<div class="mh"><span class="mv">${label(g,i)} ${esc(fr(m.san))}${m.nag?esc(m.nag):''}</span>${nagHtml(m.nag)}${m.detail?'<span class="key">Coup clé</span>':''}<span class="who2">${col}</span></div>`;
+  if(P===0){const t=`${esc(g.blancs)} (Blancs) contre ${esc(g.noirs)}. ${TOUCH.matches?'Touche <b>▶</b> pour commencer.':'Appuie sur <b>▶</b> ou sur <b>→</b> pour commencer.'}`;
+    if(E&&E.coach)E.coach($('cm'),{qui:'roi',expr:'explique',texte:t,cle:g.id,voix:false,auto:true});
+    else $('cm').innerHTML=`<div class="start"><p>${t}</p></div>`;return}
+  // Un coup : une ligne d'en-tête (« 23… Qg3!! Coup brillant ») et le commentaire court.
+  // L'explication complète, la faute et les variantes sont dans le panneau « Pourquoi ? ».
+  const i=P-1,m=g.coups[i],plus=pqHtml(i);
+  const fin=P===g.coups.length?` <span class="endc">${esc(g.resultat.replace('1/2-1/2','½-½'))} · <a href="#lecons" data-a="lecons">Leçons ↓</a></span>`:'';
+  const mh=`<div class="mh"><span class="mv">${label(g,i)}\u00A0${esc(fr(m.san))}${m.nag?`<span class="ng" style="color:${(NAG[m.nag]||[])[1]||'inherit'}">\u00A0${esc(m.nag)}</span>`:''}</span>${nagHtml(m.nag)}</div>`;
+  const txt=rich(m.c)+(plus&&E&&E.lienPq?' '+E.lienPq():'')+fin;
   if(E&&E.coach){const expr=/!/.test(m.nag||'')?'bravo':/\?/.test(m.nag||'')&&!/!/.test(m.nag||'')?'oups':'explique';
-    E.coach($('cm'),{qui:'roi',expr,texte:rich(m.c),suite:s,cle:g.id+':'+i,voix:!!(m.nag||m.detail),auto:true});
+    E.coach($('cm'),{qui:'roi',expr,texte:txt,cle:g.id+':'+i,voix:false,auto:true});
     const b=$('cm').querySelector('.bulle');if(b)b.insertAdjacentHTML('afterbegin',mh);}
-  else $('cm').innerHTML=mh+`<p>${rich(m.c)}</p>`+s;
+  else $('cm').innerHTML=mh+`<p>${txt}</p>`+(plus?`<div class="plus">${plus}</div>`:'');
   $('cm').scrollTop=0;
 }
 /* ===== Explication du module (explique.js) pour les coups annotés ? et ?? ===== */
@@ -469,7 +489,7 @@ function dvMsg(){
   const next=DV.keys.find(i=>i>=P);
   return {expr:'explique',titre:'Devine le coup',texte:P===0?'Je rejoue la partie et je m’arrête aux moments clés. À toi de trouver le coup des grands joueurs !':`La partie avance jusqu’au prochain moment clé… (${label(G,P-1)} ${esc(fr(G.mv[P-1].san))})`,cle:'dvrun',voix:P===0,
     boutons:next!=null&&next>P?[{a:'dvskip',t:'Aller au moment clé',p:1}]:[]}}
-function suiteCoup(i){const m=G.coups[i];return m.detail?`<div class="det"><h3>Explication</h3><p>${rich(m.detail)}</p></div>`:''}
+function suiteCoup(i){const E=window.Echecs;return pqHtml(i)&&E&&E.lienPq?' '+E.lienPq():''}
 function dvTry(from,to){
   const i=DV.cur,fen=G.fens[i],c=new Chess(fen),ms=c.moves({verbose:true}).filter(m=>m.from===from&&m.to===to),E=window.Echecs;DV.sel=null;DV.ko=null;
   if(!ms.length){const r=E&&E.expliqueIllegal?E.expliqueIllegal(fen,from,to):null;SND('erreur');DV.ko=from;
@@ -477,7 +497,7 @@ function dvTry(from,to){
   const g=G.mv[i],m=ms.find(x=>!x.promotion||x.promotion===(g.promotion||'q'))||ms[0];
   if(m.san===g.san){const ok=!DV.revealed&&!(dvHint()&&dvHint().n>=2);if(ok)DV.found++;DV.res.push(ok);SND('coup',g);if(ok)SND('son','reussite');
     P=i+1;DV.cur=null;
-    DV.msg={expr:'bravo',tag:{t:ok?(DV.tries?'Trouvé !':'Trouvé du premier coup !'):'Joué avec de l’aide',c:ok?'#5d9b2e':'#8a6d4e'},titre:`${label(G,i)} ${esc(fr(g.san))}${G.coups[i].nag?esc(G.coups[i].nag):''}`,texte:rich(G.coups[i].c),suite:suiteCoup(i),cle:G.id+':dv'+i,boutons:[{a:'dvnext',t:'Continuer',p:1}]};
+    DV.msg={expr:'bravo',tag:{t:ok?(DV.tries?'Trouvé !':'Trouvé du premier coup !'):'Joué avec de l’aide',c:ok?'#5d9b2e':'#8a6d4e'},titre:`${label(G,i)} ${esc(fr(g.san))}${G.coups[i].nag?esc(G.coups[i].nag):''}`,texte:rich(G.coups[i].c)+suiteCoup(i),cle:G.id+':dv'+i,voix:false,boutons:[{a:'dvnext',t:'Continuer',p:1}]};
     dvBar();render();return}
   DV.tries++;SND('erreur');DV.ko=from;
   const v=(G.coups[i].variantes||[]).find(v=>{if(v.depart==='apres'||!v.coups||!v.coups.length)return false;try{const r=new Chess(fen).move(v.coups[0]);return r&&r.san===m.san}catch(e){return false}});
@@ -503,7 +523,7 @@ $('cm').addEventListener('click',e=>{const b=e.target.closest('[data-coach]');if
   else if(a==='dvhint'&&DV.cur!=null&&E&&E.indice){const i=DV.cur,r=E.indice(DV.IS,G.fens[i],G.mv[i].san);DV.sel=null;DV.ko=null;
     DV.msg={expr:'astuce',tag:{t:`Indice ${r.niveau}/3`,c:'#b9822a'},texte:esc(r.texte)+(r.niveau>=2?' <i>(ce coup ne comptera pas comme trouvé)</i>':''),boutons:dvBtns()};render()}
   else if(a==='dvshow'&&DV.cur!=null){const i=DV.cur,g=G.mv[i];DV.revealed=true;DV.res.push(false);SND('coup',g);P=i+1;DV.cur=null;
-    DV.msg={expr:'explique',tag:{t:'Coup dévoilé',c:'#8a6d4e'},titre:`${label(G,i)} ${esc(fr(g.san))}${G.coups[i].nag?esc(G.coups[i].nag):''}`,texte:rich(G.coups[i].c),suite:suiteCoup(i),cle:G.id+':dv'+i,boutons:[{a:'dvnext',t:'Continuer',p:1}]};dvBar();render()}});
+    DV.msg={expr:'explique',tag:{t:'Coup dévoilé',c:'#8a6d4e'},titre:`${label(G,i)} ${esc(fr(g.san))}${G.coups[i].nag?esc(G.coups[i].nag):''}`,texte:rich(G.coups[i].c)+suiteCoup(i),cle:G.id+':dv'+i,voix:false,boutons:[{a:'dvnext',t:'Continuer',p:1}]};dvBar();render()}});
 $('bd').addEventListener('click',e=>{if(!DV||DV.cur==null||V)return;const d=e.target.closest('[data-sq]');if(!d)return;
   const sq=d.dataset.sq,c=new Chess(G.fens[P]),p=c.get(sq);
   if(DV.sel&&DV.sel!==sq&&!(p&&p.color===c.turn())){dvTry(DV.sel,sq);return}
@@ -562,7 +582,8 @@ $('ctl').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||
 if(window.Echecs&&Echecs.glisser)Echecs.glisser($('cm'),()=>{stop();step(1)},()=>{stop();step(-1)},()=>!!G&&!DV);
 $('ml').addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(!b)return;stop();if(DV)dvStop();go(+b.dataset.p);toBoard()});
 document.addEventListener('click',e=>{
-  const v=e.target.closest('.vm [data-v]');if(v){showVar(+v.dataset.v,+v.dataset.k);return}
+  if(e.target.closest('[data-pq]')){ouvrePq();return}
+  const v=e.target.closest('.vm [data-v]');if(v){const E=window.Echecs;if(v.closest('.pq-pan')&&E&&E.pourquoiFermer)E.pourquoiFermer();showVar(+v.dataset.v,+v.dataset.k);return}
   const a=e.target.closest('[data-a]');if(!a)return;
   if(a.dataset.a==='exit'){V=null;render()}
   else if(a.dataset.a==='intro'){const o=$('intro').classList.toggle('open');a.textContent=o?'Réduire ▴':'Lire la suite ▾'}
@@ -570,6 +591,7 @@ document.addEventListener('click',e=>{
 });
 document.addEventListener('keydown',e=>{
   if($('game').hidden||e.altKey||e.ctrlKey||e.metaKey||/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return;
+  if(window.Echecs&&Echecs.pourquoiOuvert&&Echecs.pourquoiOuvert())return;
   const k=e.key;
   if(DV&&k!=='f'&&k!=='F'&&k!=='Escape'&&['ArrowRight','ArrowLeft','Home','End',' '].includes(k))return;
   if(DV&&k==='Escape'){dvStop();e.preventDefault();return}

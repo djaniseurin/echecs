@@ -64,7 +64,8 @@
   },
   {
    "san": "Qd3",
-   "c": "Une idée originale : la dame protège le cavalier e4. Elle se place aussi sur la colonne d, qui pourra s’ouvrir vers la dame noire d8.",
+   "c": "Idée originale : la dame protège e4 et se place sur la colonne d, face à la dame d8.",
+      "cl": "Une idée originale : la dame protège le cavalier e4. Elle se place aussi sur la colonne d, qui pourra s’ouvrir vers la dame noire d8.",
    "fleches": [
     "g:d3e4",
     "b:d3d8"
@@ -98,7 +99,8 @@
   },
   {
    "san": "Qxe5",
-   "c": "La dame reprend le pion. Elle attaque maintenant le cavalier e4, cloué contre le roi blanc.",
+   "c": "La dame reprend le pion et attaque le cavalier e4, cloué contre le roi blanc.",
+      "cl": "La dame reprend le pion. Elle attaque maintenant le cavalier e4, cloué contre le roi blanc.",
    "fleches": [
     "r:e5e4"
    ],
@@ -106,7 +108,8 @@
   },
   {
    "san": "O-O-O",
-   "c": "Le grand roque ! Le roi part à l’abri, le cavalier n’est plus cloué, et la tour arrive sur la colonne d. Un vrai piège.",
+   "c": "Le grand roque ! Le roi s’abrite, le cavalier est décloué, la tour arrive en d. Un piège.",
+      "cl": "Le grand roque ! Le roi part à l’abri, le cavalier n’est plus cloué, et la tour arrive sur la colonne d. Un vrai piège.",
    "nag": "!",
    "fleches": [
     "b:d1d8",

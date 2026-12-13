@@ -112,7 +112,8 @@
   },
   {
    "san": "b5",
-   "c": "Le pion avance : les Noirs prennent de l’espace et préparent …b4 pour chasser le cavalier c3.",
+   "c": "Les Noirs prennent de l’espace et préparent …b4 pour chasser le cavalier c3.",
+      "cl": "Le pion avance : les Noirs prennent de l’espace et préparent …b4 pour chasser le cavalier c3.",
    "fleches": [
     "g:b5b4"
    ]
@@ -162,7 +163,8 @@
   },
   {
    "san": "f5",
-   "c": "Les Noirs prennent l’espace sur l’aile roi et empêchent e4. Le cavalier h5 n’est plus menacé par g4.",
+   "c": "Les Noirs prennent l’espace à l’aile roi et empêchent e4. Le cavalier h5 est tranquille.",
+      "cl": "Les Noirs prennent l’espace sur l’aile roi et empêchent e4. Le cavalier h5 n’est plus menacé par g4.",
    "fleches": [
     "g:f5e4",
     "g:f5g4"
@@ -183,7 +185,8 @@
   },
   {
    "san": "Nb1",
-   "c": "Le cavalier recule en b1, très passif. Toutes les pièces blanches sont sur les deux premières rangées."
+   "c": "Le cavalier recule en b1. Toutes les pièces blanches sont sur les deux premières rangées.",
+      "cl": "Le cavalier recule en b1, très passif. Toutes les pièces blanches sont sur les deux premières rangées."
   },
   {
    "san": "Bb5",
@@ -272,7 +275,8 @@
   },
   {
    "san": "h6",
-   "c": "Un coup d’attente génial : les Noirs ne font rien… et ce sont les Blancs qui sont coincés. Ils abandonnent.",
+   "c": "Coup d’attente génial : les Noirs ne font rien, et les Blancs sont coincés. Abandon.",
+      "cl": "Un coup d’attente génial : les Noirs ne font rien… et ce sont les Blancs qui sont coincés. Ils abandonnent.",
    "nag": "!!",
    "detail": "Les Noirs ne menacent rien de précis, mais les Blancs n’ont plus de bon coup : **zugzwang**. Chaque pièce blanche est occupée à défendre. Par exemple, 26.g4 R5f3 ! attaque la dame, qui doit se donner contre une tour. Le roi, les tours et la dame ne peuvent pas bouger sans perdre du matériel. Les quelques coups de pions (a3, a4) retardent seulement l’inévitable. Sämisch préfère abandonner.",
    "variantes": [

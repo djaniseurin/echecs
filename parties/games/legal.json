@@ -45,28 +45,32 @@
   },
   {
    "san": "Bc4",
-   "c": "Le fou se développe sur une belle diagonale et vise f7, le point faible du camp noir : au début, seul le roi le protège.",
+   "c": "Le fou vise f7, le point faible du camp noir : au début, seul le roi le protège.",
+      "cl": "Le fou se développe sur une belle diagonale et vise f7, le point faible du camp noir : au début, seul le roi le protège.",
    "fleches": [
     "b:c4f7"
    ]
   },
   {
    "san": "Bg4",
-   "c": "Le fou noir cloue le cavalier f3 : s’il bouge, la dame d1 est en prise. Mais ce clouage n’est pas absolu : le cavalier a le droit de bouger, il risque « seulement » la dame.",
+   "c": "Le fou cloue le cavalier f3 contre la dame d1. Mais le cavalier a le droit de bouger.",
+      "cl": "Le fou noir cloue le cavalier f3 : s’il bouge, la dame d1 est en prise. Mais ce clouage n’est pas absolu : le cavalier a le droit de bouger, il risque « seulement » la dame.",
    "fleches": [
     "r:g4d1"
    ]
   },
   {
    "san": "Nc3",
-   "c": "Les Blancs développent une nouvelle pièce. Le cavalier contrôle d5, une case qui servira bientôt.",
+   "c": "Une nouvelle pièce sort. Le cavalier contrôle d5, une case qui servira bientôt.",
+      "cl": "Les Blancs développent une nouvelle pièce. Le cavalier contrôle d5, une case qui servira bientôt.",
    "fleches": [
     "g:c3d5"
    ]
   },
   {
    "san": "g6",
-   "c": "Les Noirs veulent sortir leur fou en g7. Mais c’est lent : ils laissent le pion e5 et leur roi sans protection supplémentaire.",
+   "c": "Les Noirs préparent leur fou en g7. C’est lent : e5 et le roi restent sans aide.",
+      "cl": "Les Noirs veulent sortir leur fou en g7. Mais c’est lent : ils laissent le pion e5 et leur roi sans protection supplémentaire.",
    "nag": "?",
    "detail": "Le coup prépare …Bg7, mais il ne développe rien tout de suite et ne surveille ni d5 ni f7. Mieux valait sortir une pièce, par exemple 4…Nc6 ou 4…Nf6, qui protègent le centre et préparent le roque. Ce petit retard va être puni immédiatement.",
    "variantes": [

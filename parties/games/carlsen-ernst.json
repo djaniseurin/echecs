@@ -167,7 +167,8 @@
   },
   {
    "san": "Qe2",
-   "c": "La dame se place sur la colonne e, derrière le cavalier e5. Si le cavalier bouge, elle visera e6."
+   "c": "La dame se place derrière le cavalier e5. Si le cavalier bouge, elle visera e6.",
+      "cl": "La dame se place sur la colonne e, derrière le cavalier e5. Si le cavalier bouge, elle visera e6."
   },
   {
    "san": "c5",

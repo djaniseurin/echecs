@@ -40,7 +40,8 @@
   },
   {
    "san": "d4",
-   "c": "On arrive dans un **gambit dame refusé** : le pion c4 attaque d5, et les Noirs le soutiennent avec e6.",
+   "c": "Un **gambit dame refusé** : le pion c4 attaque d5, que les Noirs soutiennent avec e6.",
+      "cl": "On arrive dans un **gambit dame refusé** : le pion c4 attaque d5, et les Noirs le soutiennent avec e6.",
    "fleches": [
     "r:c4d5"
    ]
@@ -159,7 +160,8 @@
   },
   {
    "san": "bxc5",
-   "c": "Les Noirs reprennent. Ils ont maintenant deux pions côte à côte en c5 et d5 : les « **pions pendants** ».",
+   "c": "Les Noirs reprennent. Leurs pions c5 et d5, côte à côte, sont des « **pions pendants** ».",
+      "cl": "Les Noirs reprennent. Ils ont maintenant deux pions côte à côte en c5 et d5 : les « **pions pendants** ».",
    "detail": "Les pions pendants c5 et d5 contrôlent le centre, mais ils sont difficiles à défendre s’ils sont attaqués. Tout le plan de Fischer va être de les **bloquer**, puis d’attaquer ailleurs."
   },
   {
@@ -208,7 +210,8 @@
   },
   {
    "san": "d4",
-   "c": "Les Noirs avancent : ils obtiennent un pion passé en d4, mais laissent la case e5 aux Blancs.",
+   "c": "Les Noirs obtiennent un pion passé en d4, mais laissent la case e5 aux Blancs.",
+      "cl": "Les Noirs avancent : ils obtiennent un pion passé en d4, mais laissent la case e5 aux Blancs.",
    "nag": "?!",
    "detail": "Après …d4, le pion d4 est passé, mais il est bloqué. Surtout, les pions blancs e et f vont pouvoir avancer vers le roi noir. 20…c4 était meilleur."
   },
@@ -364,7 +367,8 @@
   },
   {
    "san": "Qe4",
-   "c": "La dame se place devant le fou, sur la même diagonale. Si la tour f5 bouge, dame et fou attaqueront h7 ensemble.",
+   "c": "La dame se place devant le fou. Si la tour f5 bouge, dame et fou attaqueront h7 ensemble.",
+      "cl": "La dame se place devant le fou, sur la même diagonale. Si la tour f5 bouge, dame et fou attaqueront h7 ensemble.",
    "fleches": [
     "y:e4h7"
    ]

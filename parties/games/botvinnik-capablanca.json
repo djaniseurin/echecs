@@ -40,7 +40,8 @@
   },
   {
    "san": "Bb4",
-   "c": "La **défense nimzo-indienne** : le fou cloue le cavalier c3 pour l’empêcher de soutenir e4.",
+   "c": "La **défense nimzo-indienne** : le fou cloue le cavalier c3, qui ne soutient plus e4.",
+      "cl": "La **défense nimzo-indienne** : le fou cloue le cavalier c3 pour l’empêcher de soutenir e4.",
    "fleches": [
     "r:b4e1"
    ]
@@ -62,11 +63,13 @@
   },
   {
    "san": "Bxc3+",
-   "c": "Le fou prend le cavalier : les Noirs donnent la paire de fous mais doublent les pions blancs."
+   "c": "Le fou prend le cavalier : les Noirs cèdent la paire de fous et doublent les pions blancs.",
+      "cl": "Le fou prend le cavalier : les Noirs donnent la paire de fous mais doublent les pions blancs."
   },
   {
    "san": "bxc3",
-   "c": "Les Blancs ont maintenant deux pions sur la colonne c, mais une colonne b ouverte et un centre renforcé.",
+   "c": "Deux pions blancs sur la colonne c, mais la colonne b s’ouvre et le centre est renforcé.",
+      "cl": "Les Blancs ont maintenant deux pions sur la colonne c, mais une colonne b ouverte et un centre renforcé.",
    "detail": "Les pions doublés sont souvent une faiblesse. En échange, les Blancs ont les deux fous et pourront pousser leurs pions centraux. Tout le plan blanc sera d’utiliser ce centre."
   },
   {
@@ -94,7 +97,8 @@
   },
   {
    "san": "Ne2",
-   "c": "Le cavalier se développe en e2 pour laisser libre le pion f, qui pourra avancer (f3, puis e4).",
+   "c": "Le cavalier va en e2 et laisse libre le pion f, qui pourra avancer (f3, puis e4).",
+      "cl": "Le cavalier se développe en e2 pour laisser libre le pion f, qui pourra avancer (f3, puis e4).",
    "detail": "Le cavalier ne va pas en f3, car il gênerait la poussée du pion f. Le plan blanc est déjà en place : f3, puis e4."
   },
   {
@@ -204,7 +208,8 @@
   },
   {
    "san": "Qxa4",
-   "c": "La dame prend le pion a4. Les Noirs gagnent un pion, mais leur dame et leur cavalier sont loin du roi."
+   "c": "La dame prend a4 : un pion de plus, mais la dame et le cavalier noirs sont loin du roi.",
+      "cl": "La dame prend le pion a4. Les Noirs gagnent un pion, mais leur dame et leur cavalier sont loin du roi."
   },
   {
    "san": "e5",

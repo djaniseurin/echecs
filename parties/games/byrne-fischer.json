@@ -314,7 +314,8 @@
   },
   {
    "san": "axb6",
-   "c": "Les Noirs reprennent enfin le fou b6. Bilan : deux fous et un pion pour la dame, et la tour d1 va tomber.",
+   "c": "Les Noirs reprennent le fou b6 : deux fous et un pion pour la dame. La tour d1 va tomber.",
+      "cl": "Les Noirs reprennent enfin le fou b6. Bilan : deux fous et un pion pour la dame, et la tour d1 va tomber.",
    "detail": "Les Noirs vont avoir **une tour, deux fous et un cavalier** contre la dame blanche. C’est beaucoup trop : en plus, le roi blanc est bloqué et sa tour h1 n’a jamais joué."
   },
   {

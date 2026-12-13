@@ -381,7 +381,8 @@
   },
   {
    "san": "cxd5",
-   "c": "On arrive en finale : les Noirs ont deux pions de plus, mais avec des **fous de couleurs opposées**.",
+   "c": "La finale : deux pions de plus pour les Noirs, mais des **fous de couleurs opposées**.",
+      "cl": "On arrive en finale : les Noirs ont deux pions de plus, mais avec des **fous de couleurs opposées**.",
    "detail": "Le fou noir va sur les cases blanches, le fou blanc sur les cases noires. Ils ne pourront jamais se croiser. Souvent, le défenseur bloque les pions adverses sur les cases de la couleur de son fou, et la partie est nulle."
   },
   {

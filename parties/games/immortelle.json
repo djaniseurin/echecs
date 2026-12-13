@@ -28,7 +28,8 @@
   },
   {
    "san": "f4",
-   "c": "Le **gambit du roi** : les Blancs offrent un pion pour détourner le pion e5 et ouvrir la colonne f.",
+   "c": "Le **gambit du roi** : un pion offert pour détourner le pion e5 et ouvrir la colonne f.",
+      "cl": "Le **gambit du roi** : les Blancs offrent un pion pour détourner le pion e5 et ouvrir la colonne f.",
    "fleches": [
     "r:f4e5"
    ],
@@ -55,7 +56,8 @@
   },
   {
    "san": "Kf1",
-   "c": "Le roi recule en f1. Il ne pourra plus roquer, mais il n’est pas en grand danger, car les Noirs n’ont qu’une pièce sortie."
+   "c": "Le roi va en f1. Il ne roquera plus, mais les Noirs n’ont qu’une pièce sortie.",
+      "cl": "Le roi recule en f1. Il ne pourra plus roquer, mais il n’est pas en grand danger, car les Noirs n’ont qu’une pièce sortie."
   },
   {
    "san": "b5",
@@ -101,7 +103,8 @@
   },
   {
    "san": "Nh5",
-   "c": "Le cavalier vise g3 : il menace …Ng3+. Si le pion h2 le prend, la colonne h s’ouvre et la dame prend la tour h1 avec échec.",
+   "c": "Le cavalier menace …Ng3+. Si h2 le prend, la colonne h s’ouvre et la dame prend h1.",
+      "cl": "Le cavalier vise g3 : il menace …Ng3+. Si le pion h2 le prend, la colonne h s’ouvre et la dame prend la tour h1 avec échec.",
    "fleches": [
     "r:h5g3"
    ],
@@ -109,7 +112,8 @@
   },
   {
    "san": "Nh4",
-   "c": "Le cavalier se place sur la colonne h et bloque la dame noire. Il menace aussi de sauter en f5.",
+   "c": "Le cavalier bloque la dame noire sur la colonne h et menace de sauter en f5.",
+      "cl": "Le cavalier se place sur la colonne h et bloque la dame noire. Il menace aussi de sauter en f5.",
    "fleches": [
     "g:h4f5"
    ]
@@ -137,7 +141,8 @@
   },
   {
    "san": "g4",
-   "c": "Au lieu de sauver le fou, Anderssen attaque le cavalier h5. Il pense à l’attaque, pas au matériel.",
+   "c": "Au lieu de sauver le fou, Anderssen attaque le cavalier h5 : l’attaque avant le matériel.",
+      "cl": "Au lieu de sauver le fou, Anderssen attaque le cavalier h5. Il pense à l’attaque, pas au matériel.",
    "fleches": [
     "r:g4h5"
    ],
@@ -149,7 +154,8 @@
   },
   {
    "san": "Rg1",
-   "c": "La tour protège g4 et se prépare à pousser h4. Anderssen laisse son fou b5 en prise : c’est un vrai sacrifice.",
+   "c": "La tour protège g4 et prépare h4. Le fou b5 reste en prise : un vrai sacrifice.",
+      "cl": "La tour protège g4 et se prépare à pousser h4. Anderssen laisse son fou b5 en prise : c’est un vrai sacrifice.",
    "nag": "!",
    "fleches": [
     "g:g1g4"
@@ -204,7 +210,8 @@
   },
   {
    "san": "Ng8",
-   "c": "Le cavalier rentre à la maison pour libérer la case f6 pour la dame. Un aveu : les Noirs reculent.",
+   "c": "Le cavalier rentre pour libérer f6 pour la dame. Un aveu : les Noirs reculent.",
+      "cl": "Le cavalier rentre à la maison pour libérer la case f6 pour la dame. Un aveu : les Noirs reculent.",
    "nag": "?!"
   },
   {
@@ -220,7 +227,8 @@
   },
   {
    "san": "Nc3",
-   "c": "Les Blancs développent leur dernière pièce mineure. Ils ont une pièce de moins, mais toutes leurs pièces sont actives.",
+   "c": "La dernière pièce mineure sort. Une pièce de moins, mais toutes les blanches sont actives.",
+      "cl": "Les Blancs développent leur dernière pièce mineure. Ils ont une pièce de moins, mais toutes leurs pièces sont actives.",
    "fleches": [
     "g:c3d5"
    ]
@@ -282,7 +290,8 @@
   },
   {
    "san": "e5",
-   "c": "Un coup calme et fort : le pion e5 coupe la grande diagonale. La dame noire ne pourra plus revenir défendre g7.",
+   "c": "Coup calme et fort : e5 coupe la grande diagonale. La dame ne pourra plus défendre g7.",
+      "cl": "Un coup calme et fort : le pion e5 coupe la grande diagonale. La dame noire ne pourra plus revenir défendre g7.",
    "nag": "!",
    "fleches": [
     "b:b2g7"
@@ -291,7 +300,8 @@
   },
   {
    "san": "Qxa1+",
-   "c": "La dame prend la deuxième tour avec échec. Les Noirs ont maintenant deux tours et un fou de plus."
+   "c": "La dame prend la deuxième tour avec échec : deux tours et un fou de plus pour les Noirs.",
+      "cl": "La dame prend la deuxième tour avec échec. Les Noirs ont maintenant deux tours et un fou de plus."
   },
   {
    "san": "Ke2",

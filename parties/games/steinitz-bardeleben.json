@@ -115,7 +115,8 @@
   },
   {
    "san": "O-O",
-   "c": "Les Blancs roquent et préparent Re1 sur la colonne e. Le roi noir, lui, est toujours au centre.",
+   "c": "Les Blancs roquent et préparent Re1. Le roi noir, lui, est toujours au centre.",
+      "cl": "Les Blancs roquent et préparent Re1 sur la colonne e. Le roi noir, lui, est toujours au centre.",
    "fleches": [
     "b:f1e1"
    ]
@@ -241,7 +242,8 @@
   },
   {
    "san": "Ne6",
-   "c": "Le cavalier s’installe en e6 : il attaque g7 et contrôle c7, d8 et f8. Il gêne toutes les pièces noires.",
+   "c": "Le cavalier s’installe en e6 : il attaque g7 et contrôle c7, d8 et f8.",
+      "cl": "Le cavalier s’installe en e6 : il attaque g7 et contrôle c7, d8 et f8. Il gêne toutes les pièces noires.",
    "fleches": [
     "r:e6g7",
     "r:e6c7"
@@ -280,7 +282,8 @@
   },
   {
    "san": "Rxe7+",
-   "c": "Le coup immortel de Steinitz : la tour se jette en e7 avec échec. Et les Noirs ne peuvent pas la prendre !",
+   "c": "Le coup immortel de Steinitz : la tour se jette en e7 avec échec, imprenable !",
+      "cl": "Le coup immortel de Steinitz : la tour se jette en e7 avec échec. Et les Noirs ne peuvent pas la prendre !",
    "nag": "!!",
    "fleches": [
     "r:e7e8",
@@ -318,7 +321,8 @@
   },
   {
    "san": "Kf8",
-   "c": "Le roi fuit en f8. Les Noirs menacent maintenant …Rxc1+ et …Qxg4 : la tour blanche e7 est toujours attaquée.",
+   "c": "Le roi fuit en f8. Les Noirs menacent …Rxc1+ et …Qxg4 : la tour e7 est attaquée.",
+      "cl": "Le roi fuit en f8. Les Noirs menacent maintenant …Rxc1+ et …Qxg4 : la tour blanche e7 est toujours attaquée.",
    "fleches": [
     "r:c8c1",
     "r:d7g4"

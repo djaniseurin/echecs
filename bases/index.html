@@ -218,7 +218,24 @@ table.val tr:last-child td{border-bottom:0}
   #lws .ws-exp{max-height:none;height:auto}
 }
 /* Petit prof en haut de l'écran de travail : visible seulement sur téléphone en portrait (sinon, la mascotte est dans la bulle). */
-#wsM{display:none}
+/* Le petit prof en haut à gauche du texte de l'étape, la consigne en dessous (sur toute la largeur). */
+#wsE{display:grid;grid-template-columns:56px minmax(0,1fr);column-gap:12px;row-gap:8px;align-content:start;align-items:start}
+#wsM{display:block;width:56px;height:56px}
+#wsE>.cons,#wsE::after{grid-column:1/-1}
+/* Pas à pas : texte court, retour d'exercice sur une ligne, consigne toujours visible en bas de la bulle. */
+#lws #sub,#lws #checks{display:none!important}
+#lws .stp.sx p,#lws .stp.sq p{margin:0}
+#lws .stp.sq .qq{margin-bottom:6px}
+#lws .stp.sq .opts{display:flex;gap:6px}
+#lws .stp.sq .opts button{flex:1 1 auto;min-width:0;min-height:40px;padding:4px 8px;line-height:1.2;border:0;border-radius:10px;background:var(--row);color:#fff;font:inherit;font-weight:700;box-shadow:0 3px 0 #0000002e;cursor:pointer}
+#lws .stp.sq .opts button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+#lws .stp.sq .ex{margin:0}
+#lws .msg.fb{display:block;margin:0;padding:0;background:none;color:var(--mute);line-height:1.4}
+#lws .msg.fb .ic{color:var(--txt,#fff)}
+#lws .msg.fb.good .ic{color:var(--g)}#lws .msg.fb.bad .ic{color:#ff8a65}#lws .msg.fb.tip .ic{color:#e2aa50}
+#lws #nota:not([hidden]){white-space:nowrap;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;flex:none;margin:0}
+.cons{display:none}
+#lws .cons:not(:empty){display:block;flex:none;margin-top:auto;padding-top:6px;border-top:1px solid #ffffff14;font-weight:800;color:#fff;line-height:1.35}
 #wsT{display:flex;flex-direction:column;gap:8px;min-width:0}
 #wsM.pop{animation:mascPop .35s cubic-bezier(.3,1.6,.5,1)}
 @media(prefers-reduced-motion:reduce){#wsM.pop{animation:none}}
@@ -228,11 +245,15 @@ table.val tr:last-child td{border-bottom:0}
   #lws{grid-template-areas:"head" "exp" "board" "ctl";grid-template-rows:auto calc(var(--ws-dispo)*.27) minmax(var(--board-min,9rem),1fr) auto;--by:0px}
   #lws .ws-board{margin-inline:calc(50% - 50vw)}
   #lws .bd{border-radius:0}
-  #wsE{position:relative;display:grid;grid-template-columns:60px minmax(0,1fr);gap:10px;align-items:start;background:none;border-radius:0;padding:4px 0 0;overflow:hidden}
+  #wsE{position:relative;display:grid;grid-template-columns:48px minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto;gap:6px 8px;align-items:start;background:none;border-radius:0;padding:4px 0 0;margin-inline:-8px;overflow:hidden}
   #wsE::after{display:none}
-  #wsE::before{content:"";position:absolute;left:63px;top:24px;border:7px solid transparent;border-left:0;border-right-color:var(--pan)}
-  #wsM{display:block;width:60px;height:60px}
-  #wsT{background:var(--pan);border-radius:16px;padding:10px 14px 12px;max-height:100%;overflow:auto;overscroll-behavior:contain;font-size:16px}
+  #wsE::before{content:"";position:absolute;left:49px;top:20px;border:7px solid transparent;border-left:0;border-right-color:var(--pan)}
+  #wsM{display:block;width:48px;height:48px}
+  #wsE>.cons:not(:empty){grid-column:1/-1;margin:0;padding:0 4px;border:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  #wsT{background:var(--pan);border-radius:16px;padding:9px 12px 10px;max-height:100%;overflow:hidden;font-size:16px;line-height:1.4}
+  /* Si la place manque, c'est l'explication qui est coupée, jamais la consigne. */
+  #wsT>*{flex:none}
+  #wsT>#ltext{flex:0 1 auto;min-height:0;overflow:hidden}
   #wsT .coachm{display:block}
   #wsT .coachm .masc{display:none}
   #wsT .coachm .bulle{background:var(--row);padding:8px 12px;min-height:0}
@@ -281,7 +302,7 @@ table.val tr:last-child td{border-bottom:0}
   <div class="ws" id="lws" hidden>
     <div class="ws-head" id="wsH"></div>
     <div class="ws-board" id="wsB"></div>
-    <div class="ws-exp" id="wsE"><img id="wsM" class="masc" alt="" width="200" height="200" aria-hidden="true"><div id="wsT"><div id="wsP"></div></div></div>
+    <div class="ws-exp" id="wsE"><img id="wsM" class="masc" alt="" width="200" height="200" aria-hidden="true"><div id="wsT"><div id="wsP"></div><div id="cons" class="cons" aria-live="polite"></div></div></div>
     <div class="ws-ctl lect plat" id="wsC">
       <div class="lect-h"><span class="lect-n" id="bN"></span><div class="lect-pr"><i></i></div></div>
       <div class="lect-r"><div class="lect-g" id="wsG"><button id="bRet" data-s="-1" aria-label="Retour à l’étape précédente" title="Retour"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg><span class="lb">Retour</span></button></div><div class="snav" id="snav"></div></div>
@@ -366,9 +387,30 @@ function draw(){
   if(B.arrow&&window.Echecs&&Echecs.fleche)h+=Echecs.fleche(B.arrow.from,B.arrow.to);
   if(B.promo)h+=`<div id="promo"><div>${['q','r','b','n'].map(t=>`<button data-pr="${t}" title="${NAME[t]}"><span class="pc pm ${B.c.turn()}${t}"></span></button>`).join('')}</div></div>`;
   $('bd').innerHTML=h;
+  consUpd();
 }
+// Consigne de l'étape, avec son compteur, toujours visible en bas de la bulle.
+function consUpd(){const C=$('cons');if(!C)return;if(!STM()||!L||!L.steps[STEP]){C.innerHTML='';return}
+  const st=L.steps[STEP];let c=st.c||'';if(!c||!SC){C.innerHTML='';return}
+  if(SC.type==='find'&&SC.find.length>1&&ST.found)c+=` · ${ST.found.size}/${SC.find.length}`;
+  if(SC.type==='squares'){if(ST.target)c=`Touche la case <b>${ST.target}</b> · ${ST.n+1}/10`;else if(ST.n>=10)c=`Score : ${ST.ok}/10 · « Rejouer » ?`}
+  if(SC.type==='san'){c=ST.k<SC.seq.length?`Joue <b>${esc(SC.seq[ST.k])}</b> · ${ST.k+1}/${SC.seq.length}`:'Suite jouée !'}
+  if(SC.type==='endgame'&&ST.n)c+=` · coup ${ST.n}`;
+  if(SC.type==='task'&&SC.goal==='parry'&&ST.ways)c+=` · ${ST.ways.size}/3`;
+  const I=window.Echecs&&Echecs.insec||(x=>x);C.innerHTML='<span aria-hidden="true">👆</span>\u00A0'+I(c)}
 // Messages de l'échiquier : bulle du petit prof (bravo, oups, astuce ou explique selon la situation).
-function setMsg(t,k='',sm='',o){const M=$('msg');M.className='msg '+k;M.dataset.t=t;const E=window.Echecs,expr=(o&&o.expr)||(k==='good'?'bravo':k==='bad'?'oups':k==='tip'?'astuce':'explique');
+// Mode pas à pas : la consigne (#cons) reste en bas de la bulle ; le message de l'atelier devient un retour court,
+// sans répéter le texte de l'étape (les messages d'ouverture d'un exercice ne s'affichent pas).
+const STM=()=>!$('lws').hidden;let INIT=false;
+const GEN=['Clique sur une case.','À toi de jouer.','À toi : trait aux Blancs.','Trait aux Blancs.','Trait aux Noirs.','Joue un coup avec les Blancs.'];
+function prof(expr){const W=$('wsM'),E=window.Echecs;if(!W||!E||!E.mascotte)return;const u=E.mascotte('prof',expr);if(W.getAttribute('src')!==u){const p=W.hasAttribute('src');W.src=u;if(p){W.classList.remove('pop');void W.offsetWidth;W.classList.add('pop')}}}
+function setMsg(t,k='',sm='',o){const M=$('msg');
+  if(STM()){if(INIT||GEN.includes(t)||(L&&L.steps[STEP]&&/^Joue <b>/.test(t)&&SC.type==='san')){if(!INIT&&GEN.includes(t)){M.className='msg';M.innerHTML=''}return}
+    const I=window.Echecs&&Echecs.insec||(x=>x),ic=k==='good'?'✓':k==='bad'?'✗':k==='tip'?'💡':'';
+    const sp=String(sm||'').replace(/<[^>]+>/g,''),x=sm&&(k==='bad'||k==='tip'||(k!=='good'&&sp.length<=45))?' '+String(sm).replace(/<span class="regle">[\s\S]*?<\/span>/g,'').replace(/\s*\d+\/\d+ trouvée?s?$/,''):'';
+    M.className='msg fb '+k;M.dataset.t=t;M.innerHTML=(ic?`<b class="ic">${ic}</b> `:'')+I(t+x);
+    prof((o&&o.expr)||(k==='good'?'bravo':k==='bad'?'oups':k==='tip'?'astuce':'explique'));return}
+M.className='msg '+k;M.dataset.t=t;const E=window.Echecs,expr=(o&&o.expr)||(k==='good'?'bravo':k==='bad'?'oups':k==='tip'?'astuce':'explique');
   if(E&&E.coach)E.coach(M,Object.assign({qui:'prof',expr,texte:t+(sm?`<small>${sm}</small>`:''),voix:k==='good'||k==='bad'||k==='tip',cle:t+sm,auto:true},o||{}));
   else M.innerHTML=t+(sm?`<small>${sm}</small>`:'');
   // Dans l'écran de travail : le petit prof du haut prend l'expression du message, et la bulle reste visible quand elle change.
@@ -386,7 +428,8 @@ function statusTxt(c){
 
 /* ===== scénarios ===== */
 let L=null,SC=null,ST={},QZ={ans:{}};
-function loadSc(i){
+function loadSc(i){const i0=INIT;INIT=true;try{loadSc0(i)}finally{INIT=i0}consUpd()}
+function loadSc0(i){
   SC=typeof i==='number'?L.lab[i]:i;ST={i};B.hl=null;B.arrow=null;B.sel=null;B.tg=[];B.last=null;B.marks={};B.coords='edge';B.promo=null;B.lock=false;B.pos=null;B.onSq=null;
   $('scs').querySelectorAll('.chip').forEach((b,j)=>b.classList.toggle('on',j===i));
   $('sub').innerHTML='';$('nota').hidden=true;$('checks').hidden=true;$('inst').innerHTML=esc(SC.msg||'');
@@ -419,7 +462,8 @@ function loadSc(i){
 const OBS={n:{w:['c3','d3','e3','c4','e4','c5','d5','e5'],b:['b5','e6']},r:{w:['d6'],b:['g4','d2']},b:{w:['f6'],b:['b2','b6']},q:{w:['d6','f6'],b:['b2','g4']},k:{w:['e5'],b:['c3']},p:{w:[],b:['d3','f3']}};
 const VAL={k:'inestimable',q:'9 points',r:'5 points',b:'3 points',n:'3 points',p:'1 point'};
 const RULE={k:'une case dans toutes les directions.',q:'en ligne droite et en diagonale, autant de cases que voulu.',r:'en ligne droite (colonnes et rangées).',b:'en diagonale, toujours sur la même couleur.',n:'en « L », en sautant par-dessus les autres pièces.',p:'tout droit d’une case (deux au premier coup), et prend en diagonale.'};
-function setupPiece(){
+function setupPiece(){const i0=INIT;INIT=true;try{setupPiece0()}finally{INIT=i0}}
+function setupPiece0(){
   const t=ST.t;B.pos={};B.pos[t==='p'?'e2':'d4']={type:t,color:'w'};
   if(ST.obs){OBS[t].w.forEach(s=>B.pos[s]={type:'p',color:'w'});OBS[t].b.forEach(s=>B.pos[s]={type:'p',color:'b'})}
   ST.sq=t==='p'?'e2':'d4';B.sel=ST.sq;B.tg=pmoves(ST.sq);B.last=null;
@@ -662,7 +706,7 @@ function lesson(id){
   wsMode(false);
   if(step){STEP=Math.max(0,Math.min(L.steps.length,+ETAPE[L.id]||0));showStep();return}
   $('lgrid').hidden=false;$('quiz').hidden=false;$('pn').hidden=false;$('qhead').innerHTML='';
-  $('ltext').innerHTML=L.sections.map(s=>`<div class="box"><h2>${esc(s.h)}</h2>${s.p}</div>`).join('');
+  {const I=window.Echecs&&Echecs.insec||(x=>x);$('ltext').innerHTML=I(L.sections.map(s=>`<div class="box"><h2>${esc(s.h)}</h2>${s.p}</div>`).join(''))}
   $('scs').innerHTML=L.lab.length>1?L.lab.map((s,j)=>`<button class="chip" data-i="${j}">${esc(s.name)}</button>`).join(''):'';
   loadSc(0);
 }
@@ -674,6 +718,7 @@ function wsMode(on){
     const el=id==='lhd'?document.querySelector('#lesson .lhead'):id==='bwrap'?document.querySelector('#lab .bwrap'):$(id);
     const m=document.createComment(id);el.before(m);WSP.push({el,m,to})});
   WSP.forEach(p=>{if(on){if(p.el.parentNode!==$(p.to))(p.to==='wsC'?$('wsG'):$(p.to)).appendChild(p.el)}else if(p.el.parentNode!==p.m.parentNode)p.m.after(p.el)});
+  if(on)$('wsE').appendChild($('cons'));
   $('bd').classList.toggle('ws-sq',on);$('lws').hidden=!on;$('lesson').classList.toggle('ws-vue',on);
   const E=window.Echecs;if(E&&E.ws)E.ws();
 }
@@ -688,7 +733,12 @@ function showStep(){
     $('ltext').innerHTML='';$('qhead').innerHTML=`<div class="box stp">${pro}<h2>Mini-quiz</h2><p>Dernière étape : vérifie que tout est clair.</p><div class="snav"><button class="sbtn" data-s="-1">‹ Retour</button><button class="sbtn" data-s="0">Revoir la leçon depuis le début</button></div></div>`;
     return}
   $('qhead').innerHTML='';
-  const s=L.steps[STEP];
+  const s=L.steps[STEP];QP=0;
+  if(STM0()){$('wsP').innerHTML='';{const E=window.Echecs;if(E&&E.lectProg)E.lectProg($('wsC'),STEP+1,tot,'Étape')}
+    stepTxt();$('msg').className='msg';$('msg').innerHTML='';prof('explique');
+    $('bRet').disabled=!STEP;
+    $('snav').innerHTML=`<button class="lect-m" data-s="1">${STEP===n-1&&!s.qc?'<span class="pl-non">Passer au quiz</span><span class="pl-oui">Quiz</span>':'<span>Continuer</span>'}${window.Echecs&&Echecs.ico?Echecs.ico('fleche'):''}</button>`;
+    loadSc(s.sc);$('wsE').scrollTop=$('wsT').scrollTop=0;return}
   const q=s.q?`<div class="q sq"><h3>${esc(s.q.q)}</h3><div class="opts">${s.q.o.map((o,j)=>`<button data-qo="${j}">${esc(o)}</button>`).join('')}</div><p class="ex" hidden></p></div>`:'';
   $('wsP').innerHTML='';{const E=window.Echecs;if(E&&E.lectProg)E.lectProg($('wsC'),STEP+1,tot,'Étape')}
   $('ltext').innerHTML=`<div class="box stp"><h2>${esc(s.h)}</h2>${s.t}${q}</div>`;$('wsE').scrollTop=$('wsT').scrollTop=0;
@@ -696,10 +746,22 @@ function showStep(){
   $('snav').innerHTML=`<button class="lect-m" data-s="1">${STEP===n-1?'<span class="pl-non">Passer au quiz</span><span class="pl-oui">Quiz</span>':'<span>Continuer</span>'}${window.Echecs&&Echecs.ico?Echecs.ico('fleche'):''}</button>`;
   loadSc(s.sc);$('wsE').scrollTop=$('wsT').scrollTop=0;
 }
+// Texte de l'étape dans la bulle : texte court, puis (étape à question) la question, puis l'explication de la réponse.
+let QP=0;const STM0=()=>!!(L&&L.steps[STEP]&&L.steps[STEP].s);
+function stepTxt(){const s=L.steps[STEP],q=s.qc,I=window.Echecs&&Echecs.insec||(x=>x);
+  if(QP===0||!q)$('ltext').innerHTML=`<div class="stp sx"><p>${I(s.s)}</p></div>`;
+  else{const done=QP===2;
+    $('ltext').innerHTML=`<div class="stp sq" data-qp="${QP}"><p class="qq"><b>${I(esc(q.q))}</b></p>${done?`<p class="ex"><b>${ST.qok?'✓ Bonne réponse.':'✗ Pas tout à fait.'}</b> ${I(esc(q.e))}</p>`:`<div class="opts">${q.o.map((o,j)=>`<button data-qo="${j}">${I(esc(o))}</button>`).join('')}</div>`}</div>`}
+  if(STM())window.scrollTo(0,0);
+  const m=$('snav').querySelector('.lect-m span:not(.pl-non):not(.pl-oui)');
+  if(q&&QP===1&&m)m.textContent='Passer';else if(q&&m)m.textContent='Continuer';
+  if(q&&QP===2&&STEP===L.steps.length-1)$('snav').querySelector('.lect-m').firstElementChild.outerHTML='<span class="pl-non">Passer au quiz</span><span class="pl-oui">Quiz</span>'}
 function stepClick(e){
   const nv=e.target.closest('[data-s]');
+  if(nv&&+nv.dataset.s===1&&STM0()&&L.steps[STEP].qc&&QP<2&&!nv.closest('#qhead')){if(QP===0){QP=1;stepTxt();return}}
   if(nv){const d=+nv.dataset.s;STEP=d===0?0:Math.max(0,Math.min(L.steps.length,STEP+d));showStep();window.scrollTo(0,0);return}
   const o=e.target.closest('[data-qo]');if(!o)return;
+  if(STM0()&&L.steps[STEP].qc&&QP===1){const x=L.steps[STEP].qc,ok=+o.dataset.qo===x.a;ST.qok=ok;ok?SND('son','reussite'):SND('erreur');prof(ok?'bravo':'oups');QP=2;stepTxt();return}
   const box=o.closest('.sq'),x=L.steps[STEP].q,j=+o.dataset.qo,ok=j===x.a;if(box.dataset.done)return;box.dataset.done=1;ok?SND('son','reussite'):SND('erreur');
   box.querySelectorAll('[data-qo]').forEach(b=>{b.disabled=true;if(+b.dataset.qo===x.a)b.classList.add('right')});if(!ok)o.classList.add('wrong');
   const ex=box.querySelector('.ex');ex.hidden=false;ex.innerHTML=`<b>${ok?'Bonne réponse.':'Pas tout à fait.'}</b> ${esc(x.e)}`;

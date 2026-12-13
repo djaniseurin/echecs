@@ -226,6 +226,7 @@
     const auto=o.auto!=null?o.auto:E.explAuto();
     const vx=o.voix===false?'':E.voix(qui,expr,o.cle||o.titre||o.texte||'');
     const tag=o.tag?`<span class="ctag" style="background:${o.tag.c||'#5d5a57'}">${o.tag.t}</span>`:'';
+    const I=E.insec||(x=>x);o=Object.assign({},o,{titre:o.titre&&I(o.titre),texte:o.texte&&I(o.texte),suite:o.suite&&I(o.suite)});
     const tete=(tag||o.titre)?`<div class="bh">${tag}${o.titre?`<span>${o.titre}</span>`:''}</div>`:'';
     const corps=(vx?`<b class="voix">${vx}</b> `:'')+(o.texte||'');
     const det=[auto?'':o.texte,o.pourquoi].filter(Boolean);
@@ -366,6 +367,44 @@
     flip:'<path d="M8 20V4M4 8l4-4 4 4"/><path d="M16 4v16M12 16l4 4 4-4"/>',lecture:'<path class="pl" d="M8 5.5v13l10.5-6.5z"/>',pause:'<path d="M8.5 5.5v13M15.5 5.5v13"/>',
     fleche:'<path d="M5 12h13M13 6.5l5.5 5.5-5.5 5.5"/>'};
   E.ico=k=>`<svg viewBox="0 0 24 24" aria-hidden="true">${E.ICO[k]||''}</svg>`;
+  // Espaces insécables à la française : jamais de « : », « ! », « ? », « ; » ou « » » seul en début de ligne,
+  // ni de « 8 × 8 » ou « · 0/2 » coupé en deux. Ne touche qu'au texte, pas aux balises HTML.
+  E.insec=h=>String(h==null?'':h).split(/(<[^>]*>)/).map((t,i)=>i%2?t:t
+    .replace(/ ([!?:;»])/g,'\u00A0$1').replace(/« /g,'«\u00A0')
+    .replace(/(\d) ([×x]) (\d)/g,'$1\u00A0$2\u00A0$3').replace(/ · (\d)/g,'\u00A0·\u00A0$1')
+    .replace(/(\d) (coups?|cases?|points?|caractères)\b/g,'$1\u00A0$2')).join('');
+  // Panneau « Pourquoi ? » : monte du bas par-dessus l'échiquier, avec l'explication complète et les variantes.
+  // E.pourquoi({titre, html}) → l'élément de contenu (pour y brancher des clics). Se ferme avec ✕, en glissant
+  // vers le bas, avec Échap ou en touchant le fond. E.pourquoiFermer() le ferme depuis la page.
+  let PQ=null,PQret=null;
+  function pqFermer(){if(!PQ||PQ.pan.hidden)return;PQ.pan.classList.remove('ouvert');PQ.fond.classList.remove('ouvert');
+    const fin=()=>{if(PQ.pan.classList.contains('ouvert'))return;PQ.pan.hidden=true;PQ.fond.hidden=true};
+    if(matchMedia('(prefers-reduced-motion: reduce)').matches)fin();else setTimeout(fin,220);
+    if(PQret&&PQret.isConnected)try{PQret.focus({preventScroll:true})}catch(e){}PQret=null}
+  function pqCreer(){
+    const fond=document.createElement('div');fond.className='pq-fond';fond.hidden=true;
+    const pan=document.createElement('section');pan.className='pq-pan';pan.hidden=true;pan.setAttribute('role','dialog');pan.setAttribute('aria-modal','true');pan.setAttribute('aria-labelledby','pqTitre');
+    pan.innerHTML='<div class="pq-tete"><span class="pq-poignee" aria-hidden="true"></span><h2 id="pqTitre"></h2><button type="button" class="pq-x" aria-label="Fermer">✕</button></div><div class="pq-c"></div>';
+    document.body.append(fond,pan);
+    fond.addEventListener('click',pqFermer);pan.querySelector('.pq-x').addEventListener('click',pqFermer);
+    document.addEventListener('keydown',e=>{if(e.key==='Escape'&&PQ&&!PQ.pan.hidden){e.preventDefault();e.stopImmediatePropagation();pqFermer()}},true);
+    // Glisser vers le bas (depuis l'en-tête, ou depuis le contenu quand il est tout en haut) pour fermer.
+    let y0=null,dy=0;const c=pan.querySelector('.pq-c');
+    pan.addEventListener('touchstart',e=>{if(e.touches.length!==1)return;if(!e.target.closest('.pq-tete')&&c.scrollTop>0)return;y0=e.touches[0].clientY;dy=0;pan.style.transition='none'},{passive:true});
+    pan.addEventListener('touchmove',e=>{if(y0==null)return;dy=Math.max(0,e.touches[0].clientY-y0);pan.style.transform=dy?`translateY(${dy}px)`:''},{passive:true});
+    pan.addEventListener('touchend',()=>{if(y0==null)return;y0=null;pan.style.transition='';pan.style.transform='';if(dy>70)pqFermer()});
+    return {fond,pan,c};
+  }
+  E.pourquoi=o=>{o=o||{};if(!PQ)PQ=pqCreer();const I=E.insec||(x=>x);
+    PQ.pan.querySelector('h2').innerHTML=I(o.titre||'Pourquoi ?');PQ.c.innerHTML=I(o.html||'');PQ.c.scrollTop=0;
+    if(PQ.pan.hidden)PQret=document.activeElement;
+    PQ.fond.hidden=false;PQ.pan.hidden=false;void PQ.pan.offsetWidth;PQ.pan.classList.add('ouvert');PQ.fond.classList.add('ouvert');
+    try{PQ.pan.querySelector('.pq-x').focus({preventScroll:true})}catch(e){}
+    return PQ.c};
+  E.pourquoiFermer=pqFermer;
+  E.pourquoiOuvert=()=>!!(PQ&&!PQ.pan.hidden);
+  // Lien « Pourquoi ? › » à placer à la fin d'un commentaire court.
+  E.lienPq=t=>`<button type="button" class="pq-lien" data-pq>${t||'Pourquoi ?'} ›</button>`;
   E.lectProg=(bar,k,n,mot)=>{if(!bar)return;const t=bar.querySelector('.lect-n'),pr=bar.querySelector('.lect-pr'),i=pr&&pr.querySelector('i');
     k=Math.max(0,Math.min(n,k));if(t)t.textContent=`${mot||'Coup'} ${k} / ${n}`;
     if(i)i.style.width=(n?k/n*100:0)+'%';if(pr){pr.setAttribute('role','progressbar');pr.setAttribute('aria-valuemin',0);pr.setAttribute('aria-valuemax',n);pr.setAttribute('aria-valuenow',k);pr.setAttribute('aria-label',mot||'Coup')}};

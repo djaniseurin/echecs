@@ -60,7 +60,7 @@ function verifier(id) {
   const textes = [];
   g.intro.forEach(t => textes.push(['intro', t]));
   g.coups.forEach((m, i) => {
-    for (const k of ['c', 'detail']) if (m[k]) textes.push([`coup ${i + 1}`, m[k]]);
+    for (const k of ['c', 'cl', 'detail']) if (m[k]) textes.push([`coup ${i + 1}`, m[k]]);
     for (const v of m.variantes || []) textes.push([`coup ${i + 1}`, v.titre + ' ' + (v.texte || '')]);
   });
   g.lecons.forEach(l => textes.push(['leçons', l.titre + ' ' + l.texte]));

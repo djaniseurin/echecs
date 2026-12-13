@@ -134,7 +134,8 @@
   },
   {
    "san": "fxe6",
-   "c": "Le pion reprend. La **colonne f** s’ouvre pour les tours noires : elle va jouer un grand rôle.",
+   "c": "Le pion reprend. La **colonne f** s’ouvre pour les tours noires : elle va compter.",
+      "cl": "Le pion reprend. La **colonne f** s’ouvre pour les tours noires : elle va jouer un grand rôle.",
    "fleches": [
     "b:f8f2"
    ],
@@ -222,7 +223,8 @@
   },
   {
    "san": "Nd4",
-   "c": "Le cavalier saute en d4 et attaque la dame e2. Il vise aussi e2 et f3, à côté du roi blanc.",
+   "c": "Le cavalier saute en d4 et attaque la dame e2. Il vise aussi f3, près du roi blanc.",
+      "cl": "Le cavalier saute en d4 et attaque la dame e2. Il vise aussi e2 et f3, à côté du roi blanc.",
    "fleches": [
     "r:d4e2",
     "r:d4f3"
@@ -287,7 +289,8 @@
   },
   {
    "san": "Qg3",
-   "c": "Le coup le plus célèbre de Marshall : la dame se pose en g3, où trois pièces blanches peuvent la prendre !",
+   "c": "Le coup célèbre de Marshall : la dame va en g3, où trois pièces peuvent la prendre !",
+      "cl": "Le coup le plus célèbre de Marshall : la dame se pose en g3, où trois pièces blanches peuvent la prendre !",
    "nag": "!!",
    "fleches": [
     "r:d4e2",

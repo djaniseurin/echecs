@@ -91,7 +91,8 @@
   },
   {
    "san": "d5",
-   "c": "Le gambit de Kasparov ! Les Noirs donnent un pion pour ouvrir le jeu pendant que les cavaliers blancs sont mal placés.",
+   "c": "Le gambit de Kasparov ! Un pion pour ouvrir le jeu, avec les cavaliers blancs mal placés.",
+      "cl": "Le gambit de Kasparov ! Les Noirs donnent un pion pour ouvrir le jeu pendant que les cavaliers blancs sont mal placés.",
    "nag": "!?",
    "fleches": [
     "r:d5c4",

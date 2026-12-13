@@ -178,7 +178,8 @@
   },
   {
    "san": "h4+",
-   "c": "Le pion donne échec. Chaque coup blanc est un échec : le roi noir n’a jamais le temps de souffler.",
+   "c": "Échec. Chaque coup blanc est un échec : le roi noir n’a jamais le temps de souffler.",
+      "cl": "Le pion donne échec. Chaque coup blanc est un échec : le roi noir n’a jamais le temps de souffler.",
    "fleches": [
     "r:h4g5"
    ],

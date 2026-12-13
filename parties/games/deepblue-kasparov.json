@@ -221,7 +221,8 @@
   },
   {
    "san": "c4",
-   "c": "Le pion attaque b5 et le cavalier d5, et ouvre la colonne c vers le roi noir. Kasparov abandonne.",
+   "c": "Le pion attaque b5 et le cavalier d5, et ouvre la colonne c. Kasparov abandonne.",
+      "cl": "Le pion attaque b5 et le cavalier d5, et ouvre la colonne c vers le roi noir. Kasparov abandonne.",
    "fleches": [
     "r:c4d5",
     "r:c4b5"

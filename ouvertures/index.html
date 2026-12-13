@@ -422,10 +422,15 @@ function draw(){
   $('vars').innerHTML=o.vars.map((x,i)=>`<button data-v="${i}" class="${i===T.vi?'on':''}"><b>${esc(x.name)}</b><span class="vs">Bl. ${stars(prog(o.id,i,'w').streak)} N. ${stars(prog(o.id,i,'b').streak)}</span><small>${(()=>{const d=['w','b'].filter(c=>isDue({due:prog(o.id,i,c).runs?(prog(o.id,i,c).due??today()):null}));return d.length?`<em class="due">À réviser ${d.map(c=>c==='w'?'Blancs':'Noirs').join(' et ')} · </em>`:''})()}${esc(x.d)}</small></button>`).join('');
   $('hName').textContent=o.name;$('hVname').textContent=v.name;if(!$('sheet').hidden)$('sheetList').innerHTML=$('vars').innerHTML;
   const N=$('note'),num=k=>Math.ceil(k/2)+(k%2?'. ':'… ');
+  // Aide affichée une seule fois : la première variante ouverte la montre (et la réaffiche tant qu'on y reste).
+  function premiereFois(k,id){let v=null;try{v=localStorage.getItem(k)}catch(e){}if(v===null){try{localStorage.setItem(k,id)}catch(e){}return true}return v===id}
   const CO=o=>{const E=window.Echecs;if(E&&E.coach)E.coach(N,{qui:'cavalier',...o});else N.innerHTML=`<p>${o.titre||''} ${o.texte||''}</p>`};
   if(T.msg)CO({auto:T.msg.k==='ok'||(T.msg.k==='bad'&&T.msg.h!=='Coup impossible')?undefined:true,expr:T.msg.k==='ok'?'bravo':T.msg.k==='bad'?'oups':T.msg.k==='tip'?'astuce':'explique',tag:T.msg.k?{t:T.msg.k==='ok'?'Correct':T.msg.k==='tip'?esc(T.msg.h):'Erreur',c:T.msg.k==='ok'?'#5d9b2e':T.msg.k==='tip'?'#b9822a':'#d9412b'}:null,titre:T.msg.k==='tip'?'':esc(T.msg.h),texte:esc(T.msg.t),pourquoi:T.msg.pq?esc(T.msg.pq):'',boutons:T.msg.b,cle:v.fens[T.ply]+T.msg.h});
-  else if(T.ply===0)CO(T.mode==='learn'?{auto:true,titre:esc(v.name),texte:`${esc(v.d)} Avance avec « Suivant », ou joue toi-même le coup montré par la flèche.`,cle:v.name}:{auto:true,expr:'reflechit',titre:'À toi : '+esc(v.name),texte:`Joue les coups des ${T.mode==='w'?'Blancs':'Noirs'} de mémoire, l’adversaire répond seul. Besoin d’aide ? « Indice » donne d’abord l’idée, sans compter d’erreur ; ensuite il montre la pièce, puis le coup, et ces deux niveaux comptent comme une erreur.`,cle:v.name+T.mode});
-  else CO({tag:{t:'Théorie',c:'#8a6d4e'},titre:esc(num(T.ply)+fr(v.vm[T.ply-1].san)),texte:esc(v.m[T.ply-1][1]),cle:v.fens[T.ply]});
+  // Intro d'une variante : une phrase. L'aide sur les boutons ne s'affiche qu'à la toute première variante ouverte.
+  else if(T.ply===0){const k=T.mode==='learn'?'ouv-aide-lecture':'ouv-aide-entrainement',aide=premiereFois(k,v.name+T.mode);
+    CO(T.mode==='learn'?{auto:true,titre:esc(v.name),texte:esc(v.d)+(aide?' Avance avec « Suivant », ou joue le coup de la flèche.':''),cle:v.name,voix:false}
+      :{auto:true,expr:'reflechit',titre:'À toi : '+esc(v.name),texte:`Joue les coups des ${T.mode==='w'?'Blancs':'Noirs'} de mémoire.`+(aide?' « Indice » : l’idée, puis la pièce (erreur), puis le coup (erreur).':''),cle:v.name+T.mode,voix:false})}
+  else CO({tag:{t:'Théorie',c:'#8a6d4e'},titre:esc(num(T.ply)+fr(v.vm[T.ply-1].san)),texte:esc(v.m[T.ply-1][1]),cle:v.fens[T.ply],voix:false});
   let mh='';const shown=T.mode==='learn'?v.m.length:T.ply;
   for(let i=0;i<v.vm.length;i+=2){const rc=(i/2)%2?' r':'';mh+=`<span class="n${rc}">${i/2+1}.</span>`;
     for(const j of [i,i+1]){if(j>=v.vm.length){mh+=`<span class="${rc}"></span>`;continue}

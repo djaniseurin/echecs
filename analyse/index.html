@@ -141,6 +141,18 @@ footer.band{padding-bottom:60px}
 #verdict .dot{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-size:14px;color:#fff;flex:none;box-shadow:0 2px 0 #0003}
 #verdict p{margin:8px 0 0;color:var(--ink)}
 #verdict .coachm p{margin:2px 0 0}
+#verdict .cls{font-size:14px;font-weight:800;margin-left:4px;white-space:nowrap}
+/* Téléphone en portrait : un seul cadre (la bulle du robot), plus de largeur pour le texte. */
+@media(max-width:640px) and (orientation:portrait){
+  .ws #verdict{background:none;padding:2px 0 0;border-radius:0}
+  #verdict .coachm{--masc:44px;gap:8px}
+  #verdict .coachm .bulle{padding:8px 12px 9px;line-height:1.4}
+}
+#verdict .coachm .bh{flex-wrap:nowrap;white-space:nowrap;overflow:hidden}
+.pq-bt{display:flex;flex-wrap:wrap;gap:8px}
+.pq-bt button{min-height:44px;padding:0 16px;border:0;border-radius:10px;background:var(--row);color:#fff;font:inherit;font-weight:800;cursor:pointer;box-shadow:0 3px 0 #0003}
+.pq-bt button.p{background:var(--gb);box-shadow:0 3px 0 var(--gbd,#45753c)}
+.pq-bt button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 #verdict .theo{margin-top:6px;font-size:.94em;color:var(--mute)}
 #verdict .theo a{color:var(--g);font-weight:800}
 .kmom{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0 0 10px;font-size:13.5px}
@@ -789,7 +801,19 @@ function info(){
   $('bArr').setAttribute('aria-pressed',S.arrows?'true':'false');$('bArr').title=S.arrows?'Flèches affichées':'Flèches masquées';
 }
 let ROBOT_K='';
+// Bulle du robot sur téléphone comme ailleurs : une ligne d'en-tête et une phrase courte. Le reste du texte, les chiffres
+// (« pourquoi ») et les actions secondaires passent dans le panneau « Pourquoi ? › » (site.js, Echecs.pourquoi).
+let PQV=null;
+function premiere(h){const m=/([.!?…])(\s+)(?=[A-ZÀÂÉÈÊÎÔÛÇ«])/.exec(h);if(!m)return h;const i=m.index+1,av=h.slice(0,i);
+  if((av.match(/</g)||[]).length!==(av.match(/>/g)||[]).length)return h;return av}
 function robot(o){const V2=$('verdict'),Ec=window.Echecs,k=JSON.stringify(o);if(k===ROBOT_K&&V2.querySelector('.coachm'))return;ROBOT_K=k;
+  PQV=null;
+  if(Ec&&Ec.pourquoi&&Ec.lienPq&&(o.court||o.pourquoi)){o=Object.assign({},o);const full=o.texte||'',court=o.court?premiere(full):full,reste=court!==full;
+    let h='';if(reste)h+=`<p>${full}</p>`;if(o.pourquoi)h+=`<div class="bloc"><h3>Les chiffres</h3><p>${o.pourquoi}</p></div>`;
+    if(o.pqBt&&o.pqBt.length)h+=`<div class="pq-bt">${o.pqBt.map(b=>`<button type="button" data-coach="${b.a}" class="${b.p?'p':''}">${b.t}</button>`).join('')}</div>`;
+    if(o.suite){h+=o.suite;o.suite=''}
+    if(h){PQV={titre:(o.pqTitre||'Pourquoi ?'),html:h};o.texte=court+' '+Ec.lienPq()+(o.lien2||'')}
+    o.pourquoi='';}
   if(Ec&&Ec.coach)Ec.coach(V2,Object.assign({qui:'robot',auto:o.ex?undefined:true},o));
   else V2.innerHTML=`<div class="tag">${o.titre||''}</div><p>${o.texte||''}</p>`}
 const BONS=['brilliant','great','best','excellent'],FAUTES=['inacc','mistake','blunder'];
@@ -848,7 +872,10 @@ function verdictCoach(j){const k=CL[j.cl],m=j.m,x=explication(j),faute=FAUTES.in
   if(j.k<D.vm.length)bt.push({a:'next',t:'Suivant'});
   let suite='';if(j.k===sortieTheorie()){const op=opening(j.k-1),l=op&&op.lien||lienPour(D.sans.slice(0,j.k));
     if(l)suite=`<p class="theo">Fin de la théorie${op?' ('+esc(op.name)+')':''}. <a href="../ouvertures/#${encodeURIComponent(l.id)}/${l.vi}">Apprendre cette ouverture ›</a></p>`}
-  return {suite,voix:VOIX.includes(j.cl),ex:1,expr:BONS.includes(j.cl)?'bravo':faute?'oups':'explique',tag:{t:esc(k.s)+' '+k.t,c:k.c},titre:esc(numOf(j.k)+' '+fr(m.san)),texte,pourquoi:pq,boutons:bt,cle:j.fb+m.san}}
+  // En-tête sur une ligne : le coup puis son classement ; une phrase ; le reste derrière « Pourquoi ? ».
+  const ttl=esc(numOf(j.k)+'\u00A0'+fr(m.san));
+  return {suite,voix:false,ex:1,court:1,expr:BONS.includes(j.cl)?'bravo':faute?'oups':'explique',titre:`${ttl} <span class="cls" style="color:${k.c}">${esc(k.s)}\u00A0${k.t}</span>`,
+    texte,pourquoi:pq,pqTitre:`${ttl} · ${k.t}`,pqBt:bt.filter(b=>b.a!=='retry'),lien2:faute?' <button type="button" class="pq-lien" data-coach="retry">Réessayer\u00A0›</button>':'',boutons:[],cle:j.fb+m.san}}
 /* En direct (on joue les deux camps) : le robot ne parle que si c'est utile */
 function liveCoach(j,m,fen){const X=window.Explique,t=esc(numOf(S.ply)+' '+fr(m.san));
   if(j&&['blunder','mistake','brilliant','great'].includes(j.cl))return verdictCoach(j);
@@ -903,7 +930,10 @@ function retryDone(uci,san,wa,suite){const R=S.retry;R.pend=null;const loss=Math
   else if(loss<R.loss-0.01)R.msg={expr:'explique',tag:{t:esc(k.s)+' '+k.t,c:k.c},titre:esc(fr(san)),texte:(x?x.texte+' ':'')+'C’est mieux que dans la partie, mais il y a encore plus fort. Essaie encore !',pourquoi:x?x.pourquoi:'',boutons:retryBtns(),cle:'mid'+R.fb+uci};
   else{SND('erreur');R.msg={expr:'oups',tag:{t:esc(k.s)+' '+k.t,c:k.c},titre:esc(fr(san)),texte:(x?x.texte+' ':'')+'Ce n’est pas mieux que le coup de la partie. Cherche encore.',pourquoi:x?x.pourquoi:'',boutons:retryBtns(),cle:'ko'+R.fb+uci}}}
 function nextAfter(k){goPly(Math.min(D.vm.length,k+1))}
-$('verdict').addEventListener('click',e=>{const b=e.target.closest('[data-coach]');if(!b)return;const a=b.dataset.coach,Ec=window.Echecs;
+function ouvrePqA(){const Ec=window.Echecs;if(!PQV||!Ec||!Ec.pourquoi)return;const c=Ec.pourquoi(PQV);
+  c.onclick=e=>{const b=e.target.closest('[data-coach]');if(b){Ec.pourquoiFermer();coachAct(b.dataset.coach)}}}
+$('verdict').addEventListener('click',e=>{if(e.target.closest('[data-pq]')){ouvrePqA();return}const b=e.target.closest('[data-coach]');if(b)coachAct(b.dataset.coach)});
+function coachAct(a){const Ec=window.Echecs;
   if(a==='retry'&&S.ply)startRetry(S.ply);
   else if(a==='best'){const k=S.retry?S.retry.k:S.ply;if(k)playBest(k)}
   else if(a==='next')nextAfter(S.ply);
@@ -915,7 +945,7 @@ $('verdict').addEventListener('click',e=>{const b=e.target.closest('[data-coach]
   else if(a==='rback'&&S.retry)goPly(S.retry.k);
   else if(a==='rnext'&&S.retry)nextAfter(S.retry.k);
   else if(a==='rsuite'&&S.retry){const R=S.retry,k=R.k;preview(R.fb,[R.suite.uci].concat(R.suite.pv).slice(0,8),`Ton coup ${fr(pvSan(R.fb,[R.suite.uci],1)[0].san)} et la suite du moteur`,k-1);S.retry=null;S.prev.i=0;S.prev.auto=true;render();AUTO=setTimeout(autoStep,700)}
-});
+}
 /* Moments clés : les plus fortes variations du pourcentage de gain */
 let KM_K='';
 function keyMoments(){const L=[];

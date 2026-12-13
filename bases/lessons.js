@@ -313,4 +313,91 @@ principes:[
  {h:'Un exemple',t:'<p><b>1.e4 e5 2.Nf3 Nc6 3.Bc4 Bc5 4.c3 Nf6 5.d3 d6 6.O-O O-O</b> : les deux camps contrôlent le centre, ont sorti leurs pièces mineures et ont roqué.</p>',sc:0},
  {h:'Le coach',t:'<p>À toi : joue les deux camps comme tu veux, le coach commente chaque coup selon les trois principes.</p>',sc:1}]
 };
-LESSONS.forEach(l=>{l.steps=STEPS[l.id]||[]});
+
+// ===== Mode pas à pas sur téléphone : une étape = une idée =====
+// Pour chaque étape : [texte court (titre en gras au début, 110 caractères au plus), consigne (40 au plus)]
+// et, pour les étapes à question, une version courte de la question (q, réponses o, bonne réponse a, explication e).
+// Les textes complets restent dans « Tout voir » (sections ci-dessus) : rien n'est perdu.
+// Le compteur de la consigne (« · 0/2 ») est ajouté par la page.
+const COURT={
+echiquier:[
+ ['<b>64 cases.</b> 8 colonnes et 8 rangées. Les colonnes vont de a à h, de gauche à droite.','Touche a1 et h8'],
+ ['<b>Les rangées.</b> Elles vont de 1 à 8, en partant du camp blanc.','Touche a1 et h8'],
+ ['<b>Le nom d’une case.</b> Sa colonne puis sa rangée : e4 est sur la colonne e et la rangée 4.','Touche e4'],
+ ['<b>Les diagonales.</b> Des cases de même couleur qui se touchent par un coin, comme a1-h8.','Touche une case de la diagonale',
+  {q:'Une diagonale est…',o:['d’une seule couleur','de deux couleurs'],a:0,e:'Une diagonale ne change jamais de couleur.'}],
+ ['<b>Blanc à droite.</b> Chaque joueur a une case claire en bas à droite : h1 pour les Blancs, a8 pour les Noirs.','Touche h1, puis a8'],
+ ['<b>La mise en place.</b> Les tours dans les coins, puis cavaliers, fous, dame et roi. Les pions devant.','Touche les deux fous blancs'],
+ ['<b>La dame sur sa couleur.</b> Dame blanche sur d1 (case claire), dame noire sur d8 (case foncée).','Touche d1, puis d8',
+  {q:'Où commence la dame noire ?',o:['d8','e8','d1'],a:0,e:'Sur d8, une case foncée : sa couleur.'}],
+ ['<b>Qui commence ?</b> Toujours les Blancs. Ensuite, chaque camp joue un coup à tour de rôle.','Touche une pièce pour son nom'],
+ ['<b>Entraîne-toi.</b> Dix cases au hasard : trouve-les sans hésiter !','Appuie sur « Commencer »']],
+pieces:[
+ ['<b>Le roi.</b> Une case dans toutes les directions. Jamais sur une case attaquée.','Touche une case marquée'],
+ ['<b>La dame.</b> Autant de cases qu’elle veut, en ligne droite ou en diagonale. La plus puissante !','Touche une case marquée'],
+ ['<b>La tour.</b> Autant de cases qu’elle veut en ligne droite, sur les colonnes et les rangées.','Touche une case marquée'],
+ ['<b>Le fou.</b> Autant de cases qu’il veut en diagonale. Il reste toujours sur sa couleur.','Touche une case marquée'],
+ ['<b>Le cavalier.</b> En « L » : deux cases tout droit, puis une sur le côté. Lui seul saute les pièces.','Touche une case marquée'],
+ ['<b>Le pion.</b> Une case tout droit (deux au premier coup). Il prend en diagonale et ne recule jamais.','Touche une case marquée'],
+ ['<b>Prendre.</b> Va sur la case d’une pièce adverse. Jamais sur tes propres pièces.','Prends un pion noir'],
+ ['<b>La valeur.</b> Pion 1, cavalier 3, fou 3, tour 5, dame 9. Le roi n’a pas de prix.','Touche une pièce pour son nom'],
+ ['<b>Un repère.</b> Donner un cavalier (3) pour une tour (5) est en général un bon échange.','Touche une pièce pour son nom',
+  {q:'Ton fou (3) contre une tour (5) ?',o:['Bon échange','Erreur'],a:0,e:'Tu gagnes 2 points : c’est en général avantageux.'}]],
+speciaux:[
+ ['<b>Le roque.</b> Le roi va de deux cases vers une tour, et la tour passe de l’autre côté du roi.','Roque d’un côté ou de l’autre'],
+ ['<b>Roque interdit</b> si le roi est en échec, traverse ou arrive sur une case attaquée.','Touche le roi blanc'],
+ ['<b>Déjà bougé ?</b> Plus de roque si le roi ou cette tour a bougé, ou si une pièce les sépare.','Touche le roi blanc'],
+ ['<b>En passant.</b> Un pion avance de deux cases à côté du tien ? Prends-le comme s’il avait fait un pas.','Prends en passant : e5 vers d6'],
+ ['<b>Tout de suite ou jamais.</b> La prise en passant n’est possible qu’au coup suivant.','Prends en passant : e5 vers d6',
+  {q:'Le pion a avancé il y a deux coups. Encore possible ?',o:['Oui','Non'],a:1,e:'Non : le droit est perdu dès qu’on joue un autre coup.'}],
+ ['<b>La promotion.</b> Un pion arrivé au bout devient dame, tour, fou ou cavalier, au choix.','Mène le pion en e8'],
+ ['<b>Quelle pièce ?</b> Peu importe les pièces prises : tu peux avoir deux dames. Jamais un roi.','Mène le pion en e8'],
+ ['<b>La sous-promotion.</b> Presque toujours la dame. Un cavalier peut éviter un pat ou donner échec.','Mène le pion en e8']],
+mat:[
+ ['<b>L’échec.</b> Le roi est attaqué. Pare-le : bouge le roi, prends la pièce ou interpose-toi.','Pare l’échec de trois façons'],
+ ['<b>Cavalier et pion.</b> On ne peut pas s’interposer contre eux. Double échec : seul le roi bouge.','Touche le cavalier d6',
+  {q:'Double échec : que faire ?',o:['Interposer','Prendre','Bouger le roi'],a:2,e:'Une parade n’arrête pas deux attaques : seul le roi peut bouger.'}],
+ ['<b>Coup interdit.</b> Jamais mettre ou laisser son roi en échec. Deux rois ne se touchent jamais.','Touche le roi blanc'],
+ ['<b>Échec et mat.</b> Le roi est en échec et rien ne peut le parer : la partie est finie.','Mate en un coup'],
+ ['<b>Mat avec la dame.</b> Ton roi contrôle déjà a7 et b7. Il ne manque qu’un coup de dame.','Mate en un coup'],
+ ['<b>Le mat du berger.</b> Dame et fou visent f7, défendu seulement par le roi noir.','Mate en un coup']],
+nulles:[
+ ['<b>Le pat.</b> Le camp au trait n’a aucun coup légal et n’est pas en échec : partie nulle.','Touche le roi noir'],
+ ['<b>Mat, pas pat !</b> Avant chaque coup, laisse une case libre au roi adverse.','Mate en un coup, sans pat'],
+ ['<b>La répétition.</b> La même position trois fois : on peut réclamer la nulle.','Joue Nf3 Nf6 Ng1 Ng8, deux fois'],
+ ['<b>Pas forcément de suite.</b> Les trois fois peuvent être espacées. À la cinquième, nulle automatique.','Joue Nf3 Nf6 Ng1 Ng8, deux fois'],
+ ['<b>Les 50 coups.</b> 50 coups par camp sans prise ni coup de pion : on peut réclamer la nulle.','Joue un coup sans prendre'],
+ ['<b>Pas assez de pièces.</b> Si aucun mat n’est possible, comme roi et fou contre roi : nulle.','Joue un coup pour voir'],
+ ['<b>Deux cavaliers.</b> Contre un roi seul, le mat reste possible : la partie continue.','Touche une pièce pour son nom',
+  {q:'Roi et cavalier contre roi ?',o:['Nulle tout de suite','On continue'],a:0,e:'Un cavalier seul ne peut jamais mater.'}],
+ ['<b>L’accord.</b> Propose la nulle après ton coup. L’adversaire accepte, ou refuse en jouant.','Touche une pièce pour son nom']],
+notation:[
+ ['<b>Le nom des cases.</b> La colonne (a à h) puis la rangée (1 à 8) : de a1 à h8.','Touche f3'],
+ ['<b>Les lettres.</b> K roi, Q dame, R tour, B fou : les initiales anglaises.','Touche une pièce pour son nom'],
+ ['<b>N et le pion.</b> N pour le cavalier (Knight). Le pion n’a pas de lettre.','Touche une pièce pour son nom',
+  {q:'Quelle lettre pour le cavalier ?',o:['K','N','C'],a:1,e:'N, pour Knight : K est déjà le roi (King).'}],
+ ['<b>Écrire un coup.</b> Pièce + case : Nf3. x pour une prise : Bxc6. Un pion qui prend : exd5.','Joue les coups affichés'],
+ ['<b>Échec, mat, roque.</b> + échec, # mat : Qxf7#. O-O petit roque, O-O-O grand roque.','Joue les coups affichés'],
+ ['<b>La promotion.</b> =Q pour une dame : e8=Q. Deux pièces possibles ? On précise : Nbd2.','Joue le coup affiché'],
+ ['<b>Lire une partie.</b> 1. e4 e5 2. Nf3 Nc6. Un coup noir seul : 2… Nc6.','Joue pour les deux camps'],
+ ['<b>La notation française.</b> Ce site utilise l’internationale. Certains livres utilisent R, D, T, F, C.','Joue pour les deux camps'],
+ ['<b>Seules les lettres changent.</b> Nf3 devient Cf3, Qh5 devient Dh5.','Joue pour les deux camps']],
+mats:[
+ ['<b>Repousser le roi.</b> Dame à un saut de cavalier du roi : elle l’enferme et le pousse au bord.','Touche une case pour son nom'],
+ ['<b>Amener le roi.</b> Le roi adverse est au bord ? Amène ton roi : la dame seule ne peut pas mater.','Touche une case pour son nom'],
+ ['<b>Le mat.</b> La dame donne échec sur le bord ou juste devant le roi, protégée par ton roi.','Touche « Voir l’autre »'],
+ ['<b>Attention au pat !</b> Laisse toujours une case libre au roi. Gagne en 10 coups au maximum.','Mate le roi noir'],
+ ['<b>Couper avec la tour.</b> Elle coupe le roi sur une rangée. Seule, elle ne peut pas mater.','Touche une case pour son nom'],
+ ['<b>L’opposition.</b> Rois face à face, une case entre eux : l’échec de la tour au bord est mat.','Mate en un coup'],
+ ['<b>À toi de mater.</b> Coupe, opposition, échec au bord : 16 coups au maximum.','Mate le roi noir']],
+principes:[
+ ['<b>Le centre.</b> d4, e4, d5, e5. Les pièces au centre ont plus de cases : commence par e4 ou d4.','Touche les cases du centre'],
+ ['<b>Développe.</b> Sors cavaliers et fous vers le centre. Une nouvelle pièce à chaque coup.','Touche une pièce pour son nom'],
+ ['<b>Pas la dame trop tôt.</b> Elle se fait chasser par des pièces moins fortes, qui gagnent du temps.','Touche une pièce pour son nom'],
+ ['<b>Les pions du bord.</b> Évite a et h au début : ils n’aident ni le centre ni le développement.','Touche une pièce pour son nom'],
+ ['<b>Roque tôt.</b> Il abrite le roi et relie les tours. En général, dans les dix premiers coups.','Touche une pièce pour son nom'],
+ ['<b>Un exemple.</b> Centre, pièces sorties, roques : chaque coup suit un principe.','Joue les coups affichés'],
+ ['<b>Le coach.</b> Joue les deux camps : il commente chaque coup selon les trois principes.','Joue pour les deux camps']]};
+LESSONS.forEach(l=>{l.steps=STEPS[l.id]||[];
+  (COURT[l.id]||[]).forEach(([s,c,q],i)=>{const st=l.steps[i];if(!st)return;st.s=s;st.c=c;if(q)st.qc=q})});
+if(typeof module!=='undefined')module.exports={LESSONS,COURT};

@@ -111,7 +111,8 @@
   },
   {
    "san": "Qd2",
-   "c": "La dame sort… mais elle n’est pas très bien placée en d2, sur la colonne d où vont arriver les tours noires.",
+   "c": "La dame sort… mais en d2, elle est sur la colonne où vont arriver les tours noires.",
+      "cl": "La dame sort… mais elle n’est pas très bien placée en d2, sur la colonne d où vont arriver les tours noires.",
    "nag": "?!",
    "detail": "Ce coup fait perdre du temps : la dame devra bouger encore. Il était plus simple d’échanger au centre (10.cxd5) ou de jouer 10.Rc1."
   },
@@ -186,7 +187,8 @@
   },
   {
    "san": "f4",
-   "c": "Le pion chasse le fou, mais il affaiblit le roi blanc : la diagonale a7-g1 et la case e3 deviennent fragiles.",
+   "c": "Le pion chasse le fou, mais affaiblit le roi : la diagonale a7-g1 et la case e3.",
+      "cl": "Le pion chasse le fou, mais il affaiblit le roi blanc : la diagonale a7-g1 et la case e3 deviennent fragiles.",
    "nag": "?!",
    "fleches": [
     "r:f4e5"
@@ -210,7 +212,8 @@
   },
   {
    "san": "e5",
-   "c": "Le pion chasse le cavalier f6… mais ouvre la grande diagonale du fou b7 vers le roi blanc !",
+   "c": "Le pion chasse le cavalier f6… mais ouvre la diagonale du fou b7 vers le roi blanc !",
+      "cl": "Le pion chasse le cavalier f6… mais ouvre la grande diagonale du fou b7 vers le roi blanc !",
    "nag": "?",
    "fleches": [
     "r:e5f6",
@@ -239,7 +242,8 @@
   },
   {
    "san": "Be4",
-   "c": "Les Blancs veulent échanger le dangereux fou b7. Ils attaquent aussi le cavalier g4 avec leur dame.",
+   "c": "Les Blancs veulent échanger le dangereux fou b7, et leur dame attaque le cavalier g4.",
+      "cl": "Les Blancs veulent échanger le dangereux fou b7. Ils attaquent aussi le cavalier g4 avec leur dame.",
    "fleches": [
     "r:e4b7",
     "r:e2g4"
@@ -293,7 +297,8 @@
   },
   {
    "san": "Rd2",
-   "c": "La deuxième tour se sacrifie ! Elle attaque la dame e2, qui défend le fou e4 et la 2e rangée.",
+   "c": "La deuxième tour se sacrifie ! Elle attaque la dame e2, qui défend e4 et la 2e rangée.",
+      "cl": "La deuxième tour se sacrifie ! Elle attaque la dame e2, qui défend le fou e4 et la 2e rangée.",
    "nag": "!!",
    "fleches": [
     "r:d2e2",
@@ -319,7 +324,8 @@
   },
   {
    "san": "Rh3",
-   "c": "Le dernier coup : la tour menace …Rxh2#, et rien ne peut l’empêcher. Les Blancs abandonnent.",
+   "c": "La tour menace …Rxh2#, et rien ne peut l’empêcher. Les Blancs abandonnent.",
+      "cl": "Le dernier coup : la tour menace …Rxh2#, et rien ne peut l’empêcher. Les Blancs abandonnent.",
    "nag": "!",
    "fleches": [
     "r:h3h2"
