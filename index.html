@@ -146,12 +146,32 @@ header.court .today{container:today/inline-size}
 .today .bar i{display:block;height:100%;background:var(--g);border-radius:4px}
 .today .hab+.its .it:first-child{border-top:1px solid var(--line)}
 .today .its .it:first-of-type{border-top:0}
+/* Carte « Problème du jour » (en haut) : mini-position, niveau, état et série */
+.pdj{display:flex;align-items:center;gap:14px;margin-top:18px;background:var(--pan);border-radius:12px;padding:12px 14px;color:inherit;text-decoration:none;max-width:640px;min-height:120px}
+.pdj .mini{flex:none;width:96px;height:96px;display:grid;grid-template-columns:repeat(8,1fr);grid-template-rows:repeat(8,1fr);border-radius:4px;overflow:hidden;background:var(--dk,#739552)}
+.pdj .mini i{display:grid;place-items:center;font-size:11px;background:var(--lt,#ebecd0)}
+.pdj .mini i.d{background:var(--dk,#739552)}
+.pdj .mini i.lm{box-shadow:inset 0 0 0 40px #ffff3373}
+.pdj .mini .pm{width:100%;height:100%}
+.pdj .tx{flex:1;min-width:0;line-height:1.35}
+.pdj h2{font-family:Montserrat,sans-serif;font-weight:800;font-size:19px;margin:0 0 4px}
+.pdj .l1{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center;color:var(--mute);font-size:14px}
+.pdj .l2{margin-top:4px;font-size:14.5px;font-weight:700}
+.pdj .l2 .ok{color:var(--g)}
+.pdj .niv{display:inline-flex;align-items:center;min-height:22px;border-radius:11px;padding:0 9px;font-size:12.5px;font-weight:800;background:var(--pan2);color:var(--mute)}
+.pdj .niv.facile{background:#2c3a1f;color:#a7d672}.pdj .niv.moyen{background:#3a331b;color:#f2cf5b}.pdj .niv.difficile{background:#3d2220;color:#ff8f7d}
+.pdj .go{flex:none;background:var(--gb);color:#fff;font-weight:800;font-size:14px;border-radius:7px;padding:9px 12px;box-shadow:0 3px 0 var(--gbd);white-space:nowrap}
+.pdj .go.sec{background:var(--row);box-shadow:0 3px 0 #0003}
+@media(hover:hover){.pdj:hover h2{text-decoration:underline}}
+@media(max-width:420px){.pdj{gap:10px;padding:10px}.pdj .mini{width:84px;height:84px}.pdj .go{display:none}}
+header.court .pdj{margin-top:0;max-width:none}
 </style>
 </head>
 <body>
 <script src="splash.js"></script>
-<nav class="top"><div class="nav"><a class="brand" href="./"><img src="icons/favicon.svg" alt="" width="34" height="34"><b>PawnFish</b></a><div class="site"><a href="bases/">Base<span class="lg">&nbsp;des échecs</span></a><a href="ouvertures/">Ouvertures</a><a href="parties/">Parties<span class="lg">&nbsp;célèbres</span></a><a href="analyse/">Analyse</a></div><a class="gear" href="reglages/" aria-label="Réglages" title="Réglages"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></a></div></nav>
+<nav class="top"><div class="nav"><a class="brand" href="./"><img src="icons/favicon.svg" alt="" width="34" height="34"><b>PawnFish</b></a><div class="site"><a href="bases/">Base<span class="lg">&nbsp;des échecs</span></a><a href="ouvertures/">Ouvertures</a><a href="parties/">Parties<span class="lg">&nbsp;célèbres</span></a><a href="analyse/">Analyse</a><a href="probleme/">Problème<span class="lg">&nbsp;du jour</span></a></div><a class="gear" href="reglages/" aria-label="Réglages" title="Réglages"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></a></div></nav>
 <main class="wrap">
+<a class="pdj" id="pdj" href="probleme/" aria-label="Problème du jour"><span class="mini" id="pdjMini" aria-hidden="true"></span><span class="tx"><h2 id="pdjT">Problème du jour</h2><span class="l1" id="pdjL1">Une position à résoudre chaque jour</span><span class="l2" id="pdjL2"></span></span><span class="go" id="pdjGo">Résoudre</span></a>
 <header id="hero">
   <div class="ht">
   <h1 id="htitre">Apprends les règles, les ouvertures, et comprends tes parties.</h1>
@@ -234,6 +254,28 @@ if(matchMedia('(display-mode: standalone)').matches||navigator.standalone===true
 <footer>Moteur : Stockfish (GPL). Logique des règles : chess.js (BSD). Ta progression est enregistrée uniquement dans ce navigateur.</footer>
 </main>
 <script src="bases/lessons.js"></script>
+<script src="probleme/calendrier.js"></script>
+<script src="analyse/chess.js" defer></script>
+<script>
+/* Carte « Problème du jour » : même calendrier que la page probleme/ (date locale), mini-position tournée vers le camp au trait. */
+addEventListener('DOMContentLoaded',()=>{
+  const E=window.Echecs||{},Cal=window.Calendrier,$=id=>document.getElementById(id);if(!Cal)return;
+  const NIV={facile:'Facile',moyen:'Moyen',difficile:'Difficile'};
+  fetch('probleme/problemes.json').then(r=>r.json()).then(d=>{
+    const n=Cal.aujourdhui(),r=Cal.probleme(d,n),p=r.p,c=new Chess(p.fen),m=c.move(p.dernier),moi=c.turn(),flip=moi==='b';
+    let h='';for(let i=0;i<8;i++)for(let j=0;j<8;j++){const f=flip?7-j:j,rk=flip?i+1:8-i,sq='abcdefgh'[f]+rk,x=c.get(sq);
+      h+=`<i class="${(f+rk)%2?'d':''}${m&&(m.from===sq||m.to===sq)?' lm':''}">${x?`<b class="pm ${x.color}${x.type}"></b>`:''}</i>`}
+    $('pdjMini').innerHTML=h;
+    $('pdjT').textContent=r.champion?'Le problème des champions':'Problème du jour';
+    $('pdjL1').innerHTML=`<span class="niv ${p.niveau}">${NIV[p.niveau]}</span><span>Trait aux ${moi==='w'?'Blancs':'Noirs'}</span>`;
+    const s=E.pbLire?E.pbLire():{},j=(s.jours||{})[Cal.cle(new Date())]||{},fini=['premier','resolu','vu'].includes(j.etat);
+    const se=s.derniere===Cal.cle(Cal.dateDe(n))||s.derniere===Cal.cle(Cal.dateDe(n-1))?+s.serie||0:0;
+    $('pdjL2').innerHTML=(fini?`<span class="ok">✅ ${j.etat==='vu'?'Solution vue':j.etat==='premier'?'Résolu du premier coup':'Résolu'}</span>`:'À faire')+` · 🔥 ${se} jour${se>1?'s':''}`;
+    const go=$('pdjGo');go.textContent=fini?'Revoir':'Résoudre';go.classList.toggle('sec',fini);
+    $('pdj').setAttribute('aria-label',`${$('pdjT').textContent} : ${NIV[p.niveau]}, ${fini?'résolu':'à faire'}, série de ${se} jour${se>1?'s':''}`);
+  }).catch(()=>{});
+});
+</script>
 <script>
 /* Bloc « Aujourd'hui » : lit la progression enregistrée par chaque partie du site.
    Lancé à DOMContentLoaded, une fois site.js (defer) chargé. */

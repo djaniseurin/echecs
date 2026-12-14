@@ -1,11 +1,12 @@
 # PawnFish : du pion à la dame
 
-Un site d'entraînement aux échecs en quatre parties, installables sur téléphone et utilisables hors ligne.
+Un site d'entraînement aux échecs en cinq parties, installables sur téléphone et utilisables hors ligne.
 
 - **Base des échecs** (`bases/`) : les règles en huit leçons (échiquier, pièces, coups spéciaux, échec et mat, parties nulles, notation, mats de base, principes d'ouverture), chacune découpée en courtes étapes (une idée, un échiquier, un mini-exercice) puis un quiz. Le lien « Voir toute la leçon d'un coup » affiche la leçon en entier ; l'étape en cours est retenue.
 - **Ouvertures** (`ouvertures/`) : 44 ouvertures et 140 variantes, l'idée de chaque coup, mode apprentissage, rejouer avec les Blancs ou les Noirs, révisions espacées et quiz des coups ratés.
 - **Parties célèbres** (`parties/`) : des parties historiques commentées coup par coup, avec échiquier interactif, flèches, variantes et leçons à retenir.
 - **Réglages** (`reglages/`, icône d'engrenage en haut à droite) : voir ci-dessous.
+- **Problème du jour** (`probleme/`) : une position à résoudre chaque jour, la même pour tout le monde, présentée par Morra ; série de jours, indices, partage, et les problèmes des 7 derniers jours à rattraper (voir plus bas).
 - **Analyse** (`analyse/`) : on joue les deux camps, Stockfish note chaque coup (brillant, meilleur, imprécision, erreur…), jauge d'évaluation, plans, conseils de mat et de nulle, meilleures variantes.
 
 ## Réglages, sons et sauvegarde
@@ -103,6 +104,26 @@ node tools/precalcul-analyse.js
 
 Les analyses complètes sont aussi gardées sur l'appareil (localStorage, 300 positions au plus) : une partie déjà analysée se réaffiche tout de suite.
 
+## Problème du jour : ajouter des problèmes
+
+La page `probleme/` lit `probleme/problemes.json` (moins de 100 Ko, précaché pour le mode hors ligne). Le problème est choisi d'après la date locale de l'appareil (`probleme/calendrier.js`) : n° 1 le lundi 14 décembre 2026, puis un par jour, sans hasard. Du lundi au samedi, un problème de la liste `lichess` (les niveaux tournent : facile, moyen, difficile) ; le dimanche, « Le problème des champions », de la liste `champions`. Quand une liste est finie, elle recommence au début.
+
+Chaque problème : `id`, `fen` (position **avant** le dernier coup adverse), `dernier` (ce coup adverse, en SAN : la page le joue avec une petite animation et le surligne), `solution` (coups en SAN, joueur puis réponse, finit par un coup du joueur), `alternatives` facultatives (`{"2":["Qxe7#"]}` : autres coups acceptés à cet endroit ; tout coup qui mate est de toute façon accepté), `niveau` (`facile`, `moyen`, `difficile`), `theme`, et pour les problèmes des champions `source` et `explication`.
+
+1. **Problèmes Lichess** (CC0) : télécharger [lichess_db_puzzle.csv.zst](https://database.lichess.org/lichess_db_puzzle.csv.zst) (environ 300 Mo, à ne pas ajouter au dépôt : il est dans `.gitignore`), puis
+   ```
+   node tools/importer-lichess.js chemin/vers/lichess_db_puzzle.csv.zst
+   ```
+   Il choisit 365 problèmes (Popularity ≥ 90, NbPlays ≥ 1 000, au plus 6 coups de solution ; facile 800–1300, moyen 1300–1700, difficile 1700–2100 de Rating), aux thèmes variés, sans deux fois de suite la même ouverture, et écrit `tools/problemes-lichess.json`. Les thèmes sont traduits en français (`fork` → Fourchette, `mateIn2` → Mat en 2…). L'identifiant Lichess est gardé (`L-xxxxx`), sans lien vers la partie d'origine (il dévoilerait la solution).
+2. **Problèmes des champions** : ils viennent des coups marqués `!` ou `!!` des parties célèbres, de leurs variantes et des pièges de `ouvertures/lines.js`. Pour en ajouter, marque un coup `!`/`!!` ou ajoute une variante ou un piège, puis lance
+   ```
+   node tools/generer-problemes.js
+   ```
+   Chaque position est vérifiée par Stockfish (profondeur 18) : le coup doit être le meilleur avec au moins 1,5 pion d'avance sur le 2e, ou un mat (les mats aussi rapides sont acceptés) ; les réponses adverses sont les meilleures défenses ; la position doit être gagnante. Les doublons et les positions déjà comprises dans une autre solution sont écartés, et la liste des problèmes écartés est affichée avec la raison. Le script écrit `probleme/problemes.json` (listes Lichess et champions). Avec `--cache`, les résultats déjà calculés (`tools/.cache-problemes.json`, non suivi) sont réutilisés.
+3. Vérifier : `node tools/verifier-problemes.js` (FEN valides, solutions légales, ids uniques, même problème pour une même date, taille du fichier), puis `node tests/longueurs.js`, et changer `VERSION` dans `sw.js`.
+
+Les résultats sont gardés sur l'appareil (localStorage, clé `echecs-probleme-v1`) : état de chaque jour (du premier coup, résolu, solution vue), erreurs et indices, série en cours et record. La série augmente quand le problème du jour est résolu sans voir la solution, et repart à 0 après un jour manqué ; les problèmes des 7 derniers jours peuvent être rattrapés sans compter pour la série.
+
 ## Tester en local
 
 ```
@@ -116,6 +137,7 @@ Après une modification, change `VERSION` dans `sw.js` pour que les appareils d�
 ## Crédits et licences
 
 - Pièces « merida » : Armando Hernandez Marroquin, licence [GPLv2 ou ultérieure](https://www.gnu.org/licenses/gpl-2.0.txt). Les 12 fichiers SVG viennent sans modification du dépôt de Lichess ([lichess-org/lila](https://github.com/lichess-org/lila/tree/master/public/piece/merida)) et se trouvent dans `pieces/merida/` avec leur fichier `LICENSE`. C'est le seul jeu de pièces du site.
+- Problèmes : base de données Lichess (CC0) — [database.lichess.org](https://database.lichess.org/#puzzles), domaine public ; problèmes du lundi au samedi (`probleme/problemes.json`).
 - Mascottes : dessins originaux créés pour PawnFish (`mascottes/`).
 - Citations :
   - Philidor, *L'Analyse des échecs* (1749), domaine public ;

@@ -1,0 +1,41 @@
+// Ce que veut dire chaque thème des problèmes (affiché par Morra une fois le problème résolu).
+// Clé : le premier thème du problème, tel qu'il est écrit dans problemes.json (« Fourchette », « Mat en 2 »…).
+// Textes courts (110 caractères au plus, vérifiés par tests/longueurs.js).
+var THEMES_PB={
+  'Mat en 1':'Un seul coup suffit : le roi est en échec et ne peut plus s’échapper.',
+  'Mat en 2':'Deux coups forcés jusqu’au mat : chaque échec ne laisse qu’une réponse à l’adversaire.',
+  'Mat en 3':'Trois coups jusqu’au mat : il fallait voir loin et forcer chaque réponse.',
+  'Mat en 4':'Une longue suite forcée : chaque coup réduit les cases du roi adverse.',
+  'Mat en 5':'Une très longue suite forcée, digne d’un grand maître.',
+  'Fourchette':'Une seule pièce en attaque deux à la fois : l’adversaire ne peut en sauver qu’une.',
+  'Clouage':'La pièce clouée ne peut pas bouger sans exposer une pièce plus importante derrière elle.',
+  'Enfilade':'La pièce de devant doit s’écarter, et celle de derrière tombe.',
+  'Attaque à la découverte':'Une pièce s’écarte et démasque l’attaque d’une autre pièce : deux menaces d’un coup.',
+  'Échec double':'Deux pièces donnent échec en même temps : seul le roi peut bouger.',
+  'Déviation':'On force une pièce adverse à quitter la case ou la ligne qu’elle défendait.',
+  'Attraction':'On attire une pièce adverse, souvent le roi, sur une case où elle sera prise ou matée.',
+  'Dégagement':'Une pièce libère une case ou une ligne pour qu’une autre pièce puisse frapper.',
+  'Interception':'Une pièce se place entre deux pièces adverses et coupe leur liaison.',
+  'Coup intermédiaire':'Avant de reprendre, un coup plus fort : un échec ou une menace qui change tout.',
+  'Attaque aux rayons X':'Une pièce agit à travers une autre, le long de la même ligne.',
+  'Pièce piégée':'La pièce adverse n’a plus de case de retraite : elle sera gagnée.',
+  'Élimination du défenseur':'On prend la pièce qui défendait tout le reste : la défense s’écroule.',
+  'Pièce en prise':'Une pièce adverse n’était pas défendue : il suffisait de la prendre.',
+  'Sacrifice':'On donne du matériel pour obtenir bien plus : une attaque décisive ou un mat.',
+  'Coup calme':'Ni échec ni prise, mais une menace imparable : le coup le plus dur à trouver.',
+  'Zugzwang':'L’adversaire doit jouer, et chacun de ses coups aggrave sa position.',
+  'Promotion':'Le pion arrive au bout et devient une dame (ou une autre pièce).',
+  'Sous-promotion':'Le pion devient une tour, un fou ou un cavalier plutôt qu’une dame : c’était plus fort.',
+  'Pion avancé':'Un pion tout près de la promotion : il coûte une pièce à l’adversaire.',
+  'Prise en passant':'Le pion prend en passant le pion qui vient d’avancer de deux cases à côté de lui.',
+  'Coup de défense':'Le meilleur coup était défensif : parer la menace avant tout.',
+  'Roi exposé':'Le roi adverse sans abri de pions : les pièces l’attaquent de tous côtés.',
+  'Attaque sur f2/f7':'La case f7 (ou f2), défendue par le roi seul, est la plus faible au début de la partie.',
+  'Attaque sur le roque':'Toutes les pièces se tournent vers le roi roqué : son abri cède.',
+  'Attaque à l’aile dame':'L’attaque passe par l’aile dame, là où l’adversaire défend mal.',
+  'Roque':'Le roque met le roi à l’abri et amène la tour au centre, en un seul coup.',
+  'Gain de matériel':'Une suite forcée qui gagne du matériel : l’avantage devient décisif.',
+  'Coup décisif':'Le seul coup qui garde un avantage décisif : tous les autres laissaient filer la partie.',
+  'Égalisation':'Le seul coup qui sauve la partie et rétablit l’équilibre.'
+};
+if(typeof module!=='undefined'&&module.exports)module.exports=THEMES_PB;

@@ -266,7 +266,7 @@ a.jl:hover{text-decoration-style:solid;text-decoration-color:currentColor}
 </head>
 <body>
 <script src="../splash.js"></script>
-<nav class="top"><div class="nav"><a class="brand" href="../"><img src="../icons/favicon.svg" alt="" width="34" height="34"><b>PawnFish</b></a><div class="site"><a href="../bases/">Base<span class="lg">&nbsp;des échecs</span></a><a href="../ouvertures/">Ouvertures</a><a class="on" href="../parties/">Parties<span class="lg">&nbsp;célèbres</span></a><a href="../analyse/">Analyse</a></div><a class="gear" href="../reglages/" aria-label="Réglages" title="Réglages"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></a></div></nav>
+<nav class="top"><div class="nav"><a class="brand" href="../"><img src="../icons/favicon.svg" alt="" width="34" height="34"><b>PawnFish</b></a><div class="site"><a href="../bases/">Base<span class="lg">&nbsp;des échecs</span></a><a href="../ouvertures/">Ouvertures</a><a class="on" href="../parties/">Parties<span class="lg">&nbsp;célèbres</span></a><a href="../analyse/">Analyse</a><a href="../probleme/">Problème<span class="lg">&nbsp;du jour</span></a></div><a class="gear" href="../reglages/" aria-label="Réglages" title="Réglages"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></a></div></nav>
 
 <div class="wrap" id="home">
   <figure class="citation"><img src="../mascottes/alfil/explique.svg" alt="" width="200" height="200" aria-hidden="true"><div><blockquote>«&nbsp;Aidez vos pièces, et elles vous aideront.&nbsp;»</blockquote><figcaption>— Paul Morphy <small>(attribuée)</small></figcaption></div></figure>
@@ -632,10 +632,11 @@ document.addEventListener('keydown',e=>{
 
 /* ===== navigation ===== */
 function route(){
-  stop();if(DV){if(DV.t)clearTimeout(DV.t);DV=null;dvBar()}const id=decodeURIComponent(location.hash.slice(1));const g=GAMES.find(x=>x.id===id);
+  stop();if(DV){if(DV.t)clearTimeout(DV.t);DV=null;dvBar()}// #id ouvre une partie ; #id/n l'ouvre directement après le n-ième demi-coup (lien « Voir dans la partie » du Problème du jour).
+  const h=decodeURIComponent(location.hash.slice(1)),hm=h.match(/^([\w-]+)\/(\d+)$/),id=hm?hm[1]:h;const g=GAMES.find(x=>x.id===id);
   $('home').hidden=!!g;$('game').hidden=!g;$('oops').hidden=true;
   if(!g&&id.startsWith('niveau-')&&(NIV[id.slice(7)]||id==='niveau-tous'))FILTRE=id.slice(7);
-  if(g){try{open(g)}catch(err){console.error(err);$('game').hidden=true;$('oops').hidden=false;$('errt').innerHTML='<b>Cette partie n’a pas pu être chargée.</b>';return}
+  if(g){try{open(g);if(hm)go(+hm[2])}catch(err){console.error(err);$('game').hidden=true;$('oops').hidden=false;$('errt').innerHTML='<b>Cette partie n’a pas pu être chargée.</b>';return}
     document.title=(g.surnom||g.blancs+' – '+g.noirs)+' · Parties célèbres · PawnFish';
     try{localStorage.setItem('parties-derniere-v1',JSON.stringify({id:g.id,titre:g.surnom||g.blancs+' – '+g.noirs}))}catch(e){}}
   else{home();document.title='Parties célèbres · PawnFish'}

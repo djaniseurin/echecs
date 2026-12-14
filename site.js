@@ -495,3 +495,20 @@
       if(Math.abs(dx)>=50&&Math.abs(dx)>1.6*Math.abs(dy)&&dt<800){(dx<0?suiv:prec)()}},{passive:true});};
 })();
 
+
+// ===== Problème du jour : petit point sur l'onglet « Problème » tant que le problème du jour n'est pas fini =====
+// L'état est gardé par probleme/index.html dans localStorage (echecs-probleme-v1) : {jours:{'AAAA-MM-JJ':{etat,…}}, serie, record, derniere}.
+// etat : 'premier' (résolu du premier coup), 'resolu', 'vu' (solution vue) ; sinon le problème reste à faire.
+(function(){
+  const E=window.Echecs=window.Echecs||{};
+  E.PB_CLE='echecs-probleme-v1';
+  E.pbLire=()=>{try{const s=JSON.parse(localStorage.getItem(E.PB_CLE)||'null');return s&&typeof s==='object'?s:{}}catch(e){return {}}};
+  E.pbCle=d=>{d=d||new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+  E.pbFini=(k,s)=>{s=s||E.pbLire();const j=(s.jours||{})[k||E.pbCle()];return !!j&&['premier','resolu','vu'].includes(j.etat)};
+  E.pbPoint=()=>{const f=E.pbFini();document.querySelectorAll('nav.top .site a[href$="probleme/"]').forEach(a=>{a.classList.toggle('pt',!f);
+    const t=f?'':' (problème du jour à résoudre)';a.setAttribute('aria-label',a.textContent.trim()+t)})};
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',E.pbPoint);else E.pbPoint();
+  addEventListener('storage',e=>{if(e.key===E.PB_CLE)E.pbPoint()});
+  // Après minuit, le point revient quand on revient sur la page.
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden)E.pbPoint()});
+})();

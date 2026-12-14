@@ -4,11 +4,12 @@
 //   Bases, mode pas à pas (bases/lessons.js, COURT) : titre + texte 110, consigne 40
 //   Parties (parties/games/*.json) : commentaire court de chaque coup (champ c) 90
 //   Ouvertures (ouvertures/lines.js) : intro de chaque variante (champ d) 90
+//   Problème du jour (probleme/problemes.json, probleme/themes.js) : explication 130, thème 40, explication d'un thème 110
 // Chaque texte trop long est listé avec son emplacement ; le code de sortie vaut 1 s'il y en a.
 const fs = require('fs'), path = require('path'), vm = require('vm');
 const R = path.join(__dirname, '..');
 const net = s => String(s || '').replace(/<[^>]*>/g, '').replace(/\*\*/g, '').replace(/\s+/g, ' ').trim();
-const LIM = { bases: 110, consigne: 40, partie: 90, intro: 90 };
+const LIM = { bases: 110, consigne: 40, partie: 90, intro: 90, probleme: 130, theme: 40, themeTexte: 110 };
 let total = 0, trop = 0;
 const voir = (ou, texte, max) => {
   total++;
@@ -44,6 +45,19 @@ vm.runInContext(fs.readFileSync(path.join(R, 'ouvertures', 'lines.js'), 'utf8') 
 let no = 0;
 for (const o of ctx.OPEN) o.vars.forEach(v => { no++; voir(`Ouvertures · ${o.id} · ${v.name} · intro`, v.d, LIM.intro); });
 
-console.log(`\nBases : ${nb} étapes · Parties : ${np} coups · Ouvertures : ${no} variantes`);
+// Problème du jour
+const PB = JSON.parse(fs.readFileSync(path.join(R, 'probleme', 'problemes.json'), 'utf8'));
+const TH = require(path.join(R, 'probleme', 'themes.js'));
+let npb = 0;
+for (const p of [...PB.lichess, ...PB.champions]) {
+  npb++;
+  voir(`Problème · ${p.id} · thème`, p.theme, LIM.theme);
+  if (p.explication != null) voir(`Problème · ${p.id} · explication`, p.explication, LIM.probleme);
+  const t = p.theme.split(' · ')[0];
+  if (!TH[t]) { trop++; console.log(`✗ Problème · ${p.id} : thème « ${t} » sans explication dans probleme/themes.js`); }
+}
+for (const k in TH) voir(`Problème · thème « ${k} »`, TH[k], LIM.themeTexte);
+
+console.log(`\nBases : ${nb} étapes · Parties : ${np} coups · Ouvertures : ${no} variantes · Problèmes : ${npb} (+ ${Object.keys(TH).length} thèmes)`);
 console.log(`${total} textes vérifiés, ${trop} trop long${trop > 1 ? 's' : ''}.`);
 process.exit(trop ? 1 : 0);

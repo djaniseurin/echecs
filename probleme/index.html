@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Problème du jour · PawnFish</title>
+<meta name="description" content="Une position à résoudre chaque jour, la même pour tout le monde, avec Morra.">
+<meta property="og:title" content="Problème du jour · PawnFish">
+<meta property="og:site_name" content="PawnFish">
+<link rel="stylesheet" href="../fonts/fonts.css">
+<link rel="preload" href="../fonts/e56e84e540.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/fb36cb3c6b.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../site.css">
+<script>/* Thème d'échiquier appliqué avant l'affichage (pas de flash) */try{var r=JSON.parse(localStorage.getItem('echecs-reglages-v1')||'{}');if(r&&r.theme&&r.theme!=='vert')document.documentElement.setAttribute('data-theme',r.theme)}catch(e){}</script>
+<script src="../site.js"></script>
+<link rel="manifest" href="../manifest.webmanifest">
+<meta name="theme-color" content="#262421">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="application-name" content="PawnFish">
+<meta name="apple-mobile-web-app-title" content="PawnFish">
+<link rel="apple-touch-icon" href="../icons/icon-180.png">
+<link rel="apple-touch-startup-image" media="(device-width: 430px) and (device-height: 932px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="../icons/launch/1290x2796.png">
+<link rel="apple-touch-startup-image" media="(device-width: 393px) and (device-height: 852px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="../icons/launch/1179x2556.png">
+<link rel="apple-touch-startup-image" media="(device-width: 440px) and (device-height: 956px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="../icons/launch/1320x2868.png">
+<link rel="apple-touch-startup-image" media="(device-width: 402px) and (device-height: 874px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="../icons/launch/1206x2622.png">
+<link rel="apple-touch-startup-image" media="(device-width: 428px) and (device-height: 926px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="../icons/launch/1284x2778.png">
+<link rel="apple-touch-startup-image" media="(device-width: 390px) and (device-height: 844px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="../icons/launch/1170x2532.png">
+<link rel="apple-touch-startup-image" media="(device-width: 375px) and (device-height: 812px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="../icons/launch/1125x2436.png">
+<link rel="apple-touch-startup-image" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="../icons/launch/1242x2688.png">
+<link rel="apple-touch-startup-image" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="../icons/launch/828x1792.png">
+<link rel="apple-touch-startup-image" media="(device-width: 414px) and (device-height: 736px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="../icons/launch/1242x2208.png">
+<link rel="apple-touch-startup-image" media="(device-width: 375px) and (device-height: 667px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="../icons/launch/750x1334.png">
+<link rel="apple-touch-startup-image" media="(device-width: 820px) and (device-height: 1180px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="../icons/launch/1640x2360.png">
+<link rel="apple-touch-startup-image" media="(device-width: 834px) and (device-height: 1194px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="../icons/launch/1668x2388.png">
+<link rel="apple-touch-startup-image" media="(device-width: 1024px) and (device-height: 1366px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="../icons/launch/2048x2732.png">
+<link rel="apple-touch-startup-image" media="(device-width: 768px) and (device-height: 1024px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="../icons/launch/1536x2048.png">
+<link rel="icon" href="../icons/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../icons/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="shortcut icon" href="../icons/favicon.ico">
+<script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('../sw.js',{scope:'../'}).catch(()=>{}))</script>
+<style>
+:root{color-scheme:dark;--bg:#312e2b;--pan:#262421;--pan2:#21201d;--row:#3a3734;--ink:#fff;--mute:#bababa;--dim:#8b8987;--line:#3c3a37;--g:#81b64c;--gd:#45753c;--lt:#ebecd0;--dk:#739552;--gold:#f7c631;--acc:#81b64c}
+:root[data-theme]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 "Nunito Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Montserrat,"Nunito Sans",sans-serif;font-weight:800;line-height:1.1;margin:0}
+h2{font-size:clamp(20px,2.4vw,26px);margin-bottom:12px}
+button{font:inherit;color:inherit;cursor:pointer;min-height:44px;border:0;border-radius:8px;background:var(--row);font-weight:700;padding:0 16px;box-shadow:0 3px 0 #0000002e}
+button:hover{filter:brightness(1.12)}
+button:focus-visible,a:focus-visible,.sq:focus-visible{outline:3px solid #5aa7ff;outline-offset:2px}
+nav.top{background:var(--pan2);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20;padding-top:env(safe-area-inset-top)}
+.nav{max-width:1240px;margin:auto;display:flex;align-items:center;gap:0 18px;padding:0 max(16px,3vw);flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;color:inherit;text-decoration:none;min-height:56px}
+.brand b{font-family:Montserrat,sans-serif;font-size:20px;font-weight:800}
+.band{padding:0 max(16px,3vw)}
+.in{max-width:1240px;margin:auto}
+.ws-vue+.band{margin-top:8px}
+footer.band{padding-bottom:60px;margin-top:22px}
+/* En-tête : consigne et niveau */
+#pws{--exp-min:6em}
+#pws .ws-head{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;padding:clamp(10px,1.4vw,18px) 0 0}
+#pws .ws-head h1{font-size:clamp(20px,1rem + 1.6vw,34px)}
+#consigne{display:flex;align-items:center;gap:8px;margin:0;font-weight:800;background:var(--pan);border-radius:8px;padding:5px 12px;font-size:15px;min-width:0}
+#consigne .pm{font-size:20px}
+#consigne span:last-child{line-height:1.3}
+.niv{display:inline-flex;align-items:center;min-height:26px;border-radius:13px;padding:0 10px;font-size:13px;font-weight:800;background:var(--pan2);color:var(--mute);white-space:nowrap}
+.niv.facile{background:#2c3a1f;color:#a7d672}
+.niv.moyen{background:#3a331b;color:#f2cf5b}
+.niv.difficile{background:#3d2220;color:#ff8f7d}
+#rattr{font-size:14px;color:var(--mute);margin:0;width:100%}
+#rattr a{color:var(--g);font-weight:800}
+/* Échiquier (même rendu que l'Analyse) */
+#board{position:relative;aspect-ratio:1;container-type:inline-size;border-radius:4px;overflow:hidden;touch-action:pan-y;user-select:none;-webkit-user-select:none;box-shadow:0 8px 24px #0005}
+#sqs{display:grid;grid-template-columns:repeat(8,1fr);grid-template-rows:repeat(8,1fr);width:100%;height:100%}
+.sq{position:relative;display:grid;place-items:center;cursor:pointer}
+.l{background:var(--lt)}.d{background:var(--dk)}
+.sq.lm::before,.sq.sel::before{content:"";position:absolute;inset:0;background:#ffff3373}
+.sq.sel::before{background:#ffff33a0}
+.sq.faux::before{content:"";position:absolute;inset:0;background:#fa412d66}
+.sq.bon::before{content:"";position:absolute;inset:0;background:#81b64c80}
+.sq.chk{background:radial-gradient(circle,#ff3b30 0,#ff3b30aa 35%,transparent 72%)}
+.sq.tg::after{content:"";position:absolute;width:30%;height:30%;border-radius:50%;background:#00000024}
+.sq.tc::after{content:"";position:absolute;inset:4%;border-radius:50%;border:5px solid #00000024}
+.sq.anim{z-index:3}
+.co{position:absolute;font-size:max(9px,2.3cqi);font-weight:800;line-height:1;pointer-events:none}
+.co.r{top:4%;left:5%}.co.f{bottom:4%;right:6%}
+@media(pointer:coarse){.co{font-size:max(11px,2.3cqi)}}
+.l .co{color:var(--dk)}.d .co{color:var(--lt)}
+.sq.drag .pc{opacity:.3}
+#arrows{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:4}
+#promo{position:absolute;inset:0;z-index:5;background:#000a;display:none;place-items:center}
+#promo div{display:flex;gap:8px;background:var(--pan);padding:10px;border-radius:10px}
+#promo button{width:16cqi;height:16cqi;padding:0;background:var(--lt);box-shadow:none}
+/* Bulle de Morra */
+#coach{background:var(--pan);border-radius:10px;padding:12px 14px}
+#coach .src{display:block;margin-top:6px;color:var(--mute);font-size:.94em}
+#coach .src b{color:var(--ink)}
+@media(max-width:640px) and (orientation:portrait){
+  .ws #coach{background:none;padding:2px 0 0;border-radius:0}
+  #coach .coachm{--masc:44px;gap:8px}
+  html.travail #pws .ws-head h1{display:none}
+  html.travail #pws .ws-head{padding-top:0;justify-content:center;flex-wrap:nowrap}
+  #consigne{font-size:14px;padding:4px 10px}
+}
+/* Boutons d'action */
+.pz-bt{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.pz-bt button,.pz-bt a{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:0 16px;border:0;border-radius:10px;background:var(--row);color:#fff;font:inherit;font-weight:800;font-size:15px;text-decoration:none;cursor:pointer;box-shadow:0 3px 0 #0003;white-space:nowrap}
+.pz-bt .p{background:var(--gb);box-shadow:0 3px 0 var(--gbd,#45753c)}
+.pz-bt a:hover{filter:brightness(1.12)}
+@media(max-width:400px){.pz-bt{gap:6px}.pz-bt button,.pz-bt a{padding:0 12px;font-size:14px}}
+/* Série, compte à rebours, 7 derniers jours */
+.sec{background:var(--pan);border-radius:10px;padding:clamp(16px,2vw,24px)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:12px;margin-bottom:16px}
+.st{background:var(--pan2);border-radius:10px;padding:12px 14px}
+.st b{display:block;font-family:Montserrat,sans-serif;font-size:26px;line-height:1.15}
+.st span{color:var(--mute);font-size:14px}
+#rebours{font-variant-numeric:tabular-nums}
+#partage-msg{color:var(--g);font-weight:700;margin:8px 0 0;min-height:1.5em}
+.jours{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.jours li{display:flex;align-items:center;gap:10px;background:var(--pan2);border-radius:10px;padding:8px 10px 8px 14px;flex-wrap:wrap}
+.jours .dt{font-weight:800;min-width:7.5em}
+.jours .et{flex:1 1 8em;color:var(--mute);font-size:14.5px}
+.jours li.cur{box-shadow:inset 0 0 0 2px var(--g)}
+.jours button{min-height:40px;font-size:14px}
+.sm{color:var(--mute);font-size:14px}
+.cred{color:var(--mute);font-size:14px;margin:16px 0 0}
+</style>
+</head>
+<body>
+<script src="../splash.js"></script>
+<nav class="top"><div class="nav"><a class="brand" href="../"><img src="../icons/favicon.svg" alt="" width="34" height="34"><b>PawnFish</b></a><div class="site"><a href="../bases/">Base<span class="lg">&nbsp;des échecs</span></a><a href="../ouvertures/">Ouvertures</a><a href="../parties/">Parties<span class="lg">&nbsp;célèbres</span></a><a href="../analyse/">Analyse</a><a class="on" href="../probleme/">Problème<span class="lg">&nbsp;du jour</span></a></div><a class="gear" href="../reglages/" aria-label="Réglages" title="Réglages"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></a></div></nav>
+<section class="band ws-vue" id="plateau" data-wb-titre="Problème du jour" data-wb-retour="../"><div class="in ws" id="pws" data-plus="Ta série et les 7 derniers jours">
+  <div class="ws-head"><h1 class="ws-opt" id="ptitre">Problème du jour</h1><p id="consigne"><i class="pm wk" aria-hidden="true"></i><span>Chargement du problème…</span></p><span class="niv" id="niv" data-wb="choix" hidden></span><p id="rattr" hidden></p></div>
+  <div class="ws-board"><div id="board" class="ws-sq"><div id="sqs"></div><svg id="arrows" viewBox="0 0 800 800" aria-hidden="true"></svg><div id="promo"><div id="promoBtns"></div></div></div></div>
+  <div class="card ws-exp" id="coach" aria-live="polite"></div>
+  <div class="ws-ctl pz-bt" id="actions"></div>
+</div></section>
+
+<section class="band" id="serie"><div class="in sec">
+  <h2>Ta série</h2>
+  <div class="stats">
+    <div class="st"><b id="sSerie">🔥 0</b><span>jour de suite</span></div>
+    <div class="st"><b id="sRecord">0</b><span>record</span></div>
+    <div class="st"><b id="rebours">--:--:--</b><span>avant le prochain problème</span></div>
+  </div>
+  <div class="pz-bt" style="justify-content:flex-start"><button type="button" id="bPartage2" class="p" hidden>Partager mon résultat</button></div>
+  <p id="partage-msg" role="status"></p>
+  <h2 style="margin-top:14px">Les 7 derniers jours</h2>
+  <p class="sm" style="margin:-6px 0 10px">Tu peux résoudre les problèmes manqués, mais ils ne comptent pas pour la série.</p>
+  <ul class="jours" id="jours"></ul>
+  <p class="cred">Problèmes du lundi au samedi : base de données Lichess (CC0). Le dimanche, « Le problème des champions » est tiré des parties célèbres du site, vérifié par Stockfish.</p>
+</div></section>
+<footer class="band"></footer>
+
+<script src="../analyse/chess.js"></script>
+<script src="../explique.js"></script>
+<script src="calendrier.js"></script>
+<script src="themes.js"></script>
+<script>
+(function(){
+'use strict';
+const $=id=>document.getElementById(id),E=window.Echecs||{},Cal=window.Calendrier,FL='abcdefgh';
+const esc=E.esc||(s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])));
+const RM=matchMedia('(prefers-reduced-motion: reduce)');
+const NOM={w:'Blancs',b:'Noirs'},NIV={facile:'Facile',moyen:'Moyen',difficile:'Difficile'},FRP={q:'Dame',r:'Tour',b:'Fou',n:'Cavalier'};
+const SON=(f,a)=>{if(E[f])E[f](a)};
+let DATA=null;
+
+/* ---------- résultats (localStorage echecs-probleme-v1, avec try/catch) ---------- */
+// {v:1, jours:{'AAAA-MM-JJ':{id, etat:'encours'|'premier'|'resolu'|'vu', err, ind, rattrape}}, serie, record, derniere}
+const CLE=E.PB_CLE||'echecs-probleme-v1';
+function lire(){let s=null;try{s=JSON.parse(localStorage.getItem(CLE)||'null')}catch(e){}
+  s=s&&typeof s==='object'?s:{};s.v=1;s.jours=s.jours&&typeof s.jours==='object'?s.jours:{};s.serie=+s.serie||0;s.record=+s.record||0;return s}
+function ecrire(s){const ks=Object.keys(s.jours).sort();ks.slice(0,Math.max(0,ks.length-90)).forEach(k=>delete s.jours[k]);
+  try{localStorage.setItem(CLE,JSON.stringify(s))}catch(e){}if(E.pbPoint)E.pbPoint()}
+const FINI=['premier','resolu','vu'];
+const cleDe=n=>Cal.cle(Cal.dateDe(n));
+// Série affichée : elle repart à 0 si le dernier jour réussi n'est ni aujourd'hui ni hier.
+function serie(s){const t=Cal.aujourdhui();return s.derniere===cleDe(t)||s.derniere===cleDe(t-1)?s.serie:0}
+function noter(n,maj){const s=lire(),k=cleDe(n),j=s.jours[k]=Object.assign({etat:'encours',err:0,ind:0},s.jours[k]);maj(j,s);ecrire(s);return j}
+
+/* ---------- état du problème affiché ---------- */
+const S={n:0,p:null,champ:false,rattrape:false,rejeu:false,c:null,i:0,joueur:'w',flip:false,sel:null,last:null,marques:{},bloque:true,fini:false,ih:0,ist:{},err:0,ind:0,vu:false,fleche:null};
+const dateTxt=(n,long)=>Cal.dateDe(n).toLocaleDateString('fr-FR',long?{weekday:'long',day:'numeric',month:'long'}:{day:'numeric',month:'short'});
+
+function charger(n,o){
+  o=o||{};const r=Cal.probleme(DATA,n),p=r.p,t=Cal.aujourdhui();
+  Object.assign(S,{n,p,champ:r.champion,rattrape:n<t,rejeu:!!o.rejeu,i:0,sel:null,last:null,marques:{},bloque:true,fini:false,ih:0,ist:{},vu:false,fleche:null});
+  const j=lire().jours[cleDe(n)]||{};S.err=o.rejeu?0:+j.err||0;S.ind=o.rejeu?0:+j.ind||0;
+  S.c=new Chess(p.fen);
+  const m0=new Chess(p.fen).move(p.dernier);S.joueur=m0.color==='w'?'b':'w';S.flip=S.joueur==='b';
+  $('ptitre').textContent=r.champion?'Le problème des champions':'Problème du jour';
+  $('consigne').innerHTML=`<i class="pm ${S.joueur}k" aria-hidden="true"></i><span>Trait aux ${NOM[S.joueur]} : trouve le meilleur coup</span>`;
+  const nv=$('niv');nv.hidden=false;nv.className='niv '+p.niveau;nv.textContent=NIV[p.niveau];
+  const ra=$('rattr');ra.hidden=n===t;if(n!==t)ra.innerHTML=`Problème du ${esc(dateTxt(n,true))}${S.rattrape&&!FINI.includes(j.etat)?' (rattrapage : ne compte pas pour la série)':''}. <a href="#" id="versJour">Revenir au problème du jour</a>`;
+  if(n!==t)$('versJour').onclick=e=>{e.preventDefault();charger(t);if(E.versWs)E.versWs(null,true)};
+  document.title=(r.champion?'Le problème des champions':'Problème du jour')+' · PawnFish';
+  // Déjà terminé : on montre la solution jouée et le bilan (on peut rejouer).
+  if(!o.rejeu&&FINI.includes(j.etat)){
+    S.c.move(p.dernier);for(const s of p.solution)S.c.move(s);
+    const h=S.c.history({verbose:true}),lm=h[h.length-1];S.last=lm&&{from:lm.from,to:lm.to};S.i=p.solution.length;S.fini=true;S.vu=j.etat==='vu';S.bloque=false;
+    rendre();bilan(j.etat);return}
+  rendre();
+  coach({expr:'explique',voix:false,titre:esc(r.champion?'Le problème des champions':'Problème du '+dateTxt(n)),
+    texte:`${r.champion?'Tiré d’une partie célèbre.':'Tiré d’une vraie partie en ligne.'} Les ${NOM[m0.color]} jouent ${esc(p.dernier)}, regarde bien…`});
+  boutons();
+  // Le dernier coup adverse est joué avec une petite animation, puis c'est au joueur.
+  setTimeout(()=>{const m=S.c.move(p.dernier);S.last={from:m.from,to:m.to};animer(m,()=>{S.bloque=false;rendre();SON('coup',m);intro(m0);boutons()})},RM.matches?50:450);
+}
+function intro(m0){
+  coach({expr:'explique',voix:false,titre:esc(S.champ?'Le problème des champions':'Problème du '+dateTxt(S.n)),
+    texte:`${S.champ?'Tiré d’une partie célèbre.':'Tiré d’une vraie partie en ligne.'} Les ${NOM[m0.color]} viennent de jouer ${esc(S.p.dernier)} (surligné). À toi : trouve le meilleur coup pour les ${NOM[S.joueur]} !`})}
+
+/* ---------- échiquier ---------- */
+const sqs=$('sqs'),svg=$('arrows'),bEl=$('board');
+function sqXY(sq){let c=FL.indexOf(sq[0]),r=8-(+sq[1]);if(S.flip){c=7-c;r=7-r}return [c*100+50,r*100+50]}
+function rendre(){
+  const g=S.c,tg=S.sel?g.moves({square:S.sel,verbose:true}):[];let kSq=null;
+  if(g.in_check())for(const f of FL)for(let r=1;r<=8;r++){const p=g.get(f+r);if(p&&p.type==='k'&&p.color===g.turn())kSq=f+r}
+  let h='';
+  for(let r=0;r<8;r++)for(let c=0;c<8;c++){
+    const f=S.flip?7-c:c,rk=S.flip?r+1:8-r,sq=FL[f]+rk,p=g.get(sq),cls=['sq',(f+rk)%2?'d':'l'];
+    if(S.last&&(S.last.from===sq||S.last.to===sq))cls.push('lm');
+    if(S.sel===sq)cls.push('sel');
+    const t=tg.find(m=>m.to===sq);if(t)cls.push(p?'tc':'tg');
+    if(kSq===sq)cls.push('chk');
+    if(S.marques[sq])cls.push(S.marques[sq]);
+    h+=`<div class="${cls.join(' ')}" data-sq="${sq}">`;
+    if(c===0)h+=`<span class="co r">${rk}</span>`;
+    if(r===7)h+=`<span class="co f">${FL[f]}</span>`;
+    if(p)h+=`<span class="pc pm ${p.color}${p.type}"></span>`;
+    h+='</div>';
+  }
+  sqs.innerHTML=h;
+  svg.innerHTML=S.fleche?fleche(S.fleche.de,S.fleche.vers,18,'#e2aa50',.9):'';
+}
+function fleche(a,b,w,col,op){
+  const [x1,y1]=sqXY(a),[x2,y2]=sqXY(b),dx=x2-x1,dy=y2-y1,L=Math.hypot(dx,dy),ux=dx/L,uy=dy/L,px=-uy,py=ux,hl=w*2.4,hw=w*1.6;
+  const sx=x1+ux*20,sy=y1+uy*20,ex=x2-ux*8,ey=y2-uy*8,bx=ex-ux*hl,by=ey-uy*hl;
+  const P=[[sx+px*w/2,sy+py*w/2],[bx+px*w/2,by+py*w/2],[bx+px*hw,by+py*hw],[ex,ey],[bx-px*hw,by-py*hw],[bx-px*w/2,by-py*w/2],[sx-px*w/2,sy-py*w/2]];
+  return `<polygon points="${P.map(p=>p.map(v=>v.toFixed(1)).join(',')).join(' ')}" fill="${col}" opacity="${op}"/>`;
+}
+// Animation d'un coup déjà joué dans S.c : la pièce glisse de sa case de départ à sa case d'arrivée.
+function animer(m,fin,retour){
+  rendre();
+  const a=retour?m.to:m.from,b=retour?m.from:m.to,el=sqs.querySelector(`[data-sq="${b}"]`),pc=el&&el.querySelector('.pc');
+  if(!pc||RM.matches||!pc.animate){fin&&fin();return}
+  const [x1,y1]=sqXY(a),[x2,y2]=sqXY(b),k=bEl.clientWidth/800;
+  el.classList.add('anim');
+  const an=pc.animate([{transform:`translate(${(x1-x2)*k}px,${(y1-y2)*k}px)`},{transform:'none'}],{duration:260,easing:'ease-out'});
+  an.onfinish=()=>{el.classList.remove('anim');fin&&fin()};
+}
+
+/* ---------- coups du joueur ---------- */
+function essayer(de,vers,promo){
+  if(S.bloque||S.fini)return false;
+  const g=S.c,ms=g.moves({verbose:true}).filter(m=>m.from===de&&m.to===vers);
+  if(!ms.length){const p=g.get(vers);if(p&&p.color===g.turn())return false;
+    const r=E.expliqueIllegal&&E.expliqueIllegal(g.fen(),de,vers);if(!r)return false;
+    S.sel=null;SON('erreur');rendre();coach({expr:'oups',titre:'Coup impossible',texte:esc(r.texte)});return true}
+  if(!promo&&ms.some(m=>m.promotion)){demanderPromo(g.turn(),p=>essayer(de,vers,p));return true}
+  const fenAvant=g.fen(),m=g.move({from:de,to:vers,promotion:promo||'q'});S.sel=null;
+  const att=S.p.solution[S.i],alt=((S.p.alternatives||{})[S.i])||[];
+  // Bon coup : celui de la solution, une alternative acceptée, ou n'importe quel mat.
+  if(m.san===att||alt.includes(m.san)||g.in_checkmate()){
+    S.last={from:m.from,to:m.to};S.marques={};S.fleche=null;S.ih=0;S.ist={};SON('coup',m);
+    S.i++;if(m.san!==att||S.i>=S.p.solution.length||g.game_over()){S.i=S.p.solution.length;rendre();return resolu(),true}
+    rendre();S.bloque=true;
+    coach({expr:'bravo',titre:'Bien vu !',texte:'C’est le bon coup. Regarde la réponse…'});
+    setTimeout(adverse,RM.matches?300:650);return true}
+  // Mauvais coup : on le montre un instant en rouge, puis la pièce revient.
+  S.err++;if(!S.rejeu)noter(S.n,j=>{j.err=S.err;j.id=S.p.id;if(S.rattrape)j.rattrape=true});
+  if(E.erreur)E.erreur();
+  let x=null;try{x=E.expliqueCoup&&E.expliqueCoup({qui:'morra',fen:fenAvant,coup:m.san,pov:m.color,qualite:'mauvais'})}catch(e){}
+  S.last={from:m.from,to:m.to};S.marques={[m.to]:'faux'};S.bloque=true;rendre();
+  coach({expr:'oups',titre:esc(m.san)+' ne marche pas',texte:(x&&x.texte?x.texte+' ':'')+'Essaie encore !',pourquoi:x&&x.pourquoi});
+  setTimeout(()=>{g.undo();const h=new Chess(S.p.fen),d=h.move(S.p.dernier);S.last={from:d.from,to:d.to};S.marques={};
+    animer(m,()=>{S.bloque=false;rendre();boutons()},true)},RM.matches?350:650);
+  return true;
+}
+function adverse(){
+  const s=S.p.solution[S.i],m=S.c.move(s);S.i++;S.last={from:m.from,to:m.to};
+  animer(m,()=>{S.bloque=false;rendre();SON('coup',m);
+    coach({expr:'reflechit',voix:false,titre:'Les '+NOM[m.color]+' répondent '+esc(m.san),texte:'Continue : trouve le coup suivant.'});boutons()});
+}
+function demanderPromo(col,cb){
+  const pr=$('promo');pr.style.display='grid';
+  $('promoBtns').innerHTML=['q','r','b','n'].map(p=>`<button data-p="${p}" aria-label="${FRP[p]}"><span class="pc pm ${col}${p}"></span></button>`).join('');
+  // Le « click » du toucher qui a ouvert ce choix arrive juste après : on l'ignore (sinon le choix se refermerait aussitôt).
+  const t0=Date.now();
+  pr.onclick=e=>{const b=e.target.closest('button');if(!b&&Date.now()-t0<500)return;pr.style.display='none';if(b)cb(b.dataset.p);else{S.sel=null;rendre()}};
+}
+function clic(sq){
+  if(S.bloque||S.fini)return;const g=S.c,p=g.get(sq);
+  if(S.sel&&S.sel!==sq&&essayer(S.sel,sq))return;
+  S.sel=(p&&p.color===g.turn()&&S.sel!==sq)?sq:null;rendre();
+}
+let drag=null;
+bEl.addEventListener('pointerdown',e=>{
+  const el=e.target.closest('.sq');if(!el||e.button>0)return;
+  const sq=el.dataset.sq,g=S.c,p=g.get(sq);
+  drag={sq,x:e.clientX,y:e.clientY,moved:false,can:!S.bloque&&!S.fini&&p&&p.color===g.turn(),gh:null,el,p};
+  bEl.setPointerCapture(e.pointerId);
+  if(drag.can&&S.sel!==sq){S.sel=sq;drag.fresh=true;const d=drag,re=()=>{rendre();d.el=sqs.querySelector(`[data-sq="${sq}"]`)};if(e.pointerType==='touch')requestAnimationFrame(re);else re()}
+});
+bEl.addEventListener('pointermove',e=>{
+  if(!drag||!drag.can)return;
+  if(!drag.moved&&Math.hypot(e.clientX-drag.x,e.clientY-drag.y)>6){
+    drag.moved=true;const gh=document.createElement('span');gh.className='pm ghost '+drag.p.color+drag.p.type;
+    gh.style.fontSize=(bEl.clientWidth*0.1125)+'px';document.body.appendChild(gh);drag.gh=gh;drag.el.classList.add('drag')}
+  if(drag.gh){drag.gh.style.left=e.clientX+'px';drag.gh.style.top=e.clientY+'px'}
+});
+function finGlisse(e,annule){
+  if(!drag)return;const d=drag;drag=null;if(d.gh)d.gh.remove();
+  if(annule){rendre();return}
+  const el=document.elementFromPoint(e.clientX,e.clientY),t=el&&el.closest&&el.closest('.sq'),to=t&&bEl.contains(t)?t.dataset.sq:null;
+  if(d.moved){if(!to||to===d.sq||!essayer(d.sq,to))rendre();return}
+  if(d.fresh)return;
+  clic(to||d.sq);
+}
+bEl.addEventListener('pointerup',e=>finGlisse(e,false));
+bEl.addEventListener('pointercancel',e=>finGlisse(e,true));
+if(E.toucherPiece)E.toucherPiece(bEl,sq=>{const p=S.c&&S.c.get(sq);return !S.bloque&&!S.fini&&!!p&&p.color===S.c.turn()});
+
+/* ---------- indices et solution ---------- */
+function indice(){
+  if(S.bloque||S.fini)return;
+  const fen=S.c.fen(),coup=S.p.solution[S.i];
+  if(S.ih>=2)return voirSolution();
+  // Deux étapes : la pièce à jouer, puis la flèche (niveaux 2 et 3 de Echecs.indice).
+  if(!S.ist.cle)S.ist={cle:fen+'|'+coup,niveau:1};
+  const r=E.indice?E.indice(S.ist,fen,coup):null;S.ih++;S.ind++;
+  if(!S.rejeu)noter(S.n,j=>{j.ind=S.ind;j.id=S.p.id;if(S.rattrape)j.rattrape=true});
+  const m=new Chess(fen).move(coup);
+  if(S.ih===1){S.marques={[m.from]:'indp'};S.fleche=null}else{S.marques={[m.from]:'indp'};S.fleche={de:m.from,vers:m.to}}
+  rendre();coach({expr:'astuce',titre:S.ih===1?'Indice':'Deuxième indice',texte:esc(r&&r.texte||'')});boutons();
+}
+function voirSolution(){
+  S.vu=true;S.bloque=true;S.marques={};S.fleche=null;
+  if(!S.rejeu)noter(S.n,j=>{if(!FINI.includes(j.etat))j.etat='vu';j.id=S.p.id;if(S.rattrape)j.rattrape=true});
+  coach({expr:'explique',titre:'Voici la solution',texte:esc(S.p.solution.slice(S.i).join(' '))});boutons();
+  const suite=()=>{if(S.i>=S.p.solution.length){S.bloque=false;S.fini=true;rendre();bilan('vu');return}
+    const m=S.c.move(S.p.solution[S.i]);S.i++;S.last={from:m.from,to:m.to};animer(m,()=>{rendre();SON('coup',m);setTimeout(suite,RM.matches?200:700)})};
+  setTimeout(suite,300);
+}
+function resolu(){
+  S.fini=true;S.bloque=false;S.marques={[S.last.to]:'bon'};S.fleche=null;rendre();
+  const etat=S.err||S.ind?'resolu':'premier';
+  if(!S.rejeu){const t=Cal.aujourdhui();
+    noter(S.n,(j,s)=>{if(j.etat!=='vu'&&!FINI.includes(j.etat))j.etat=etat;j.id=S.p.id;
+      if(S.n<t)j.rattrape=true;
+      // La série : seulement le problème du jour, sans avoir vu la solution.
+      else if(S.n===t&&j.etat!=='vu'&&s.derniere!==cleDe(t)){s.serie=s.derniere===cleDe(t-1)?s.serie+1:1;s.derniere=cleDe(t);s.record=Math.max(s.record,s.serie)}})}
+  if(E.actif)E.actif();
+  if(E.fete)E.fete(etat==='premier'?'Du premier coup !':'Résolu !');else SON('son','reussite');
+  bilan(S.rejeu?etat:(lire().jours[cleDe(S.n)]||{}).etat||etat);
+  stats();
+}
+/* ---------- bilan : explication et partie d'origine ---------- */
+function origine(){const s=S.p.source||{};
+  if(s.partie)return `Tiré ${s.variante!=null?'d’une variante de la partie':'de la partie'} <b>${esc(s.joueurs)}</b>, ${esc(s.lieu)}, ${esc(s.annee)}.`;
+  if(s.ouverture)return `Tiré du piège <b>${esc(s.nom)}</b>.`;
+  return `Problème <b>${esc(S.p.id.slice(2))}</b> de la base Lichess.`}
+function bilan(etat){
+  const p=S.p,th=p.theme.split(' · ')[0],T=window.THEMES_PB||{};
+  const titre=etat==='vu'?'Voici la solution':etat==='premier'?'Du premier coup !':'Résolu !';
+  let texte='';
+  if(S.champ||p.explication)texte=esc(p.explication||'');
+  else texte=(etat==='vu'?'':'Bravo, tu as trouvé ')+(etat==='vu'?'C’était un problème de type « '+esc(p.theme)+' ». ':'un problème de type « '+esc(p.theme)+' ». ')+esc(T[th]||'');
+  if(S.champ&&T[th])texte+=` <span class="src">Thème : <b>${esc(p.theme)}</b>.</span>`;
+  texte+=`<span class="src">${origine()}</span>`;
+  coach({expr:etat==='vu'?'explique':'bravo',titre:esc(titre),texte,suite:`<p class="ct" style="margin-top:6px">Solution : <b>${esc(p.solution.join(' '))}</b></p>`});
+  boutons();
+}
+function coach(o){if(E.coach)E.coach($('coach'),Object.assign({qui:'morra',auto:true,cle:S.p&&S.p.id},o))}
+
+/* ---------- boutons ---------- */
+function boutons(){
+  const a=$('actions'),s=S.p&&S.p.source||{};let h='';
+  if(!S.fini){h+=`<button type="button" id="bIndice"${S.bloque&&!S.vu?' disabled':''}>${S.ih>=2?'Voir la solution':S.ih===1?'💡 Indice : la flèche':'💡 Indice'}</button>`}
+  else{
+    if(s.partie)h+=`<a class="p" href="../parties/#${encodeURIComponent(s.partie)}/${s.coup+1}">Voir dans la partie</a>`;
+    else if(s.ouverture)h+=`<a class="p" href="../ouvertures/#${encodeURIComponent(s.ouverture)}/${s.variante}">Voir l’ouverture</a>`;
+    h+=`<button type="button" id="bPartage">Partager</button><button type="button" id="bRejouer">Rejouer</button>`;
+  }
+  if(S.vu&&!S.fini)h='';
+  a.innerHTML=h;
+  const bi=$('bIndice');if(bi)bi.onclick=indice;
+  const bp=$('bPartage');if(bp)bp.onclick=partager;
+  const br=$('bRejouer');if(br)br.onclick=()=>charger(S.n,{rejeu:true});
+  stats();
+}
+/* ---------- partage ---------- */
+function texteEtat(j){return j.etat==='premier'?'✅ du premier coup':j.etat==='resolu'?'✅ résolu'+(j.err?` (${j.err} erreur${j.err>1?'s':''})`:'')+(j.ind?' avec indice':''):j.etat==='vu'?'👀 solution vue':'⏳ à résoudre'}
+async function partager(){
+  const s=lire(),j=s.jours[cleDe(S.n)]||{},se=serie(s);
+  const url=new URL('./',location.href).href;
+  const txt=`PawnFish · Problème du ${dateTxt(S.n)} · ${texteEtat(j)} · 🔥 ${se} jour${se>1?'s':''}`;
+  const msg=$('partage-msg');
+  try{if(navigator.share){await navigator.share({title:'PawnFish · Problème du jour',text:txt,url});return}}catch(e){if(e&&e.name==='AbortError')return}
+  try{await navigator.clipboard.writeText(txt+'\n'+url);msg.textContent='Résultat copié : colle-le où tu veux.'}
+  catch(e){msg.textContent=txt+' '+url}
+}
+/* ---------- série, compte à rebours, 7 derniers jours ---------- */
+function stats(){
+  const s=lire(),se=serie(s),t=Cal.aujourdhui(),jt=s.jours[cleDe(t)]||{};
+  $('sSerie').textContent='🔥 '+se;$('sSerie').nextElementSibling.textContent=se>1?'jours de suite':'jour de suite';
+  $('sRecord').textContent=Math.max(s.record,se)+(Math.max(s.record,se)>1?' jours':' jour');
+  const b2=$('bPartage2');b2.hidden=!FINI.includes(jt.etat);b2.onclick=()=>{if(S.n!==t)charger(t);partager()};
+  let h='';
+  for(let n=t-1;n>=t-7;n--){if(n<0)break;const p=Cal.probleme(DATA,n),j=s.jours[cleDe(n)]||{},f=FINI.includes(j.etat);
+    h+=`<li${n===S.n?' class="cur"':''}><span class="dt">${esc(dateTxt(n,true).replace(/^\w/,c=>c.toUpperCase()))}</span><span class="niv ${p.p.niveau}">${NIV[p.p.niveau]}</span><span class="et">${p.champion?'Champions · ':''}${f?texteEtat(j):'À faire'}</span><button type="button" data-n="${n}">${f?'Revoir':'Résoudre'}</button></li>`}
+  $('jours').innerHTML=h||'<li class="sm">Les problèmes des jours passés apparaîtront ici.</li>';
+}
+$('jours').addEventListener('click',e=>{const b=e.target.closest('button[data-n]');if(!b)return;charger(+b.dataset.n);if(E.versWs)E.versWs(null,true)});
+function rebours(){
+  const d=new Date(),m=new Date(d.getFullYear(),d.getMonth(),d.getDate()+1),r=Math.max(0,Math.floor((m-d)/1000));
+  const p=x=>String(x).padStart(2,'0');$('rebours').textContent=`${p(Math.floor(r/3600))}:${p(Math.floor(r/60)%60)}:${p(r%60)}`;
+  // Minuit passé : nouveau problème (si celui affiché n'est pas en cours).
+  const t=Cal.aujourdhui();if(DATA&&t!==rebours.t){const avant=rebours.t;rebours.t=t;if(avant!=null){if(S.n===avant&&(S.fini||S.i===0))charger(t);else stats()}}
+}
+
+/* ---------- démarrage ---------- */
+fetch('problemes.json').then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(d=>{
+  DATA=d;rebours.t=Cal.aujourdhui();charger(rebours.t);rebours();setInterval(rebours,1000);
+}).catch(err=>{console.error(err);$('consigne').innerHTML='<span>Le problème n’a pas pu être chargé. Vérifie ta connexion puis recharge la page.</span>'});
+})();
+</script>
+</body>
+</html>
