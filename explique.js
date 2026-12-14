@@ -247,7 +247,9 @@
         while (true) { const t = sqOf(x, y); if (!t) break; if (B1[t]) { if (!P1) P1 = t; else { P2 = t; break; } } x += a; y += b; }
         if (!P1 || !P2 || B1[P1].c !== lui || B1[P2].c !== lui || B1[P1].t === 'p') continue;
         const v1 = B1[P1].t, v2 = B1[P2].t;
-        if (v1 !== 'k' && v2 === 'k') { add('clouage', 1, { absolu: true, piece: mover, cloue: pc(P1), derriere: pc(P2) }); break; }
+        // ligne : la pièce clouée peut encore glisser sur la ligne du clouage (et prendre la pièce qui la cloue).
+        const ligne = v1 === 'q' || (v1 === 'r' && (a === 0 || b === 0)) || (v1 === 'b' && a !== 0 && b !== 0);
+        if (v1 !== 'k' && v2 === 'k') { add('clouage', 1, { absolu: true, ligne, piece: mover, cloue: pc(P1), derriere: pc(P2) }); break; }
         if (v1 !== 'k' && v2 !== 'p' && VAL[v2] > VAL[v1] && VAL[v2] >= VAL[mover.t]) { add('clouage', 1, { absolu: false, piece: mover, cloue: pc(P1), derriere: pc(P2) }); break; }
         if ((v1 === 'k' || VAL[v1] > VAL[v2]) && v2 !== 'p' && v2 !== 'k' && seeB(B1, m.to, lui) <= 0) { add('enfilade', 1, { piece: mover, devant: pc(P1), derriere: pc(P2) }); break; }
       }
@@ -351,7 +353,8 @@
     echecDecouverte: (x, k) => [`Échec à la découverte : en bougeant, ${nomP(k.mover, k)} ouvre la ligne ${de_(nomP(x.par, k))}.`, `${cap(nomP(x.par, k))} donne échec grâce à ce coup : c’est un échec à la découverte.`],
     attaqueDecouverte: (x, k) => [`Attaque à la découverte : en bougeant, ${nomP(k.mover, k)} libère la ligne ${de_(nomP(x.par, k))}, qui attaque maintenant ${nomP(x.cible, k)}.`, `${cap(nomP(k.mover, k))} s’écarte et démasque ${nomP(x.par, k)} : ${nomP(x.cible, k)} est attaqué${e_(x.cible)}.`],
     fourchette: (x, k) => { const t = et(x.cibles.slice(0, 2).map(p => nomP(p, k, p.t !== 'k'))); return [`Fourchette : ${nomP(x.piece, k)} attaque en même temps ${t}.`, `${cap(nomP(x.piece, k))} fait une fourchette sur ${t} : impossible de tout sauver.`, `Double attaque ${de_(nomP(x.piece, k))} sur ${t}.`]; },
-    clouage: (x, k) => x.absolu ? [`${cap(nomP(x.piece, k))} cloue ${nomP(x.cloue, k)} sur ${roiDu(x.derriere.c, k)} : ${le(x.cloue)} bouger serait illégal.`, `Clouage : ${nomP(x.cloue, k)} ne peut plus bouger, car ${roiDu(x.derriere.c, k)} est juste derrière.`]
+    clouage: (x, k) => x.absolu && x.ligne ? [`${cap(nomP(x.piece, k))} cloue ${nomP(x.cloue, k)} sur ${roiDu(x.derriere.c, k)} : ${FEM[x.cloue.t] ? 'elle' : 'il'} ne peut bouger que sur cette ligne, sinon son roi serait en échec.`, `Clouage : ${nomP(x.cloue, k)} ne peut bouger que sur cette ligne, car ${roiDu(x.derriere.c, k)} est juste derrière.`]
+      : x.absolu ? [`${cap(nomP(x.piece, k))} cloue ${nomP(x.cloue, k)} sur ${roiDu(x.derriere.c, k)} : ${le(x.cloue)} bouger serait illégal.`, `Clouage : ${nomP(x.cloue, k)} ne peut plus bouger, car ${roiDu(x.derriere.c, k)} est juste derrière.`]
       : [`${cap(nomP(x.piece, k))} cloue ${nomP(x.cloue, k)} : s’${FEM[x.cloue.t] ? 'elle' : 'il'} bouge, ${nomP(x.derriere, k)} sera attaqué${e_(x.derriere)}.`, `Clouage : ${nomP(x.cloue, k)} protège ${nomP(x.derriere, k)} et ne peut plus bouger sans risque.`],
     enfilade: (x, k) => [`Enfilade : ${nomP(x.piece, k)} attaque ${nomP(x.devant, k, x.devant.t !== 'k')}, et ${nomP(x.derriere, k)} se trouve juste derrière.`, `Une enfilade ! Quand ${nomP(x.devant, k, x.devant.t !== 'k')} s’écartera, ${nomP(x.derriere, k)} restera sans défense.`],
     gain: (x, k) => x.gain >= VAL[x.prise.t] ? [`Ce coup gagne ${nomP(x.prise, k)}, qui n’était pas assez défendu${e_(x.prise)}.`, `Prise gratuite : ${nomP(x.prise, k)} n’avait pas assez de défenseurs.`, `Bien vu : ${nomP(x.prise, k)} n’était pas protégé${e_(x.prise)}.`]

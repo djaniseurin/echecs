@@ -216,6 +216,7 @@ async function resultat(x,r){
   if(rep&&rep.piece==='k'&&!/O-O/.test(rep.san)&&roq.test(droits))return `Le roi ${COUL[lui][0]} doit bouger : il ne pourra plus roquer et reste coincé au centre.`;
   return `La suite donne aux ${CAMP[moi]} une position gagnante.`;
 }
+const TACTIQUES=['mat','doubleEchec','echecDecouverte','attaqueDecouverte','fourchette','clouage','enfilade','gain','piegee','menaceMat','promotion'];
 let CACHE_SUITE={},E0=null;
 const moteurPrincipal=()=>E0||(E0=moteur());
 async function expliquer(x,r){
@@ -226,7 +227,10 @@ async function expliquer(x,r){
       if(!t){const f=phraseCoup(fen,s);t=f.t;
         if(i===0&&generique(f.motifs,x,r)){t=await resultat(x,r);resume=true}
         // Le premier coup résume déjà la suite : un simple échec plus loin n'apporte rien.
-        else if(i>0&&resume&&f.motifs.every(m=>m.id==='echec'||m.signe<=0))t=null}
+        else if(i>0&&resume&&f.motifs.every(m=>m.id==='echec'||m.signe<=0))t=null;
+        // Problème de mat : un échec sans motif tactique (colonne ouverte, simple échec…) est dit par son effet.
+        else if(i>0&&r.mat!=null&&/\+$/.test(s)&&!f.motifs.some(m=>m.signe>0&&TACTIQUES.includes(m.id))){
+          const roi=new Chess(fen).turn()==='w'?'noir':'blanc';t=`Le roi ${roi} est chassé, et le mat suit.`}}
       if(t||i===0)parts.push({s,t})}
     c.move(s)}
   // Un coup du joueur sans phrase précise (coup calme) : il prépare le coup suivant de la solution.

@@ -27,6 +27,12 @@ motif('Fourchette de la dame (roi + tour)', 'r3k3/8/8/8/8/8/8/4K2Q w - - 0 1', '
 motif('Pas de fourchette si la pièce est perdue', 'r3k3/8/n7/1N6/8/8/8/4K3 w - - 0 1', 'Nc7+', [], 'fourchette');
 motif('Clouage absolu (cavalier sur le roi)', '4k3/8/2n5/8/8/8/8/4KB2 w - - 0 1', 'Bb5', 'clouage');
 motif('Clouage relatif (cavalier sur la dame)', '3qk3/8/5n2/8/8/8/8/2B1K3 w - - 0 1', 'Bg5', 'clouage');
+// Tour clouée qui peut encore prendre la tour qui la cloue : pas de « la bouger serait illégal ».
+{ const fen = '4k3/4r3/8/8/8/8/8/K6R w - - 0 1', r = X.expliquer(fen, 'Re1', { qualite: 'bon' }), A = X.analyser(fen, 'Re1');
+  const cl = A && A.motifs.find(m => m.id === 'clouage');
+  verifier('Tour clouée qui peut prendre la tour qui la cloue', cl && cl.ligne && r && !/illégal/.test(r.phrase) && /ne peut bouger que sur cette ligne/.test(r.phrase), r && r.phrase);
+  const r2 = X.expliquer('4k3/8/2n5/8/8/8/8/4KB2 w - - 0 1', 'Bb5', { qualite: 'bon' });
+  verifier('Cavalier cloué : il ne peut pas bouger du tout', r2 && !/que sur cette ligne/.test(r2.phrase), r2 && r2.phrase); }
 motif('Clouage de la dame sur le roi', '1K6/8/8/8/k2q4/8/8/7R w - - 0 1', 'Rh4', 'clouage');
 motif('Enfilade (roi puis dame)', '7K/8/8/8/q2k4/8/8/7R w - - 0 1', 'Rh4+', 'enfilade');
 motif('Enfilade du fou (dame puis tour)', '7k/8/r7/1q6/8/8/8/3BK3 w - - 0 1', 'Be2', 'enfilade');
