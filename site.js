@@ -27,9 +27,11 @@
 // window.Echecs.erreur() : son d'erreur + courte vibration (Android).
 (function(){
   const E=window.Echecs=window.Echecs||{};
-  const RKEY='echecs-reglages-v1',DEF={notation:'int',theme:'vert',son:true,vibr:true,objectif:5,expl:'debutant',explAuto:true};
+  const RKEY='echecs-reglages-v1',DEF={notation:'int',theme:'vert',son:true,vibr:true,objectif:5,expl:'debutant',explAuto:true,coachProbleme:'morra'};
   E.RKEY=RKEY;E.DEF=DEF;
   E.reglages=()=>{let r={};try{r=JSON.parse(localStorage.getItem(RKEY)||'{}')||{}}catch(e){}return Object.assign({},DEF,r)};
+  // Le joueur a-t-il déjà choisi lui-même ce réglage (et pas seulement la valeur par défaut) ?
+  E.reglageChoisi=k=>{try{const r=JSON.parse(localStorage.getItem(RKEY)||'{}');return !!r&&Object.prototype.hasOwnProperty.call(r,k)}catch(e){return false}};
   E.setReglage=(k,v)=>{const r=E.reglages();r[k]=v;try{localStorage.setItem(RKEY,JSON.stringify(r))}catch(e){}return r};
 
   let ctx=null;
@@ -273,6 +275,15 @@
     morra:{nom:'Morra',section:'Accueil et Réglages'},philidor:{nom:'Philidor',section:'Bases'},najdorf:{nom:'Najdorf',section:'Ouvertures'},
     alfil:{nom:'Alfil',section:'Parties célèbres'},nimzo:{nom:'Nimzo',section:'Analyse'}
   };
+  // Coach des problèmes (page Problème du jour) : animal et caractère de chaque mascotte, coach choisi dans les Réglages.
+  const CARAC={morra:['le pion-poisson','Accueillant et taquin, il dédramatise tes erreurs.'],
+    philidor:['le hibou','Professeur patient, il t’explique pas à pas, sans te presser.'],
+    najdorf:['le dragon','Plein d’énergie, il t’encourage à fond et adore l’attaque.'],
+    alfil:['l’éléphant','Conteur à la mémoire d’éléphant, il te parle des coups des grands champions.'],
+    nimzo:['le renard','Enquêteur rusé, il passe tes coups à la loupe et flaire chaque piège.']};
+  for(const q in CARAC){E.MASCOTTES[q].animal=CARAC[q][0];E.MASCOTTES[q].caractere=CARAC[q][1]}
+  E.COACHS=['morra','philidor','najdorf','alfil','nimzo'];
+  E.coachProbleme=()=>{const q=E.reglages?E.reglages().coachProbleme:'morra';return E.MASCOTTES[q]?q:'morra'};
   const EXPR=['explique','reflechit','bravo','oups','astuce'];
   E.mascotte=(qui,expr)=>BASE+qui+'/'+(EXPR.includes(expr)?expr:'explique')+'.svg';
   // Petites phrases de chaque mascotte : le ton change, le fond reste le même.

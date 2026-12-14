@@ -44,6 +44,8 @@ legend{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)
 .opt:has(input:checked){border-color:var(--g);background:#34402a}
 .opt:has(input:focus-visible){outline:2px solid var(--g);outline-offset:2px}
 .opt b{display:block;font-weight:800}
+.coachsR .opt img{width:48px;height:48px;flex:none}
+.coachsR .opt small{color:var(--g)}
 .opt small{display:block;color:var(--mute);font-size:14.5px;font-weight:700;letter-spacing:.2px}
 .opt .ok{margin-left:auto;width:22px;height:22px;border-radius:50%;border:2px solid var(--dim);flex:none;display:grid;place-items:center}
 .opt:has(input:checked) .ok{border-color:var(--g);background:var(--g)}
@@ -129,6 +131,13 @@ section{container-type:inline-size}
   <div class="exex" id="explEx"></div>
 </section>
 
+<section aria-labelledby="hCoach">
+  <h2 id="hCoach">Coach des problèmes</h2>
+  <p class="aide">La mascotte qui t’accompagne dans le Problème du jour&nbsp;: indices, explications de tes erreurs et félicitations.</p>
+  <fieldset class="choix coachsR" id="coachsR"><legend>Coach des problèmes</legend></fieldset>
+  <div class="exex" id="coachEx" aria-live="polite"></div>
+</section>
+
 <section aria-labelledby="hTh">
   <h2 id="hTh">Couleurs de l’échiquier</h2>
   <p class="aide">Pour tous les échiquiers du site.</p>
@@ -202,8 +211,13 @@ if(E.coach)E.coach($('intro'),{qui:'morra',expr:'explique',texte:'Tes choix sont
 $('themes').insertAdjacentHTML('beforeend',Object.entries(E.THEMES).map(([k,[l,d,n]])=>
   `<label class="opt"><input type="radio" name="theme" value="${k}"><span class="mini" style="--l:${l};--d:${d}"><i class="pm wn"></i></span><b>${n}</b><i class="ok"></i></label>`).join(''));
 
+// Coach des problèmes : les 5 mascottes
+$('coachsR').insertAdjacentHTML('beforeend',(E.COACHS||[]).map(q=>{const m=E.MASCOTTES[q];
+  return `<label class="opt"><input type="radio" name="coachProbleme" value="${q}"><img src="${E.mascotte(q,'explique')}" alt="" width="200" height="200" aria-hidden="true"><span><b>${m.nom}</b><small>${m.animal}</small></span><i class="ok"></i></label>`}).join(''));
+function apercuCoach(){const q=E.coachProbleme();if(E.coach)E.coach($('coachEx'),{qui:q,expr:'oups',auto:true,cle:'apercu-coach',titre:E.MASCOTTES[q].nom,texte:'Ce coup laisse ta dame sans défense.'})}
 function afficher(){
   const r=E.reglages();
+  document.querySelectorAll('input[name=coachProbleme]').forEach(i=>i.checked=i.value===E.coachProbleme());apercuCoach();
   document.querySelectorAll('input[name=notation]').forEach(i=>i.checked=i.value===r.notation);
   document.querySelectorAll('input[name=theme]').forEach(i=>i.checked=i.value===r.theme);
   $('son').checked=!!r.son;$('vibr').checked=!!r.vibr;
@@ -221,7 +235,8 @@ if(!navigator.vibrate){$('vibr').disabled=true;$('vibrAide').textContent='Ton ap
 
 document.addEventListener('change',e=>{
   const i=e.target;
-  if(i.name==='notation'){E.setReglage('notation',i.value);msg(i.value==='fr'?'Notation française choisie.':'Notation internationale choisie.')}
+  if(i.name==='coachProbleme'){E.setReglage('coachProbleme',i.value);apercuCoach();msg(E.MASCOTTES[i.value].nom+' sera ton coach des problèmes.')}
+  else if(i.name==='notation'){E.setReglage('notation',i.value);msg(i.value==='fr'?'Notation française choisie.':'Notation internationale choisie.')}
   else if(i.name==='expl'){E.setReglage('expl',i.value);apercuExpl();msg(i.value==='confirme'?'Explications pour joueurs confirmés.':'Explications pour débutants.')}
   else if(i.id==='explAuto'){E.setReglage('explAuto',i.checked);apercuExpl();msg(i.checked?'Les mascottes expliquent chaque coup.':'Les mascottes montrent la catégorie ; touche « Pourquoi ? » pour l’explication.')}
   else if(i.name==='theme'){E.setReglage('theme',i.value);appliquerTheme(i.value)}

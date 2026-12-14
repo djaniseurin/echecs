@@ -106,6 +106,41 @@ footer.band{padding-bottom:60px;margin-top:22px}
   html.travail #pws .ws-head{padding-top:0;justify-content:center;flex-wrap:nowrap}
   #consigne{font-size:14px;padding:4px 10px}
 }
+/* Avatar du coach (en haut) : « Changer » rouvre l'écran de choix */
+.cav{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 10px 0 4px;margin-left:auto;border-radius:22px;background:var(--pan);box-shadow:none;font-size:13.5px;font-weight:800;color:var(--mute)}
+.cav img{width:34px;height:34px;flex:none}
+.cav span{text-decoration:underline;text-underline-offset:2px}
+.cav:hover span{color:#fff}
+.wb-x .cav{flex-direction:column;justify-content:center;min-height:44px;height:44px;min-width:44px;padding:0 2px;background:none;gap:0;font-size:10.5px;line-height:1.1;margin:0}
+.wb-x .cav img{width:28px;height:28px}
+.wb-x .niv{padding:0 7px;font-size:12px}
+html.travail nav.top .wbar .wb-x{gap:3px}
+/* Écran « Choisis ton coach » */
+#choix{padding-top:clamp(14px,3vw,34px);padding-bottom:20px}
+#choix h1{font-size:clamp(26px,1.2rem + 2.4vw,40px)}
+#choix .sous{color:var(--mute);margin:8px 0 18px;max-width:60ch;font-size:clamp(15px,.9rem + .3vw,17px)}
+.coachs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media(min-width:700px){.coachs{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(min-width:960px){.coachs{grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}}
+.cc{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;gap:2px;background:var(--pan);border:3px solid transparent;border-radius:14px;padding:12px 10px 14px;cursor:pointer;min-height:44px;transition:border-color .15s,background .15s}
+.cc input{position:absolute;opacity:0;pointer-events:none}
+.cc img{width:clamp(72px,20vw,120px);height:auto;aspect-ratio:1;margin-bottom:6px;filter:drop-shadow(0 4px 3px rgb(0 0 0 / .35))}
+.cc b{font-family:Montserrat,sans-serif;font-size:18px;font-weight:800}
+.cc small{color:var(--g);font-weight:800;font-size:13.5px}
+.cc span{color:var(--mute);font-size:14px;line-height:1.35;margin-top:4px}
+.cc:has(input:checked){border-color:var(--g);background:#34402a}
+.cc:has(input:checked) span{color:var(--ink)}
+.cc:has(input:focus-visible){outline:3px solid #5aa7ff;outline-offset:2px}
+@media(hover:hover){.cc:hover{background:var(--row)}.cc:has(input:checked):hover{background:#3a4a2c}}
+.cc:has(input:checked) img{animation:mascPop .35s cubic-bezier(.3,1.6,.5,1)}
+@media(prefers-reduced-motion:reduce){.cc:has(input:checked) img{animation:none}}
+@media(max-width:400px){.coachs{gap:8px}.cc{padding:10px 6px 12px}.cc b{font-size:16.5px}.cc span{font-size:13px}}
+#choixApercu{margin-top:16px;max-width:640px}
+#choixApercu .coachm{--masc:56px}
+.choix-bas{position:sticky;bottom:var(--bar-h,0px);z-index:6;display:flex;flex-direction:column;align-items:center;gap:2px;margin-top:16px;padding:12px 0 calc(8px + env(safe-area-inset-bottom,0px));background:linear-gradient(to bottom,#312e2b00,var(--bg) 22%)}
+#bChoisir{width:min(100%,420px);min-height:56px;border-radius:12px;background:var(--gb);box-shadow:0 4px 0 var(--gbd,#45753c);color:#fff;font-size:18px;font-weight:800}
+#bPlusTard{min-height:44px;background:none;box-shadow:none;color:var(--mute);font-weight:700;font-size:14.5px;text-decoration:underline;text-underline-offset:3px;padding:0 12px}
+@media(min-width:960px){.choix-bas{position:static;background:none;align-items:flex-start}}
 /* Boutons d'action */
 .pz-bt{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
 .pz-bt button,.pz-bt a{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:0 16px;border:0;border-radius:10px;background:var(--row);color:#fff;font:inherit;font-weight:800;font-size:15px;text-decoration:none;cursor:pointer;box-shadow:0 3px 0 #0003;white-space:nowrap}
@@ -133,8 +168,15 @@ footer.band{padding-bottom:60px;margin-top:22px}
 <body>
 <script src="../splash.js"></script>
 <nav class="top"><div class="nav"><a class="brand" href="../"><img src="../icons/favicon.svg" alt="" width="34" height="34"><b>PawnFish</b></a><div class="site"><a href="../bases/">Base<span class="lg">&nbsp;des échecs</span></a><a href="../ouvertures/">Ouvertures</a><a href="../parties/">Parties<span class="lg">&nbsp;célèbres</span></a><a href="../analyse/">Analyse</a><a class="on" href="../probleme/">Problème<span class="lg">&nbsp;du jour</span></a></div><a class="gear" href="../reglages/" aria-label="Réglages" title="Réglages"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></a></div></nav>
+<section class="band" id="choix" hidden aria-labelledby="choixT"><div class="in">
+  <h1 id="choixT">Choisis ton coach</h1>
+  <p class="sous">Il t’accompagnera dans tes problèmes&nbsp;: indices, explications de tes erreurs et félicitations.</p>
+  <div class="coachs" id="coachs" role="radiogroup" aria-labelledby="choixT"></div>
+  <div id="choixApercu" aria-live="polite"></div>
+  <div class="choix-bas"><button type="button" id="bChoisir">Choisir Morra</button><button type="button" id="bPlusTard">Choisir plus tard</button></div>
+</div></section>
 <section class="band ws-vue" id="plateau" data-wb-titre="Problème du jour" data-wb-retour="../"><div class="in ws" id="pws" data-plus="Ta série et les 7 derniers jours">
-  <div class="ws-head"><h1 class="ws-opt" id="ptitre">Problème du jour</h1><p id="consigne"><i class="pm wk" aria-hidden="true"></i><span>Chargement du problème…</span></p><span class="niv" id="niv" data-wb="choix" hidden></span><p id="rattr" hidden></p></div>
+  <div class="ws-head"><h1 class="ws-opt" id="ptitre">Problème du jour</h1><p id="consigne"><i class="pm wk" aria-hidden="true"></i><span>Chargement du problème…</span></p><span class="niv" id="niv" data-wb="choix" hidden></span><button type="button" class="cav" id="bCoach" data-wb="choix"><img id="cavImg" src="../mascottes/morra/explique.svg" alt="" width="200" height="200"><span>Changer</span></button><p id="rattr" hidden></p></div>
   <div class="ws-board"><div id="board" class="ws-sq"><div id="sqs"></div><svg id="arrows" viewBox="0 0 800 800" aria-hidden="true"></svg><div id="promo"><div id="promoBtns"></div></div></div></div>
   <div class="card ws-exp" id="coach" aria-live="polite"></div>
   <div class="ws-ctl pz-bt" id="actions"></div>
@@ -205,14 +247,14 @@ function charger(n,o){
     const h=S.c.history({verbose:true}),lm=h[h.length-1];S.last=lm&&{from:lm.from,to:lm.to};S.i=p.solution.length;S.fini=true;S.vu=j.etat==='vu';S.bloque=false;
     rendre();bilan(j.etat);return}
   rendre();
-  coach({expr:'explique',voix:false,titre:esc(r.champion?'Le problème des champions':'Problème du '+dateTxt(n)),
-    texte:`${r.champion?'Tiré d’une partie célèbre.':'Tiré d’une vraie partie en ligne.'} Les ${NOM[m0.color]} jouent ${esc(p.dernier)}, regarde bien…`});
+  coach({expr:'explique',titre:esc(r.champion?'Le problème des champions':'Problème du '+dateTxt(n)),
+    texte:`${r.champion?'Tiré d’une partie célèbre.':'Tiré d’une vraie partie en ligne.'} Les ${NOM[m0.color]} jouent ${esc(p.dernier)}…`});
   boutons();
   // Le dernier coup adverse est joué avec une petite animation, puis c'est au joueur.
   setTimeout(()=>{const m=S.c.move(p.dernier);S.last={from:m.from,to:m.to};animer(m,()=>{S.bloque=false;rendre();SON('coup',m);intro(m0);boutons()})},RM.matches?50:450);
 }
 function intro(m0){
-  coach({expr:'explique',voix:false,titre:esc(S.champ?'Le problème des champions':'Problème du '+dateTxt(S.n)),
+  coach({expr:'reflechit',titre:esc(S.champ?'Le problème des champions':'Problème du '+dateTxt(S.n)),
     texte:`${S.champ?'Tiré d’une partie célèbre.':'Tiré d’une vraie partie en ligne.'} Les ${NOM[m0.color]} viennent de jouer ${esc(S.p.dernier)} (surligné). À toi : trouve le meilleur coup pour les ${NOM[S.joueur]} !`})}
 
 /* ---------- échiquier ---------- */
@@ -275,7 +317,7 @@ function essayer(de,vers,promo){
   // Mauvais coup : on le montre un instant en rouge, puis la pièce revient.
   S.err++;if(!S.rejeu)noter(S.n,j=>{j.err=S.err;j.id=S.p.id;if(S.rattrape)j.rattrape=true});
   if(E.erreur)E.erreur();
-  let x=null;try{x=E.expliqueCoup&&E.expliqueCoup({qui:'morra',fen:fenAvant,coup:m.san,pov:m.color,qualite:'mauvais'})}catch(e){}
+  let x=null;try{x=E.expliqueCoup&&E.expliqueCoup({qui:'morra',expr:'oups',fen:fenAvant,coup:m.san,pov:m.color,qualite:'mauvais'})}catch(e){}
   S.last={from:m.from,to:m.to};S.marques={[m.to]:'faux'};S.bloque=true;rendre();
   coach({expr:'oups',titre:esc(m.san)+' ne marche pas',texte:(x&&x.texte?x.texte+' ':'')+'Essaie encore !',pourquoi:x&&x.pourquoi});
   setTimeout(()=>{g.undo();const h=new Chess(S.p.fen),d=h.move(S.p.dernier);S.last={from:d.from,to:d.to};S.marques={};
@@ -285,7 +327,7 @@ function essayer(de,vers,promo){
 function adverse(){
   const s=S.p.solution[S.i],m=S.c.move(s);S.i++;S.last={from:m.from,to:m.to};
   animer(m,()=>{S.bloque=false;rendre();SON('coup',m);
-    coach({expr:'reflechit',voix:false,titre:'Les '+NOM[m.color]+' répondent '+esc(m.san),texte:'Continue : trouve le coup suivant.'});boutons()});
+    coach({expr:'reflechit',titre:'Les '+NOM[m.color]+' répondent '+esc(m.san),texte:'Continue : trouve le coup suivant.'});boutons()});
 }
 function demanderPromo(col,cb){
   const pr=$('promo');pr.style.display='grid';
@@ -376,7 +418,10 @@ function bilan(etat){
   coach({expr:etat==='vu'?'explique':'bravo',titre:esc(titre),texte,suite:`<p class="ct" style="margin-top:6px">Solution : <b>${esc(p.solution.join(' '))}</b></p>`});
   boutons();
 }
-function coach(o){if(E.coach)E.coach($('coach'),Object.assign({qui:'morra',auto:true,cle:S.p&&S.p.id},o))}
+// Toutes les bulles du problème parlent avec le coach choisi (Réglages, coachProbleme) ; la dernière est gardée pour la redessiner si on change de coach.
+let derniere=null;
+function coach(o){derniere=o;if(E.coach)E.coach($('coach'),Object.assign({auto:true,cle:S.p&&S.p.id},o,{qui:coachQui()}))}
+const coachQui=()=>E.coachProbleme?E.coachProbleme():'morra';
 
 /* ---------- boutons ---------- */
 function boutons(){
@@ -425,8 +470,42 @@ function rebours(){
 }
 
 /* ---------- démarrage ---------- */
+/* ---------- choix du coach ---------- */
+// Au premier passage (coach jamais choisi), l'écran de choix s'affiche avant le problème ; « Changer » le rouvre à tout moment
+// sans toucher au problème en cours (seule la bulle est redessinée avec le nouveau coach).
+const M=E.MASCOTTES||{},CO=E.COACHS||['morra'];
+let choixSel='morra',premier=false,apresChoix=null;
+$('coachs').innerHTML=CO.map(q=>`<label class="cc"><input type="radio" name="coach" value="${q}"><img src="${E.mascotte(q,'explique')}" alt="" width="200" height="200" aria-hidden="true"><b>${esc(M[q].nom)}</b><small>${esc(M[q].animal)}</small><span>${esc(M[q].caractere)}</span></label>`).join('');
+function selCoach(q){choixSel=q;
+  document.querySelectorAll('#coachs input').forEach(i=>{const on=i.value===q;i.checked=on;i.parentNode.querySelector('img').src=E.mascotte(i.value,on?'bravo':'explique')});
+  $('bChoisir').textContent='Choisir '+M[q].nom;
+  if(E.coach)E.coach($('choixApercu'),{qui:q,expr:'oups',auto:true,cle:'apercu-coach',titre:'Aperçu',texte:'Ce coup laisse ta dame sans défense.'})}
+$('coachs').addEventListener('change',e=>{if(e.target.name==='coach')selCoach(e.target.value)});
+function ouvrirChoix(){
+  const q=coachQui();$('choix').hidden=false;$('plateau').hidden=true;$('serie').hidden=true;
+  $('bPlusTard').textContent=premier?'Choisir plus tard':'Garder '+M[q].nom;selCoach(q);scrollTo(0,0);
+  // Ouvert par « Changer » : le focus va sur le coach actuel (clavier, lecteur d'écran).
+  if(!premier){const i=document.querySelector('#coachs input:checked');if(i)i.focus({preventScroll:true})}
+}
+function fermerChoix(q){
+  if(E.setReglage)E.setReglage('coachProbleme',q);premier=false;
+  $('choix').hidden=true;$('plateau').hidden=false;$('serie').hidden=false;majCoach();
+  if(derniere)coach(derniere);scrollTo(0,0);
+  if(apresChoix){const f=apresChoix;apresChoix=null;f()}
+  const b=$('bCoach');if(b)b.focus({preventScroll:true});
+}
+function majCoach(){const q=coachQui();$('cavImg').src=E.mascotte(q,'explique');$('bCoach').setAttribute('aria-label','Changer de coach (coach actuel : '+M[q].nom+')')}
+$('bChoisir').onclick=()=>fermerChoix(choixSel);
+$('bPlusTard').onclick=()=>fermerChoix(premier?'morra':coachQui());
+$('bCoach').onclick=ouvrirChoix;
+majCoach();
+if(!(E.reglageChoisi&&E.reglageChoisi('coachProbleme'))){premier=true;ouvrirChoix()}
+
 fetch('problemes.json').then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(d=>{
-  DATA=d;rebours.t=Cal.aujourdhui();charger(rebours.t);rebours();setInterval(rebours,1000);
+  DATA=d;rebours.t=Cal.aujourdhui();
+  // Premier passage : le problème (et l'animation du dernier coup) commence une fois le coach choisi.
+  const go=()=>charger(rebours.t);if(premier)apresChoix=go;else go();
+  rebours();setInterval(rebours,1000);
 }).catch(err=>{console.error(err);$('consigne').innerHTML='<span>Le problème n’a pas pu être chargé. Vérifie ta connexion puis recharge la page.</span>'});
 })();
 </script>

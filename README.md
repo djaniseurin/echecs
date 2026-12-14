@@ -6,7 +6,7 @@ Un site d'entraînement aux échecs en cinq parties, installables sur téléphon
 - **Ouvertures** (`ouvertures/`) : 44 ouvertures et 140 variantes, l'idée de chaque coup, mode apprentissage, rejouer avec les Blancs ou les Noirs, révisions espacées et quiz des coups ratés.
 - **Parties célèbres** (`parties/`) : des parties historiques commentées coup par coup, avec échiquier interactif, flèches, variantes et leçons à retenir.
 - **Réglages** (`reglages/`, icône d'engrenage en haut à droite) : voir ci-dessous.
-- **Problème du jour** (`probleme/`) : une position à résoudre chaque jour, la même pour tout le monde, présentée par Morra ; série de jours, indices, partage, et les problèmes des 7 derniers jours à rattraper (voir plus bas).
+- **Problème du jour** (`probleme/`) : une position à résoudre chaque jour, la même pour tout le monde, avec le coach de ton choix (écran « Choisis ton coach » à la première visite, bouton « Changer » en haut du problème, ou section « Coach des problèmes » des Réglages ; réglage `coachProbleme`, Morra par défaut) ; série de jours, indices, partage, et les problèmes des 7 derniers jours à rattraper (voir plus bas).
 - **Analyse** (`analyse/`) : on joue les deux camps, Stockfish note chaque coup (brillant, meilleur, imprécision, erreur…), jauge d'évaluation, plans, conseils de mat et de nulle, meilleures variantes.
 
 ## Réglages, sons et sauvegarde
