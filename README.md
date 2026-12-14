@@ -93,6 +93,16 @@ node tools/precalcul.js
 
 Si on l'oublie, rien ne casse : la page recalcule elle-même les variantes modifiées, mais elle s'ouvre plus lentement.
 
+## Analyse : partie d'exemple précalculée
+
+À la première visite, la page Analyse affiche une partie d'exemple (attaque Fegatello). Son analyse (profondeur 14, trois lignes) est précalculée dans `analyse/demo-analyse.js` avec le même moteur, pour que la courbe et les verdicts s'affichent tout de suite. Si la partie d'exemple (`DEMO`) ou la profondeur (`DEPTH`) changent dans `analyse/index.html`, relance :
+
+```
+node tools/precalcul-analyse.js
+```
+
+Les analyses complètes sont aussi gardées sur l'appareil (localStorage, 300 positions au plus) : une partie déjà analysée se réaffiche tout de suite.
+
 ## Tester en local
 
 ```

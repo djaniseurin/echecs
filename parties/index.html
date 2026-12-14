@@ -347,7 +347,8 @@ function noms(g,col){const txt=col==='w'?g.blancs:g.noirs,ids=JOU&&JOU.par[g.id]
 async function load(){
   const idx=await fetch('games/index.json',{cache:'no-cache'}).then(r=>r.json());
   ORDER=idx.parties;
-  GAMES=(await Promise.all(ORDER.map(id=>fetch(`games/${id}.json`,{cache:'no-cache'}).then(r=>r.json()).catch(()=>null)))).filter(Boolean).map(prep);
+  // Les coups ne sont rejoués (prep) qu'à l'ouverture d'une partie : la liste s'affiche sans attendre chess.js.
+  GAMES=(await Promise.all(ORDER.map(id=>fetch(`games/${id}.json`,{cache:'no-cache'}).then(r=>r.json()).catch(()=>null)))).filter(Boolean);
 }
 
 /* ===== liste ===== */
@@ -357,7 +358,11 @@ function mini(fen){const rows=fen.split(' ')[0].split('/');let h='';
   return `<div class="mini" aria-hidden="true">${h}</div>`}
 function era(y){return y<1800?['#a0712f','#3b2410']:y<1900?['#8c4a2f','#2c1810']:y<1940?['#2f5b8c','#101d30']:y<1990?['#8c2f3e','#2a1016']:['#2f7c78','#0f2427']}
 function cle(g){let i=g.coups.findIndex(m=>m.nag==='!!');if(i<0)i=g.coups.findIndex(m=>m.nag==='!');if(i<0)i=g.coups.length-1;return i}
-function cover(g){const i=g.couverture?.coup??cle(g),m=g.coups[i],c=g.mv[i],[c1,c2]=era(+String(g.annee).replace(/\D/g,''));
+// Pièce et couleur du coup clé, lues dans son SAN (sans rejouer la partie) : K/Q/R/B/N → cette pièce, O-O → roi, sinon pion ;
+// la couleur dépend de la parité du coup et du camp au trait au départ (g.fen).
+function pieceSan(g,i){const san=g.coups[i].san,t0=g.fen?g.fen.split(' ')[1]:'w',color=i%2?(t0==='w'?'b':'w'):t0;
+  return {color,piece:/^O-O/.test(san)?'k':/^[KQRBN]/.test(san)?san[0].toLowerCase():'p'}}
+function cover(g){const i=g.couverture?.coup??cle(g),m=g.coups[i],c=g.mv?g.mv[i]:pieceSan(g,i),[c1,c2]=era(+String(g.annee).replace(/\D/g,''));
   const num=Math.floor(i/2)+1,san=`${num}${i%2?'…':'.'}${fr(m.san)}`;
   return `<div class="cover" style="--c1:${c1};--c2:${c2}" aria-hidden="true"><span class="nb">Partie ${ORDER.indexOf(g.id)+1}</span><span class="cp pm ${c.color}${c.piece}"></span><span class="yr">${String(g.annee).replace(/^vers\s*/,'<small>vers </small>')}</span><span class="pl2">${esc(g.lieu.replace(/\s*\(.*\)/,''))}</span><span class="km">${esc(san)}${m.nag?`<em>${esc(m.nag)}</em>`:''}</span></div>`}
 function home(){
@@ -384,6 +389,7 @@ let G=null,P=0,FLIP=false,V=null,TIMER=null;
 const curFen=()=>V?V.fens[V.k+1]:G.fens[P];
 const curMove=()=>V?(V.k>=0?V.mv[V.k]:null):(P>0?G.mv[P-1]:null);
 function open(g){
+  if(!g.fens)prep(g);
   G=g;P=0;V=null;FLIP=g.orientation==='noirs';ctx(false);stop();if(DV){if(DV.t)clearTimeout(DV.t);DV=null}setTimeout(dvBar);
   $('gk').innerHTML=`<span class="tag ${g.niveau}">${NIV[g.niveau]}</span><span>${esc(g.lieu)}, ${esc(g.annee)}</span><span>·</span><span>${esc(g.ouverture)}${g.eco?` (${esc(g.eco)})`:''}</span>`;
   $('gt').textContent=g.surnom||`${g.blancs} – ${g.noirs}`;
@@ -627,9 +633,10 @@ document.addEventListener('keydown',e=>{
 /* ===== navigation ===== */
 function route(){
   stop();if(DV){if(DV.t)clearTimeout(DV.t);DV=null;dvBar()}const id=decodeURIComponent(location.hash.slice(1));const g=GAMES.find(x=>x.id===id);
-  $('home').hidden=!!g;$('game').hidden=!g;
+  $('home').hidden=!!g;$('game').hidden=!g;$('oops').hidden=true;
   if(!g&&id.startsWith('niveau-')&&(NIV[id.slice(7)]||id==='niveau-tous'))FILTRE=id.slice(7);
-  if(g){open(g);document.title=(g.surnom||g.blancs+' – '+g.noirs)+' · Parties célèbres · PawnFish';
+  if(g){try{open(g)}catch(err){console.error(err);$('game').hidden=true;$('oops').hidden=false;$('errt').innerHTML='<b>Cette partie n’a pas pu être chargée.</b>';return}
+    document.title=(g.surnom||g.blancs+' – '+g.noirs)+' · Parties célèbres · PawnFish';
     try{localStorage.setItem('parties-derniere-v1',JSON.stringify({id:g.id,titre:g.surnom||g.blancs+' – '+g.noirs}))}catch(e){}}
   else{home();document.title='Parties célèbres · PawnFish'}
   window.scrollTo(0,0);
