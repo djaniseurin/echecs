@@ -11,6 +11,8 @@ const Cal=require(path.join(RAC,'probleme','calendrier.js'));
 const FICHIER=path.join(RAC,'probleme','problemes.json');
 const txt=fs.readFileSync(FICHIER,'utf8'),data=JSON.parse(txt);
 const err=[];const e=(id,m)=>err.push(id+' : '+m);
+// Phrases vides, qui n'expliquent rien.
+const VIDES=['C’est la suite de la partie.',"C'est la suite de la partie.",'Mat en quelques coups.','Un mat en quelques coups.'];
 const PARTIES=new Set(JSON.parse(fs.readFileSync(path.join(RAC,'parties','games','index.json'))).parties);
 const OPEN=new Function(fs.readFileSync(path.join(RAC,'ouvertures','lines.js'),'utf8')+';return OPEN')();
 const tous=[...data.lichess,...data.champions],ids=new Set();
@@ -36,8 +38,21 @@ for(const p of tous){
     if(s.ouverture&&!OPEN.some(o=>o.id===s.ouverture&&o.vars[s.variante]))e(p.id,'ouverture inconnue : '+s.ouverture);
     if(!s.partie&&!s.ouverture)e(p.id,'source manquante');
     if(!p.explication)e(p.id,'explication manquante');
+    else{
+      // L'explication décrit la solution affichée : elle ne cite pas un autre nombre de coups de mat que le thème…
+      const N=/^Mat en (\d+)/.test(p.theme)?+p.theme.match(/^Mat en (\d+)/)[1]:null;
+      for(const n of matsCites(p.explication))if(n!==N)e(p.id,`l'explication parle d'un mat en ${n}, le thème est « ${p.theme} »`);
+      // … n'est pas une phrase vide…
+      if(VIDES.some(v=>p.explication.trim().toLowerCase()===v.toLowerCase()))e(p.id,'explication vide : « '+p.explication+' »');
+      // … et les coups qu'elle annonce (« Qf6+ : … ») sont ceux de la solution.
+      for(const m of p.explication.matchAll(/(?:^|\. )((?:[KQRBN]?[a-h]?[1-8]?x?[a-h][1-8](?:=[QRBN])?|O-O(?:-O)?)[+#]?) : /g))
+        if(!p.solution.includes(m[1]))e(p.id,`l'explication cite ${m[1]}, absent de la solution`);
+    }
   }else if(!/^L-\w+$/.test(p.id))e(p.id,'id Lichess attendu « L-xxxxx »');
 }
+// Nombres de coups de mat cités dans un texte (« mat en 7 », « mat en sept coups »).
+function matsCites(t){const M={un:1,deux:2,trois:3,quatre:4,cinq:5,six:6,sept:7,huit:8,neuf:9,dix:10};
+  return [...String(t).matchAll(/mat en (\d+|un|deux|trois|quatre|cinq|six|sept|huit|neuf|dix)\b/gi)].map(m=>+m[1]||M[m[1].toLowerCase()])}
 // Même problème pour une même date : à toute heure, avant et après les changements d'heure, et d'un appel à l'autre.
 const choix=d=>Cal.probleme(data,Cal.jour(d)).p.id;
 if(Cal.jour(new Date(2026,11,14,0,0,1))!==0||Cal.jour(new Date(2026,11,14,23,59,59))!==0)e('calendrier','le 14/12/2026 doit être le jour 0');

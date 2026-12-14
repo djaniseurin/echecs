@@ -101,6 +101,10 @@ footer.band{padding-bottom:60px;margin-top:22px}
 #coach .src b{color:var(--ink)}
 @media(max-width:640px) and (orientation:portrait){
   .ws #coach{background:none;padding:2px 0 0;border-radius:0}
+  /* Bulle finale : elle prend toute sa hauteur (la page défile), l'échiquier garde la taille mesurée juste avant (--bfix). */
+  .ws.fin{height:auto;min-height:var(--ws-dispo);grid-template-rows:auto var(--bfix,auto) minmax(var(--exp-h0),auto) auto}
+  .ws.fin .ws-sq{width:var(--sqfix,var(--sq))!important}
+  .ws.fin>#coach,.ws.fin #coach .coachm,.ws.fin #coach .bulle,.ws.fin #coach .bc{overflow:visible;max-height:none;height:auto}
   #coach .coachm{--masc:44px;gap:8px}
   html.travail #pws .ws-head h1{display:none}
   html.travail #pws .ws-head{padding-top:0;justify-content:center;flex-wrap:nowrap}
@@ -142,7 +146,9 @@ html.travail nav.top .wbar .wb-x{gap:3px}
 #bPlusTard{min-height:44px;background:none;box-shadow:none;color:var(--mute);font-weight:700;font-size:14.5px;text-decoration:underline;text-underline-offset:3px;padding:0 12px}
 @media(min-width:960px){.choix-bas{position:static;background:none;align-items:flex-start}}
 /* Boutons d'action */
+/* Hauteur gardée même sans bouton (pendant la solution) : l’échiquier ne change pas de taille. */
 .pz-bt{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.ws>#actions{min-height:44px}
 .pz-bt button,.pz-bt a{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:0 16px;border:0;border-radius:10px;background:var(--row);color:#fff;font:inherit;font-weight:800;font-size:15px;text-decoration:none;cursor:pointer;box-shadow:0 3px 0 #0003;white-space:nowrap}
 .pz-bt .p{background:var(--gb);box-shadow:0 3px 0 var(--gbd,#45753c)}
 .pz-bt a:hover{filter:brightness(1.12)}
@@ -231,6 +237,7 @@ const dateTxt=(n,long)=>Cal.dateDe(n).toLocaleDateString('fr-FR',long?{weekday:'
 
 function charger(n,o){
   o=o||{};const r=Cal.probleme(DATA,n),p=r.p,t=Cal.aujourdhui();
+  finBulle(false);
   Object.assign(S,{n,p,champ:r.champion,rattrape:n<t,rejeu:!!o.rejeu,i:0,sel:null,last:null,marques:{},bloque:true,fini:false,ih:0,ist:{},vu:false,fleche:null});
   const j=lire().jours[cleDe(n)]||{};S.err=o.rejeu?0:+j.err||0;S.ind=o.rejeu?0:+j.ind||0;
   S.c=new Chess(p.fen);
@@ -254,7 +261,7 @@ function charger(n,o){
   setTimeout(()=>{const m=S.c.move(p.dernier);S.last={from:m.from,to:m.to};animer(m,()=>{S.bloque=false;rendre();SON('coup',m);intro(m0);boutons()})},RM.matches?50:450);
 }
 function intro(m0){
-  coach({expr:'reflechit',titre:esc(S.champ?'Le problème des champions':'Problème du '+dateTxt(S.n)),
+  coach({expr:'reflechit',voixExpr:'atoi',titre:esc(S.champ?'Le problème des champions':'Problème du '+dateTxt(S.n)),
     texte:`${S.champ?'Tiré d’une partie célèbre.':'Tiré d’une vraie partie en ligne.'} Les ${NOM[m0.color]} viennent de jouer ${esc(S.p.dernier)} (surligné). À toi : trouve le meilleur coup pour les ${NOM[S.joueur]} !`})}
 
 /* ---------- échiquier ---------- */
@@ -312,7 +319,9 @@ function essayer(de,vers,promo){
     S.last={from:m.from,to:m.to};S.marques={};S.fleche=null;S.ih=0;S.ist={};SON('coup',m);
     S.i++;if(m.san!==att||S.i>=S.p.solution.length||g.game_over()){S.i=S.p.solution.length;rendre();return resolu(),true}
     rendre();S.bloque=true;
-    coach({expr:'bravo',titre:'Bien vu !',texte:'C’est le bon coup. Regarde la réponse…'});
+    // Ce que fait le coup, dit par explique.js (« C'est le bon coup » s'il n'y trouve rien de précis).
+    let b=null;try{b=E.expliqueCoup&&E.expliqueCoup({qui:coachQui(),expr:'bravo',fen:fenAvant,coup:m.san,pov:m.color,qualite:'bon'})}catch(e){}
+    coach({expr:'bravo',titre:'Bien vu : '+esc(m.san)+' !',texte:(b&&b.texte&&b.res&&b.res.motifs.some(x=>x.signe>0)?b.texte:'C’est le bon coup.')+' Regarde la réponse…'});
     setTimeout(adverse,RM.matches?300:650);return true}
   // Mauvais coup : on le montre un instant en rouge, puis la pièce revient.
   S.err++;if(!S.rejeu)noter(S.n,j=>{j.err=S.err;j.id=S.p.id;if(S.rattrape)j.rattrape=true});
@@ -327,7 +336,7 @@ function essayer(de,vers,promo){
 function adverse(){
   const s=S.p.solution[S.i],m=S.c.move(s);S.i++;S.last={from:m.from,to:m.to};
   animer(m,()=>{S.bloque=false;rendre();SON('coup',m);
-    coach({expr:'reflechit',titre:'Les '+NOM[m.color]+' répondent '+esc(m.san),texte:'Continue : trouve le coup suivant.'});boutons()});
+    coach({expr:'reflechit',voixExpr:'atoi',cle:S.p.id+'|'+S.i,titre:'Les '+NOM[m.color]+' répondent '+esc(m.san),texte:'Continue : trouve le coup suivant.'});boutons()});
 }
 function demanderPromo(col,cb){
   const pr=$('promo');pr.style.display='grid';
@@ -372,14 +381,13 @@ if(E.toucherPiece)E.toucherPiece(bEl,sq=>{const p=S.c&&S.c.get(sq);return !S.blo
 function indice(){
   if(S.bloque||S.fini)return;
   const fen=S.c.fen(),coup=S.p.solution[S.i];
-  if(S.ih>=2)return voirSolution();
-  // Deux étapes : la pièce à jouer, puis la flèche (niveaux 2 et 3 de Echecs.indice).
-  if(!S.ist.cle)S.ist={cle:fen+'|'+coup,niveau:1};
+  if(S.ih>=3)return voirSolution();
+  // Trois étapes : l'idée, la pièce à jouer, puis la flèche (niveaux 1, 2 et 3 de Echecs.indice).
   const r=E.indice?E.indice(S.ist,fen,coup):null;S.ih++;S.ind++;
   if(!S.rejeu)noter(S.n,j=>{j.ind=S.ind;j.id=S.p.id;if(S.rattrape)j.rattrape=true});
   const m=new Chess(fen).move(coup);
-  if(S.ih===1){S.marques={[m.from]:'indp'};S.fleche=null}else{S.marques={[m.from]:'indp'};S.fleche={de:m.from,vers:m.to}}
-  rendre();coach({expr:'astuce',titre:S.ih===1?'Indice':'Deuxième indice',texte:esc(r&&r.texte||'')});boutons();
+  if(S.ih===1){S.marques={};S.fleche=null}else if(S.ih===2){S.marques={[m.from]:'indp'};S.fleche=null}else{S.marques={[m.from]:'indp'};S.fleche={de:m.from,vers:m.to}}
+  rendre();coach({expr:'astuce',titre:['Une idée','Deuxième indice','Troisième indice'][S.ih-1],texte:esc(r&&r.texte||'')});boutons();
 }
 function voirSolution(){
   S.vu=true;S.bloque=true;S.marques={};S.fleche=null;
@@ -407,6 +415,12 @@ function origine(){const s=S.p.source||{};
   if(s.partie)return `Tiré ${s.variante!=null?'d’une variante de la partie':'de la partie'} <b>${esc(s.joueurs)}</b>, ${esc(s.lieu)}, ${esc(s.annee)}.`;
   if(s.ouverture)return `Tiré du piège <b>${esc(s.nom)}</b>.`;
   return `Problème <b>${esc(S.p.id.slice(2))}</b> de la base Lichess.`}
+// Sur téléphone, la bulle finale peut être longue : elle s'agrandit et la page défile, sans changer la taille de l'échiquier.
+function finBulle(on){const w=$('pws');
+  if(!on){w.classList.remove('fin');w.style.removeProperty('--bfix');w.style.removeProperty('--sqfix');return}
+  if(!w.classList.contains('fin')){w.style.setProperty('--bfix',w.querySelector('.ws-board').getBoundingClientRect().height+'px');w.style.setProperty('--sqfix',$('board').getBoundingClientRect().width+'px')}
+  w.classList.add('fin')}
+addEventListener('resize',()=>{if($('pws').classList.contains('fin')){finBulle(false);finBulle(true)}});
 function bilan(etat){
   const p=S.p,th=p.theme.split(' · ')[0],T=window.THEMES_PB||{};
   const titre=etat==='vu'?'Voici la solution':etat==='premier'?'Du premier coup !':'Résolu !';
@@ -415,7 +429,10 @@ function bilan(etat){
   else texte=(etat==='vu'?'':'Bravo, tu as trouvé ')+(etat==='vu'?'C’était un problème de type « '+esc(p.theme)+' ». ':'un problème de type « '+esc(p.theme)+' ». ')+esc(T[th]||'');
   if(S.champ&&T[th])texte+=` <span class="src">Thème : <b>${esc(p.theme)}</b>.</span>`;
   texte+=`<span class="src">${origine()}</span>`;
+  finBulle(true);
   coach({expr:etat==='vu'?'explique':'bravo',titre:esc(titre),texte,suite:`<p class="ct" style="margin-top:6px">Solution : <b>${esc(p.solution.join(' '))}</b></p>`});
+  // Si la fin de la bulle sort de l'écran (téléphone), la page défile juste assez pour la montrer.
+  requestAnimationFrame(()=>{const r=$('coach').getBoundingClientRect(),bas=r.bottom-innerHeight+8;if($('pws').classList.contains('fin')&&bas>0)scrollBy({top:bas,behavior:RM.matches?'auto':'smooth'})});
   boutons();
 }
 // Toutes les bulles du problème parlent avec le coach choisi (Réglages, coachProbleme) ; la dernière est gardée pour la redessiner si on change de coach.
@@ -426,7 +443,7 @@ const coachQui=()=>E.coachProbleme?E.coachProbleme():'morra';
 /* ---------- boutons ---------- */
 function boutons(){
   const a=$('actions'),s=S.p&&S.p.source||{};let h='';
-  if(!S.fini){h+=`<button type="button" id="bIndice"${S.bloque&&!S.vu?' disabled':''}>${S.ih>=2?'Voir la solution':S.ih===1?'💡 Indice : la flèche':'💡 Indice'}</button>`}
+  if(!S.fini){h+=`<button type="button" id="bIndice"${S.bloque&&!S.vu?' disabled':''}>${S.ih>=3?'Voir la solution':S.ih===2?'💡 Indice : la flèche':S.ih===1?'💡 Indice : la pièce':'💡 Indice'}</button>`}
   else{
     if(s.partie)h+=`<a class="p" href="../parties/#${encodeURIComponent(s.partie)}/${s.coup+1}">Voir dans la partie</a>`;
     else if(s.ouverture)h+=`<a class="p" href="../ouvertures/#${encodeURIComponent(s.ouverture)}/${s.variante}">Voir l’ouverture</a>`;

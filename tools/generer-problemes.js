@@ -7,7 +7,8 @@
 //     Vérification (Stockfish 10 de analyse/stockfish.js, profondeur 18, MultiPV 2) :
 //       - le coup du joueur doit être le meilleur, avec au moins 1,5 pion d'avance sur le 2e meilleur coup,
 //         ou être un mat (les autres coups qui matent aussi vite sont acceptés : « alternatives ») ;
-//       - la réponse de l'adversaire est la meilleure défense du moteur ;
+//       - la réponse de l’adversaire est la meilleure défense du moteur, ou celle de la partie si elle est aussi
+//         bonne (même mat, ou 50 centipions d’écart au plus) ;
 //       - les coups suivants du joueur sont vérifiés de la même façon (au plus 3 coups, ou jusqu'au mat).
 //     Les positions en double sont écartées ; la liste des problèmes écartés est affichée à la fin.
 //  2. Les problèmes Lichess (du lundi au samedi) : lus dans tools/problemes-lichess.json, produit par
@@ -21,14 +22,16 @@
 //   alternatives {indice dans solution: [SAN…]} autres coups acceptés (mats aussi rapides) — facultatif
 //   niveau       facile | moyen | difficile ;  theme : « Mat en 2 », « Fourchette », « Gain de matériel »…
 //   source       {partie, coup[, variante]} ou {ouverture, variante, coup} — absent pour Lichess
-//   explication  commentaire du coup dans la partie — absent pour Lichess
+//   explication  ce que fait la solution (commentaires de la partie, ou explique.js) — absent pour Lichess
 //
 //   node tools/generer-problemes.js            (4 moteurs en parallèle ; compter 15 à 30 minutes)
 //   node tools/generer-problemes.js --cache    (réutilise tools/.cache-problemes.json s'il existe)
 const fs=require('fs'),path=require('path'),os=require('os'),{fork}=require('child_process');
 const RAC=path.join(__dirname,'..');
 const {Chess}=require(path.join(RAC,'analyse','chess.js'));
-const PROF=18,PROF_TRI=10,MARGE=150,MAX_COUPS=3,MAX_MAT=5;
+const PROF=18,PROF_TRI=10,PROF_CTRL=16,MARGE=150,ECART_PARTIE=50,MAX_COUPS=3,MAX_MAT=5;
+// Problèmes écartés à la main (vérifiés à part avec Stockfish).
+const EXCLUS={'C-immortelle-39v0-1':'Stockfish (profondeur 16) donne le camp qui joue perdant (−2,6)'};
 
 /* ---------- moteur (un par processus) ---------- */
 function moteur(){
@@ -49,8 +52,9 @@ function moteur(){
   let mpv=0;
   return {
     nouveau:async()=>{sf.postMessage('ucinewgame');await pret()},
-    analyser:async(fen,prof,mp)=>{if(mp!==mpv){sf.postMessage('setoption name MultiPV value '+mp);mpv=mp}await pret();
-      return new Promise(fin=>{job={lignes:[],fin};sf.postMessage('position fen '+fen);sf.postMessage('go depth '+prof)})}
+    // cherche : liste de coups UCI à étudier seuls (searchmoves), pour connaître le score d'un coup précis.
+    analyser:async(fen,prof,mp,cherche)=>{if(mp!==mpv){sf.postMessage('setoption name MultiPV value '+mp);mpv=mp}await pret();
+      return new Promise(fin=>{job={lignes:[],fin};sf.postMessage('position fen '+fen);sf.postMessage('go depth '+prof+(cherche?' searchmoves '+cherche.join(' '):''))})}
   };
 }
 const val=sc=>sc.m!=null?(sc.m>0?100000-sc.m:-100000-sc.m):sc.cp;
@@ -67,13 +71,22 @@ async function verifier(E,cand){
   // Tri rapide en profondeur 10 pour écarter tout de suite les coups ordinaires.
   const t=await E.analyser(c.fen(),PROF_TRI,2);
   if(t.length>1&&t[0].sc.m==null&&val(t[0].sc)-val(t[1].sc)<MARGE/2&&t[0].pv[0]!==uciDe(m0))return {ok:false,raison:`pas le meilleur coup (tri, ${fmt(t[0].sc)} pour ${san(c.fen(),t[0].pv[0])})`};
+  // Contrôle en profondeur 16 : la position doit aussi être gagnante à cette profondeur.
+  const ctrl=(await E.analyser(c.fen(),PROF_CTRL,1))[0];
+  await E.nouveau();
   const sol=[],alt={};let mat=null,ev=null;
+  // La solution suit-elle encore la partie (ou la variante, le piège) ?
+  const ligne=cand.ligne||[],suit=()=>sol.every((x,i)=>ligne[i]===x);
+  const uciSrc=(fen,sn)=>{if(!sn)return null;try{const m=new Chess(fen).move(sn);return m&&uciDe(m)}catch(e){return null}};
   for(let n=0;;n++){
     const fen=c.fen();let L=await E.analyser(fen,PROF,2);
     if(!L.length)break;
-    const coup=n===0?uciDe(m0):L[0].pv[0];
+    let coup=n===0?uciDe(m0):L[0].pv[0];
+    // Mat : si le coup de la partie mate aussi vite, on le garde (le moteur en fait une alternative).
+    if(n>0&&L[0].sc.m>0&&suit()){const u=uciSrc(fen,ligne[sol.length]);if(u&&u!==coup){const S=(await E.analyser(fen,PROF,1,[u]))[0];if(S&&S.sc.m===L[0].sc.m)coup=u}}
     // Mat : on cherche tous les coups qui matent aussi vite.
     if(L[0].sc.m>0&&L[1]&&L[1].sc.m===L[0].sc.m)L=await E.analyser(fen,PROF,6);
+    if(n>0&&L[0].sc.m>0&&!L.some(l=>l.pv[0]===coup))L=L.concat(await E.analyser(fen,PROF,1,[coup]));
     const b=L[0],lc=L.find(l=>l.pv[0]===coup);
     let passe=false,raison='';
     if(b.sc.m>0){
@@ -93,14 +106,17 @@ async function verifier(E,cand){
     const nj=sol.length/2+.5;
     if(mat==null&&nj>=MAX_COUPS)break;
     if(mat!=null&&nj>=MAX_MAT)break;
-    // Meilleure défense de l'adversaire
-    const D=await E.analyser(c.fen(),PROF,1);if(!D.length||!D[0].pv[0])break;
-    sol.push(jouer(c,D[0].pv[0]).san);
+    // Meilleure défense de l'adversaire ; celle de la partie si elle est aussi bonne (même mat, ou 50 centipions d'écart au plus).
+    const fd=c.fen(),D=await E.analyser(fd,PROF,1);if(!D.length||!D[0].pv[0])break;
+    let rep=D[0].pv[0];
+    if(suit()){const u=uciSrc(fd,ligne[sol.length]);if(u&&u!==rep){const S=(await E.analyser(fd,PROF,1,[u]))[0];
+      if(S&&(D[0].sc.m!=null?S.sc.m===D[0].sc.m:S.sc.m==null&&Math.abs(S.sc.cp-D[0].sc.cp)<=ECART_PARTIE))rep=u}}
+    sol.push(jouer(c,rep).san);
     if(c.game_over()){sol.pop();c.undo();break}
   }
   if(mat!=null&&mat>MAX_MAT)return {ok:false,raison:`mat en ${mat} : trop long`};
   if(mat!=null&&!/#$/.test(sol[sol.length-1]))return {ok:false,raison:'la suite ne va pas jusqu’au mat'};
-  return {ok:true,solution:sol,alternatives:alt,mat,eval:ev};
+  return {ok:true,solution:sol,alternatives:alt,mat,eval:ev,ctrl:ctrl&&ctrl.sc};
 }
 function san(fen,u){try{const c=new Chess(fen),m=jouer(c,u);return m?m.san:u}catch(e){return u}}
 function fmt(sc){return sc.m!=null?'mat en '+Math.abs(sc.m)+(sc.m<0?' contre':''):(sc.cp>0?'+':'')+(sc.cp/100).toFixed(2)}
@@ -124,19 +140,54 @@ function candidats(){
     const c=new Chess(g.fen||undefined),fens=[c.fen()];
     for(const k of g.coups){if(!c.move(k.san))throw new Error(id+' : coup impossible '+k.san);fens.push(c.fen())}
     g.coups.forEach((k,i)=>{
-      if(k.nag==='!'||k.nag==='!!')out.push({type:'partie',partie:id,ply:i,fen:fens[i],avant:i?fens[i-1]:null,coup:k.san,dernier:i?g.coups[i-1].san:null,expl:nettoie(k.c||k.cl)});
+      if(k.nag==='!'||k.nag==='!!')out.push({type:'partie',partie:id,ply:i,fen:fens[i],avant:i?fens[i-1]:null,coup:k.san,dernier:i?g.coups[i-1].san:null,
+        ligne:g.coups.slice(i).map(x=>x.san),coms:g.coups.slice(i).map(x=>nettoie(x.c||x.cl)||null)});
       (k.variantes||[]).forEach((v,vi)=>{
         const d=new Chess(fens[v.depart==='apres'?i+1:i]);let prec=v.depart==='apres'?k.san:(i?g.coups[i-1].san:null),pf=v.depart==='apres'?fens[i]:(i?fens[i-1]:null);
+        const sans=[];{const t=new Chess(d.fen());for(const x of v.coups){const m=t.move(x,{sloppy:true});if(!m)break;sans.push(m.san)}}
+        // Les coups d'une variante n'ont pas de commentaire à eux : l'explication viendra de explique.js.
         v.coups.forEach((s,j)=>{const f=d.fen(),m=d.move(s,{sloppy:true});if(!m)return;
-          out.push({type:'variante',partie:id,ply:i,var:vi,vply:j,fen:f,avant:pf,coup:m.san,dernier:prec,expl:nettoie(v.texte)});prec=m.san;pf=f})
+          out.push({type:'variante',partie:id,ply:i,var:vi,vply:j,fen:f,avant:pf,coup:m.san,dernier:prec,ligne:sans.slice(j),coms:null});prec=m.san;pf=f})
       })
     });
   }
   const OPEN=new Function(fs.readFileSync(path.join(RAC,'ouvertures','lines.js'),'utf8')+';return OPEN')();
   for(const o of OPEN)o.vars.forEach((v,vi)=>{if(!/piège|trap/i.test(v.name))return;
-    const d=new Chess();let pf=null;v.m.forEach(([s,com],j)=>{const f=d.fen(),m=d.move(s,{sloppy:true});if(!m)return;
-      if(j>=2)out.push({type:'ouverture',ouv:o.id,ouvNom:o.name,var:vi,varNom:v.name,ply:j,fen:f,avant:pf,coup:m.san,dernier:v.m[j-1][0],expl:nettoie(com)});pf=f})});
+    const sans=[];{const t=new Chess();for(const [x] of v.m){const m=t.move(x,{sloppy:true});if(!m)break;sans.push(m.san)}}
+    const d=new Chess();let pf=null;v.m.forEach(([s],j)=>{const f=d.fen(),m=d.move(s,{sloppy:true});if(!m)return;
+      if(j>=2)out.push({type:'ouverture',ouv:o.id,ouvNom:o.name,var:vi,varNom:v.name,ply:j,fen:f,avant:pf,coup:m.san,dernier:v.m[j-1][0],
+        ligne:sans.slice(j),coms:v.m.slice(j).map(x=>nettoie(x[1])||null)});pf=f})});
   return out.map((x,i)=>({...x,i}));
+}
+
+/* ---------- explication ---------- */
+// Elle décrit la solution affichée : commentaires de la partie tant que la solution la suit, sinon les phrases
+// de explique.js (ce que fait chaque coup du joueur). Les commentaires vides ou qui citent un autre mat sont écartés.
+const X=require(path.join(RAC,'explique.js'));X.utiliser(Chess);
+const LIM_EXPL=160;
+const VIDES=/^(c[’']est la suite de la partie|(un )?mat en quelques coups)\.?$/i;
+const MOTS={un:1,deux:2,trois:3,quatre:4,cinq:5,six:6,sept:7,huit:8,neuf:9,dix:10};
+// Nombres de coups de mat cités dans un texte (« mat en 7 », « mat en sept coups »).
+function matsCites(t){return [...String(t).matchAll(/mat en (\d+|un|deux|trois|quatre|cinq|six|sept|huit|neuf|dix)\b/gi)].map(m=>+m[1]||MOTS[m[1].toLowerCase()])}
+const GENERIQUES=['Coup calme : il prépare la suite.','Un coup tranquille, qui garde la position en ordre.','Coup d’attente : rien ne se gâte, la suite se prépare.','Un coup simple, sans risque immédiat.'];
+function phraseCoup(fen,sn){const r=X.expliquer(fen,sn,{qualite:'bon'});let t=r?r.phrase:'';
+  for(const g of GENERIQUES)t=t.replace(g,'');return t.trim()}
+function expliquer(x,r){
+  const c=new Chess(x.fen),parts=[];let suit=true;
+  r.solution.forEach((s,i)=>{const fen=c.fen();if(x.ligne[i]!==s)suit=false;
+    if(i%2===0){let t=suit&&x.coms?x.coms[i]:null;
+      if(t&&(VIDES.test(t)||matsCites(t).some(n=>n!==r.mat)))t=null;
+      if(!t)t=phraseCoup(fen,s);
+      parts.push({s,t})}
+    c.move(s)});
+  // Un coup du joueur sans phrase précise (coup calme) : il prépare le coup suivant de la solution.
+  parts.forEach((p,i)=>{if(!p.t){const n=parts[i+1];p.t=n?`Un coup calme qui prépare ${n.s}.`:''}});
+  for(let i=parts.length-1;i>=0;i--)if(!parts[i].t)parts.splice(i,1);
+  if(!parts.length)return null;
+  // Un seul coup du joueur : la phrase seule. Plusieurs : chaque phrase précédée de son coup, tant que ça tient.
+  if(r.solution.length===1)return parts[0].t;
+  let out='';for(const p of parts){const a=(out?out+' ':'')+p.s+' : '+p.t;if(out&&a.length>LIM_EXPL)break;out=a}
+  return out;
 }
 
 /* ---------- niveau, thème ---------- */
@@ -148,10 +199,13 @@ function decrire(cand,r){
   for(const s of r.solution)c.move(s);
   const gain=materiel(c,moi)-materiel(c,lui)-avant,nj=Math.ceil(r.solution.length/2);
   const theme=r.mat!=null?'Mat en '+r.mat:gain>=2?'Gain de matériel':'Coup décisif';
-  // Niveau : longueur de la solution, et coup calme (ni prise ni échec) plus difficile à trouver.
-  const calme=!m0.captured&&!/\+|#/.test(m0.san),sacrifice=m0.captured&&VAL[m0.piece]>VAL[m0.captured]+1;
-  let p=nj+(calme?1:0)+(sacrifice?1:0)+(r.mat==null&&nj===1?1:0);
-  const niveau=r.mat===1||p<=1?'facile':p<=2?'moyen':'difficile';
+  // Niveau : mat en 1 ou prise évidente → facile ; mat en 2 ou suite de 2 coups → moyen ;
+  // au-delà, ou premier coup calme (ni prise ni échec) → difficile.
+  const calme=!m0.captured&&!/\+|#/.test(m0.san);
+  // Prise évidente : un seul coup, qui prend une pièce de valeur au moins égale, ou une pièce que l'adversaire ne peut pas reprendre.
+  const g=new Chess(cand.fen);g.move(m0.san);const reprise=g.moves({verbose:true}).some(m=>m.to===m0.to);
+  const prise=nj===1&&m0.captured&&(VAL[m0.captured]>=VAL[m0.piece]||!reprise);
+  const niveau=r.mat===1||(prise&&!calme)?'facile':calme||nj>2?'difficile':'moyen';
   return {theme,niveau};
 }
 
@@ -161,7 +215,8 @@ function decrire(cand,r){
   console.log(`${C.length} candidats (coups ! et !!, variantes, pièges d’ouvertures).`);
   const CACHE=path.join(__dirname,'.cache-problemes.json');
   let cache={};if(process.argv.includes('--cache')&&fs.existsSync(CACHE))cache=JSON.parse(fs.readFileSync(CACHE));
-  const cle=x=>x.fen+'|'+x.coup;
+  // La clé du cache contient la ligne de la source : la réponse adverse en dépend.
+  const cle=x=>'v2|'+x.fen+'|'+x.coup+'|'+(x.ligne||[]).slice(0,10).join(' ');
   const res=new Array(C.length),todo=[];
   C.forEach((x,i)=>{if(cache[cle(x)])res[i]=cache[cle(x)];else todo.push(x)});
   // Positions en double : seule la première est vérifiée.
@@ -179,6 +234,9 @@ function decrire(cand,r){
   let champions=[];const ecartes=[];
   C.forEach((x,i)=>{const r=res[i];if(r&&r.ok)champions.push({x,r});else ecartes.push({x,r:r||{raison:'non vérifié'}})});
   champions=champions.filter(c=>c.x.avant&&c.x.dernier||(ecartes.push({x:c.x,r:{raison:'pas de coup adverse avant'}}),false));
+  // Contrôle en profondeur 16, et liste d'exclusion.
+  champions=champions.filter(c=>{const s=c.r.ctrl;if(s&&(s.m!=null?s.m<0:s.cp<0)){ecartes.push({x:c.x,r:{raison:`perdant en profondeur ${PROF_CTRL} (${fmt(s)})`}});return false}return true});
+  champions=champions.filter(c=>{const e=EXCLUS[idDe(c.x)];if(e){ecartes.push({x:c.x,r:{raison:e}});return false}return true});
   // Le joueur doit avoir une position gagnante (mat, ou au moins +1,5) : on cherche un coup qui gagne, pas une défense.
   const gagne=({r})=>r.mat!=null||(r.eval&&r.eval.cp>=MARGE);
   champions=champions.filter(c=>gagne(c)||(ecartes.push({x:c.x,r:{raison:`position pas gagnante (${fmt(c.r.eval)})`}}),false));
@@ -195,14 +253,14 @@ function decrire(cand,r){
   champions=champions.filter(c=>{const o=dans.get(cleFen(c.x.fen));if(o&&o!==c.x){ecartes.push({x:c.x,r:{raison:'déjà dans la solution de '+nomSrc(o)}});return false}return true});
   // Ordre : les niveaux tournent (facile, moyen, difficile), en mélangeant les sources.
   const P=champions.map(({x,r})=>{const d=decrire(x,r);
-    const p={id:x.type==='ouverture'?`C-${x.ouv}-${x.var}-${x.ply}`:x.type==='variante'?`C-${x.partie}-${x.ply}v${x.var}-${x.vply}`:`C-${x.partie}-${x.ply}`,
+    const p={id:idDe(x),
       fen:x.avant,dernier:x.dernier,solution:r.solution};
     if(Object.keys(r.alternatives).length)p.alternatives=r.alternatives;
     p.niveau=d.niveau;p.theme=d.theme;
     // La source garde de quoi la présenter après la solution, même hors ligne : joueurs, lieu, année ou nom du piège.
     if(x.type==='ouverture')p.source={ouverture:x.ouv,variante:x.var,coup:x.ply,nom:`${x.varNom.replace(/\s*\(piège\)/i,'')} (${x.ouvNom})`};
     else{const g=INFO[x.partie];p.source={partie:x.partie,coup:x.ply,...(x.type==='variante'?{variante:x.var}:{}),joueurs:`${g.blancs} – ${g.noirs}`,lieu:g.lieu,annee:g.annee}}
-    p.explication=x.expl;return p});
+    p.explication=expliquer(x,r);return p});
   const tri=ordonner(P);
   // Lichess
   const LF=path.join(__dirname,'problemes-lichess.json');
@@ -213,12 +271,13 @@ function decrire(cand,r){
   fs.mkdirSync(path.join(RAC,'probleme'),{recursive:true});
   fs.writeFileSync(path.join(RAC,'probleme','problemes.json'),txt+'\n');
   console.log(`\nProblèmes des champions retenus : ${tri.length}`);
-  for(const p of tri)console.log(`  ${p.id.padEnd(34)} ${p.niveau.padEnd(9)} ${p.theme.padEnd(17)} ${p.solution.join(' ')}`);
+  for(const p of tri)console.log(`  ${p.id.padEnd(34)} ${p.niveau.padEnd(9)} ${p.theme.padEnd(17)} ${p.solution.join(' ')}\n      ${p.explication}`);
   console.log(`\nProblèmes écartés : ${ecartes.length}`);
   for(const {x,r} of ecartes)console.log(`  ${nomSrc(x)} — ${x.coup} : ${r.raison}`);
   console.log(`\nprobleme/problemes.json : ${lichess.length} problèmes Lichess + ${tri.length} problèmes des champions, ${(Buffer.byteLength(txt)/1024).toFixed(1)} Ko`);
   process.exit(0);
 })();
+function idDe(x){return x.type==='ouverture'?`C-${x.ouv}-${x.var}-${x.ply}`:x.type==='variante'?`C-${x.partie}-${x.ply}v${x.var}-${x.vply}`:`C-${x.partie}-${x.ply}`}
 function nomSrc(x){return x.type==='ouverture'?`${x.ouv} « ${x.varNom} » coup ${x.ply+1}`:`${x.partie} coup ${x.ply+1}${x.type==='variante'?` variante ${x.var+1}.${x.vply+1}`:''}`}
 function ordonner(P){
   const par={facile:[],moyen:[],difficile:[]};P.forEach(p=>par[p.niveau].push(p));

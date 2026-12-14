@@ -287,22 +287,28 @@
   const EXPR=['explique','reflechit','bravo','oups','astuce'];
   E.mascotte=(qui,expr)=>BASE+qui+'/'+(EXPR.includes(expr)?expr:'explique')+'.svg';
   // Petites phrases de chaque mascotte : le ton change, le fond reste le même.
+  // atoi : quand c'est à l'élève de jouer (Problème du jour), sans que le coach parle de lui-même.
   const VOIX={
     // Morra : pion-poisson accueillant, un peu taquin (Accueil, Réglages)
     morra:{explique:['Bienvenue à bord !','Suis-moi.','Voilà.'],bravo:['Tu as la pêche !','Parfait !','C’est noté.'],
-      oups:['Pas de panique.','Ce n’est pas grave.','On corrige ensemble.'],astuce:['Un tuyau tout frais !','Bon à savoir.','Petite astuce.'],reflechit:['Je calcule…','Un instant…','Je vérifie…']},
+      oups:['Pas de panique.','Ce n’est pas grave.','On corrige ensemble.'],astuce:['Un tuyau tout frais !','Bon à savoir.','Petite astuce.'],reflechit:['Je calcule…','Un instant…','Je vérifie…'],
+      atoi:['À toi de nager !','Ton tour, je te regarde.','Allez, à toi de briller !']},
     // Philidor : professeur patient (Bases)
     philidor:{explique:['Regarde bien.','Petit rappel.','Voyons ensemble.'],bravo:['Très bien !','C’est exactement ça !','Bravo, tu as compris !'],
-      oups:['Pas tout à fait.','Presque !','On reprend calmement.'],astuce:['Un indice.','Je t’aide un peu.','Pense à ceci.'],reflechit:['À toi de chercher.','Prends ton temps.','Réfléchis bien.']},
+      oups:['Pas tout à fait.','Presque !','On reprend calmement.'],astuce:['Un indice.','Je t’aide un peu.','Pense à ceci.'],reflechit:['À toi de chercher.','Prends ton temps.','Réfléchis bien.'],
+      atoi:['À toi de chercher.','Prends ton temps, c’est à toi.','Réfléchis bien, c’est ton tour.']},
     // Najdorf : énergique (Ouvertures)
     najdorf:{explique:['C’est parti !','En avant !','Regarde ça !'],bravo:['Ça chauffe, bien joué !','Feu d’artifice !','Superbe !'],
-      oups:['Pschitt… pas cette route-là.','Oups, petit écart !','On rallume et on recommence !'],astuce:['Psst !','Un tuyau brûlant !','Écoute ça !'],reflechit:['À toi de jouer !','Quel est ton coup ?','Je t’attends !']},
+      oups:['Pschitt… pas cette route-là.','Oups, petit écart !','On rallume et on recommence !'],astuce:['Psst !','Un tuyau brûlant !','Écoute ça !'],reflechit:['À toi de jouer !','Quel est ton coup ?','Je t’attends !'],
+      atoi:['À toi de jouer !','Allez, fonce !','À l’attaque !']},
     // Alfil : conteur à la mémoire d'éléphant (Parties célèbres)
     alfil:{explique:['Écoute bien.','Je m’en souviens…','Voici ce qui s’est passé.'],bravo:['Digne des plus grands !','Le champion a joué la même chose !','Magnifique, tu as trouvé !'],
-      oups:['Hélas, pas ce coup-là.','L’histoire en a décidé autrement.','Presque !'],astuce:['Un souvenir peut t’aider.','Laisse-moi t’aider.','Un indice.'],reflechit:['Qu’aurais-tu joué ici ?','À toi de deviner.','Fouille dans ta mémoire…']},
+      oups:['Hélas, pas ce coup-là.','L’histoire en a décidé autrement.','Presque !'],astuce:['Un souvenir peut t’aider.','Laisse-moi t’aider.','Un indice.'],reflechit:['Qu’aurais-tu joué ici ?','À toi de deviner.','Fouille dans ta mémoire…'],
+      atoi:['Qu’aurait joué un champion ?','À toi d’écrire la suite.','Fouille dans ta mémoire…']},
     // Nimzo : enquêteur rusé avec sa loupe (Analyse)
     nimzo:{explique:['Voyons ça de près.','J’ai regardé à la loupe.','Voici ce que j’ai trouvé.'],bravo:['Bien vu !','Rien à redire.','Coup de maître !'],
-      oups:['Aïe, j’ai repéré un souci.','Celui-là t’a coûté cher.','Petite erreur repérée.'],astuce:['Psst, une piste !','Regarde par ici.','J’ai flairé quelque chose.'],reflechit:['J’enquête…','Je cherche…','Analyse en cours…']}
+      oups:['Aïe, j’ai repéré un souci.','Celui-là t’a coûté cher.','Petite erreur repérée.'],astuce:['Psst, une piste !','Regarde par ici.','J’ai flairé quelque chose.'],reflechit:['J’enquête…','Je cherche…','Analyse en cours…'],
+      atoi:['À toi d’enquêter.','Une piste se cache ici.','Flaire le bon coup !']}
   };
   // Choix stable : la même clé donne toujours le même numéro.
   E.stable=(cle,n)=>{let h=2166136261;const s=String(cle||'');for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return (h>>>0)%n};
@@ -315,7 +321,8 @@
   E.coach=(el,o)=>{
     if(!el)return el;o=o||{};const qui=o.qui||'philidor',expr=EXPR.includes(o.expr)?o.expr:'explique';precharger(qui);
     const auto=o.auto!=null?o.auto:E.explAuto();
-    const vx=o.voix===false?'':E.voix(qui,expr,o.cle||o.titre||o.texte||'');
+    // voixExpr : jeu de phrases à prendre à la place de celui de l'expression (ex. « atoi » : c'est à l'élève de jouer).
+    const vx=o.voix===false?'':E.voix(qui,o.voixExpr||expr,o.cle||o.titre||o.texte||'');
     const tag=o.tag?`<span class="ctag" style="background:${o.tag.c||'#5d5a57'}">${o.tag.t}</span>`:'';
     const I=E.insec||(x=>x);o=Object.assign({},o,{titre:o.titre&&I(o.titre),texte:o.texte&&I(o.texte),suite:o.suite&&I(o.suite)});
     const tete=(tag||o.titre)?`<div class="bh">${tag}${o.titre?`<span>${o.titre}</span>`:''}</div>`:'';

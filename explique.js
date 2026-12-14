@@ -340,15 +340,17 @@
   const camp = (c, ctx) => (ctx.pov === c ? 'tes pièces' : ctx.pov ? 'les pièces adverses' : c === 'w' ? 'les Blancs' : 'les Noirs');
   const et = a => (a.length > 1 ? a.slice(0, -1).join(', ') + ' et ' + a[a.length - 1] : a[0] || '');
   // Phrases complètes (2 ou 3 formulations) par motif.
+  // « de » + nom de pièce : « du cavalier », « des pions », « de la dame ».
+  const de_ = s => /^le /.test(s) ? 'du ' + s.slice(3) : /^les /.test(s) ? 'des ' + s.slice(4) : 'de ' + s;
   const PH = {
     mat: (x, k) => [`Échec et mat : ${roiDu(opp(k.moi), k)} n’a plus aucune case pour s’échapper.`, `C’est mat ! ${cap(roiDu(opp(k.moi), k))} est attaqué et rien ne peut le sauver.`, `Mat ! Ni fuite, ni prise, ni pièce à interposer : la partie est finie.`],
     pat: (x, k) => [`Pat : ${roiDu(opp(k.moi), k)} n’est pas en échec mais n’a plus aucun coup. La partie est nulle.`, `Attention, c’est pat : le camp au trait ne peut plus bouger sans être en échec. Partie nulle.`],
     matRate: (x, k) => k.pov === k.moi ? [`Tu avais un mat en un coup : ${x.coup}.`, `Il y avait plus fort : ${x.coup} faisait échec et mat tout de suite.`] : [`Un mat en un coup était possible : ${x.coup}.`, `${x.coup} matait tout de suite.`],
     menaceMat: (x, k) => [`Ce coup menace ${x.coup}, échec et mat.`, `La menace est terrible : ${x.coup} serait mat au coup suivant.`],
     doubleEchec: (x, k) => [`Double échec : deux pièces attaquent ${roiDu(opp(k.moi), k)}, qui est obligé de se déplacer.`, `Un double échec ! On ne peut ni prendre ni s’interposer contre deux pièces à la fois : seul le roi peut fuir.`],
-    echecDecouverte: (x, k) => [`Échec à la découverte : en bougeant, ${nomP(k.mover, k)} ouvre la ligne de ${nomP(x.par, k)}.`, `${cap(nomP(x.par, k))} donne échec grâce à ce coup : c’est un échec à la découverte.`],
-    attaqueDecouverte: (x, k) => [`Attaque à la découverte : en bougeant, ${nomP(k.mover, k)} libère la ligne de ${nomP(x.par, k)}, qui attaque maintenant ${nomP(x.cible, k)}.`, `${cap(nomP(k.mover, k))} s’écarte et démasque ${nomP(x.par, k)} : ${nomP(x.cible, k)} est attaqué${e_(x.cible)}.`],
-    fourchette: (x, k) => { const t = et(x.cibles.slice(0, 2).map(p => nomP(p, k, p.t !== 'k'))); return [`Fourchette : ${nomP(x.piece, k)} attaque en même temps ${t}.`, `${cap(nomP(x.piece, k))} fait une fourchette sur ${t} : impossible de tout sauver.`, `Double attaque de ${nomP(x.piece, k)} sur ${t}.`]; },
+    echecDecouverte: (x, k) => [`Échec à la découverte : en bougeant, ${nomP(k.mover, k)} ouvre la ligne ${de_(nomP(x.par, k))}.`, `${cap(nomP(x.par, k))} donne échec grâce à ce coup : c’est un échec à la découverte.`],
+    attaqueDecouverte: (x, k) => [`Attaque à la découverte : en bougeant, ${nomP(k.mover, k)} libère la ligne ${de_(nomP(x.par, k))}, qui attaque maintenant ${nomP(x.cible, k)}.`, `${cap(nomP(k.mover, k))} s’écarte et démasque ${nomP(x.par, k)} : ${nomP(x.cible, k)} est attaqué${e_(x.cible)}.`],
+    fourchette: (x, k) => { const t = et(x.cibles.slice(0, 2).map(p => nomP(p, k, p.t !== 'k'))); return [`Fourchette : ${nomP(x.piece, k)} attaque en même temps ${t}.`, `${cap(nomP(x.piece, k))} fait une fourchette sur ${t} : impossible de tout sauver.`, `Double attaque ${de_(nomP(x.piece, k))} sur ${t}.`]; },
     clouage: (x, k) => x.absolu ? [`${cap(nomP(x.piece, k))} cloue ${nomP(x.cloue, k)} sur ${roiDu(x.derriere.c, k)} : ${le(x.cloue)} bouger serait illégal.`, `Clouage : ${nomP(x.cloue, k)} ne peut plus bouger, car ${roiDu(x.derriere.c, k)} est juste derrière.`]
       : [`${cap(nomP(x.piece, k))} cloue ${nomP(x.cloue, k)} : s’${FEM[x.cloue.t] ? 'elle' : 'il'} bouge, ${nomP(x.derriere, k)} sera attaqué${e_(x.derriere)}.`, `Clouage : ${nomP(x.cloue, k)} protège ${nomP(x.derriere, k)} et ne peut plus bouger sans risque.`],
     enfilade: (x, k) => [`Enfilade : ${nomP(x.piece, k)} attaque ${nomP(x.devant, k, x.devant.t !== 'k')}, et ${nomP(x.derriere, k)} se trouve juste derrière.`, `Une enfilade ! Quand ${nomP(x.devant, k, x.devant.t !== 'k')} s’écartera, ${nomP(x.derriere, k)} restera sans défense.`],
@@ -378,7 +380,7 @@
     menaceMat: (x, k) => `${k.san} menace ${x.coup}, échec et mat`,
     doubleEchec: (x, k) => `${k.san} donne un double échec`,
     echecDecouverte: (x, k) => `${k.san} donne un échec à la découverte`,
-    attaqueDecouverte: (x, k) => `${k.san} démasque une attaque de ${nomP(x.par, k)} sur ${nomP(x.cible, k)}`,
+    attaqueDecouverte: (x, k) => `${k.san} démasque une attaque ${de_(nomP(x.par, k))} sur ${nomP(x.cible, k)}`,
     fourchette: (x, k) => `${nomP(x.piece, k)} fait une fourchette sur ${et(x.cibles.slice(0, 2).map(p => nomP(p, k, p.t !== 'k')))}`,
     clouage: (x, k) => `${nomP(x.piece, k)} cloue ${nomP(x.cloue, k)} sur ${nomP(x.derriere, k, x.derriere.t !== 'k')}`,
     enfilade: (x, k) => `${nomP(x.piece, k)} fait une enfilade sur ${et([nomP(x.devant, k, x.devant.t !== 'k'), nomP(x.derriere, k)])}`,

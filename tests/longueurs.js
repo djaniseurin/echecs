@@ -4,12 +4,12 @@
 //   Bases, mode pas à pas (bases/lessons.js, COURT) : titre + texte 110, consigne 40
 //   Parties (parties/games/*.json) : commentaire court de chaque coup (champ c) 90
 //   Ouvertures (ouvertures/lines.js) : intro de chaque variante (champ d) 90
-//   Problème du jour (probleme/problemes.json, probleme/themes.js) : explication 130, thème 40, explication d'un thème 110
+//   Problème du jour (probleme/problemes.json, probleme/themes.js) : explication 160, thème 40, explication d'un thème 110
 // Chaque texte trop long est listé avec son emplacement ; le code de sortie vaut 1 s'il y en a.
 const fs = require('fs'), path = require('path'), vm = require('vm');
 const R = path.join(__dirname, '..');
 const net = s => String(s || '').replace(/<[^>]*>/g, '').replace(/\*\*/g, '').replace(/\s+/g, ' ').trim();
-const LIM = { bases: 110, consigne: 40, partie: 90, intro: 90, probleme: 130, theme: 40, themeTexte: 110 };
+const LIM = { bases: 110, consigne: 40, partie: 90, intro: 90, probleme: 160, theme: 40, themeTexte: 110 };
 let total = 0, trop = 0;
 const voir = (ou, texte, max) => {
   total++;
