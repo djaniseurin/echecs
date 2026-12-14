@@ -31,7 +31,8 @@ const RAC=path.join(__dirname,'..');
 const {Chess}=require(path.join(RAC,'analyse','chess.js'));
 const PROF=18,PROF_TRI=10,PROF_CTRL=16,MARGE=150,ECART_PARTIE=50,MAX_COUPS=3,MAX_MAT=5;
 // Problèmes écartés à la main (vérifiés à part avec Stockfish).
-const EXCLUS={'C-immortelle-39v0-1':'Stockfish (profondeur 16) donne le camp qui joue perdant (−2,6)'};
+const EXCLUS={'C-immortelle-39v0-1':'Stockfish (profondeur 16) donne le camp qui joue perdant (−2,6)',
+  'C-steinitz-bardeleben-32':'d5 : écart trop faible avec le 2e meilleur coup'};
 
 /* ---------- moteur (un par processus) ---------- */
 function moteur(){
@@ -171,15 +172,63 @@ const MOTS={un:1,deux:2,trois:3,quatre:4,cinq:5,six:6,sept:7,huit:8,neuf:9,dix:1
 function matsCites(t){return [...String(t).matchAll(/mat en (\d+|un|deux|trois|quatre|cinq|six|sept|huit|neuf|dix)\b/gi)].map(m=>+m[1]||MOTS[m[1].toLowerCase()])}
 const GENERIQUES=['Coup calme : il prépare la suite.','Un coup tranquille, qui garde la position en ordre.','Coup d’attente : rien ne se gâte, la suite se prépare.','Un coup simple, sans risque immédiat.'];
 function phraseCoup(fen,sn){const r=X.expliquer(fen,sn,{qualite:'bon'});let t=r?r.phrase:'';
-  for(const g of GENERIQUES)t=t.replace(g,'');return t.trim()}
-function expliquer(x,r){
-  const c=new Chess(x.fen),parts=[];let suit=true;
-  r.solution.forEach((s,i)=>{const fen=c.fen();if(x.ligne[i]!==s)suit=false;
+  for(const g of GENERIQUES)t=t.replace(g,'');return {t:t.trim(),motifs:r?r.motifs:[]}}
+// Phrase de explique.js trop générale pour le premier coup : seulement un échec, un gain de matériel alors que
+// le thème est un mat, ou une enfilade que la solution n'exécute pas (la pièce de derrière n'est pas prise).
+function generique(motifs,x,r){
+  const pos=motifs.filter(m=>m.signe>0&&m.id!=='echec').map(m=>m.id);
+  if(motifs.some(m=>m.id==='echec')&&!pos.length)return true;
+  if(r.mat!=null&&pos.length&&pos.every(id=>['gain','echange'].includes(id)))return true;
+  const en=motifs.find(m=>m.id==='enfilade');
+  if(en&&en.derriere){const c=new Chess(x.fen);const pris=r.solution.some((s,i)=>{const m=c.move(s);return i%2===0&&m.to===en.derriere.sq&&m.captured});if(!pris)return true}
+  return false;
+}
+// Résultat de la suite, dit simplement : le mat, ou ce que le joueur gagne au bout de la ligne du moteur.
+const NOMP={q:['la dame','e'],r:['une tour','e'],b:['un fou',''],n:['un cavalier',''],p:['un pion','']};
+const COUL={w:['blanc','blanche'],b:['noir','noire']},CAMP={w:'Blancs',b:'Noirs'};
+const piece=(t,col)=>NOMP[t][0]+' '+COUL[col][NOMP[t][1]?1:0];
+async function resultat(x,r){
+  const c=new Chess(x.fen),moi=c.turn(),lui=moi==='w'?'b':'w';
+  const coups=r.solution.map(s=>c.move(s));
+  if(r.mat!=null){
+    if(coups.filter((m,i)=>i%2===0).every(m=>/[+#]/.test(m.san)))return `Échec après échec, le roi ${COUL[lui][0]} est poussé vers le mat.`;
+    return `Les ${CAMP[moi]} forcent le mat en ${r.mat} coups.`}
+  // Ligne du moteur après la solution (profondeur 18), arrêtée sur un coup qui ne prend rien (échanges terminés).
+  const k='suite2|'+c.fen();let S=CACHE_SUITE[k];
+  if(!S){const E=moteurPrincipal();await E.nouveau();const L=await E.analyser(c.fen(),PROF,1);S=CACHE_SUITE[k]={pv:(L[0]&&L[0].pv||[]).slice(0,12),sc:L[0]&&L[0].sc}}
+  // Le moteur voit un mat (score du point de vue de l'adversaire, au trait) : échecs répétés, ou mat forcé.
+  if(S.sc&&S.sc.m<0){const t=new Chess(c.fen()),mes=[];S.pv.forEach((u,i)=>{const m=jouer(t,u);if(m&&i%2===1)mes.push(m)});
+    const echecs=[...coups.filter((m,i)=>i%2===0),...mes].every(m=>/[+#]/.test(m.san));
+    return echecs?`Échec après échec, le roi ${COUL[lui][0]} est poussé vers le mat.`:`La suite est forcée : les ${CAMP[moi]} finissent par mater.`}
+  const ligne=[];for(const u of S.pv.slice(0,10)){const m=jouer(c,u);if(!m)break;ligne.push(m)}
+  while(ligne.length&&ligne[ligne.length-1].captured){ligne.pop();c.undo()}
+  if(c.in_checkmate())return `La suite est forcée : les ${CAMP[moi]} finissent par mater.`;
+  const compte=(g,col)=>{const n={q:0,r:0,b:0,n:0,p:0};g.board().flat().forEach(p=>{if(p&&p.color===col&&p.type!=='k')n[p.type]++});return n};
+  const d=new Chess(x.fen),a={[moi]:compte(d,moi),[lui]:compte(d,lui)},b={[moi]:compte(c,moi),[lui]:compte(c,lui)};
+  const perte=col=>Object.fromEntries(Object.keys(VAL).filter(t=>t!=='k').map(t=>[t,a[col][t]-b[col][t]]));
+  const pl=perte(lui),pm=perte(moi),ordre=['q','r','b','n','p'];
+  const gagne=ordre.find(t=>pl[t]>pm[t]),donne=ordre.find(t=>pm[t]>pl[t]);
+  if(gagne&&(!donne||VAL[gagne]>VAL[donne]))return `Les ${CAMP[moi]} gagnent ${piece(gagne,lui)}${donne?' contre '+NOMP[donne][0]:''}.`;
+  // Pas de matériel gagné tout de suite : le roi adverse est chassé (échecs répétés) ou privé de roque.
+  const mes=[...coups.filter((m,i)=>i%2===0),...ligne.filter((m,i)=>i%2===1)],nEch=mes.filter(m=>/[+#]/.test(m.san)).length;
+  if(mes.length>=3&&nEch*3>=mes.length*2)return `Échec après échec, le roi ${COUL[lui][0]} est traqué : l’attaque des ${CAMP[moi]} est décisive.`;
+  const rep=coups[1]||ligne[0],droits=new Chess(x.fen).fen().split(' ')[2],roq=lui==='w'?/[KQ]/:/[kq]/;
+  if(rep&&rep.piece==='k'&&!/O-O/.test(rep.san)&&roq.test(droits))return `Le roi ${COUL[lui][0]} doit bouger : il ne pourra plus roquer et reste coincé au centre.`;
+  return `La suite donne aux ${CAMP[moi]} une position gagnante.`;
+}
+let CACHE_SUITE={},E0=null;
+const moteurPrincipal=()=>E0||(E0=moteur());
+async function expliquer(x,r){
+  const c=new Chess(x.fen),parts=[];let suit=true,resume=false;
+  for(const [i,s] of r.solution.entries()){const fen=c.fen();if(x.ligne[i]!==s)suit=false;
     if(i%2===0){let t=suit&&x.coms?x.coms[i]:null;
       if(t&&(VIDES.test(t)||matsCites(t).some(n=>n!==r.mat)))t=null;
-      if(!t)t=phraseCoup(fen,s);
-      parts.push({s,t})}
-    c.move(s)});
+      if(!t){const f=phraseCoup(fen,s);t=f.t;
+        if(i===0&&generique(f.motifs,x,r)){t=await resultat(x,r);resume=true}
+        // Le premier coup résume déjà la suite : un simple échec plus loin n'apporte rien.
+        else if(i>0&&resume&&f.motifs.every(m=>m.id==='echec'||m.signe<=0))t=null}
+      if(t||i===0)parts.push({s,t})}
+    c.move(s)}
   // Un coup du joueur sans phrase précise (coup calme) : il prépare le coup suivant de la solution.
   parts.forEach((p,i)=>{if(!p.t){const n=parts[i+1];p.t=n?`Un coup calme qui prépare ${n.s}.`:''}});
   for(let i=parts.length-1;i>=0;i--)if(!parts[i].t)parts.splice(i,1);
@@ -252,7 +301,8 @@ function decrire(cand,r){
   const dans=new Map();champions.slice().sort((a,b)=>b.r.solution.length-a.r.solution.length).forEach(c=>suite(c).forEach(f=>{if(!dans.has(f))dans.set(f,c.x)}));
   champions=champions.filter(c=>{const o=dans.get(cleFen(c.x.fen));if(o&&o!==c.x){ecartes.push({x:c.x,r:{raison:'déjà dans la solution de '+nomSrc(o)}});return false}return true});
   // Ordre : les niveaux tournent (facile, moyen, difficile), en mélangeant les sources.
-  const P=champions.map(({x,r})=>{const d=decrire(x,r);
+  CACHE_SUITE=cache;
+  const P=[];for(const {x,r} of champions)P.push(await (async()=>{const d=decrire(x,r);
     const p={id:idDe(x),
       fen:x.avant,dernier:x.dernier,solution:r.solution};
     if(Object.keys(r.alternatives).length)p.alternatives=r.alternatives;
@@ -260,7 +310,8 @@ function decrire(cand,r){
     // La source garde de quoi la présenter après la solution, même hors ligne : joueurs, lieu, année ou nom du piège.
     if(x.type==='ouverture')p.source={ouverture:x.ouv,variante:x.var,coup:x.ply,nom:`${x.varNom.replace(/\s*\(piège\)/i,'')} (${x.ouvNom})`};
     else{const g=INFO[x.partie];p.source={partie:x.partie,coup:x.ply,...(x.type==='variante'?{variante:x.var}:{}),joueurs:`${g.blancs} – ${g.noirs}`,lieu:g.lieu,annee:g.annee}}
-    p.explication=expliquer(x,r);return p});
+    p.explication=await expliquer(x,r);return p})());
+  fs.writeFileSync(CACHE,JSON.stringify(cache));
   const tri=ordonner(P);
   // Lichess
   const LF=path.join(__dirname,'problemes-lichess.json');

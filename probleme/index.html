@@ -321,7 +321,9 @@ function essayer(de,vers,promo){
     rendre();S.bloque=true;
     // Ce que fait le coup, dit par explique.js (« C'est le bon coup » s'il n'y trouve rien de précis).
     let b=null;try{b=E.expliqueCoup&&E.expliqueCoup({qui:coachQui(),expr:'bravo',fen:fenAvant,coup:m.san,pov:m.color,qualite:'bon'})}catch(e){}
-    coach({expr:'bravo',titre:'Bien vu : '+esc(m.san)+' !',texte:(b&&b.texte&&b.res&&b.res.motifs.some(x=>x.signe>0)?b.texte:'C’est le bon coup.')+' Regarde la réponse…'});
+    const ex=b&&b.texte&&b.res&&b.res.motifs.some(x=>x.signe>0)?b.texte:'C’est le bon coup.';
+    S.bon={san:m.san,texte:ex};
+    coach({expr:'bravo',titre:'Bien vu : '+esc(m.san)+' !',texte:ex+' Regarde la réponse…'});
     setTimeout(adverse,RM.matches?300:650);return true}
   // Mauvais coup : on le montre un instant en rouge, puis la pièce revient.
   S.err++;if(!S.rejeu)noter(S.n,j=>{j.err=S.err;j.id=S.p.id;if(S.rattrape)j.rattrape=true});
@@ -336,7 +338,9 @@ function essayer(de,vers,promo){
 function adverse(){
   const s=S.p.solution[S.i],m=S.c.move(s);S.i++;S.last={from:m.from,to:m.to};
   animer(m,()=>{S.bloque=false;rendre();SON('coup',m);
-    coach({expr:'reflechit',voixExpr:'atoi',cle:S.p.id+'|'+S.i,titre:'Les '+NOM[m.color]+' répondent '+esc(m.san),texte:'Continue : trouve le coup suivant.'});boutons()});
+    // L'explication du bon coup reste dans la bulle : « {ton coup} : {explication}. Les Noirs répondent {coup}. »
+    const b=S.bon;S.bon=null;const ex=b?`${esc(b.san)} : ${b.texte.replace(/[.!…]?\s*$/,m=>/[!…]/.test(m)?m.trim():'.')} `:'';
+    coach({expr:'reflechit',voixExpr:'atoi',cle:S.p.id+'|'+S.i,titre:'Les '+NOM[m.color]+' répondent '+esc(m.san),texte:`${ex}Les ${NOM[m.color]} répondent ${esc(m.san)}. Continue : trouve le coup suivant.`});boutons()});
 }
 function demanderPromo(col,cb){
   const pr=$('promo');pr.style.display='grid';
