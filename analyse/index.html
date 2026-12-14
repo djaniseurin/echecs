@@ -1129,7 +1129,9 @@ function tryMove(from,to){
 function askPromo(col,cb){
   const pr=$('promo');pr.style.display='grid';
   $('promoBtns').innerHTML=['q','r','b','n'].map(p=>`<button data-p="${p}" aria-label="${FRP[p]}"><span class="pc pm ${col}${p}"></span></button>`).join('');
-  pr.onclick=e=>{const b=e.target.closest('button');pr.style.display='none';if(b)cb(b.dataset.p);else{S.sel=null;renderBoard()}};
+  // Au toucher, le « click » synthétique qui suit le pointerup tombe sur le voile : on l'ignore 500 ms.
+  const t0=Date.now();
+  pr.onclick=e=>{const b=e.target.closest('button');if(!b&&Date.now()-t0<500)return;pr.style.display='none';if(b)cb(b.dataset.p);else{S.sel=null;renderBoard()}};
 }
 function flash(){const p=$('pbar');p.animate?.([{transform:'scale(1.03)'},{transform:'scale(1)'}],{duration:250})}
 function click(sq){

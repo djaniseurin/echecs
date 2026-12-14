@@ -520,7 +520,9 @@ function tryMove(from,to){
 }
 function askPromo(col,cb){const pr=$('promo');pr.style.display='grid';
   $('promoB').innerHTML=['q','r','b','n'].map(p=>`<button data-p="${p}"><span class="pc pm ${col}${p}"></span></button>`).join('');
-  pr.onclick=e=>{const b=e.target.closest('button');pr.style.display='none';if(b)cb(b.dataset.p);else draw()}}
+  // Au toucher, le « click » synthétique qui suit le pointerup tombe sur le voile : on l'ignore 500 ms.
+  const t0=Date.now();
+  pr.onclick=e=>{const b=e.target.closest('button');if(!b&&Date.now()-t0<500)return;pr.style.display='none';if(b)cb(b.dataset.p);else draw()}}
 function canPick(sq){const c=new Chess(V().fens[T.ply]),p=c.get(sq);if(!p||p.color!==c.turn())return false;return T.mode==='learn'?T.ply<V().m.length:myTurn()}
 function click(sq){if(T.sel&&T.sel!==sq&&tryMove(T.sel,sq))return;T.sel=canPick(sq)&&T.sel!==sq?sq:null;draw()}
 let drag=null;const bw=$('bw');
